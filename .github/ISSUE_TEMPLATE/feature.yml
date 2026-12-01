@@ -1,0 +1,51 @@
+name: 작업
+description: 새 기능, 개선, 리팩터링, 문서 작업
+title: ""
+labels: []
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 배경
+      description: 어떤 문제를 푸는 작업인가요? 사용자나 프로젝트 입장에서 1~3줄
+      placeholder: 홈 화면에 지원 종목 전체의 최근 실적 공시를 보여 줘야 하는데, 지금 API는 종목 하나씩만 조회된다
+    validations:
+      required: true
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: 할 일
+      description: 작업을 끝내기 위해 할 일. 하루 안에 끝나지 않으면 이슈를 나눠요
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 인수 기준
+      description: |
+        예/아니오로 판단할 수 있게 명령·숫자·화면으로 써요. 방법이 아니라 결과를 써요.
+        화면이나 동작은 Given(상황) / When(행동) / Then(결과) 형식도 좋아요.
+      placeholder: |
+        - [ ] GET /disclosures/recent?type=실적 이 지원 종목 2곳의 공시를 최신순으로 돌려준다
+        - [ ] 공시가 0건이면 200과 빈 목록을 돌려준다
+        - [ ] 새 API 테스트를 추가했고 pytest가 전부 통과한다
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: 범위 밖
+      description: 이번에 일부러 하지 않는 것 (범위가 커지는 걸 막아요)
+      placeholder: 페이지 나누기는 다음 이슈에서
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 참고
+      description: 관련 이슈, 문서, 화면 기획 번호(S-01 등), 링크
