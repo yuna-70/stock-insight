@@ -21,7 +21,12 @@ import psycopg
 from dotenv import load_dotenv
 
 # 같은 scripts 폴더의 파싱 함수 재사용 (import할 때 explore_numbers의 main은 실행 안 됨)
-from explore_numbers import fetch_table_rows, parse_earnings
+# python -m scripts.load_numbers 로 실행하면 저장소 루트가 sys.path에 잡히므로
+# 패키지 경로로 먼저 시도하고, python scripts/load_numbers.py 직접 실행도 지원한다
+try:
+    from scripts.explore_numbers import fetch_table_rows, parse_earnings
+except ModuleNotFoundError:
+    from explore_numbers import fetch_table_rows, parse_earnings
 
 SELECT_SQL = "SELECT rcept_no FROM disclosures WHERE type = '실적' ORDER BY rcept_dt;"
 DELETE_SQL = "DELETE FROM disclosure_numbers WHERE rcept_no = %s;"
