@@ -159,35 +159,35 @@ erDiagram
     disclosures ||--o{ disclosure_numbers : has
     disclosures ||--o{ summaries : has
     corps {
-        varchar corp_code PK
-        varchar stock_code
-        varchar corp_name
+        varchar corp_code PK "DART 회사 고유번호 (8자리)"
+        varchar stock_code "종목코드 (6자리)"
+        varchar corp_name "회사명"
     }
     disclosures {
-        varchar rcept_no PK
-        varchar corp_code FK
-        varchar report_nm
-        date rcept_dt
-        varchar type
+        varchar rcept_no PK "접수번호 (14자리)"
+        varchar corp_code FK "회사 고유번호"
+        varchar report_nm "공시 제목"
+        date rcept_dt "접수일"
+        varchar type "공시 유형 (실적·회사계획·주주환원·기타)"
     }
     disclosure_numbers {
-        serial id PK
-        varchar rcept_no FK
-        varchar item
-        varchar scope
-        varchar period
-        numeric value
-        varchar unit
+        serial id PK "일련번호"
+        varchar rcept_no FK "접수번호"
+        varchar item "항목 (매출액·영업이익 등)"
+        varchar scope "당해실적 / 누계실적"
+        varchar period "당기·전기·전년동기 등"
+        numeric value "금액 또는 증감률 (없으면 NULL)"
+        varchar unit "억원 / %"
     }
     summaries {
-        serial id PK
-        varchar rcept_no FK
-        varchar short_summary
-        text summary
-        jsonb evidence
-        varchar model
-        varchar prompt_version
-        timestamp created_at
+        serial id PK "일련번호"
+        varchar rcept_no FK "접수번호"
+        varchar short_summary "목록용 한 줄 요약"
+        text summary "상세 요약"
+        jsonb evidence "근거 문장 목록"
+        varchar model "요약에 쓴 모델"
+        varchar prompt_version "프롬프트 버전"
+        timestamp created_at "요약 만든 시각"
     }
 ```
 
