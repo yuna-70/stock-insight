@@ -12,7 +12,7 @@ disclosures에서 type='실적'인 공시를 꺼내, 원문 표를 파싱해서 
 중복 방지는 두 겹: 코드(지우고 다시 넣기) + DB(UNIQUE rcept_no, item, scope, period)
 
 실행 전: load_disclosures.py로 disclosures가 채워져 있어야 함 (FK)
-실행:    python scripts/load_numbers.py  (저장소 맨 위에서)
+실행:    python -m scripts.load_numbers  (저장소 맨 위에서)
 """
 
 import os
@@ -21,7 +21,7 @@ import psycopg
 from dotenv import load_dotenv
 
 # 같은 scripts 폴더의 파싱 함수 재사용 (import할 때 explore_numbers의 main은 실행 안 됨)
-from explore_numbers import fetch_table_rows, parse_earnings
+from scripts.explore_numbers import fetch_table_rows, parse_earnings
 
 SELECT_SQL = "SELECT rcept_no FROM disclosures WHERE type = '실적' ORDER BY rcept_dt;"
 DELETE_SQL = "DELETE FROM disclosure_numbers WHERE rcept_no = %s;"

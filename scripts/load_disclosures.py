@@ -5,7 +5,7 @@
 rcept_no가 이미 있으면 건너뛴다(DO NOTHING) → 여러 번 실행해도 중복 없음.
 
 실행 전: docker ps로 stock-insight-db가 Up인지, load_corps.py로 corps가 채워졌는지 확인
-실행:    python scripts/load_disclosures.py  (저장소 맨 위에서)
+실행:    python -m scripts.load_disclosures  (저장소 맨 위에서)
 """
 
 import os
