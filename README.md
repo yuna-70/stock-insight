@@ -125,6 +125,7 @@ stock-insight/
 | [프로젝트 보드 · 버전별](https://github.com/users/yuna-70/projects/1/views/1) | 버전별로 묶은 작업 목록 |
 | [프로젝트 보드 · 진행 상황](https://github.com/users/yuna-70/projects/1/views/2) | 할 일 / 진행 중 / 완료 칸반 |
 | [마일스톤](https://github.com/yuna-70/stock-insight/milestones) | 버전별 목표와 완료 기준 |
+| [결정 기록](docs/decisions.md) | 고민했던 것들과 그렇게 정한 이유 |
 
 현재 v1.0(공시 요약 MVP)을 마쳤고, v1.1 기반 정리 → v1.2 API 정리 → v1.3 화면 → v1.4 배포 순서로 진행하고 있습니다.
 
