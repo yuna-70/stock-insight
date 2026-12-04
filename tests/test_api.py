@@ -117,11 +117,6 @@ def test_detail_not_found(monkeypatch):
 
 def test_detail_numbers_english_keys(monkeypatch):
     """상세 응답의 숫자 키가 영어다 (한글 키는 없다)"""
-    # TODO: get_disclosure를 FAKE_DETAIL로 바꿔치기 (test_detail_ok와 같은 줄)
-    # TODO: 상세 API 요청
-    # TODO: 응답 numbers의 첫 줄을 row로 꺼내기
-    # TODO: "current"가 row에 있다
-    # TODO: "당기"가 row에 없다
     monkeypatch.setattr(disclosures, "get_disclosure", lambda *args, **kwargs: FAKE_DETAIL)
 
     response = client.get("/disclosures/20261029800087")
@@ -132,11 +127,6 @@ def test_detail_numbers_english_keys(monkeypatch):
 
 def test_detail_schema_in_openapi():
     """/openapi.json에서 상세 API의 200 응답이 DisclosureDetail을 가리킨다"""
-    # TODO: /openapi.json 요청해서 json으로 받기
-    # TODO: 아래 경로로 200 응답 부분 꺼내기
-    #   ["paths"]["/disclosures/{rcept_no}"]["get"]["responses"]["200"]
-    # TODO: 그 안의 글자에 "DisclosureDetail"이 들어 있다
-
     response = client.get("/openapi.json")
     spec = response.json()
 
