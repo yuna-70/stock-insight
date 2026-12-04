@@ -6,12 +6,16 @@ services 함수를 가짜로 바꿔치기해서, api 층이 하는 일만 확인
 - 쿼리 값 형식이 틀리면 FastAPI가 422를 내는지
 (api / services를 나눠둔 덕분에 DB·도커 없이 테스트 가능)
 
+바꿔치기는 'api 파일이 쓰는 이름'에 한다. 모듈이나 함수 이름을 잘못 고르면
+진짜 서비스 → 진짜 DB까지 가서, DB가 켜져 있을 때만 우연히 통과한다.
+(도커를 끈 상태로 pytest를 돌려 보면 확인할 수 있다)
+
 실행: pytest   (저장소 맨 위에서)
 """
 
 from fastapi.testclient import TestClient
 
-from app.api import disclosures  # 바꿔치기할 '모듈'(api 파일)을 통째로 가져옴
+from app.api import disclosures, stocks  # 바꿔치기할 '모듈'(api 파일)을 통째로 가져옴
 from app.main import app
 
 # 서버를 켜지 않고 요청을 보내는 도구 (requests.get과 같은 모양)
@@ -39,23 +43,48 @@ FAKE_DETAIL = {
     "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
     "type": "실적",
     "corp_name": "삼성전자",
+    # 숫자 한 줄을 꼭 넣는다 (빈 목록이면 NumberRow 검사를 한 번도 거치지 않음)
     "numbers": [
-    {
-        "item": "매출액",
-        "scope": "누계실적",
-        "unit": "억원",
-        "current": 5006261,
-        "previous": None,               # 원문 '-' (누계실적은 전기 값이 없음)
-        "previous_change_pct": None,    # 전기가 없으니 증감률도 없음
-        "year_ago": 2397686,
-        "year_ago_change_pct": 108.8,
-    },
-],
+        {
+            "item": "매출액",
+            "scope": "누계실적",
+            "unit": "억원",
+            "current": 5006261,
+            "previous": None,               # 원문 '-' (누계실적은 전기 값이 없음)
+            "previous_change_pct": None,    # 전기가 없으니 증감률도 없음
+            "year_ago": 2397686,
+            "year_ago_change_pct": 108.8,
+        },
+    ],
     "summary": None,
     "evidence": [],
     "summary_info": None,
     "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
     "disclaimer": "투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.",
+}
+
+FAKE_STOCKS = {
+    "stocks": [
+        {"stock_code": "000660", "corp_name": "SK하이닉스"},
+        {"stock_code": "005930", "corp_name": "삼성전자"},
+    ],
+}
+
+# 최근 공시 한 줄 = 목록 한 줄 + 어느 회사인지 (corp_name, stock_code)
+FAKE_RECENT = {
+    "week_count": 3,
+    "disclosures": [
+        {
+            "rcept_no": "20261029800087",
+            "rcept_dt": "2026-10-29",
+            "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
+            "type": "실적",
+            "summary": "매출 1,952,532억원",
+            "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
+            "corp_name": "삼성전자",
+            "stock_code": "005930",
+        }
+    ],
 }
 
 
@@ -104,10 +133,11 @@ def test_list_bad_type():
     assert response.status_code == 422
     assert response.json()["detail"][0]["loc"] == ["query", "type"]
 
-    
+
 def test_list_type_ok(monkeypatch):
     """정해진 값(실적)이면 지금처럼 200"""
     monkeypatch.setattr(disclosures, "get_disclosures", lambda *args, **kwargs: FAKE_LIST)
+
     response = client.get("/stocks/005930/disclosures", params={"type": "실적"})
 
     assert response.status_code == 200
@@ -145,8 +175,42 @@ def test_detail_numbers_english_keys(monkeypatch):
 
 def test_detail_schema_in_openapi():
     """/openapi.json에서 상세 API의 200 응답이 DisclosureDetail을 가리킨다"""
-    response = client.get("/openapi.json")
-    spec = response.json()
+    spec = client.get("/openapi.json").json()   # /docs 화면이 읽는 명세서 원본
 
+    # 명세서 전체가 아니라 '상세 API의 200 응답' 부분만 본다
+    # (전체에는 모델 목록이 늘 있어서, response_model을 지워도 통과해 버림)
     ok = spec["paths"]["/disclosures/{rcept_no}"]["get"]["responses"]["200"]
     assert "DisclosureDetail" in str(ok)
+
+
+# ── 지원 종목 ───────────────────────────────────────
+def test_stocks_ok(monkeypatch):
+    """지원 종목 목록 200"""
+    # get_stocks는 stocks 모듈에 있다 (disclosures가 아님)
+    monkeypatch.setattr(stocks, "get_stocks", lambda *args, **kwargs: FAKE_STOCKS)
+
+    response = client.get("/stocks")
+
+    assert response.status_code == 200
+    assert len(response.json()["stocks"]) == 2
+
+
+# ── 최근 공시 (홈) ──────────────────────────────────
+def test_recent_ok(monkeypatch):
+    """최근 공시 200. 여러 종목이 섞여 나오니까 카드마다 어느 회사인지 있다"""
+    monkeypatch.setattr(disclosures, "get_recent_disclosures", lambda *args, **kwargs: FAKE_RECENT)
+
+    response = client.get("/disclosures/recent")
+
+    assert response.status_code == 200
+    first = response.json()["disclosures"][0]
+    assert "corp_name" in first
+    assert "stock_code" in first
+
+
+def test_recent_limit_too_big():
+    """limit이 20을 넘으면 422 (서비스까지 안 가서 바꿔치기 불필요)"""
+    response = client.get("/disclosures/recent", params={"limit": 21})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["query", "limit"]
