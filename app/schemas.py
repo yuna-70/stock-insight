@@ -1,0 +1,95 @@
+"""
+API 응답 모델 (API가 돌려주는 JSON의 모양을 정하는 곳)
+
+라우터에 response_model로 연결하면
+- /docs에 응답 모양과 칸마다 한글 설명이 보인다 (프론트엔드는 이걸 보고 화면을 만든다)
+- 서비스가 돌려준 dict가 이 모양과 다르면 FastAPI가 에러를 내서 실수를 바로 알 수 있다
+
+모델 하나 = JSON 객체 하나. 안쪽 객체는 따로 모델을 만들어 칸의 타입으로 쓴다.
+(작은 것부터 만들고, 큰 것이 작은 것을 가져다 쓰는 순서)
+
+숫자는 float로 내보낸다.
+- DB 저장과 단위 계산은 Decimal로 끝냈고, API는 그 결과를 보여 주기만 한다
+- Pydantic은 Decimal을 JSON에서 글자("1952532.00")로 내보내서, 화면에서 숫자로 다시 바꿔야 한다
+- 값이 최대 수백만 억원에 소수 둘째 자리라, float로 보여 줘도 자릿수가 깨지지 않는다
+"""
+
+from datetime import date, datetime
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+# ── 정해진 값만 오는 칸 ────────────────────────────────
+# Literal: 이 값들 중 하나만 허용. /docs에도 고를 수 있는 값 목록으로 보인다
+DisclosureType = Literal["실적", "회사계획", "주주환원", "기타"]
+Scope = Literal["당해실적", "누계실적"]
+
+
+# ── 공시 상세 안의 작은 조각들 ─────────────────────────
+
+class NumberRow(BaseModel):
+    """실적 표의 한 줄 (항목 하나 × 당해/누계 하나). 돈은 억원, 증감률은 %"""
+
+    # 모르는 키가 오면 버리지 말고 에러를 낸다.
+    # 서비스가 아직 한글 키(당기, 전기대비_pct)를 주면, 숫자가 조용히 null이 되는 대신 바로 드러난다
+    model_config = ConfigDict(extra="forbid")
+
+    item: str = Field(description="항목 (매출액, 영업이익 등)")
+    scope: Scope = Field(description="당해실적 또는 누계실적")
+    unit: str = Field(description="금액 단위. 항상 억원 (증감률 칸은 %)")
+    # 원문이 '-'(값 없음)면 None. 0과 뜻이 달라서 0으로 채우지 않는다
+    current: float | None = Field(default=None, description="당기 금액")
+    previous: float | None = Field(default=None, description="전기 금액")
+    previous_change_pct: float | None = Field(default=None, description="전기대비 증감률(%). 음수면 감소")
+    year_ago: float | None = Field(default=None, description="전년동기 금액")
+    year_ago_change_pct: float | None = Field(default=None, description="전년동기대비 증감률(%). 음수면 감소")
+
+
+class SummaryInfo(BaseModel):
+    """요약을 언제 · 어떤 모델 · 어떤 프롬프트로 만들었는지 (버전별 비교·추적용)"""
+
+    model: str = Field(description="요약을 만든 LLM 모델 이름")
+    prompt_version: str = Field(description="프롬프트 버전 (v1, v2 ...)")
+    created_at: datetime = Field(description="요약을 만든 시각")
+
+
+# ── 목록과 상세가 함께 쓰는 칸 ────────────────────────
+
+class DisclosureBase(BaseModel):
+    """목록 한 줄과 상세가 똑같이 가진 칸. 두 모델이 이걸 물려받아 같은 칸을 두 번 쓰지 않는다"""
+
+    rcept_no: str = Field(description="DART 접수번호 14자리", examples=["20261029800087"])
+    rcept_dt: date = Field(description="접수일")
+    report_nm: str = Field(description="공시 제목")
+    type: DisclosureType = Field(description="공시 유형")
+    dart_url: str = Field(description="DART 원문 링크")
+
+
+# ── 공시 상세 ─────────────────────────────────────────
+
+class DisclosureDetail(DisclosureBase):
+    """GET /disclosures/{rcept_no} 응답"""
+
+    corp_name: str = Field(description="회사명")
+    numbers: list[NumberRow] = Field(description="실적 표. 실적이 아닌 공시는 빈 목록")
+    summary: str | None = Field(default=None, description="상세 요약 3~4문장. 없거나 숫자 검증에 실패하면 null")
+    # default_factory=list: 안 주면 그때그때 새 빈 리스트 (모든 응답이 리스트 하나를 같이 쓰지 않게)
+    evidence: list[str] = Field(default_factory=list, description="요약에 쓴 숫자를 원문 그대로 옮긴 근거")
+    summary_info: SummaryInfo | None = Field(default=None, description="요약을 만든 모델 · 프롬프트 버전 · 시각")
+    disclaimer: str = Field(description="투자 권유가 아니라는 안내 문구")
+
+
+# ── 공시 목록 ─────────────────────────────────────────
+
+class DisclosureItem(DisclosureBase):
+    """목록 안의 공시 하나 (상세보다 칸이 적음)"""
+
+    summary: str | None = Field(default=None, description="목록용 한 줄 요약. 아직 없으면 null")
+
+
+class DisclosureList(BaseModel):
+    """GET /stocks/{stock_code}/disclosures 응답"""
+
+    stock_code: str = Field(description="종목코드 6자리", examples=["005930"])
+    corp_name: str = Field(description="회사명")
+    disclosures: list[DisclosureItem] = Field(description="최신순 공시 목록. 0건이면 빈 목록")
