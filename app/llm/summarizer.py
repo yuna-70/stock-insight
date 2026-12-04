@@ -34,11 +34,11 @@ NUMBER_PATTERN = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
 # (numbers의 키, LLM에게 보여줄 이름, 단위)
 FIELDS = [
-    ("당기", "당기", "억원"),
-    ("전기", "전기", "억원"),
-    ("전기대비_pct", "전기대비", "%"),
-    ("전년동기", "전년동기", "억원"),
-    ("전년동기대비_pct", "전년동기대비", "%"),
+    ("current", "당기", "억원"),
+    ("previous", "전기", "억원"),
+    ("previous_change_pct", "전기대비", "%"),
+    ("year_ago", "전년동기", "억원"),
+    ("year_ago_change_pct", "전년동기대비", "%"),
 ]
 
 SYSTEM_PROMPT = """
@@ -156,11 +156,11 @@ def find_unknown_numbers(output: DisclosureSummary, message: str) -> list[str]:
 if __name__ == "__main__":
     sample = [
         {"item": "매출액", "scope": "당해실적", "unit": "억원",
-         "당기": 1952532, "전기": 1714995, "전기대비_pct": 13.85,
-         "전년동기": 860617, "전년동기대비_pct": 126.88},
+         "current": 1952532, "previous": 1714995, "previous_change_pct": 13.85,
+         "year_ago": 860617, "year_ago_change_pct": 126.88},
         {"item": "매출액", "scope": "누계실적", "unit": "억원",
-         "당기": 5006261, "전기": None, "전기대비_pct": None,
-         "전년동기": 2397686, "전년동기대비_pct": 108.8},
+         "current": 5006261, "previous": None, "previous_change_pct": None,
+         "year_ago": 2397686, "year_ago_change_pct": 108.8},
     ]
 
     message = build_message("삼성전자", "연결재무제표기준영업(잠정)실적(공정공시)", "2026-10-29", sample)

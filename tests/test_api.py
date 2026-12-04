@@ -39,7 +39,18 @@ FAKE_DETAIL = {
     "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
     "type": "실적",
     "corp_name": "삼성전자",
-    "numbers": [],
+    "numbers": [
+    {
+        "item": "매출액",
+        "scope": "누계실적",
+        "unit": "억원",
+        "current": 5006261,
+        "previous": None,               # 원문 '-' (누계실적은 전기 값이 없음)
+        "previous_change_pct": None,    # 전기가 없으니 증감률도 없음
+        "year_ago": 2397686,
+        "year_ago_change_pct": 108.8,
+    },
+],
     "summary": None,
     "evidence": [],
     "summary_info": None,
@@ -103,3 +114,21 @@ def test_detail_not_found(monkeypatch):
 
     assert response.status_code == 404
     assert response.json()["detail"] == "공시를 찾을 수 없습니다."
+
+def test_detail_numbers_english_keys(monkeypatch):
+    """상세 응답의 숫자 키가 영어다 (한글 키는 없다)"""
+    monkeypatch.setattr(disclosures, "get_disclosure", lambda *args, **kwargs: FAKE_DETAIL)
+
+    response = client.get("/disclosures/20261029800087")
+
+    row = response.json()["numbers"][0]
+    assert "current" in row
+    assert "당기" not in row
+
+def test_detail_schema_in_openapi():
+    """/openapi.json에서 상세 API의 200 응답이 DisclosureDetail을 가리킨다"""
+    response = client.get("/openapi.json")
+    spec = response.json()
+
+    ok = spec["paths"]["/disclosures/{rcept_no}"]["get"]["responses"]["200"]
+    assert "DisclosureDetail" in str(ok)
