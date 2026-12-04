@@ -16,7 +16,7 @@ services 함수를 가짜로 바꿔치기해서, api 층이 하는 일만 확인
 from fastapi.testclient import TestClient
 
 from app.api import disclosures, stocks  # 바꿔치기할 '모듈'(api 파일)을 통째로 가져옴
-from app.main import app
+from app.main import app, CORS_ORIGINS
 
 # 서버를 켜지 않고 요청을 보내는 도구 (requests.get과 같은 모양)
 client = TestClient(app)
@@ -214,3 +214,42 @@ def test_recent_limit_too_big():
 
     assert response.status_code == 422
     assert response.json()["detail"][0]["loc"] == ["query", "limit"]
+
+
+# ── CORS ────────────────────────────────────────────
+# 허락한 주소는 .env마다 다를 수 있어서 직접 쓰지 않고 main.py의 명단에서 꺼낸다
+ALLOWED_ORIGIN = CORS_ORIGINS[0]
+BLOCKED_ORIGIN = "http://evil.example.com"   # 명단에 없을 주소
+
+
+def test_cors_allowed_origin():
+    """명단에 있는 주소면 응답에 허락 헤더가 붙는다"""
+    # 브라우저는 다른 출처에서 요청할 때 Origin 헤더로 '어디서 왔는지' 알린다
+    response = client.get("/health", headers={"Origin": ALLOWED_ORIGIN})
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == ALLOWED_ORIGIN
+
+
+def test_cors_blocked_origin():
+    """명단에 없는 주소면 허락 헤더가 없다"""
+    response = client.get("/health", headers={"Origin": BLOCKED_ORIGIN})
+
+    # 요청 자체는 성공(200)한다. 응답을 막는 건 서버가 아니라 브라우저라서
+    # → 헤더가 '없는지'를 봐야 한다. [ ]로 꺼내면 없을 때 KeyError가 나서 get을 쓴다
+    assert response.status_code == 200
+    assert response.headers.get("access-control-allow-origin") is None
+
+
+def test_cors_post_not_allowed():
+    """GET만 허락했으니 POST를 물어보는 사전 요청은 400"""
+    # 브라우저는 POST를 보내기 전에 OPTIONS로 '이거 보내도 돼요?'를 먼저 묻는다
+    response = client.options(
+        "/health",
+        headers={
+            "Origin": ALLOWED_ORIGIN,
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+
+    assert response.status_code == 400
