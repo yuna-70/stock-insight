@@ -25,6 +25,15 @@ DART_VIEWER_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo="
 
 DISCLAIMER = "투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요."
 
+# 한글 period(DB에 저장된 값) → 응답에 쓸 영어 키
+PERIOD_KEYS = {
+    "당기": "current",
+    "전기": "previous",
+    "전기대비": "previous_change_pct",
+    "전년동기": "year_ago",
+    "전년동기대비": "year_ago_change_pct",
+}
+
 # ── SQL ──────────────────────────────────────────────
 # 값은 전부 %s로 따로 넘긴다 (글자에 직접 붙이지 않음 → SQL 인젝션 방지)
 CORP_SQL = "SELECT corp_code, corp_name FROM corps WHERE stock_code = %s;"
@@ -71,7 +80,7 @@ def group_numbers(rows: list[dict]) -> list[dict]:
     """DB의 긴 모양(숫자 하나당 한 줄)을 원문 표 모양(항목·구분당 한 줄)으로 묶는다.
 
     [{item, scope, period, value, unit}, ...] 50줄
-      → [{item, scope, unit, 당기, 전기, 전년동기, 전기대비_pct, 전년동기대비_pct}, ...] 10줄
+     → [{item, scope, unit, current, previous, previous_change_pct, year_ago, year_ago_change_pct}, ...] 10줄
     unit이 '억원'인 이유: 저장할 때(load_numbers) 이미 돈을 전부 억원으로 바꿔뒀기 때문
     """
     grouped = {}  # (item, scope) → 한 줄
@@ -80,8 +89,8 @@ def group_numbers(rows: list[dict]) -> list[dict]:
         if key not in grouped:
             grouped[key] = {"item": r["item"], "scope": r["scope"], "unit": "억원"}
 
-        # %는 돈과 단위가 달라서 키 이름에 _pct를 붙여 구분
-        column = f"{r['period']}_pct" if r["unit"] == "%" else r["period"]
+        # DB의 한글 period를 응답용 영어 키로 바꾼다 (당기 → current)
+        column = PERIOD_KEYS[r['period']]
         grouped[key][column] = r["value"]
 
     return list(grouped.values())
