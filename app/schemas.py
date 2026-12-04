@@ -93,3 +93,35 @@ class DisclosureList(BaseModel):
     stock_code: str = Field(description="종목코드 6자리", examples=["005930"])
     corp_name: str = Field(description="회사명")
     disclosures: list[DisclosureItem] = Field(description="최신순 공시 목록. 0건이면 빈 목록")
+
+
+# ── 지원 종목 ─────────────────────────────────────────
+
+class StockItem(BaseModel):
+    """공시를 모으고 있는 종목 하나"""
+
+    stock_code: str = Field(description="종목코드 6자리", examples=["005930"])
+    corp_name: str = Field(description="회사명")
+
+
+class StockList(BaseModel):
+    """GET /stocks 응답"""
+
+    stocks: list[StockItem] = Field(description="공시를 모으고 있는 종목. 종목코드 순")
+
+
+# ── 여러 종목의 최근 공시 (홈) ──────────────────────────
+
+class RecentDisclosureItem(DisclosureItem):
+    """최근 공시 목록의 한 줄. 여러 종목이 섞여 나오니까 어느 회사인지 칸이 더 있다"""
+
+    corp_name: str = Field(description="회사명")
+    stock_code: str = Field(description="종목코드 6자리")
+
+
+class RecentDisclosureList(BaseModel):
+    """GET /disclosures/recent 응답"""
+
+    week_count: int = Field(description="최근 7일 공시 수")
+    disclosures: list[RecentDisclosureItem] = Field(description="지원 종목 전체의 최근 공시. 최신순")
+
