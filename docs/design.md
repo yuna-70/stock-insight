@@ -212,7 +212,9 @@ erDiagram
 
 | 메서드 | 경로 | 설명 |
 |---|---|---|
+| GET | `/stocks` | 지원 종목 목록 (홈 · 검색) |
 | GET | `/stocks/{stock_code}/disclosures` | 종목의 공시 목록 |
+| GET | `/disclosures/recent` | 지원 종목 전체의 최근 공시와 이번 주 건수 (홈) |
 | GET | `/disclosures/{rcept_no}` | 공시 상세 (숫자 표, 요약, 근거) |
 | GET | `/health` | 서버 상태 확인 |
 
@@ -349,14 +351,87 @@ erDiagram
 
 모든 상세 응답에는 DART 원문 링크와 안내 문구가 들어갑니다.
 
-### 7.4 v1.2에서 바꿀 부분
+### 7.4 지원 종목
+
+`GET /stocks` · 응답 모델 `StockList`
+
+`corps`에는 상장사가 4,000곳 넘게 있지만, 공시를 모으고 있는 종목만 돌려줍니다 (공시가 하나라도 있는 회사).
+
+```json
+{
+  "stocks": [
+    { "stock_code": "000660", "corp_name": "SK하이닉스" },
+    { "stock_code": "005930", "corp_name": "삼성전자" }
+  ]
+}
+```
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `stocks` | StockItem[] | 공시를 모으고 있는 종목. 종목코드 순 |
+| `stocks[].stock_code` | string | 종목코드 6자리 |
+| `stocks[].corp_name` | string | 회사명 |
+
+| 상태 | 조건 |
+|---|---|
+| 200 | 정상 (0개여도 빈 목록으로 200) |
+
+### 7.5 최근 공시 (홈)
+
+`GET /disclosures/recent` · 응답 모델 `RecentDisclosureList`
+
+| 파라미터 | 위치 | 기본값 | 설명 |
+|---|---|---|---|
+| `limit` | query | 5 | 몇 건 가져올지. 1~20 |
+| `type` | query | 실적·회사계획·주주환원 | 공시 유형. 실적 · 회사계획 · 주주환원 · 기타 중 하나 |
+
+지원 종목 전체에서 최근 90일 공시를 최신순으로 `limit`건 돌려줍니다. 목록은 `limit`건만 오기 때문에 이번 주 건수는 서버가 따로 세서 `week_count`로 줍니다.
+
+```json
+{
+  "week_count": 3,
+  "disclosures": [
+    {
+      "rcept_no": "20261029800087",
+      "rcept_dt": "2026-10-29",
+      "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
+      "type": "실적",
+      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
+      "summary": "매출 1,952,532억원·영업이익 1,074,405억원, 전년 대비 급증",
+      "corp_name": "삼성전자",
+      "stock_code": "005930"
+    }
+  ]
+}
+```
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `week_count` | integer | 최근 7일 공시 수. 없으면 0 |
+| `disclosures` | RecentDisclosureItem[] | 지원 종목 전체의 최근 공시. 최신순 |
+
+**RecentDisclosureItem**은 7.2의 DisclosureItem에 아래 두 칸이 더 붙습니다. 여러 종목이 섞여 나와서 카드마다 어느 회사인지 알아야 하기 때문입니다.
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `corp_name` | string | 회사명 |
+| `stock_code` | string | 종목코드 6자리 |
+
+| 상태 | 조건 |
+|---|---|
+| 200 | 정상 (0건이어도 빈 목록으로 200) |
+| 422 | `limit`이 1~20 밖, 정해진 값이 아닌 `type` |
+
+`/disclosures/recent`는 라우터에서 `/disclosures/{rcept_no}`보다 위에 둡니다. 아래에 두면 `recent`를 접수번호로 읽어서 404가 납니다.
+
+### 7.6 v1.2에서 바꿀 부분
 
 | 변경 | 이유 | 상태 |
 |---|---|---|
 | Pydantic 응답 모델 추가 | 응답 모양을 코드로 확정하고 `/docs`에 정확히 표시. 프론트엔드의 기준이 됨 | 완료 ([#27](https://github.com/yuna-70/stock-insight/issues/27)) |
 | 숫자 키를 영어로 변경 | 한글 키는 JavaScript에서 쓰기 불편함. DB는 한글 그대로 두고 응답을 만들 때 바꿈 | 완료 ([#27](https://github.com/yuna-70/stock-insight/issues/27)) |
 | `type`을 정해진 네 값만 받기 | 지금은 없는 유형도 빈 목록(200)으로 응답함. 잘못된 값은 422로 | 완료 ([#29](https://github.com/yuna-70/stock-insight/issues/29)) |
-| 여러 종목 최근 공시 API 추가 | 홈 화면에 필요. 지금은 종목 하나씩만 조회 가능 | |
+| 여러 종목 최근 공시 API 추가 | 홈 화면에 필요. 지금은 종목 하나씩만 조회 가능. 홈 전용 `/home` 하나 대신, 다른 화면에서도 쓸 수 있는 `/stocks`와 `/disclosures/recent` 두 개로 나눔 | 완료 ([#31](https://github.com/yuna-70/stock-insight/issues/31)) |
 | CORS 설정 | 배포된 프론트엔드 주소만 허용 | |
 
 ---
@@ -527,7 +602,7 @@ LLM에는 원문 대신 코드가 추출한 숫자만 줍니다. 이 입력 문�
 ## 14. 미결 사항
 
 - [x] 상세 응답의 숫자 키를 영어로 바꿀지 → 영어로 결정 (current, previous, previous_change_pct, year_ago, year_ago_change_pct) (#27)
-- [ ] 여러 종목 최근 공시 API의 주소, 정렬 기준, 개수 (v1.2)
+- [x] 여러 종목 최근 공시 API의 주소, 정렬 기준, 개수 → `GET /disclosures/recent`, 최신순, 기본 5건 · 최대 20건 (#31)
 - [ ] 정정 공시와 원래 공시를 연결하는 기준 (v1.5)
 - [ ] 스케줄러 실행 위치: 배포 서비스의 예약 실행 vs GitHub Actions (v1.4)
 
@@ -538,3 +613,4 @@ LLM에는 원문 대신 코드가 추출한 숫자만 줍니다. 이 입력 문�
 | 2026-12-01 | 최초 작성 (v1.0 기준, v1.1~v1.4 계획 포함) |
 | 2026-12-04 | 7장: 응답 모델과 필드 표 추가, 숫자 키 영어로 변경 (#27) · 14장: 숫자 키 결정 |
 | 2026-12-04 | 7장: `type` 파라미터를 정해진 네 값만 받도록 반영 (#29) |
+| 2026-12-04 | 7장: 지원 종목(7.4) · 최근 공시(7.5) API 추가, 7.6 상태 수정 (#31) · 14장: 최근 공시 API 결정 |
