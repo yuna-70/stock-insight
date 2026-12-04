@@ -9,11 +9,13 @@ FastAPI 시작점
 from fastapi import FastAPI
 
 from app.api.disclosures import router as disclosures_router
+from app.api.stocks import router as stocks_router
 
 app = FastAPI(title="stock-insight")
 
-# 공시 API 묶음을 앱에 연결 (이 줄이 없으면 /docs에 공시 API가 안 보임)
+# 기능별 API 묶음을 앱에 연결 (이 줄이 없으면 /docs에 그 API가 안 보임)
 app.include_router(disclosures_router)
+app.include_router(stocks_router)
 
 
 @app.get("/health")
