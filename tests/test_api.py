@@ -97,6 +97,22 @@ def test_list_bad_date():
     assert response.json()["detail"][0]["loc"] == ["query", "start"]  # 어디가 틀렸는지까지
 
 
+def test_list_bad_type():
+    """정해진 4개가 아닌 type이면 422. 서비스까지 가지 않아서 바꿔치기 불필요"""
+    response = client.get("/stocks/005930/disclosures", params={"type": "공시"})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["query", "type"]
+
+    
+def test_list_type_ok(monkeypatch):
+    """정해진 값(실적)이면 지금처럼 200"""
+    monkeypatch.setattr(disclosures, "get_disclosures", lambda *args, **kwargs: FAKE_LIST)
+    response = client.get("/stocks/005930/disclosures", params={"type": "실적"})
+
+    assert response.status_code == 200
+
+
 # ── 상세 ────────────────────────────────────────────
 def test_detail_ok(monkeypatch):
     monkeypatch.setattr(disclosures, "get_disclosure", lambda *args, **kwargs: FAKE_DETAIL)
@@ -115,6 +131,7 @@ def test_detail_not_found(monkeypatch):
     assert response.status_code == 404
     assert response.json()["detail"] == "공시를 찾을 수 없습니다."
 
+
 def test_detail_numbers_english_keys(monkeypatch):
     """상세 응답의 숫자 키가 영어다 (한글 키는 없다)"""
     monkeypatch.setattr(disclosures, "get_disclosure", lambda *args, **kwargs: FAKE_DETAIL)
@@ -124,6 +141,7 @@ def test_detail_numbers_english_keys(monkeypatch):
     row = response.json()["numbers"][0]
     assert "current" in row
     assert "당기" not in row
+
 
 def test_detail_schema_in_openapi():
     """/openapi.json에서 상세 API의 200 응답이 DisclosureDetail을 가리킨다"""
