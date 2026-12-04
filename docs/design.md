@@ -4,7 +4,7 @@
 |---|---|
 | 작성자 | 강유나 |
 | 상태 | v1.0 완료 · v1.1~v1.4 진행 중 |
-| 최종 수정 | 2026-12-01 |
+| 최종 수정 | 2026-12-04 |
 | 관련 문서 | [README](../README.md) · [결정 기록](decisions.md) · [평가 결과](eval/) |
 
 ## 요약
@@ -216,9 +216,11 @@ erDiagram
 | GET | `/disclosures/{rcept_no}` | 공시 상세 (숫자 표, 요약, 근거) |
 | GET | `/health` | 서버 상태 확인 |
 
+최신 명세는 서버의 `/docs`에서 볼 수 있습니다. 칸 이름과 설명은 `app/schemas.py`의 응답 모델이 원본이고, 아래 표는 그 내용을 옮긴 것입니다.
+
 ### 7.2 공시 목록
 
-`GET /stocks/{stock_code}/disclosures`
+`GET /stocks/{stock_code}/disclosures` · 응답 모델 `DisclosureList`
 
 | 파라미터 | 위치 | 기본값 | 설명 |
 |---|---|---|---|
@@ -237,12 +239,29 @@ erDiagram
       "rcept_dt": "2026-10-29",
       "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
       "type": "실적",
-      "summary": "목록용 한 줄 요약 (없으면 null)",
-      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087"
+      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
+      "summary": "매출 1,952,532억원·영업이익 1,074,405억원, 전년 대비 급증"
     }
   ]
 }
 ```
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `stock_code` | string | 종목코드 6자리 |
+| `corp_name` | string | 회사명 |
+| `disclosures` | DisclosureItem[] | 최신순 공시 목록. 0건이면 빈 목록 |
+
+**DisclosureItem** (목록 안의 공시 하나)
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `rcept_no` | string | DART 접수번호 14자리 |
+| `rcept_dt` | date | 접수일 |
+| `report_nm` | string | 공시 제목 |
+| `type` | string | 공시 유형. 실적 · 회사계획 · 주주환원 · 기타 중 하나 |
+| `dart_url` | string | DART 원문 링크 |
+| `summary` | string \| null | 목록용 한 줄 요약. 아직 없으면 null |
 
 | 상태 | 조건 |
 |---|---|
@@ -252,7 +271,7 @@ erDiagram
 
 ### 7.3 공시 상세
 
-`GET /disclosures/{rcept_no}`
+`GET /disclosures/{rcept_no}` · 응답 모델 `DisclosureDetail`
 
 ```json
 {
@@ -260,30 +279,67 @@ erDiagram
   "rcept_dt": "2026-10-29",
   "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
   "type": "실적",
+  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
   "corp_name": "삼성전자",
   "numbers": [
     {
       "item": "매출액",
-      "scope": "당해실적",
+      "scope": "누계실적",
       "unit": "억원",
-      "당기": 1952532,
-      "전기": 1714995,
-      "전기대비_pct": 13.85,
-      "전년동기": 860617,
-      "전년동기대비_pct": 126.88
+      "current": 5006261,
+      "previous": null,
+      "previous_change_pct": null,
+      "year_ago": 2397686,
+      "year_ago_change_pct": 108.8
     }
   ],
   "summary": "상세용 3~4문장 요약 (없으면 null)",
-  "evidence": ["요약에 쓴 숫자를 입력 그대로 옮긴 문장"],
+  "evidence": ["5,006,261억원", "108.80%"],
   "summary_info": {
     "model": "요약에 쓴 모델 이름",
     "prompt_version": "v2",
-    "created_at": "2026-11-28T15:02:11"
+    "created_at": "2026-11-28T12:30:04"
   },
-  "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
   "disclaimer": "투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요."
 }
 ```
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `rcept_no` | string | DART 접수번호 14자리 |
+| `rcept_dt` | date | 접수일 |
+| `report_nm` | string | 공시 제목 |
+| `type` | string | 공시 유형. 실적 · 회사계획 · 주주환원 · 기타 중 하나 |
+| `dart_url` | string | DART 원문 링크 |
+| `corp_name` | string | 회사명 |
+| `numbers` | NumberRow[] | 실적 표. 실적이 아닌 공시는 빈 목록 |
+| `summary` | string \| null | 상세 요약 3~4문장. 없거나 숫자 검증에 실패하면 null |
+| `evidence` | string[] | 요약에 쓴 숫자를 원문 그대로 옮긴 근거 |
+| `summary_info` | SummaryInfo \| null | 요약을 만든 모델 · 프롬프트 버전 · 시각 |
+| `disclaimer` | string | 투자 권유가 아니라는 안내 문구 |
+
+**NumberRow** (실적 표의 한 줄. 돈은 억원, 증감률은 %)
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `item` | string | 항목 (매출액, 영업이익 등) |
+| `scope` | string | 당해실적 또는 누계실적 |
+| `unit` | string | 금액 단위. 항상 억원 |
+| `current` | number \| null | **당기** 금액 |
+| `previous` | number \| null | **전기** 금액 |
+| `previous_change_pct` | number \| null | **전기대비** 증감률(%). 음수면 감소 |
+| `year_ago` | number \| null | **전년동기** 금액 |
+| `year_ago_change_pct` | number \| null | **전년동기대비** 증감률(%). 음수면 감소 |
+
+원문에 `-`(값 없음)로 적힌 칸은 null입니다. 0과 뜻이 달라서 0으로 채우지 않습니다. 누계실적은 원문에 전기 값이 없어서 `previous`와 `previous_change_pct`가 null입니다.
+
+**SummaryInfo**
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `model` | string | 요약을 만든 LLM 모델 이름 |
+| `prompt_version` | string | 프롬프트 버전 (v1, v2 ...) |
+| `created_at` | datetime | 요약을 만든 시각 (지금은 시간대 표시 없는 UTC, #8에서 정리 예정) |
 
 | 상황 | 응답 |
 |---|---|
@@ -295,12 +351,13 @@ erDiagram
 
 ### 7.4 v1.2에서 바꿀 부분
 
-| 변경 | 이유 |
-|---|---|
-| Pydantic 응답 모델 추가 | 응답 모양을 코드로 확정하고 `/docs`에 정확히 표시. 프론트엔드의 기준이 됨 |
-| `type`을 정해진 네 값만 받기 | 지금은 없는 유형도 빈 목록(200)으로 응답함. 잘못된 값은 422로 |
-| 여러 종목 최근 공시 API 추가 | 홈 화면에 필요. 지금은 종목 하나씩만 조회 가능 |
-| CORS 설정 | 배포된 프론트엔드 주소만 허용 |
+| 변경 | 이유 | 상태 |
+|---|---|---|
+| Pydantic 응답 모델 추가 | 응답 모양을 코드로 확정하고 `/docs`에 정확히 표시. 프론트엔드의 기준이 됨 | 완료 ([#27](https://github.com/yuna-70/stock-insight/issues/27)) |
+| 숫자 키를 영어로 변경 | 한글 키는 JavaScript에서 쓰기 불편함. DB는 한글 그대로 두고 응답을 만들 때 바꿈 | 완료 ([#27](https://github.com/yuna-70/stock-insight/issues/27)) |
+| `type`을 정해진 네 값만 받기 | 지금은 없는 유형도 빈 목록(200)으로 응답함. 잘못된 값은 422로 | |
+| 여러 종목 최근 공시 API 추가 | 홈 화면에 필요. 지금은 종목 하나씩만 조회 가능 | |
+| CORS 설정 | 배포된 프론트엔드 주소만 허용 | |
 
 ---
 
@@ -469,7 +526,7 @@ LLM에는 원문 대신 코드가 추출한 숫자만 줍니다. 이 입력 문�
 
 ## 14. 미결 사항
 
-- [ ] 상세 응답의 숫자 키(`당기`, `전기대비_pct` 등)를 영어로 바꿀지 (v1.2)
+- [x] 상세 응답의 숫자 키를 영어로 바꿀지 → 영어로 결정 (current, previous, previous_change_pct, year_ago, year_ago_change_pct) (#27)
 - [ ] 여러 종목 최근 공시 API의 주소, 정렬 기준, 개수 (v1.2)
 - [ ] 정정 공시와 원래 공시를 연결하는 기준 (v1.5)
 - [ ] 스케줄러 실행 위치: 배포 서비스의 예약 실행 vs GitHub Actions (v1.4)
@@ -479,3 +536,4 @@ LLM에는 원문 대신 코드가 추출한 숫자만 줍니다. 이 입력 문�
 | 날짜 | 내용 |
 |---|---|
 | 2026-12-01 | 최초 작성 (v1.0 기준, v1.1~v1.4 계획 포함) |
+| 2026-12-04 | 7장: 응답 모델과 필드 표 추가, 숫자 키 영어로 변경 (#27) · 14장: 숫자 키 결정 |
