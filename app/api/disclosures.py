@@ -9,7 +9,7 @@ from datetime import date
 
 from fastapi import APIRouter, HTTPException
 
-from app.schemas import DisclosureDetail, DisclosureList
+from app.schemas import DisclosureDetail, DisclosureList, DisclosureType
 from app.services.disclosure_service import get_disclosure, get_disclosures
 
 router = APIRouter(tags=["disclosures"])
@@ -18,7 +18,7 @@ router = APIRouter(tags=["disclosures"])
 @router.get("/stocks/{stock_code}/disclosures", response_model=DisclosureList)
 def read_disclosures(
     stock_code: str,
-    type: str | None = None,
+    type: DisclosureType | None = None,     # 실적·회사계획·주주환원·기타 말고는 FastAPI가 422
     start: date | None = None,   # 2026-08-01 형식. 잘못 보내면 FastAPI가 자동으로 422
     end: date | None = None,
 ):
