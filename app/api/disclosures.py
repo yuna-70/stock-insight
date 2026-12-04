@@ -9,12 +9,13 @@ from datetime import date
 
 from fastapi import APIRouter, HTTPException
 
+from app.schemas import DisclosureDetail, DisclosureList
 from app.services.disclosure_service import get_disclosure, get_disclosures
 
 router = APIRouter(tags=["disclosures"])
 
 
-@router.get("/stocks/{stock_code}/disclosures")
+@router.get("/stocks/{stock_code}/disclosures", response_model=DisclosureList)
 def read_disclosures(
     stock_code: str,
     type: str | None = None,
@@ -30,7 +31,7 @@ def read_disclosures(
     return result
 
 
-@router.get("/disclosures/{rcept_no}")
+@router.get("/disclosures/{rcept_no}", response_model=DisclosureDetail)
 def read_disclosure(rcept_no: str):
     """접수번호로 공시 하나의 상세를 돌려준다"""
     result = get_disclosure(rcept_no)
