@@ -62,6 +62,25 @@ LATEST_SUMMARY_SQL = (
     "ORDER BY rcept_no, created_at DESC;"
 )
 
+# 지원 종목 전체의 최근 공시 (홈 화면용)
+# 회사명·종목코드는 corps에만 있어서 JOIN. 순서는 get_disclosures와 같은 규칙 (최신순, 같은 날이면 나중 접수가 위)
+RECENT_SQL = (
+    "SELECT d.rcept_no, d.rcept_dt, d.report_nm, d.type, c.corp_name, c.stock_code "
+    "FROM disclosures d "
+    "JOIN corps c ON d.corp_code = c.corp_code "
+    "WHERE d.type = ANY(%s) AND d.rcept_dt >= %s "
+    "ORDER BY d.rcept_dt DESC, d.rcept_no DESC "
+    "LIMIT %s;"
+)
+
+# 이번 주 공시 수 (홈의 '이번 주 n건' 칩)
+# 목록은 limit개만 가져오니까 개수는 따로 센다. 회사 정보가 필요 없어서 JOIN 없이
+WEEK_COUNT_SQL = (
+    "SELECT COUNT(*) AS n "
+    "FROM disclosures d "
+    "WHERE d.type = ANY(%s) AND d.rcept_dt >= %s;"
+)
+
 
 # ── 작은 도우미들 ─────────────────────────────────────
 def get_latest_summaries(cur, rcept_nos: list[str]) -> dict[str, dict]:
@@ -178,6 +197,38 @@ def get_disclosures(
         "disclosures": disclosures,  # 0건이어도 빈 리스트 → 200 (회사는 있으니까)
     }
 
+def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
+    """지원 종목 전체의 최근 공시와 이번 주 건수. 홈 화면용"""
+
+    # type이 하나여도 리스트로 감싸서, SQL을 = ANY(%s) 하나로 쓴다
+    types = list(V1_TYPES) if type is None else [type]
+
+    today = date.today()
+    since = today - timedelta(days=DEFAULT_DAYS)   # 최근 90일
+    week_since = today - timedelta(days=7)         # 최근 7일
+
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(RECENT_SQL, (types, since, limit))
+            rows = cur.fetchall()
+
+            cur.execute(WEEK_COUNT_SQL, (types, week_since))
+            week_count = cur.fetchone()["n"]
+
+            # 목록 공시들의 최신 요약을 한 번에 (get_disclosures와 같은 함수 재사용)
+            summaries = get_latest_summaries(cur, [row["rcept_no"] for row in rows])
+
+    # 응답 모양: 줄마다 짧은 요약과 DART 링크를 붙인다 (요약이 아직 없으면 None)
+    disclosures = []
+    for row in rows:
+        summary_row = summaries.get(row["rcept_no"])
+        disclosures.append({
+            **row,
+            "summary": summary_row["short_summary"] if summary_row else None,
+            "dart_url": DART_VIEWER_URL + row["rcept_no"],
+        })
+
+    return {"week_count": week_count, "disclosures": disclosures}
 
 # ── 상세 ──────────────────────────────────────────────
 def get_disclosure(rcept_no: str) -> dict | None:
