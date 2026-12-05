@@ -8,7 +8,7 @@ export interface PageShellProps {
 
 export function PageShell({ children, className }: PageShellProps) {
   return (
-    <main className={cn('mx-auto min-h-dvh w-full max-w-md space-y-4 px-4 py-6', className)}>
+    <main className={cn('mx-auto min-h-dvh w-full max-w-[480px] space-y-4 px-4 py-6', className)}>
       {children}
     </main>
   );
