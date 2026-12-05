@@ -229,5 +229,6 @@ practice/
 node_modules/
 dist/
 storybook-static/
+.vite/
 *.tsbuildinfo
 .pnpm-store/
