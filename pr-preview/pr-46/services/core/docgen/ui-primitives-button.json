@@ -1,0 +1,65 @@
+{
+  "components": {
+    "ui-primitives-button": {
+      "id": "ui-primitives-button",
+      "path": "./ui/primitives/Button/index.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "ui/primitives/Button/index.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | null | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}
