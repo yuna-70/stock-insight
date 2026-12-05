@@ -23,7 +23,7 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"lg\" | \"default\" | \"icon\" | null | undefined"
+              "name": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null | undefined"
             },
             "description": "",
             "defaultValue": null
@@ -51,11 +51,11 @@
           "type": {
             "required": false,
             "name": "other",
-            "value": "\"sm\" | \"lg\" | \"default\" | \"icon\" | null | undefined"
+            "value": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null | undefined"
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"lg\" | \"default\" | \"icon\" | null | undefined"
+              "summary": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null | undefined"
             }
           }
         }

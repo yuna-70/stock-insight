@@ -1,0 +1,88 @@
+{
+  "components": {
+    "components-disclaimerfooter": {
+      "id": "components-disclaimerfooter",
+      "path": "./ui/components/DisclaimerFooter/index.stories.tsx",
+      "name": "DisclaimerFooter",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DisclaimerFooter",
+        "exportName": "DisclaimerFooter",
+        "filePath": "ui/components/DisclaimerFooter/index.tsx",
+        "props": {
+          "text": {
+            "name": "text",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "면책 문구 (기본값: 표준 투자 유의 문구)",
+            "defaultValue": {
+              "value": "'투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.'"
+            },
+            "parent": {
+              "name": "DisclaimerFooterProps",
+              "fileName": "ui/components/DisclaimerFooter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclaimerFooterProps",
+                "fileName": "ui/components/DisclaimerFooter/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclaimerFooterProps",
+              "fileName": "ui/components/DisclaimerFooter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclaimerFooterProps",
+                "fileName": "ui/components/DisclaimerFooter/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "text": {
+          "name": "text",
+          "description": "면책 문구 (기본값: 표준 투자 유의 문구)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
