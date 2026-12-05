@@ -156,8 +156,140 @@ paths:
           content:
             application/json:
               schema: {}
+  /ask:
+    post:
+      tags:
+      - ask
+      summary: Ask
+      description: '[제안 · S-04] 쉬운 말 질문을 받아 에이전트가 공시를 찾아 근거와 함께 답한다. 사고팔기 판단은 하지 않는다'
+      operationId: ask_ask_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '429':
+          description: 질문 횟수 제한을 넘음 (기준은 BE 협의)
 components:
   schemas:
+    AskRequest:
+      properties:
+        question:
+          type: string
+          maxLength: 300
+          minLength: 1
+          title: Question
+          description: 사용자 질문 (앞뒤 공백 제거 후 1~300자)
+        history:
+          items:
+            $ref: '#/components/schemas/AskTurn'
+          type: array
+          title: History
+          description: 이어서 묻기용 이전 대화. 몇 개까지 보낼지는 BE 협의
+          default: []
+      type: object
+      required:
+      - question
+      title: AskRequest
+      description: POST /ask 요청
+    AskResponse:
+      properties:
+        status:
+          type: string
+          enum:
+          - answered
+          - clarify
+          - refused
+          - unknown_company
+          title: Status
+          description: 'answered: 근거와 함께 답함 / clarify: 되물음 / refused: 사고팔기 판단 거절 / unknown_company: 자료가 없는 회사'
+        answer:
+          type: string
+          title: Answer
+          description: 쉬운 말 답변 (해요체, 줄바꿈 포함 가능)
+        sources:
+          items:
+            $ref: '#/components/schemas/AskSource'
+          type: array
+          title: Sources
+          description: 답에 쓴 근거 공시. answered가 아니면 빈 배열일 수 있음
+        suggestions:
+          items:
+            type: string
+          type: array
+          title: Suggestions
+          description: 이어서 누를 수 있는 추천 질문
+        disclaimer:
+          type: string
+          title: Disclaimer
+          description: 투자 권유가 아니라는 안내 문구
+      type: object
+      required:
+      - status
+      - answer
+      - sources
+      - suggestions
+      - disclaimer
+      title: AskResponse
+      description: POST /ask 응답
+    AskSource:
+      properties:
+        rcept_no:
+          type: string
+          title: Rcept No
+          description: 근거 공시 접수번호
+        corp_name:
+          type: string
+          title: Corp Name
+          description: 회사 이름
+        report_nm:
+          type: string
+          title: Report Nm
+          description: 공시 제목
+        rcept_dt:
+          type: string
+          format: date
+          title: Rcept Dt
+          description: 공시 날짜
+      type: object
+      required:
+      - rcept_no
+      - corp_name
+      - report_nm
+      - rcept_dt
+      title: AskSource
+      description: 답변의 근거 공시 한 건
+    AskTurn:
+      properties:
+        role:
+          type: string
+          enum:
+          - user
+          - assistant
+          title: Role
+        content:
+          type: string
+          title: Content
+      type: object
+      required:
+      - role
+      - content
+      title: AskTurn
+      description: 이전 대화 한 줄
     DisclosureDetail:
       properties:
         rcept_no:

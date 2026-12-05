@@ -1,5 +1,17 @@
 export { AiSummaryCard, type AiSummaryCardProps } from './AiSummaryCard';
 export { BottomNav, type BottomNavProps, type BottomNavTab } from './BottomNav';
+export { ChatHeader, type ChatHeaderProps } from './ChatHeader';
+export { CHAT_QUESTION_MAX_LENGTH, ChatInputBar, type ChatInputBarProps } from './ChatInputBar';
+export {
+  ChatMessage,
+  type ChatAnswerKind,
+  type ChatMessageItem,
+  type ChatMessageProps,
+  type ChatMessageRole,
+  type ChatSourceItem,
+} from './ChatMessage';
+export { ChatSuggestionChips, type ChatSuggestionChipsProps } from './ChatSuggestionChips';
+export { ChatThinking, type ChatThinkingProps } from './ChatThinking';
 export { CompanyAvatar, type CompanyAvatarProps } from './CompanyAvatar';
 export { CorrectionBanner, type CorrectionBannerProps } from './CorrectionBanner';
 export { DartStickyCta, type DartStickyCtaProps } from './DartStickyCta';

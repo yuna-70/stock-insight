@@ -69,3 +69,35 @@ export interface RecentDisclosureList {
   week_count: number;
   disclosures: RecentDisclosureItem[];
 }
+
+/**
+ * S-04 AI 챗봇 — `POST /ask` (openapi.yaml과 같은 모양)
+ * status 값은 영어 코드로 둔다 (#43 type 영어 코드 방향과 같음).
+ */
+export type AskRole = 'user' | 'assistant';
+export type AskStatus = 'answered' | 'clarify' | 'refused' | 'unknown_company';
+
+export interface AskTurn {
+  role: AskRole;
+  content: string;
+}
+
+export interface AskRequest {
+  question: string;
+  history: AskTurn[];
+}
+
+export interface AskSource {
+  rcept_no: string;
+  corp_name: string;
+  report_nm: string;
+  rcept_dt: string;
+}
+
+export interface AskResponse {
+  status: AskStatus;
+  answer: string;
+  sources: AskSource[];
+  suggestions: string[];
+  disclaimer: string;
+}
