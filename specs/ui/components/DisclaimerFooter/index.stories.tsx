@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DisclaimerFooter } from './index';
 
 const meta: Meta<typeof DisclaimerFooter> = {
-  title: 'Components/DisclaimerFooter',
+  title: 'UI/Components/DisclaimerFooter',
   component: DisclaimerFooter,
   parameters: {
     layout: 'centered',

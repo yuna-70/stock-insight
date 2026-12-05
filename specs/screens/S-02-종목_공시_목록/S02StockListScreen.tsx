@@ -83,118 +83,122 @@ export function S02StockListScreen({
   const isNotFound = effectiveStatus === 'notFound';
 
   return (
-    <div className="relative flex min-h-[760px] flex-col bg-bg text-ink">
-      <PageShell className="flex-1 space-y-4 py-4 pb-6">
-        {/* 1. 종목 헤더 */}
-        <StockListHeader
-          corpName={isNotFound ? null : corpName}
-          stockCode={isNotFound ? null : stockCode}
-          avatarLabel={avatarLabel}
-          avatarColor={avatarColor}
-          onBack={onBack}
-        />
+    <div className="relative flex h-full flex-col overflow-hidden bg-bg text-ink">
+      <div className="no-scrollbar flex-1 overflow-y-auto">
+        <PageShell className="min-h-full space-y-4 py-4 pb-6">
+          {/* 1. 종목 헤더 */}
+          <StockListHeader
+            corpName={isNotFound ? null : corpName}
+            stockCode={isNotFound ? null : stockCode}
+            avatarLabel={avatarLabel}
+            avatarColor={avatarColor}
+            onBack={onBack}
+          />
 
-        {/* S-04: 404 찾을 수 없는 종목 */}
-        {isNotFound ? (
-          <div className="pt-8">
-            <StateView
-              icon={<SearchX className="h-5 w-5" />}
-              title="찾을 수 없는 종목이에요"
-              description="종목코드를 다시 확인하거나 홈에서 다른 종목을 검색해 보세요."
-              actionLabel="홈으로"
-              onAction={onGoHome}
-            />
-          </div>
-        ) : (
-          <>
-            {/* 2. 유형 필터 필 */}
-            <DisclosureTypeFilter value={selectedType} onChange={setSelectedType} />
-
-            {/* 3. 건수 & 기간 바 */}
-            <PeriodFilterBar
-              totalCount={effectiveStatus === 'loading' ? undefined : filteredItems.length}
-              period={selectedPeriod}
-              onPeriodChange={setSelectedPeriod}
-            />
-
-            {/* 4. 본문 상태별 렌더링 */}
-            {effectiveStatus === 'loading' && (
-              <div className="space-y-2.5" aria-busy="true" aria-label="공시 목록 불러오는 중">
-                <DisclosureCardSkeleton showCompany={false} />
-                <DisclosureCardSkeleton showCompany={false} />
-                <DisclosureCardSkeleton showCompany={false} />
-              </div>
-            )}
-
-            {effectiveStatus === 'error' && (
+          {/* S-04: 404 찾을 수 없는 종목 */}
+          {isNotFound ? (
+            <div className="pt-8">
               <StateView
-                icon={<AlertCircle className="h-5 w-5" />}
-                title="공시를 불러오지 못했어요"
-                description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."
-                actionLabel="다시 시도"
-                onAction={onRetry}
+                icon={<SearchX className="h-5 w-5" />}
+                title="찾을 수 없는 종목이에요"
+                description="종목코드를 다시 확인하거나 홈에서 다른 종목을 검색해 보세요."
+                actionLabel="홈으로"
+                onAction={onGoHome}
               />
-            )}
+            </div>
+          ) : (
+            <>
+              {/* 2. 유형 필터 필 */}
+              <DisclosureTypeFilter value={selectedType} onChange={setSelectedType} />
 
-            {effectiveStatus === 'empty' && (
-              <StateView
-                icon={<Inbox className="h-5 w-5" />}
-                title={
-                  selectedType === 'all'
-                    ? `${periodLabel} 동안 올라온 공시가 없어요`
-                    : `${periodLabel} 동안 ‘${selectedType}’ 공시가 없어요`
-                }
-                description={
-                  selectedPeriod !== '1y'
-                    ? '조회 기간을 1년으로 넓혀서 찾아볼 수 있어요.'
-                    : '다른 유형의 공시를 선택해 확인해 보세요.'
-                }
-                actionLabel={selectedPeriod !== '1y' ? '최근 1년으로 보기' : '전체 공시 보기'}
-                onAction={() => {
-                  if (selectedPeriod !== '1y') {
-                    setSelectedPeriod('1y');
-                  } else {
-                    setSelectedType('all');
+              {/* 3. 건수 & 기간 바 */}
+              <PeriodFilterBar
+                totalCount={effectiveStatus === 'loading' ? undefined : filteredItems.length}
+                period={selectedPeriod}
+                onPeriodChange={setSelectedPeriod}
+              />
+
+              {/* 4. 본문 상태별 렌더링 */}
+              {effectiveStatus === 'loading' && (
+                <div className="space-y-2.5" aria-busy="true" aria-label="공시 목록 불러오는 중">
+                  <DisclosureCardSkeleton showCompany={false} />
+                  <DisclosureCardSkeleton showCompany={false} />
+                  <DisclosureCardSkeleton showCompany={false} />
+                </div>
+              )}
+
+              {effectiveStatus === 'error' && (
+                <StateView
+                  icon={<AlertCircle className="h-5 w-5" />}
+                  title="공시를 불러오지 못했어요"
+                  description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."
+                  actionLabel="다시 시도"
+                  onAction={onRetry}
+                />
+              )}
+
+              {effectiveStatus === 'empty' && (
+                <StateView
+                  icon={<Inbox className="h-5 w-5" />}
+                  title={
+                    selectedType === 'all'
+                      ? `${periodLabel} 동안 올라온 공시가 없어요`
+                      : `${periodLabel} 동안 ‘${selectedType}’ 공시가 없어요`
                   }
-                }}
-              />
-            )}
+                  description={
+                    selectedPeriod !== '1y'
+                      ? '조회 기간을 1년으로 넓혀서 찾아볼 수 있어요.'
+                      : '다른 유형의 공시를 선택해 확인해 보세요.'
+                  }
+                  actionLabel={selectedPeriod !== '1y' ? '최근 1년으로 보기' : '전체 공시 보기'}
+                  onAction={() => {
+                    if (selectedPeriod !== '1y') {
+                      setSelectedPeriod('1y');
+                    } else {
+                      setSelectedType('all');
+                    }
+                  }}
+                />
+              )}
 
-            {effectiveStatus === 'default' && (
-              <div className="space-y-5">
-                {grouped.map((group) => (
-                  <section key={group.dateLabel} className="space-y-2">
-                    <h2 className="px-0.5 text-caption font-bold text-sub tabular-nums">
-                      {group.dateLabel}
-                    </h2>
-                    <div className="space-y-2.5">
-                      {group.items.map((item) => (
-                        <DisclosureCard
-                          key={item.rceptNo}
-                          showCompany={false}
-                          typeLabel={item.typeLabel}
-                          isCorrection={item.isCorrection}
-                          title={item.title}
-                          summaryLine={item.summaryLine}
-                          dateLabel={item.dateLabel}
-                          onClick={() => onSelectDisclosure?.(item.rceptNo)}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                ))}
+              {effectiveStatus === 'default' && (
+                <div className="space-y-5">
+                  {grouped.map((group) => (
+                    <section key={group.dateLabel} className="space-y-2">
+                      <h2 className="px-0.5 text-caption font-bold text-sub tabular-nums">
+                        {group.dateLabel}
+                      </h2>
+                      <div className="space-y-2.5">
+                        {group.items.map((item) => (
+                          <DisclosureCard
+                            key={item.rceptNo}
+                            showCompany={false}
+                            typeLabel={item.typeLabel}
+                            isCorrection={item.isCorrection}
+                            title={item.title}
+                            summaryLine={item.summaryLine}
+                            dateLabel={item.dateLabel}
+                            onClick={() => onSelectDisclosure?.(item.rceptNo)}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  ))}
 
-                {isEndOfList && (
-                  <p className="py-2 text-center text-caption text-faint">더 이상 공시가 없어요</p>
-                )}
-              </div>
-            )}
-          </>
-        )}
+                  {isEndOfList && (
+                    <p className="py-2 text-center text-caption text-faint">
+                      더 이상 공시가 없어요
+                    </p>
+                  )}
+                </div>
+              )}
+            </>
+          )}
 
-        {/* 5. 면책 문구 */}
-        <DisclaimerFooter />
-      </PageShell>
+          {/* 5. 면책 문구 */}
+          <DisclaimerFooter />
+        </PageShell>
+      </div>
 
       {/* 스토리북 정적 프리뷰용 기간 바텀시트 오버레이 */}
       {showPeriodSheetPreview && (

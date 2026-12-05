@@ -1,4 +1,5 @@
-import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SpecStoryCarousel } from '../../.storybook/SpecStoryCarousel';
 import * as S01Stories from './S01Home.stories';
 
 <Meta title="Screens/S-01 홈/Spec" />
@@ -27,37 +28,41 @@ import * as S01Stories from './S01Home.stories';
 
 ## 2. 라이브 UI & 상태 시뮬레이터 (디자인)
 
-### 기본 상태 (Light)
-
-<Canvas of={S01Stories.Default} />
-
-### 다크 모드 (Dark)
-
-<Canvas of={S01Stories.DarkMode} />
-
-### 종목 검색 — 드롭다운 결과 (지원 종목 우선 · 미지원 `준비 중`)
-
-<Canvas of={S01Stories.SearchDropdown} />
-
-### 종목 검색 — 미지원 종목 인라인 안내
-
-<Canvas of={S01Stories.UnsupportedStock} />
-
-### 종목 검색 — 검색 결과 없음
-
-<Canvas of={S01Stories.NoSearchMatch} />
-
-### 로딩 상태 (스켈레톤 3개)
-
-<Canvas of={S01Stories.Loading} />
-
-### 빈 상태 (최근 90일 공시 0건 · 지원 종목 유지)
-
-<Canvas of={S01Stories.Empty} />
-
-### 오류 상태 (재시도 버튼 · 지원 종목 숨김)
-
-<Canvas of={S01Stories.Error} />
+<SpecStoryCarousel
+  cases={[
+    { label: '기본 상태', of: S01Stories.Default },
+    {
+      label: '검색 드롭다운',
+      description: '지원 종목 우선 정렬 · 미지원 종목은 우측에 준비 중 배지 표기',
+      of: S01Stories.SearchDropdown,
+    },
+    {
+      label: '미지원 종목 안내',
+      description: '페이지 이동 없이 인라인 안내 + 지원 종목 칩 + DART 원문 링크 노출',
+      of: S01Stories.UnsupportedStock,
+    },
+    {
+      label: '검색 결과 없음',
+      description: '일치하는 상장사가 없을 때 안내 메시지 노출',
+      of: S01Stories.NoSearchMatch,
+    },
+    {
+      label: '로딩 상태',
+      description: '0.3s 초과 시 스켈레톤 3개 노출 (스피너 금지)',
+      of: S01Stories.Loading,
+    },
+    {
+      label: '빈 상태',
+      description: '최근 90일 공시 0건 · 지원 종목 칩은 유지',
+      of: S01Stories.Empty,
+    },
+    {
+      label: '오류 상태',
+      description: '재시도 버튼 노출 · 지원 종목 칩은 숨김',
+      of: S01Stories.Error,
+    },
+  ]}
+/>
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 

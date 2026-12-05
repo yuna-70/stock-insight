@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DisclosureDetailHeader } from './index';
 
 const meta: Meta<typeof DisclosureDetailHeader> = {
-  title: 'Components/DisclosureDetailHeader',
+  title: 'UI/Components/DisclosureDetailHeader',
   component: DisclosureDetailHeader,
   parameters: {
     layout: 'centered',

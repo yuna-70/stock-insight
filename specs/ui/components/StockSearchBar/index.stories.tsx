@@ -25,7 +25,7 @@ const SAMPLE_CANDIDATES: StockSearchResult[] = [
 const SUPPORTED_STOCKS = SAMPLE_CANDIDATES.filter((s) => s.isSupported);
 
 const meta: Meta<typeof StockSearchBar> = {
-  title: 'Components/StockSearchBar',
+  title: 'UI/Components/StockSearchBar',
   component: StockSearchBar,
   parameters: {
     layout: 'centered',

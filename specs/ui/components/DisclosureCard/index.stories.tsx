@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DisclosureCard, DisclosureCardSkeleton } from './index';
 
 const meta: Meta<typeof DisclosureCard> = {
-  title: 'Components/DisclosureCard',
+  title: 'UI/Components/DisclosureCard',
   component: DisclosureCard,
   parameters: {
     layout: 'centered',

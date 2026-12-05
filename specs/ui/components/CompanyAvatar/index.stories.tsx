@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CompanyAvatar } from './index';
 
 const meta: Meta<typeof CompanyAvatar> = {
-  title: 'Components/CompanyAvatar',
+  title: 'UI/Components/CompanyAvatar',
   component: CompanyAvatar,
   parameters: {
     layout: 'centered',

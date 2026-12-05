@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { YoyComparisonChart } from './index';
 
 const meta: Meta<typeof YoyComparisonChart> = {
-  title: 'Components/YoyComparisonChart',
+  title: 'UI/Components/YoyComparisonChart',
   component: YoyComparisonChart,
   parameters: {
     layout: 'centered',

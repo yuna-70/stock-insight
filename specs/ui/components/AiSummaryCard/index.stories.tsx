@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AiSummaryCard } from './index';
 
 const meta: Meta<typeof AiSummaryCard> = {
-  title: 'Components/AiSummaryCard',
+  title: 'UI/Components/AiSummaryCard',
   component: AiSummaryCard,
   parameters: {
     layout: 'centered',

@@ -1,4 +1,5 @@
-import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SpecStoryCarousel } from '../../../.storybook/SpecStoryCarousel';
 import * as BottomNavStories from './index.stories';
 
 <Meta title="UI/Components/BottomNav/Spec" />
@@ -18,17 +19,20 @@ import * as BottomNavStories from './index.stories';
 
 ## 2. 라이브 UI & 상태 시뮬레이터
 
-### 라이트 모드 (스크롤 투과 + 탭 전환)
-
-<Canvas of={BottomNavStories.LightInteractive} />
-
-### 다크 모드
-
-<Canvas of={BottomNavStories.DarkInteractive} />
-
-### 배지 포함 상태 (새 소식 점 / 관심 종목 개수)
-
-<Canvas of={BottomNavStories.WithBadges} />
+<SpecStoryCarousel
+  cases={[
+    {
+      label: '기본 인터랙티브',
+      description: '스크롤 투과 + 탭 전환 인터랙션',
+      of: BottomNavStories.Interactive,
+    },
+    {
+      label: '배지 포함 상태',
+      description: '새 소식 알림 점 / 관심 종목 개수 배지',
+      of: BottomNavStories.WithBadges,
+    },
+  ]}
+/>
 
 ## 3. Props 계약 (`@stock-insight/specs/ui`)
 

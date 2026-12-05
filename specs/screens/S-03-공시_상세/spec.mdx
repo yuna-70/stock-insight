@@ -1,4 +1,5 @@
-import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SpecStoryCarousel } from '../../.storybook/SpecStoryCarousel';
 import * as S03Stories from './S03Detail.stories';
 
 <Meta title="Screens/S-03 공시 상세/Spec" />
@@ -24,43 +25,44 @@ import * as S03Stories from './S03Detail.stories';
 
 ## 2. 라이브 UI & 상태 시뮬레이터 (디자인)
 
-### 기본 상태 — 요약 탭 (Light)
-
-<Canvas of={S03Stories.Default} />
-
-### 다크 모드 (Dark)
-
-<Canvas of={S03Stories.DarkMode} />
-
-### 숫자 표 탭 (`?tab=numbers` · 이번 분기 / 올해 누적 토글)
-
-<Canvas of={S03Stories.NumbersTab} />
-
-### 정정된 과거 공시 배너 (v1.5 Superseded)
-
-<Canvas of={S03Stories.CorrectionSuperseded} />
-
-### 정정 최종본 공시
-
-<Canvas of={S03Stories.CorrectionFinal} />
-
-### 요약 없음 상태 (`summary: null`)
-
-<Canvas of={S03Stories.NoSummary} />
-
-### 숫자 표 없음 — 비실적 공시 / 실적 공시
-
-<Canvas of={S03Stories.NoNumbersNonEarnings} />
-
-<Canvas of={S03Stories.NoNumbersEarnings} />
-
-### 로딩 · 404 · 오류 상태
-
-<Canvas of={S03Stories.Loading} />
-
-<Canvas of={S03Stories.NotFound} />
-
-<Canvas of={S03Stories.Error} />
+<SpecStoryCarousel
+  cases={[
+    { label: '기본 상태', description: '요약 탭 기본 화면', of: S03Stories.Default },
+    {
+      label: '숫자 표 탭',
+      description: '?tab=numbers · 이번 분기 / 올해 누적 토글',
+      of: S03Stories.NumbersTab,
+    },
+    {
+      label: '정정 과거 공시',
+      description: 'v1.5 Superseded · 상단 노란 경고 배너 및 최신 보기 이동',
+      of: S03Stories.CorrectionSuperseded,
+    },
+    {
+      label: '정정 최종본',
+      description: '상단 차분한 정정 안내 배너 + 정정 배지',
+      of: S03Stories.CorrectionFinal,
+    },
+    {
+      label: '요약 없음',
+      description: 'summary: null일 때 "요약을 준비 중이에요" 표시',
+      of: S03Stories.NoSummary,
+    },
+    {
+      label: '숫자 표 없음 (비실적)',
+      description: '비실적 공시의 숫자 표 탭 빈 상태 안내',
+      of: S03Stories.NoNumbersNonEarnings,
+    },
+    {
+      label: '숫자 표 없음 (실적)',
+      description: '실적 공시지만 추출된 숫자가 없을 때 안내',
+      of: S03Stories.NoNumbersEarnings,
+    },
+    { label: '로딩 상태', of: S03Stories.Loading },
+    { label: '404 상태', of: S03Stories.NotFound },
+    { label: '오류 상태', of: S03Stories.Error },
+  ]}
+/>
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 

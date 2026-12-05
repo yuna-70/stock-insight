@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { HomeHeader } from './index';
 
 const meta: Meta<typeof HomeHeader> = {
-  title: 'Components/HomeHeader',
+  title: 'UI/Components/HomeHeader',
   component: HomeHeader,
   parameters: {
     layout: 'centered',
