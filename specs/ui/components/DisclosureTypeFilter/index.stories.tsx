@@ -4,7 +4,7 @@ import { DisclosureTypeFilter } from './index';
 import type { DisclosureTypeOption } from './options';
 
 const meta: Meta<typeof DisclosureTypeFilter> = {
-  title: 'Components/DisclosureTypeFilter',
+  title: 'UI/Components/DisclosureTypeFilter',
   component: DisclosureTypeFilter,
   parameters: {
     layout: 'centered',

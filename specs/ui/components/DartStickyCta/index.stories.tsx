@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DartStickyCta } from './index';
 
 const meta: Meta<typeof DartStickyCta> = {
-  title: 'Components/DartStickyCta',
+  title: 'UI/Components/DartStickyCta',
   component: DartStickyCta,
   parameters: {
     layout: 'centered',

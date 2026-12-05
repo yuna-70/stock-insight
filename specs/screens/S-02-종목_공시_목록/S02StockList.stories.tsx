@@ -10,7 +10,7 @@ const meta: Meta<typeof S02StockListScreen> = {
   },
   decorators: [
     (Story) => (
-      <div className="w-[390px] overflow-hidden rounded-[28px] border border-line bg-bg shadow-float">
+      <div className="h-[844px] w-[390px] overflow-hidden rounded-[28px] border border-line bg-bg shadow-float">
         <Story />
       </div>
     ),
@@ -32,16 +32,6 @@ export default meta;
 type Story = StoryObj<typeof S02StockListScreen>;
 
 export const Default: Story = {};
-
-export const DarkMode: Story = {
-  decorators: [
-    (Story) => (
-      <div data-theme="dark" className="dark">
-        <Story />
-      </div>
-    ),
-  ],
-};
 
 export const FilteredByEarnings: Story = {
   args: {

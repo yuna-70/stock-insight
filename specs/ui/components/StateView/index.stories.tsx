@@ -3,7 +3,7 @@ import { AlertCircle, Inbox } from 'lucide-react';
 import { StateView } from './index';
 
 const meta: Meta<typeof StateView> = {
-  title: 'Components/StateView',
+  title: 'UI/Components/StateView',
   component: StateView,
   parameters: {
     layout: 'centered',

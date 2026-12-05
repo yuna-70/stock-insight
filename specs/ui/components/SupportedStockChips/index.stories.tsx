@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SupportedStockChips } from './index';
 
 const meta: Meta<typeof SupportedStockChips> = {
-  title: 'Components/SupportedStockChips',
+  title: 'UI/Components/SupportedStockChips',
   component: SupportedStockChips,
   parameters: {
     layout: 'centered',

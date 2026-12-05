@@ -4,7 +4,7 @@ import { PeriodFilterBar } from './index';
 import type { DisclosurePeriodOption } from './options';
 
 const meta: Meta<typeof PeriodFilterBar> = {
-  title: 'Components/PeriodFilterBar',
+  title: 'UI/Components/PeriodFilterBar',
   component: PeriodFilterBar,
   parameters: {
     layout: 'centered',

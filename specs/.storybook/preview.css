@@ -38,3 +38,13 @@
   gap: 8px;
   margin: 6px 0;
 }
+
+/* 모바일 프리뷰 내부 스크롤바 숨김 (스크롤 기능은 유지) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

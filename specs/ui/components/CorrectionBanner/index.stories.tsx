@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CorrectionBanner } from './index';
 
 const meta: Meta<typeof CorrectionBanner> = {
-  title: 'Components/CorrectionBanner',
+  title: 'UI/Components/CorrectionBanner',
   component: CorrectionBanner,
   parameters: {
     layout: 'centered',

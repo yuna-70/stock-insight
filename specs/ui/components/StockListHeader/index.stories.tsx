@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StockListHeader } from './index';
 
 const meta: Meta<typeof StockListHeader> = {
-  title: 'Components/StockListHeader',
+  title: 'UI/Components/StockListHeader',
   component: StockListHeader,
   parameters: {
     layout: 'centered',

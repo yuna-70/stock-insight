@@ -42,11 +42,9 @@ const SAMPLE_FEED = [
 ];
 
 function InteractivePhoneFrame({
-  theme = 'light',
   initialTab = 'home',
   badges,
 }: {
-  theme?: 'light' | 'dark';
   initialTab?: BottomNavTab;
   badges?: BottomNavProps['badges'];
 }) {
@@ -55,10 +53,7 @@ function InteractivePhoneFrame({
   const [lastEvent, setLastEvent] = useState<string>('홈 탭 선택됨');
 
   return (
-    <div
-      data-theme={theme}
-      className="relative flex h-[540px] w-[390px] flex-col overflow-hidden rounded-[32px] border border-line bg-bg text-ink shadow-xl"
-    >
+    <div className="relative flex h-[540px] w-[390px] flex-col overflow-hidden rounded-[32px] border border-line bg-bg text-ink shadow-xl">
       {/* 상단 상태 요약 바 */}
       <div className="flex items-center justify-between border-b border-line bg-card px-5 py-3.5">
         <span className="text-[15px] font-bold tracking-tight">stock-insight</span>
@@ -68,7 +63,7 @@ function InteractivePhoneFrame({
       </div>
 
       {/* 스크롤 가능한 콘텐츠 영역 (Liquid Glass 투과 확인용) */}
-      <div className="flex-1 space-y-3 overflow-y-auto px-4 pt-4 pb-28">
+      <div className="no-scrollbar flex-1 space-y-3 overflow-y-auto px-4 pt-4 pb-28">
         <div className="rounded-[18px] bg-brand-soft p-4">
           <p className="text-xs font-bold text-brand">Liquid Glass 하단 내비바 프리뷰</p>
           <p className="mt-1 text-sm leading-relaxed text-ink">
@@ -149,21 +144,14 @@ const meta: Meta<typeof BottomNav> = {
 export default meta;
 type Story = StoryObj<typeof BottomNav>;
 
-export const LightInteractive: Story = {
-  name: '라이트 모드 (인터랙티브)',
-  render: () => <InteractivePhoneFrame theme="light" />,
-};
-
-export const DarkInteractive: Story = {
-  name: '다크 모드 (인터랙티브)',
-  render: () => <InteractivePhoneFrame theme="dark" />,
+export const Interactive: Story = {
+  name: '기본 (인터랙티브)',
+  render: () => <InteractivePhoneFrame />,
 };
 
 export const WithBadges: Story = {
   name: '배지 포함 상태',
-  render: () => (
-    <InteractivePhoneFrame theme="light" initialTab="home" badges={{ news: true, watchlist: 2 }} />
-  ),
+  render: () => <InteractivePhoneFrame initialTab="home" badges={{ news: true, watchlist: 2 }} />,
 };
 
 export const StandaloneControls: Story = {

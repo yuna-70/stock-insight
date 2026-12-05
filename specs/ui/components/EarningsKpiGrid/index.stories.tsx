@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EarningsKpiGrid } from './index';
 
 const meta: Meta<typeof EarningsKpiGrid> = {
-  title: 'Components/EarningsKpiGrid',
+  title: 'UI/Components/EarningsKpiGrid',
   component: EarningsKpiGrid,
   parameters: {
     layout: 'centered',

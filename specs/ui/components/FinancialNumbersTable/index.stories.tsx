@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FinancialNumbersTable } from './index';
 
 const meta: Meta<typeof FinancialNumbersTable> = {
-  title: 'Components/FinancialNumbersTable',
+  title: 'UI/Components/FinancialNumbersTable',
   component: FinancialNumbersTable,
   parameters: {
     layout: 'centered',
