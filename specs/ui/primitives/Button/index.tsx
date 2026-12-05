@@ -8,8 +8,6 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: 'bg-primary text-primary-fg hover:opacity-90',
-        brand: 'bg-brand text-white hover:brightness-105',
-        ink: 'bg-ink text-card hover:opacity-90',
         secondary: 'bg-soft text-ink hover:bg-track',
         outline: 'border border-line bg-card text-ink hover:bg-soft',
         ghost: 'text-sub hover:bg-soft hover:text-ink',

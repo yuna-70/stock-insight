@@ -11,7 +11,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'ink', 'secondary', 'outline', 'ghost'],
+      options: ['primary', 'secondary', 'outline', 'ghost'],
     },
     size: {
       control: 'select',
@@ -34,17 +34,13 @@ export const Default: Story = {
   },
 };
 
-export const VariantsLight: Story = {
-  name: '변형 모음 (라이트)',
-  render: () => (
+function VariantsBoard({ theme }: { theme: 'light' | 'dark' }) {
+  return (
     <div
-      data-theme="light"
-      className="flex w-[360px] flex-wrap items-center gap-2.5 rounded-[16px] border border-line bg-card p-5"
+      data-theme={theme}
+      className="flex w-[380px] flex-wrap items-center gap-2.5 rounded-lg border border-line bg-card p-5 text-ink"
     >
       <Button variant="primary">DART 원문 보기 ↗</Button>
-      <Button variant="ink" size="sm">
-        전체
-      </Button>
       <Button variant="secondary" size="sm">
         최근 3개월
       </Button>
@@ -55,29 +51,15 @@ export const VariantsLight: Story = {
         <ChevronLeft className="h-5 w-5" />
       </Button>
     </div>
-  ),
+  );
+}
+
+export const VariantsLight: Story = {
+  name: '변형 모음 (라이트)',
+  render: () => <VariantsBoard theme="light" />,
 };
 
 export const VariantsDark: Story = {
   name: '변형 모음 (다크)',
-  render: () => (
-    <div
-      data-theme="dark"
-      className="flex w-[360px] flex-wrap items-center gap-2.5 rounded-[16px] border border-line bg-card p-5"
-    >
-      <Button variant="primary">DART 원문 보기 ↗</Button>
-      <Button variant="ink" size="sm">
-        전체
-      </Button>
-      <Button variant="secondary" size="sm">
-        최근 3개월
-      </Button>
-      <Button variant="outline" size="sm">
-        다시 시도
-      </Button>
-      <Button variant="ghost" size="icon" aria-label="뒤로 가기">
-        <ChevronLeft className="h-5 w-5" />
-      </Button>
-    </div>
-  ),
+  render: () => <VariantsBoard theme="dark" />,
 };

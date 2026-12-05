@@ -20,9 +20,9 @@
   --primary: #111215;
   --primary-fg: #fff;
 
-  /* Brand & financial semantic accents */
-  --brand: #2563eb;
-  --brand-soft: #eff6ff;
+  /* Brand (Pure Monochrome) & financial semantic accents */
+  --brand: #18181b;
+  --brand-soft: #f4f4f5;
   --up: #e11d48;
   --up-soft: #fff1f2;
   --down: #2563eb;
@@ -63,8 +63,8 @@
     --faint: #7d8492;
     --primary: #f5f6f8;
     --primary-fg: #111215;
-    --brand: #60a5fa;
-    --brand-soft: #172554;
+    --brand: #e4e4e7;
+    --brand-soft: #27272a;
     --up: #fb7185;
     --up-soft: #3b1520;
     --down: #60a5fa;
@@ -99,8 +99,8 @@
   --faint: #7d8492;
   --primary: #f5f6f8;
   --primary-fg: #111215;
-  --brand: #60a5fa;
-  --brand-soft: #172554;
+  --brand: #e4e4e7;
+  --brand-soft: #27272a;
   --up: #fb7185;
   --up-soft: #3b1520;
   --down: #60a5fa;
