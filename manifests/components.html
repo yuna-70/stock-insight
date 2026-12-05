@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/29 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/29 without API description</a><span class="filter-pill ok" aria-disabled="true">81 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/81 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">4 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/35 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">35/35 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/35 without API description</a><span class="filter-pill ok" aria-disabled="true">101 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/101 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">5 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1305,6 +1305,596 @@ import { ChevronLeft } from 'lucide-react';</code></pre>
   </div>
 </article>
 <article
+  id="ui-components-chatheader"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ChatHeader">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ChatHeader</h2>
+      <div class="badges">
+        <label for="c-5-ui-components-chatheader-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-5-ui-components-chatheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-ui-components-chatheader-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/ChatHeader/index.stories.tsx">ui-components-chatheader · ./ui/components/ChatHeader/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-ui-components-chatheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-ui-components-chatheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-ui-components-chatheader-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/ChatHeader/index.tsx::ChatHeader</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 뒤로 가기 — 채팅을 열기 전 보던 화면으로 돌아간다
+ */
+onBack?: () =&gt; void
+
+/**
+ * 제목 아래 보조 문구
+ */
+subtitle?: string = &#39;공시 자료를 찾아 쉬운 말로 알려드려요&#39;
+
+/**
+ * 헤더 제목 (챗봇 이름 확정 전 임시 문구)
+ */
+title?: string = &#39;AI에게 물어보기&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ChatHeader } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;ChatHeader /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-chatinputbar"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ChatInputBar">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ChatInputBar</h2>
+      <div class="badges">
+        <label for="c-6-ui-components-chatinputbar-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-6-ui-components-chatinputbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-ui-components-chatinputbar-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/ChatInputBar/index.stories.tsx">ui-components-chatinputbar · ./ui/components/ChatInputBar/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-ui-components-chatinputbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-ui-components-chatinputbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-ui-components-chatinputbar-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/ChatInputBar/index.tsx::ChatInputBar</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 입력창 초기값 (스토리북 시뮬레이션용)
+ */
+defaultValue?: string = &#39;&#39;
+
+/**
+ * 답변 대기 중이거나 사용 제한일 때 입력을 막는다
+ */
+disabled?: boolean = false
+
+/**
+ * 질문 보내기 — 앞뒤 공백을 지운 글자가 전달된다
+ */
+onSend?: (question: string) =&gt; void
+
+placeholder?: string = &#39;궁금한 회사나 내용을 물어보세요&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ChatInputBar } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;ChatInputBar /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Typed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Typed = () =&gt; &lt;ChatInputBar defaultValue=&quot;SK하이닉스 배당 얼마야?&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; &lt;ChatInputBar disabled /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-chatmessage"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ChatMessage">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ChatMessage</h2>
+      <div class="badges">
+        <label for="c-7-ui-components-chatmessage-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-7-ui-components-chatmessage-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-ui-components-chatmessage-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/ChatMessage/index.stories.tsx">ui-components-chatmessage · ./ui/components/ChatMessage/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-ui-components-chatmessage-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-ui-components-chatmessage-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-ui-components-chatmessage-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/ChatMessage/index.tsx::ChatMessage</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+message: ChatMessageItem
+
+onSelectSource?: (rceptNo: string) =&gt; void
+
+onSelectSuggestion?: (suggestion: string) =&gt; void
+
+/**
+ * 답변을 기다리는 중에는 추천 질문을 누를 수 없다
+ */
+suggestionsDisabled?: boolean = false</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ChatMessage } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">User Question</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const UserQuestion = () =&gt; (
+  &lt;ChatMessage
+    message={{
+      id: &#39;u1&#39;,
+      role: &#39;user&#39;,
+      content: &#39;삼성전자 요즘 돈 잘 벌어?&#39;,
+    }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Answer With Sources</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AnswerWithSources = () =&gt; (
+  &lt;ChatMessage
+    message={{
+      id: &#39;a1&#39;,
+      role: &#39;assistant&#39;,
+      kind: &#39;answered&#39;,
+      content:
+        &#39;삼성전자는 10월 29일에 3분기 실적을 발표했어요.\n장사해서 남긴 돈인 영업이익이 12조 1,580억원으로, 1년 전보다 32.4% 늘었어요.&#39;,
+      sources: [
+        {
+          rceptNo: &#39;20261029800087&#39;,
+          corpName: &#39;삼성전자&#39;,
+          reportName: &#39;연결재무제표기준영업(잠정)실적(공정공시)&#39;,
+          dateLabel: &#39;2026.10.29&#39;,
+        },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clarify</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Clarify = () =&gt; (
+  &lt;ChatMessage
+    message={{
+      id: &#39;a2&#39;,
+      role: &#39;assistant&#39;,
+      kind: &#39;clarify&#39;,
+      content: &#39;어느 회사가 궁금하세요? 아래에서 골라도 되고, 회사 이름을 직접 적어도 돼요.&#39;,
+      suggestions: [&#39;삼성전자&#39;, &#39;SK하이닉스&#39;],
+    }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-chatsuggestionchips"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ChatSuggestionChips">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ChatSuggestionChips</h2>
+      <div class="badges">
+        <label for="c-8-ui-components-chatsuggestionchips-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-8-ui-components-chatsuggestionchips-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-ui-components-chatsuggestionchips-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/ChatSuggestionChips/index.stories.tsx">ui-components-chatsuggestionchips · ./ui/components/ChatSuggestionChips/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-8-ui-components-chatsuggestionchips-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-ui-components-chatsuggestionchips-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-ui-components-chatsuggestionchips-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/ChatSuggestionChips/index.tsx::ChatSuggestionChips</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+disabled?: boolean = false
+
+onSelect?: (suggestion: string) =&gt; void
+
+/**
+ * 누르면 그대로 질문으로 보내는 문구 목록
+ */
+suggestions: readonly string[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ChatSuggestionChips } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;ChatSuggestionChips suggestions={[&#39;삼성전자 요즘 어때?&#39;, &#39;SK하이닉스 돈 잘 벌어?&#39;, &#39;배당이 뭐야?&#39;]} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;ChatSuggestionChips
+    suggestions={[&#39;삼성전자 요즘 어때?&#39;, &#39;SK하이닉스 돈 잘 벌어?&#39;, &#39;배당이 뭐야?&#39;]}
+    disabled
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-chatthinking"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ChatThinking">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ChatThinking</h2>
+      <div class="badges">
+        <label for="c-9-ui-components-chatthinking-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-9-ui-components-chatthinking-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-ui-components-chatthinking-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/ChatThinking/index.stories.tsx">ui-components-chatthinking · ./ui/components/ChatThinking/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-9-ui-components-chatthinking-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-ui-components-chatthinking-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-ui-components-chatthinking-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/ChatThinking/index.tsx::ChatThinking</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 지금 하고 있는 일 (예: &quot;공시 자료 찾는 중이에요&quot;)
+ */
+label?: string = &#39;공시 자료 찾는 중이에요&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ChatThinking } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;ChatThinking /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Reading Numbers</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ReadingNumbers = () =&gt; &lt;ChatThinking label=&quot;실적 숫자 확인하는 중이에요&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="ui-primitives-collapsible"
   class="card 
   no-error
@@ -1319,9 +1909,9 @@ import { ChevronLeft } from 'lucide-react';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Collapsible</h2>
       <div class="badges">
-        <label for="c-5-ui-primitives-collapsible-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-5-ui-primitives-collapsible-info" class="badge info as-toggle">1 info</label>
-        <label for="c-5-ui-primitives-collapsible-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-10-ui-primitives-collapsible-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-10-ui-primitives-collapsible-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-ui-primitives-collapsible-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1334,11 +1924,11 @@ import { ChevronLeft } from 'lucide-react';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-5-ui-primitives-collapsible-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-5-ui-primitives-collapsible-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-ui-primitives-collapsible-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-ui-primitives-collapsible-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-5-ui-primitives-collapsible-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-ui-primitives-collapsible-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1424,9 +2014,9 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '.';</code><
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CompanyAvatar</h2>
       <div class="badges">
-        <label for="c-6-ui-components-companyavatar-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-6-ui-components-companyavatar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-ui-components-companyavatar-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-11-ui-components-companyavatar-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-11-ui-components-companyavatar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-ui-components-companyavatar-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1439,11 +2029,11 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '.';</code><
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-6-ui-components-companyavatar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-ui-components-companyavatar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-ui-components-companyavatar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-ui-components-companyavatar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-ui-components-companyavatar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-ui-components-companyavatar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1559,9 +2149,9 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &#39;md&#39;</code></p
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CorrectionBanner</h2>
       <div class="badges">
-        <label for="c-7-ui-components-correctionbanner-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-7-ui-components-correctionbanner-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-ui-components-correctionbanner-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-12-ui-components-correctionbanner-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-12-ui-components-correctionbanner-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-ui-components-correctionbanner-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1574,11 +2164,11 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &#39;md&#39;</code></p
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-7-ui-components-correctionbanner-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-ui-components-correctionbanner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-ui-components-correctionbanner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-ui-components-correctionbanner-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-ui-components-correctionbanner-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-ui-components-correctionbanner-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1674,9 +2264,9 @@ variant: &quot;superseded&quot; | &quot;final&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DartStickyCta</h2>
       <div class="badges">
-        <label for="c-8-ui-components-dartstickycta-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-8-ui-components-dartstickycta-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-ui-components-dartstickycta-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-13-ui-components-dartstickycta-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-13-ui-components-dartstickycta-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-ui-components-dartstickycta-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1689,11 +2279,11 @@ variant: &quot;superseded&quot; | &quot;final&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-8-ui-components-dartstickycta-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-ui-components-dartstickycta-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-ui-components-dartstickycta-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-ui-components-dartstickycta-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-ui-components-dartstickycta-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-ui-components-dartstickycta-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1771,9 +2361,9 @@ position?: &quot;fixed&quot; | &quot;sticky&quot; | &quot;static&quot; = &#39;st
     <div class="title">
       <h2><span class="status-dot dot-err"></span> DesignTokens</h2>
       <div class="badges">
-        <label for="c-9-foundation-design-tokens-err" class="badge err as-toggle">API error</label>
-        <label for="c-9-foundation-design-tokens-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-9-foundation-design-tokens-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-14-foundation-design-tokens-err" class="badge err as-toggle">API error</label>
+        <label for="c-14-foundation-design-tokens-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-14-foundation-design-tokens-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1785,9 +2375,9 @@ position?: &quot;fixed&quot; | &quot;sticky&quot; | &quot;static&quot; = &#39;st
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-9-foundation-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-9-foundation-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-9-foundation-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-foundation-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-14-foundation-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-foundation-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2031,9 +2621,9 @@ export const DarkMode: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DisclaimerFooter</h2>
       <div class="badges">
-        <label for="c-10-ui-components-disclaimerfooter-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-10-ui-components-disclaimerfooter-info" class="badge info as-toggle">1 info</label>
-        <label for="c-10-ui-components-disclaimerfooter-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-15-ui-components-disclaimerfooter-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-15-ui-components-disclaimerfooter-info" class="badge info as-toggle">1 info</label>
+        <label for="c-15-ui-components-disclaimerfooter-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2046,11 +2636,11 @@ export const DarkMode: Story = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-10-ui-components-disclaimerfooter-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-10-ui-components-disclaimerfooter-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-ui-components-disclaimerfooter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-ui-components-disclaimerfooter-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-ui-components-disclaimerfooter-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-15-ui-components-disclaimerfooter-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2126,9 +2716,9 @@ text?: string = &#39;투자 권유가 아니며, 판단의 근거는 원문 공�
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DisclosureCard</h2>
       <div class="badges">
-        <label for="c-11-ui-components-disclosurecard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-11-ui-components-disclosurecard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-ui-components-disclosurecard-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-16-ui-components-disclosurecard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-16-ui-components-disclosurecard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-16-ui-components-disclosurecard-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -2141,11 +2731,11 @@ text?: string = &#39;투자 권유가 아니며, 판단의 근거는 원문 공�
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-11-ui-components-disclosurecard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-ui-components-disclosurecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-16-ui-components-disclosurecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-16-ui-components-disclosurecard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-11-ui-components-disclosurecard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-16-ui-components-disclosurecard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2343,9 +2933,9 @@ typeLabel: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DisclosureDetailHeader</h2>
       <div class="badges">
-        <label for="c-12-ui-components-disclosuredetailheader-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-12-ui-components-disclosuredetailheader-info" class="badge info as-toggle">1 info</label>
-        <label for="c-12-ui-components-disclosuredetailheader-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-17-ui-components-disclosuredetailheader-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-17-ui-components-disclosuredetailheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-ui-components-disclosuredetailheader-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2358,11 +2948,11 @@ typeLabel: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-12-ui-components-disclosuredetailheader-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-12-ui-components-disclosuredetailheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-ui-components-disclosuredetailheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-ui-components-disclosuredetailheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-ui-components-disclosuredetailheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-ui-components-disclosuredetailheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2463,9 +3053,9 @@ typeLabel?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DisclosureTypeFilter</h2>
       <div class="badges">
-        <label for="c-13-ui-components-disclosuretypefilter-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-13-ui-components-disclosuretypefilter-info" class="badge info as-toggle">1 info</label>
-        <label for="c-13-ui-components-disclosuretypefilter-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-18-ui-components-disclosuretypefilter-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-18-ui-components-disclosuretypefilter-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-ui-components-disclosuretypefilter-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2478,11 +3068,11 @@ typeLabel?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-13-ui-components-disclosuretypefilter-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-13-ui-components-disclosuretypefilter-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-18-ui-components-disclosuretypefilter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-ui-components-disclosuretypefilter-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-13-ui-components-disclosuretypefilter-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-18-ui-components-disclosuretypefilter-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2553,9 +3143,9 @@ value: &quot;all&quot; | &quot;실적&quot; | &quot;회사계획&quot; | &quot;�
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Drawer</h2>
       <div class="badges">
-        <label for="c-14-ui-primitives-drawer-props" class="badge ok as-toggle">29 prop types</label>
-        <label for="c-14-ui-primitives-drawer-info" class="badge info as-toggle">1 info</label>
-        <label for="c-14-ui-primitives-drawer-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-19-ui-primitives-drawer-props" class="badge ok as-toggle">29 prop types</label>
+        <label for="c-19-ui-primitives-drawer-info" class="badge info as-toggle">1 info</label>
+        <label for="c-19-ui-primitives-drawer-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2568,11 +3158,11 @@ value: &quot;all&quot; | &quot;실적&quot; | &quot;회사계획&quot; | &quot;�
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-14-ui-primitives-drawer-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-14-ui-primitives-drawer-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-19-ui-primitives-drawer-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-19-ui-primitives-drawer-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-14-ui-primitives-drawer-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-19-ui-primitives-drawer-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2771,9 +3361,9 @@ import {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> EarningsKpiGrid</h2>
       <div class="badges">
-        <label for="c-15-ui-components-earningskpigrid-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-15-ui-components-earningskpigrid-info" class="badge info as-toggle">1 info</label>
-        <label for="c-15-ui-components-earningskpigrid-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-20-ui-components-earningskpigrid-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-20-ui-components-earningskpigrid-info" class="badge info as-toggle">1 info</label>
+        <label for="c-20-ui-components-earningskpigrid-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2786,11 +3376,11 @@ import {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-15-ui-components-earningskpigrid-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-15-ui-components-earningskpigrid-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-20-ui-components-earningskpigrid-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-ui-components-earningskpigrid-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-15-ui-components-earningskpigrid-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-20-ui-components-earningskpigrid-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2881,9 +3471,9 @@ numbers: readonly FinancialNumberRow[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FinancialNumbersTable</h2>
       <div class="badges">
-        <label for="c-16-ui-components-financialnumberstable-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-16-ui-components-financialnumberstable-info" class="badge info as-toggle">1 info</label>
-        <label for="c-16-ui-components-financialnumberstable-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-21-ui-components-financialnumberstable-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-21-ui-components-financialnumberstable-info" class="badge info as-toggle">1 info</label>
+        <label for="c-21-ui-components-financialnumberstable-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -2896,11 +3486,11 @@ numbers: readonly FinancialNumberRow[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-16-ui-components-financialnumberstable-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-16-ui-components-financialnumberstable-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-21-ui-components-financialnumberstable-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-21-ui-components-financialnumberstable-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-16-ui-components-financialnumberstable-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-21-ui-components-financialnumberstable-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3038,9 +3628,9 @@ numbers: readonly FinancialNumberRow[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> HomeHeader</h2>
       <div class="badges">
-        <label for="c-17-ui-components-homeheader-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-17-ui-components-homeheader-info" class="badge info as-toggle">1 info</label>
-        <label for="c-17-ui-components-homeheader-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-22-ui-components-homeheader-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-22-ui-components-homeheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-22-ui-components-homeheader-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -3053,11 +3643,11 @@ numbers: readonly FinancialNumberRow[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-17-ui-components-homeheader-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-17-ui-components-homeheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-22-ui-components-homeheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-22-ui-components-homeheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-17-ui-components-homeheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-22-ui-components-homeheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3147,9 +3737,9 @@ lastUpdatedLabel?: string | null | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PeriodFilterBar</h2>
       <div class="badges">
-        <label for="c-18-ui-components-periodfilterbar-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-18-ui-components-periodfilterbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-18-ui-components-periodfilterbar-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-23-ui-components-periodfilterbar-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-23-ui-components-periodfilterbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-23-ui-components-periodfilterbar-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3162,11 +3752,11 @@ lastUpdatedLabel?: string | null | undefined</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-18-ui-components-periodfilterbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-18-ui-components-periodfilterbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-23-ui-components-periodfilterbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-23-ui-components-periodfilterbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-18-ui-components-periodfilterbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-23-ui-components-periodfilterbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3242,9 +3832,9 @@ totalCount?: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S01HomeScreen</h2>
       <div class="badges">
-        <label for="c-19-screens-s-01-preview-props" class="badge ok as-toggle">13 prop types</label>
-        <label for="c-19-screens-s-01-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-19-screens-s-01-preview-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-24-screens-s-01-preview-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-24-screens-s-01-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-24-screens-s-01-preview-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -3257,11 +3847,11 @@ totalCount?: number</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-19-screens-s-01-preview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-19-screens-s-01-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-screens-s-01-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-screens-s-01-preview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-19-screens-s-01-preview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-24-screens-s-01-preview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3543,9 +4133,9 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S02StockListScreen</h2>
       <div class="badges">
-        <label for="c-20-screens-s-02-preview-props" class="badge ok as-toggle">14 prop types</label>
-        <label for="c-20-screens-s-02-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-20-screens-s-02-preview-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-25-screens-s-02-preview-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-25-screens-s-02-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-25-screens-s-02-preview-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -3558,11 +4148,11 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-20-screens-s-02-preview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-20-screens-s-02-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-25-screens-s-02-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-25-screens-s-02-preview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-20-screens-s-02-preview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-25-screens-s-02-preview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3829,9 +4419,9 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S03DetailScreen</h2>
       <div class="badges">
-        <label for="c-21-screens-s-03-preview-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-21-screens-s-03-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-21-screens-s-03-preview-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-26-screens-s-03-preview-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-26-screens-s-03-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-26-screens-s-03-preview-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -3844,11 +4434,11 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-21-screens-s-03-preview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-21-screens-s-03-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-26-screens-s-03-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-26-screens-s-03-preview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-21-screens-s-03-preview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-26-screens-s-03-preview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4056,6 +4646,251 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
   </div>
 </article>
 <article
+  id="screens-s-04-ai-챗봇-preview"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="S04ChatScreen">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> S04ChatScreen</h2>
+      <div class="badges">
+        <label for="c-27-screens-s-04-ai-preview-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-27-screens-s-04-ai-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-27-screens-s-04-ai-preview-stories" class="badge ok as-toggle">9 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./screens/S-04-AI_챗봇/S04Chat.stories.tsx">screens-s-04-ai-챗봇-preview · ./screens/S-04-AI_챗봇/S04Chat.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-27-screens-s-04-ai-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-27-screens-s-04-ai-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-27-screens-s-04-ai-preview-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">8 prop types</span>
+            </div>
+            <pre><code>Component: screens/S-04-AI_챗봇/S04ChatScreen.tsx::S04ChatScreen</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * 처음 화면 예시 질문
+ */
+examples?: readonly string[] = []
+
+/**
+ * 지금까지의 대화 (브라우저에 저장된 대화를 복원해 넣는다)
+ */
+messages: readonly ChatMessageItem[]
+
+onBack?: () =&gt; void
+
+onRetry?: () =&gt; void
+
+onSelectSource?: (rceptNo: string) =&gt; void
+
+onSend?: (question: string) =&gt; void
+
+status?: &quot;default&quot; | &quot;thinking&quot; | &quot;error&quot; | &quot;rateLimited&quot; = &#39;default&#39;
+
+/**
+ * 생각 중일 때 보여줄 진행 문구
+ */
+thinkingLabel?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { S04ChatScreen } from './S04ChatScreen';
+import { chatConversationFixtures, chatExamplesFixture } from './fixtures';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; (
+  &lt;S04ChatScreen
+    messages={chatConversationFixtures.empty}
+    examples={chatExamplesFixture}
+    status=&quot;default&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Thinking</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Thinking = () =&gt; (
+  &lt;S04ChatScreen
+    messages={chatConversationFixtures.thinking}
+    examples={chatExamplesFixture}
+    status=&quot;thinking&quot;
+    thinkingLabel=&quot;실적 공시 찾는 중이에요&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Answered</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Answered = () =&gt; (
+  &lt;S04ChatScreen
+    messages={chatConversationFixtures.answered}
+    examples={chatExamplesFixture}
+    status=&quot;default&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Restored</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Restored = () =&gt; (
+  &lt;S04ChatScreen
+    messages={chatConversationFixtures.restored}
+    examples={chatExamplesFixture}
+    status=&quot;default&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clarify</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Clarify = () =&gt; (
+  &lt;S04ChatScreen
+    messages={chatConversationFixtures.clarify}
+    examples={chatExamplesFixture}
+    status=&quot;default&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Refused</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Refused = () =&gt; (
+  &lt;S04ChatScreen
+    messages={chatConversationFixtures.refused}
+    examples={chatExamplesFixture}
+    status=&quot;default&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Unknown Company</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const UnknownCompany = () =&gt; (
+  &lt;S04ChatScreen
+    messages={chatConversationFixtures.unknownCompany}
+    examples={chatExamplesFixture}
+    status=&quot;default&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Error = () =&gt; (
+  &lt;S04ChatScreen
+    messages={chatConversationFixtures.thinking}
+    examples={chatExamplesFixture}
+    status=&quot;error&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Rate Limited</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const RateLimited = () =&gt; (
+  &lt;S04ChatScreen
+    messages={chatConversationFixtures.answered}
+    examples={chatExamplesFixture}
+    status=&quot;rateLimited&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="ui-primitives-skeleton"
   class="card 
   no-error
@@ -4071,8 +4906,8 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
       <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-22-ui-primitives-skeleton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-22-ui-primitives-skeleton-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-28-ui-primitives-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-28-ui-primitives-skeleton-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -4085,8 +4920,8 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-22-ui-primitives-skeleton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-22-ui-primitives-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-28-ui-primitives-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-28-ui-primitives-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4155,9 +4990,9 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StateView</h2>
       <div class="badges">
-        <label for="c-23-ui-components-stateview-props" class="badge ok as-toggle">6 prop types</label>
-        <label for="c-23-ui-components-stateview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-23-ui-components-stateview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-29-ui-components-stateview-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-29-ui-components-stateview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-29-ui-components-stateview-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -4170,11 +5005,11 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-23-ui-components-stateview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-23-ui-components-stateview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-29-ui-components-stateview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-29-ui-components-stateview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-23-ui-components-stateview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-29-ui-components-stateview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4279,9 +5114,9 @@ import { StateView } from './index';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StockListHeader</h2>
       <div class="badges">
-        <label for="c-24-ui-components-stocklistheader-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-24-ui-components-stocklistheader-info" class="badge info as-toggle">1 info</label>
-        <label for="c-24-ui-components-stocklistheader-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-30-ui-components-stocklistheader-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-30-ui-components-stocklistheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-30-ui-components-stocklistheader-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -4294,11 +5129,11 @@ import { StateView } from './index';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-24-ui-components-stocklistheader-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-24-ui-components-stocklistheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-30-ui-components-stocklistheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-30-ui-components-stocklistheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-24-ui-components-stocklistheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-30-ui-components-stocklistheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4416,9 +5251,9 @@ subtitleSuffix?: string = &#39;공시 목록&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StockSearchBar</h2>
       <div class="badges">
-        <label for="c-25-ui-components-stocksearchbar-props" class="badge ok as-toggle">10 prop types</label>
-        <label for="c-25-ui-components-stocksearchbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-25-ui-components-stocksearchbar-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        <label for="c-31-ui-components-stocksearchbar-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-31-ui-components-stocksearchbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-31-ui-components-stocksearchbar-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
@@ -4431,11 +5266,11 @@ subtitleSuffix?: string = &#39;공시 목록&#39;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-25-ui-components-stocksearchbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-25-ui-components-stocksearchbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-31-ui-components-stocksearchbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-31-ui-components-stocksearchbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-25-ui-components-stocksearchbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-31-ui-components-stocksearchbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4670,9 +5505,9 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SupportedStockChips</h2>
       <div class="badges">
-        <label for="c-26-ui-components-supportedstockchips-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-26-ui-components-supportedstockchips-info" class="badge info as-toggle">1 info</label>
-        <label for="c-26-ui-components-supportedstockchips-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-32-ui-components-supportedstockchips-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-32-ui-components-supportedstockchips-info" class="badge info as-toggle">1 info</label>
+        <label for="c-32-ui-components-supportedstockchips-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4685,11 +5520,11 @@ value?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-26-ui-components-supportedstockchips-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-26-ui-components-supportedstockchips-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-32-ui-components-supportedstockchips-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-32-ui-components-supportedstockchips-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-26-ui-components-supportedstockchips-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-32-ui-components-supportedstockchips-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4770,9 +5605,9 @@ stocks: readonly SupportedStockItem[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-27-ui-primitives-tabs-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-27-ui-primitives-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-27-ui-primitives-tabs-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-33-ui-primitives-tabs-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-33-ui-primitives-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-33-ui-primitives-tabs-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -4785,11 +5620,11 @@ stocks: readonly SupportedStockItem[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-27-ui-primitives-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-27-ui-primitives-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-33-ui-primitives-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-33-ui-primitives-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-27-ui-primitives-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-33-ui-primitives-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4897,9 +5732,9 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> YoyComparisonChart</h2>
       <div class="badges">
-        <label for="c-28-ui-components-yoycomparisonchart-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-28-ui-components-yoycomparisonchart-info" class="badge info as-toggle">1 info</label>
-        <label for="c-28-ui-components-yoycomparisonchart-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-34-ui-components-yoycomparisonchart-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-34-ui-components-yoycomparisonchart-info" class="badge info as-toggle">1 info</label>
+        <label for="c-34-ui-components-yoycomparisonchart-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4912,11 +5747,11 @@ value?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-28-ui-components-yoycomparisonchart-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-28-ui-components-yoycomparisonchart-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-ui-components-yoycomparisonchart-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-34-ui-components-yoycomparisonchart-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-28-ui-components-yoycomparisonchart-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-34-ui-components-yoycomparisonchart-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5640,10 +6475,160 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Screens/S-04 AI 챗봇/Spec</h2>
+      <div class="badges">
+        
+        <label for="doc-3-screens-s-04-ai-spec-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./screens/S-04-AI_챗봇/spec.mdx">screens-s-04-ai-챗봇-spec--docs · ./screens/S-04-AI_챗봇/spec.mdx</div>
+    <div># S-04 AI 챗봇 (`/chat`) ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획) - **목적**: 주식 초보가 공시라는 단어를 몰라도 **쉬운 말로 회사...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-3-screens-s-04-ai-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../.storybook/SpecStoryCarousel&#39;;
+import * as S04Stories from &#39;./S04Chat.stories&#39;;
+
+&lt;Meta title=&quot;Screens/S-04 AI 챗봇/Spec&quot; /&gt;
+
+# S-04 AI 챗봇 (`/chat`)
+
+## 1. 화면 목적 &amp; 비즈니스 규칙 (기획)
+
+- **목적**: 주식 초보가 공시라는 단어를 몰라도 **쉬운 말로 회사에 대해 묻고**, AI가 공시를 대신 찾아 읽어 **근거와 함께 쉬운 말로** 답한다.
+- **진입**: 하단 `BottomNav` 가운데 브랜드 심볼(귀요미) 버튼. 어느 탭에서 눌러도 **같은 채팅 페이지 하나**가 열린다.
+  - 보고 있던 화면의 문맥(종목·공시·뉴스)은 넘기지 않는다. 사용자가 회사 이름을 직접 말한다.
+- **내비게이션**:
+  - 채팅 페이지에서는 하단 탭을 **숨긴다**. 왼쪽 위 `뒤로 가기`만 둔다.
+  - `뒤로 가기`는 **채팅을 열기 전 보던 화면**으로 돌아간다 (브라우저 기록 기준, 기존 내비게이션 정책과 같음).
+- **대화 기록**: 나갔다가 다시 들어와도 대화가 **남는다**. 로그인이 없으므로 브라우저에 저장한다.
+- **답변 원칙 (BE 에이전트 규칙)**:
+  - 숫자는 LLM이 말하지 않고 **DB에서 도구로 가져온 값만** 쓴다 (&quot;숫자는 코드, 해석은 LLM&quot;).
+  - 답에 쓴 공시는 `sources[]`로 **항상 근거를 붙인다**. 근거가 없으면 답하지 않는다.
+  - 사고팔기 판단은 하지 않는다. &quot;좋은 소식/나쁜 소식&quot; 대신 **&quot;늘었어요/줄었어요&quot; 같은 사실 비교만** 쓴다.
+  - 말투는 해요체, 어려운 단어는 쉬운 말로 풀어 쓴다.
+- **답변 종류 (`status`)**:
+
+| `status`          | 언제                                 | 화면                                    |
+| ----------------- | ------------------------------------ | --------------------------------------- |
+| `answered`        | 근거 공시를 찾아 답함                | 답변 + `근거 공시 n건` 카드             |
+| `clarify`         | 회사·기간이 모호함                   | 되묻기 + 고를 수 있는 추천 질문 칩      |
+| `refused`         | 사고팔기 판단 요청 (&quot;지금 사도 돼?&quot;) | 판단 거절 + 대신 볼 수 있는 질문 칩     |
+| `unknown_company` | 자료를 모으지 않은 회사              | 지금 물어볼 수 있는 회사 안내 + 질문 칩 |
+
+- **입력 규칙**: 질문은 1~300자. 앞뒤 공백은 지우고 보낸다. 한글 조합 중 `Enter`로는 보내지 않는다. 답변을 기다리는 중에는 입력과 추천 질문을 잠근다.
+
+## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
+
+&lt;SpecStoryCarousel
+  cases={[
+    {
+      label: &#39;처음 화면&#39;,
+      description: &#39;대화가 없을 때 · 인사 + 예시 질문 (문구 임시)&#39;,
+      of: S04Stories.Empty,
+    },
+    {
+      label: &#39;생각 중&#39;,
+      description: &#39;답변 대기 · 진행 문구 표시, 입력 잠금&#39;,
+      of: S04Stories.Thinking,
+    },
+    {
+      label: &#39;답변 + 근거&#39;,
+      description: &#39;answered · 근거 공시 카드&#39;,
+      of: S04Stories.Answered,
+    },
+    {
+      label: &#39;복원된 대화&#39;,
+      description: &#39;다시 들어왔을 때 대화가 남아 있고 이어서 질문&#39;,
+      of: S04Stories.Restored,
+    },
+    {
+      label: &#39;되묻기&#39;,
+      description: &#39;clarify · 회사가 모호할 때&#39;,
+      of: S04Stories.Clarify,
+    },
+    {
+      label: &#39;판단 거절&#39;,
+      description: &#39;refused · 사고팔기 질문&#39;,
+      of: S04Stories.Refused,
+    },
+    {
+      label: &#39;모르는 회사&#39;,
+      description: &#39;unknown_company · 자료를 모으지 않은 회사&#39;,
+      of: S04Stories.UnknownCompany,
+    },
+    {
+      label: &#39;오류&#39;,
+      description: &#39;네트워크·서버 오류 · 다시 시도&#39;,
+      of: S04Stories.Error,
+    },
+    {
+      label: &#39;사용 제한&#39;,
+      description: &#39;429 · 질문 횟수 제한, 입력 잠금&#39;,
+      of: S04Stories.RateLimited,
+    },
+  ]}
+/&gt;
+
+## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
+
+| UI 영역           | 상태    | API 필드 (`POST /ask`)                                              | Fallback / 비고                               |
+| ----------------- | ------- | ------------------------------------------------------------------- | --------------------------------------------- |
+| 질문 보내기       | 제안    | 요청 `question`                                                     | 1~300자, 앞뒤 공백 제거                       |
+| 이어서 묻기       | 제안    | 요청 `history[]` (`role`, `content`)                                | 최근 몇 개만 보낼지 BE 협의 (비용)            |
+| 답변 말풍선       | 제안    | 응답 `answer`                                                       | 줄바꿈(`\n`) 유지                             |
+| 답변 종류         | 제안    | 응답 `status`                                                       | 위 1절 표 참고                                |
+| 근거 공시 카드    | 제안    | 응답 `sources[]` (`rcept_no`, `corp_name`, `report_nm`, `rcept_dt`) | 빈 배열이면 카드 숨김, 날짜 `YYYY.MM.DD`      |
+| 추천 질문 칩      | 제안    | 응답 `suggestions[]`                                                | 빈 배열이면 숨김, 누르면 그대로 질문으로 전송 |
+| 면책 문구         | 확정    | 응답 `disclaimer`                                                   | 기본 문구 `DEFAULT_DISCLAIMER_TEXT`           |
+| 사용 제한 안내    | 제안    | HTTP `429`                                                          | 입력 잠금 + 안내 문구                         |
+| 오류 안내         | 제안    | 네트워크 오류 · HTTP `5xx`                                          | `다시 시도` = 마지막 질문 재전송              |
+| 생각 중 진행 문구 | BE 협의 | _(스트리밍 도입 시 진행 이벤트)_                                    | v1은 고정 문구 `&quot;공시 자료 찾는 중이에요&quot;`    |
+
+## 4. 엣지케이스 &amp; QA 체크리스트
+
+- [ ] 어느 탭에서 귀요미를 눌러도 같은 채팅 페이지가 열리고, 하단 탭이 숨겨지는가?
+- [ ] `뒤로 가기`가 채팅을 열기 전 보던 화면으로 돌아가는가?
+- [ ] 나갔다가 다시 들어왔을 때 이전 대화가 그대로 복원되는가? 브라우저 저장소를 쓸 수 없을 때도 화면이 깨지지 않는가?
+- [ ] 한글 입력 중 `Enter`로 마지막 글자가 두 번 전송되지 않는가?
+- [ ] 공백만 입력하면 보내기 버튼이 비활성화되는가? 300자를 넘게 입력할 수 없는가?
+- [ ] 생각 중·사용 제한 상태에서 입력창과 추천 질문 칩이 잠기는가?
+- [ ] `sources`·`suggestions`가 빈 배열일 때 해당 영역이 숨겨지는가?
+- [ ] 근거 공시 카드를 누르면 `onSelectSource(rcept_no)`가 호출되는가? (이동 위치는 미정)
+- [ ] 답변에 사고팔기 권유 표현(&quot;사세요&quot;, &quot;추천&quot;)이 없는가? (BE 평가셋으로 확인)
+- [ ] 긴 답변·긴 회사 이름이 `320px` 화면에서 넘치지 않고 줄바꿈되는가?
+
+## 5. 아직 정하지 않은 것
+
+- 처음 화면 예시 질문 개수와 문구 (지금은 임시)
+- 근거 공시 카드를 누르면 어디로 갈지 (우리 공시 상세 S-03 / DART 원문)
+- 대화를 얼마나 남길지 (개수·기간), `새로 시작하기` 버튼 여부
+- 챗봇 이름과 헤더 문구 (지금은 `AI에게 물어보기`)
+- 질문 횟수 제한 기준, 스트리밍 도입 여부
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> UI/Components/BottomNav/Spec</h2>
       <div class="badges">
         
-        <label for="doc-3-ui-components-bottomnav-spec-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-4-ui-components-bottomnav-spec-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./ui/components/BottomNav/spec.mdx">ui-components-bottomnav-spec--docs · ./ui/components/BottomNav/spec.mdx</div>
@@ -5652,7 +6637,7 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-3-ui-components-bottomnav-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-4-ui-components-bottomnav-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     

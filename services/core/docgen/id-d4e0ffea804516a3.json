@@ -1,0 +1,326 @@
+{
+  "components": {
+    "screens-s-04-ai-챗봇-preview": {
+      "id": "screens-s-04-ai-챗봇-preview",
+      "path": "./screens/S-04-AI_챗봇/S04Chat.stories.tsx",
+      "name": "S04ChatScreen",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "S04ChatScreen",
+        "exportName": "S04ChatScreen",
+        "filePath": "screens/S-04-AI_챗봇/S04ChatScreen.tsx",
+        "props": {
+          "messages": {
+            "name": "messages",
+            "required": true,
+            "type": {
+              "name": "readonly ChatMessageItem[]",
+              "element": {
+                "name": "ChatMessageItem"
+              }
+            },
+            "description": "지금까지의 대화 (브라우저에 저장된 대화를 복원해 넣는다)",
+            "defaultValue": null,
+            "parent": {
+              "name": "S04ChatScreenProps",
+              "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S04ChatScreenProps",
+                "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"thinking\" | \"error\" | \"rateLimited\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"thinking\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"rateLimited\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "S04ChatScreenProps",
+              "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S04ChatScreenProps",
+                "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+              }
+            ]
+          },
+          "examples": {
+            "name": "examples",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "처음 화면 예시 질문",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "S04ChatScreenProps",
+              "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S04ChatScreenProps",
+                "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+              }
+            ]
+          },
+          "thinkingLabel": {
+            "name": "thinkingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "생각 중일 때 보여줄 진행 문구",
+            "defaultValue": null,
+            "parent": {
+              "name": "S04ChatScreenProps",
+              "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S04ChatScreenProps",
+                "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+              }
+            ]
+          },
+          "onBack": {
+            "name": "onBack",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S04ChatScreenProps",
+              "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S04ChatScreenProps",
+                "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+              }
+            ]
+          },
+          "onSend": {
+            "name": "onSend",
+            "required": false,
+            "type": {
+              "name": "(question: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S04ChatScreenProps",
+              "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S04ChatScreenProps",
+                "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+              }
+            ]
+          },
+          "onSelectSource": {
+            "name": "onSelectSource",
+            "required": false,
+            "type": {
+              "name": "(rceptNo: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S04ChatScreenProps",
+              "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S04ChatScreenProps",
+                "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S04ChatScreenProps",
+              "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S04ChatScreenProps",
+                "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "messages": {
+          "name": "messages",
+          "description": "지금까지의 대화 (브라우저에 저장된 대화를 복원해 넣는다)",
+          "type": {
+            "required": true,
+            "raw": "readonly ChatMessageItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChatMessageItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ChatMessageItem[]"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"thinking\" | \"error\" | \"rateLimited\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "thinking",
+              "error",
+              "rateLimited"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"thinking\" | \"error\" | \"rateLimited\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "examples": {
+          "name": "examples",
+          "description": "처음 화면 예시 질문",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "thinkingLabel": {
+          "name": "thinkingLabel",
+          "description": "생각 중일 때 보여줄 진행 문구",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onBack": {
+          "name": "onBack",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onSend": {
+          "name": "onSend",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(question: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(question: string) => void"
+            }
+          }
+        },
+        "onSelectSource": {
+          "name": "onSelectSource",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(rceptNo: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(rceptNo: string) => void"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "components": {
+    "ui-components-chatsuggestionchips": {
+      "id": "ui-components-chatsuggestionchips",
+      "path": "./ui/components/ChatSuggestionChips/index.stories.tsx",
+      "name": "ChatSuggestionChips",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ChatSuggestionChips",
+        "exportName": "ChatSuggestionChips",
+        "filePath": "ui/components/ChatSuggestionChips/index.tsx",
+        "props": {
+          "suggestions": {
+            "name": "suggestions",
+            "required": true,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "누르면 그대로 질문으로 보내는 문구 목록",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChatSuggestionChipsProps",
+              "fileName": "ui/components/ChatSuggestionChips/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatSuggestionChipsProps",
+                "fileName": "ui/components/ChatSuggestionChips/index.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(suggestion: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChatSuggestionChipsProps",
+              "fileName": "ui/components/ChatSuggestionChips/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatSuggestionChipsProps",
+                "fileName": "ui/components/ChatSuggestionChips/index.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ChatSuggestionChipsProps",
+              "fileName": "ui/components/ChatSuggestionChips/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatSuggestionChipsProps",
+                "fileName": "ui/components/ChatSuggestionChips/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChatSuggestionChipsProps",
+              "fileName": "ui/components/ChatSuggestionChips/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatSuggestionChipsProps",
+                "fileName": "ui/components/ChatSuggestionChips/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "suggestions": {
+          "name": "suggestions",
+          "description": "누르면 그대로 질문으로 보내는 문구 목록",
+          "type": {
+            "required": true,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(suggestion: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(suggestion: string) => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

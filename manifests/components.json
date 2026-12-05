@@ -41,6 +41,16 @@
         "$ref": "../services/core/story-docs/id-1e7fdaf170a16840.json#/components/screens-s-03-공시-상세-preview"
       }
     },
+    "screens-s-04-ai-챗봇-preview": {
+      "id": "screens-s-04-ai-챗봇-preview",
+      "name": "S04ChatScreen",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d4e0ffea804516a3.json#/components/screens-s-04-ai-챗봇-preview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d4e0ffea804516a3.json#/components/screens-s-04-ai-챗봇-preview"
+      }
+    },
     "ui-components-aisummarycard": {
       "id": "ui-components-aisummarycard",
       "name": "AiSummaryCard",
@@ -59,6 +69,56 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/ui-components-bottomnav.json#/components/ui-components-bottomnav"
+      }
+    },
+    "ui-components-chatheader": {
+      "id": "ui-components-chatheader",
+      "name": "ChatHeader",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatheader.json#/components/ui-components-chatheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatheader.json#/components/ui-components-chatheader"
+      }
+    },
+    "ui-components-chatinputbar": {
+      "id": "ui-components-chatinputbar",
+      "name": "ChatInputBar",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatinputbar.json#/components/ui-components-chatinputbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatinputbar.json#/components/ui-components-chatinputbar"
+      }
+    },
+    "ui-components-chatmessage": {
+      "id": "ui-components-chatmessage",
+      "name": "ChatMessage",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatmessage.json#/components/ui-components-chatmessage"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatmessage.json#/components/ui-components-chatmessage"
+      }
+    },
+    "ui-components-chatsuggestionchips": {
+      "id": "ui-components-chatsuggestionchips",
+      "name": "ChatSuggestionChips",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatsuggestionchips.json#/components/ui-components-chatsuggestionchips"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatsuggestionchips.json#/components/ui-components-chatsuggestionchips"
+      }
+    },
+    "ui-components-chatthinking": {
+      "id": "ui-components-chatthinking",
+      "name": "ChatThinking",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatthinking.json#/components/ui-components-chatthinking"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatthinking.json#/components/ui-components-chatthinking"
       }
     },
     "ui-components-companyavatar": {

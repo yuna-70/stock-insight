@@ -28,6 +28,15 @@
       "title": "Screens/S-03 공시 상세/Spec",
       "summary": "# S-03 공시 상세 (`/disclosures/`) ## 1. 화면 목적 & 비즈니스 규칙 (기획) - 공시 1건의 **AI 요약**, **핵심 KPI 및 1..."
     },
+    "screens-s-04-ai-챗봇-spec--docs": {
+      "id": "screens-s-04-ai-챗봇-spec--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/id-baca7d4482da600f.json#/components/screens-s-04-ai-챗봇-spec--docs/docs/screens-s-04-ai-챗봇-spec--docs"
+      },
+      "title": "Screens/S-04 AI 챗봇/Spec",
+      "summary": "# S-04 AI 챗봇 (`/chat`) ## 1. 화면 목적 & 비즈니스 규칙 (기획) - **목적**: 주식 초보가 공시라는 단어를 몰라도 **쉬운 말로 회사..."
+    },
     "ui-components-bottomnav-spec--docs": {
       "id": "ui-components-bottomnav-spec--docs",
       "name": "Docs",
