@@ -1,0 +1,591 @@
+{
+  "components": {
+    "screens-s-01-홈-preview": {
+      "id": "screens-s-01-홈-preview",
+      "name": "S01HomeScreen",
+      "path": "./screens/S-01-홈/S01Home.stories.tsx",
+      "import": "import { S01HomeScreen } from './S01HomeScreen';\nimport { s01HomeFixtures } from './fixtures';",
+      "stories": {
+        "screens-s-01-홈-preview--default": {
+          "id": "screens-s-01-홈-preview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <S01HomeScreen\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}\n    weeklyCount={s01HomeFixtures.weeklyCount}\n    disclosures={s01HomeFixtures.recentDisclosures}\n    supportedStocks={s01HomeFixtures.supportedStocks}\n    searchCandidates={s01HomeFixtures.searchCandidates}\n    status=\"default\"\n    showBottomNav\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "lastUpdatedLabel",
+              "text": "\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weeklyCount",
+              "text": "\n    weeklyCount={s01HomeFixtures.weeklyCount}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s01HomeFixtures.recentDisclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={s01HomeFixtures.supportedStocks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchCandidates",
+              "text": "\n    searchCandidates={s01HomeFixtures.searchCandidates}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lastUpdatedLabel",
+                "weeklyCount",
+                "disclosures",
+                "supportedStocks",
+                "searchCandidates",
+                "status",
+                "showBottomNav"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--search-dropdown": {
+          "id": "screens-s-01-홈-preview--search-dropdown",
+          "name": "Search Dropdown",
+          "snippet": "const SearchDropdown = () => (\n  <S01HomeScreen\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}\n    weeklyCount={s01HomeFixtures.weeklyCount}\n    disclosures={s01HomeFixtures.recentDisclosures}\n    supportedStocks={s01HomeFixtures.supportedStocks}\n    searchCandidates={s01HomeFixtures.searchCandidates}\n    status=\"default\"\n    showBottomNav\n    defaultSearchQuery=\"삼성\"\n    forceSearchDropdown\n  />\n);",
+          "template": [
+            "const SearchDropdown = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "lastUpdatedLabel",
+              "text": "\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weeklyCount",
+              "text": "\n    weeklyCount={s01HomeFixtures.weeklyCount}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s01HomeFixtures.recentDisclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={s01HomeFixtures.supportedStocks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchCandidates",
+              "text": "\n    searchCandidates={s01HomeFixtures.searchCandidates}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSearchQuery",
+              "text": "\n    defaultSearchQuery=\"삼성\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "forceSearchDropdown",
+              "text": "\n    forceSearchDropdown",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lastUpdatedLabel",
+                "weeklyCount",
+                "disclosures",
+                "supportedStocks",
+                "searchCandidates",
+                "status",
+                "showBottomNav",
+                "defaultSearchQuery",
+                "forceSearchDropdown"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--unsupported-stock": {
+          "id": "screens-s-01-홈-preview--unsupported-stock",
+          "name": "Unsupported Stock",
+          "snippet": "const UnsupportedStock = () => (\n  <S01HomeScreen\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}\n    weeklyCount={s01HomeFixtures.weeklyCount}\n    disclosures={s01HomeFixtures.recentDisclosures}\n    supportedStocks={s01HomeFixtures.supportedStocks}\n    searchCandidates={s01HomeFixtures.searchCandidates}\n    status=\"default\"\n    showBottomNav\n    defaultSearchQuery=\"카카오\"\n    defaultUnsupportedStock={{\n      stockCode: '035720',\n      corpName: '카카오',\n      isSupported: false,\n    }}\n  />\n);",
+          "template": [
+            "const UnsupportedStock = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "lastUpdatedLabel",
+              "text": "\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weeklyCount",
+              "text": "\n    weeklyCount={s01HomeFixtures.weeklyCount}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s01HomeFixtures.recentDisclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={s01HomeFixtures.supportedStocks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchCandidates",
+              "text": "\n    searchCandidates={s01HomeFixtures.searchCandidates}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSearchQuery",
+              "text": "\n    defaultSearchQuery=\"카카오\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultUnsupportedStock",
+              "text": "\n    defaultUnsupportedStock={{\n      stockCode: '035720',\n      corpName: '카카오',\n      isSupported: false,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lastUpdatedLabel",
+                "weeklyCount",
+                "disclosures",
+                "supportedStocks",
+                "searchCandidates",
+                "status",
+                "showBottomNav",
+                "defaultSearchQuery",
+                "defaultUnsupportedStock"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--no-search-match": {
+          "id": "screens-s-01-홈-preview--no-search-match",
+          "name": "No Search Match",
+          "snippet": "const NoSearchMatch = () => (\n  <S01HomeScreen\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}\n    weeklyCount={s01HomeFixtures.weeklyCount}\n    disclosures={s01HomeFixtures.recentDisclosures}\n    supportedStocks={s01HomeFixtures.supportedStocks}\n    searchCandidates={s01HomeFixtures.searchCandidates}\n    status=\"default\"\n    showBottomNav\n    defaultSearchQuery=\"테슬라\"\n    forceSearchDropdown\n  />\n);",
+          "template": [
+            "const NoSearchMatch = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "lastUpdatedLabel",
+              "text": "\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weeklyCount",
+              "text": "\n    weeklyCount={s01HomeFixtures.weeklyCount}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s01HomeFixtures.recentDisclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={s01HomeFixtures.supportedStocks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchCandidates",
+              "text": "\n    searchCandidates={s01HomeFixtures.searchCandidates}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSearchQuery",
+              "text": "\n    defaultSearchQuery=\"테슬라\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "forceSearchDropdown",
+              "text": "\n    forceSearchDropdown",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lastUpdatedLabel",
+                "weeklyCount",
+                "disclosures",
+                "supportedStocks",
+                "searchCandidates",
+                "status",
+                "showBottomNav",
+                "defaultSearchQuery",
+                "forceSearchDropdown"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--loading": {
+          "id": "screens-s-01-홈-preview--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <S01HomeScreen\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}\n    weeklyCount={0}\n    disclosures={s01HomeFixtures.recentDisclosures}\n    supportedStocks={s01HomeFixtures.supportedStocks}\n    searchCandidates={s01HomeFixtures.searchCandidates}\n    status=\"loading\"\n    showBottomNav\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "lastUpdatedLabel",
+              "text": "\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weeklyCount",
+              "text": "\n    weeklyCount={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s01HomeFixtures.recentDisclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={s01HomeFixtures.supportedStocks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchCandidates",
+              "text": "\n    searchCandidates={s01HomeFixtures.searchCandidates}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lastUpdatedLabel",
+                "weeklyCount",
+                "disclosures",
+                "supportedStocks",
+                "searchCandidates",
+                "status",
+                "showBottomNav"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--empty": {
+          "id": "screens-s-01-홈-preview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <S01HomeScreen\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}\n    weeklyCount={0}\n    disclosures={[]}\n    supportedStocks={s01HomeFixtures.supportedStocks}\n    searchCandidates={s01HomeFixtures.searchCandidates}\n    status=\"empty\"\n    showBottomNav\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "lastUpdatedLabel",
+              "text": "\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weeklyCount",
+              "text": "\n    weeklyCount={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={s01HomeFixtures.supportedStocks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchCandidates",
+              "text": "\n    searchCandidates={s01HomeFixtures.searchCandidates}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"empty\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lastUpdatedLabel",
+                "weeklyCount",
+                "disclosures",
+                "supportedStocks",
+                "searchCandidates",
+                "status",
+                "showBottomNav"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--error": {
+          "id": "screens-s-01-홈-preview--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <S01HomeScreen\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}\n    weeklyCount={0}\n    disclosures={[]}\n    supportedStocks={s01HomeFixtures.supportedStocks}\n    searchCandidates={s01HomeFixtures.searchCandidates}\n    status=\"error\"\n    showBottomNav\n  />\n);",
+          "template": [
+            "const Error = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "lastUpdatedLabel",
+              "text": "\n    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weeklyCount",
+              "text": "\n    weeklyCount={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={s01HomeFixtures.supportedStocks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchCandidates",
+              "text": "\n    searchCandidates={s01HomeFixtures.searchCandidates}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lastUpdatedLabel",
+                "weeklyCount",
+                "disclosures",
+                "supportedStocks",
+                "searchCandidates",
+                "status",
+                "showBottomNav"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--without-timestamp": {
+          "id": "screens-s-01-홈-preview--without-timestamp",
+          "name": "Without Timestamp",
+          "snippet": "const WithoutTimestamp = () => (\n  <S01HomeScreen\n    lastUpdatedLabel={null}\n    weeklyCount={s01HomeFixtures.weeklyCount}\n    disclosures={s01HomeFixtures.recentDisclosures}\n    supportedStocks={s01HomeFixtures.supportedStocks}\n    searchCandidates={s01HomeFixtures.searchCandidates}\n    status=\"default\"\n    showBottomNav\n  />\n);",
+          "template": [
+            "const WithoutTimestamp = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "lastUpdatedLabel",
+              "text": "\n    lastUpdatedLabel={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weeklyCount",
+              "text": "\n    weeklyCount={s01HomeFixtures.weeklyCount}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s01HomeFixtures.recentDisclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={s01HomeFixtures.supportedStocks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchCandidates",
+              "text": "\n    searchCandidates={s01HomeFixtures.searchCandidates}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lastUpdatedLabel",
+                "weeklyCount",
+                "disclosures",
+                "supportedStocks",
+                "searchCandidates",
+                "status",
+                "showBottomNav"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
