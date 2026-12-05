@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { Home, LayoutGrid, Newspaper, Star, type LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '../../cn';
+import { BrandSymbol } from '../../primitives/BrandSymbol';
 
 export type BottomNavTab = 'home' | 'news' | 'watchlist' | 'more';
 
@@ -38,35 +39,6 @@ const RIGHT_TABS: readonly NavItemConfig[] = [
   { id: 'watchlist', label: '관심', icon: Star },
   { id: 'more', label: '더보기', icon: LayoutGrid },
 ];
-
-function BrandSymbolIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 28 28"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className={className}
-    >
-      {/* stock-insight 추세 + 인사이트 스파크 심볼 */}
-      <path
-        d="M5.5 18.5L11 13L14.8 16.2L22 8.5"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M17.2 8.5H22V13.3"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="7.5" cy="9.5" r="2" fill="currentColor" fillOpacity="0.9" />
-    </svg>
-  );
-}
 
 interface TabButtonProps {
   item: NavItemConfig;
@@ -215,7 +187,7 @@ export function BottomNav({
               aria-hidden="true"
               className="pointer-events-none absolute inset-1 rounded-full bg-gradient-to-b from-white/30 via-transparent to-transparent"
             />
-            <BrandSymbolIcon className="relative z-10 h-7 w-7 drop-shadow-xs" />
+            <BrandSymbol size="lg" className="relative z-10 drop-shadow-sm" />
           </button>
         </div>
 

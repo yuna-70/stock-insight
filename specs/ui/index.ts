@@ -4,6 +4,7 @@ export { AiSummaryCard, type AiSummaryCardProps } from './AiSummaryCard';
 export { BottomNav, type BottomNavProps, type BottomNavTab } from './components';
 export {
   Badge,
+  BrandSymbol,
   Button,
   Collapsible,
   CollapsibleContent,
@@ -24,5 +25,6 @@ export {
   TabsList,
   TabsTrigger,
   type BadgeProps,
+  type BrandSymbolProps,
   type ButtonProps,
 } from './primitives';
