@@ -1,0 +1,5727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/29 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/29 without API description</a><span class="filter-pill ok" aria-disabled="true">81 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/81 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">4 docs ok</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="ui-components-aisummarycard"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="AiSummaryCard">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> AiSummaryCard</h2>
+      <div class="badges">
+        <label for="c-0-ui-components-aisummarycard-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-0-ui-components-aisummarycard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-ui-components-aisummarycard-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/AiSummaryCard/index.stories.tsx">ui-components-aisummarycard · ./ui/components/AiSummaryCard/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-ui-components-aisummarycard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-ui-components-aisummarycard-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-ui-components-aisummarycard-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/AiSummaryCard/index.tsx::AiSummaryCard</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 원문 근거 초기 펼침 여부
+ */
+defaultEvidenceOpen?: boolean = false
+
+/**
+ * 원문 근거 문장 목록 (빈 배열이면 토글 숨김)
+ */
+evidence: string[]
+
+/**
+ * 1줄 굵은 핵심 헤드라인 (선택)
+ */
+headline?: string | null | undefined
+
+/**
+ * 서버 숫자 검증 통과 여부
+ */
+isVerified: boolean
+
+/**
+ * 3~4문장 AI 요약 본문 (null이면 &#39;요약을 준비 중이에요&#39; 폴백)
+ */
+summary: string | null</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AiSummaryCard } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;AiSummaryCard
+    headline=&quot;3분기 영업이익 12조 1,580억원, 전년 대비 32.4% 증가&quot;
+    summary=&quot;3분기 매출액은 86조 412억원으로 1년 전보다 8.8% 늘었고, 영업이익은 12조 1,580억원으로 32.4% 증가했습니다. 직전 분기와 비교해도 매출과 이익 모두 두 자릿수 성장세를 이어갔습니다.&quot;
+    evidence={[
+      &#39;매출액: 당기 860,412억원 / 전년동기 790,987억원 (+8.8%)&#39;,
+      &#39;영업이익: 당기 121,580억원 / 전년동기 91,834억원 (+32.4%)&#39;,
+    ]}
+    isVerified
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Evidence Expanded</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EvidenceExpanded = () =&gt; (
+  &lt;AiSummaryCard
+    headline=&quot;3분기 영업이익 12조 1,580억원, 전년 대비 32.4% 증가&quot;
+    summary=&quot;3분기 매출액은 86조 412억원으로 1년 전보다 8.8% 늘었고, 영업이익은 12조 1,580억원으로 32.4% 증가했습니다. 직전 분기와 비교해도 매출과 이익 모두 두 자릿수 성장세를 이어갔습니다.&quot;
+    evidence={[
+      &#39;매출액: 당기 860,412억원 / 전년동기 790,987억원 (+8.8%)&#39;,
+      &#39;영업이익: 당기 121,580억원 / 전년동기 91,834억원 (+32.4%)&#39;,
+    ]}
+    isVerified
+    defaultEvidenceOpen
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Summary</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoSummary = () =&gt; (
+  &lt;AiSummaryCard summary={null} evidence={[]} isVerified={false} /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-primitives-badge"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Badge">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Badge</h2>
+      <div class="badges">
+        <label for="c-1-ui-primitives-badge-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-1-ui-primitives-badge-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-ui-primitives-badge-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/primitives/Badge/index.stories.tsx">ui-primitives-badge · ./ui/primitives/Badge/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-ui-primitives-badge-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-ui-primitives-badge-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-ui-primitives-badge-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">1 prop type</span>
+            </div>
+            <pre><code>Component: ui/primitives/Badge/index.tsx::Badge</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>variant?: &quot;type&quot; | &quot;fix&quot; | &quot;ok&quot; | &quot;up&quot; | &quot;down&quot; | &quot;warn&quot; | &quot;muted&quot; | null | undefined</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Badge } from '.';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Badge variant=&quot;type&quot;&gt;실적&lt;/Badge&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">전체 변형 (라이트)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AllVariantsLight = () =&gt; (
+  &lt;div
+    data-theme=&quot;light&quot;
+    className=&quot;flex flex-wrap gap-2 rounded-[16px] border border-line bg-card p-5&quot;
+  &gt;
+    &lt;Badge variant=&quot;type&quot;&gt;실적&lt;/Badge&gt;
+    &lt;Badge variant=&quot;fix&quot;&gt;정정&lt;/Badge&gt;
+    &lt;Badge variant=&quot;ok&quot;&gt;✓ 숫자 검증&lt;/Badge&gt;
+    &lt;Badge variant=&quot;up&quot;&gt;▲ 8.8%&lt;/Badge&gt;
+    &lt;Badge variant=&quot;down&quot;&gt;▼ 3.2%&lt;/Badge&gt;
+    &lt;Badge variant=&quot;warn&quot;&gt;정정 전 공시&lt;/Badge&gt;
+    &lt;Badge variant=&quot;muted&quot;&gt;준비 중&lt;/Badge&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">전체 변형 (다크)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AllVariantsDark = () =&gt; (
+  &lt;div
+    data-theme=&quot;dark&quot;
+    className=&quot;flex flex-wrap gap-2 rounded-[16px] border border-line bg-card p-5&quot;
+  &gt;
+    &lt;Badge variant=&quot;type&quot;&gt;실적&lt;/Badge&gt;
+    &lt;Badge variant=&quot;fix&quot;&gt;정정&lt;/Badge&gt;
+    &lt;Badge variant=&quot;ok&quot;&gt;✓ 숫자 검증&lt;/Badge&gt;
+    &lt;Badge variant=&quot;up&quot;&gt;▲ 8.8%&lt;/Badge&gt;
+    &lt;Badge variant=&quot;down&quot;&gt;▼ 3.2%&lt;/Badge&gt;
+    &lt;Badge variant=&quot;warn&quot;&gt;정정 전 공시&lt;/Badge&gt;
+    &lt;Badge variant=&quot;muted&quot;&gt;준비 중&lt;/Badge&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-bottomnav"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="BottomNav">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> BottomNav</h2>
+      <div class="badges">
+        <label for="c-2-ui-components-bottomnav-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-2-ui-components-bottomnav-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-ui-components-bottomnav-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/BottomNav/index.stories.tsx">ui-components-bottomnav · ./ui/components/BottomNav/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-ui-components-bottomnav-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-ui-components-bottomnav-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-ui-components-bottomnav-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">8 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/BottomNav/index.tsx::BottomNav</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * 현재 활성화된 탭
+ */
+activeTab: &quot;home&quot; | &quot;news&quot; | &quot;watchlist&quot; | &quot;more&quot;
+
+/**
+ * 탭별 배지 표시 (boolean: 점, number: 숫자)
+ */
+badges?: Partial&lt;Record&lt;BottomNavTab, number | boolean&gt;&gt;
+
+className?: string
+
+/**
+ * 중앙 브랜드 심볼 버튼 클릭 핸들러 (추후 기능 연결 예정)
+ */
+onSymbolClick?: () =&gt; void
+
+/**
+ * 좌우 4개 탭 클릭 핸들러
+ */
+onTabChange?: (tab: BottomNavTab) =&gt; void
+
+/**
+ * 배치 방식 — 프로덕션 화면에서는 &#39;fixed&#39;, 스토리북/프리뷰에서는 &#39;static&#39; 권장
+ */
+position?: &quot;fixed&quot; | &quot;sticky&quot; | &quot;static&quot; = &#39;static&#39;
+
+/**
+ * 중앙 심볼 버튼 활성 표시 여부
+ */
+symbolActive?: boolean = false
+
+/**
+ * 중앙 심볼 버튼 접근성 라벨
+ */
+symbolLabel?: string = &#39;stock-insight 심볼&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { BottomNav } from '.';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">기본 (인터랙티브)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Interactive = () =&gt; &lt;InteractivePhoneFrame /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">배지 포함 상태</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithBadges = () =&gt; &lt;InteractivePhoneFrame initialTab=&quot;home&quot; badges={{ news: true, watchlist: 2 }} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">단독 컴포넌트 (Controls)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const StandaloneControls = () =&gt; (
+  &lt;BottomNav
+    activeTab=&quot;home&quot;
+    symbolActive={false}
+    badges={{ news: true, watchlist: 2 }}
+    position=&quot;static&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-primitives-brandsymbol"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="BrandSymbol">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> BrandSymbol</h2>
+      <div class="badges">
+        <label for="c-3-ui-primitives-brandsymbol-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-3-ui-primitives-brandsymbol-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-ui-primitives-brandsymbol-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/primitives/BrandSymbol/index.stories.tsx">ui-primitives-brandsymbol · ./ui/primitives/BrandSymbol/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-ui-primitives-brandsymbol-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-ui-primitives-brandsymbol-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-ui-primitives-brandsymbol-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">1 prop type</span>
+            </div>
+            <pre><code>Component: ui/primitives/BrandSymbol/index.tsx::BrandSymbol</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | &quot;xl&quot; | null | undefined = &#39;md&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { BrandSymbol } from '.';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;BrandSymbol size=&quot;lg&quot; alt=&quot;stock-insight 심볼&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">크기 모음 (라이트)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizesLight = () =&gt; (
+  &lt;div
+    data-theme=&quot;light&quot;
+    className=&quot;flex items-center gap-4 rounded-[18px] border border-line bg-card p-6&quot;
+  &gt;
+    &lt;BrandSymbol size=&quot;sm&quot; /&gt;
+    &lt;BrandSymbol size=&quot;md&quot; /&gt;
+    &lt;BrandSymbol size=&quot;lg&quot; /&gt;
+    &lt;BrandSymbol size=&quot;xl&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">크기 모음 (다크)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SizesDark = () =&gt; (
+  &lt;div
+    data-theme=&quot;dark&quot;
+    className=&quot;flex items-center gap-4 rounded-[18px] border border-line bg-card p-6&quot;
+  &gt;
+    &lt;BrandSymbol size=&quot;sm&quot; /&gt;
+    &lt;BrandSymbol size=&quot;md&quot; /&gt;
+    &lt;BrandSymbol size=&quot;lg&quot; /&gt;
+    &lt;BrandSymbol size=&quot;xl&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-primitives-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <label for="c-4-ui-primitives-button-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-4-ui-primitives-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-ui-primitives-button-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/primitives/Button/index.stories.tsx">ui-primitives-button · ./ui/primitives/Button/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-ui-primitives-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-ui-primitives-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-ui-primitives-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: ui/primitives/Button/index.tsx::Button</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>size?: &quot;default&quot; | &quot;sm&quot; | &quot;lg&quot; | &quot;icon&quot; | null | undefined
+
+variant?: &quot;primary&quot; | &quot;secondary&quot; | &quot;outline&quot; | &quot;ghost&quot; | null | undefined</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button } from '.';
+import { ChevronLeft } from 'lucide-react';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;Button variant=&quot;primary&quot; size=&quot;default&quot;&gt;
+    DART 원문 보기 ↗
+  &lt;/Button&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">변형 모음 (라이트)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const VariantsLight = () =&gt; &lt;VariantsBoard theme=&quot;light&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">변형 모음 (다크)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const VariantsDark = () =&gt; &lt;VariantsBoard theme=&quot;dark&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-primitives-collapsible"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Collapsible">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Collapsible</h2>
+      <div class="badges">
+        <label for="c-5-ui-primitives-collapsible-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-5-ui-primitives-collapsible-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-ui-primitives-collapsible-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/primitives/Collapsible/index.stories.tsx">ui-primitives-collapsible · ./ui/primitives/Collapsible/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-ui-primitives-collapsible-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-ui-primitives-collapsible-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-ui-primitives-collapsible-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: ui/primitives/Collapsible/index.tsx::Collapsible</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>asChild?: boolean
+
+defaultOpen?: boolean
+
+disabled?: boolean
+
+onOpenChange?: (open: boolean) =&gt; void
+
+open?: boolean</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '.';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">원문 근거 펼치기 (라이트)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Light = () =&gt; &lt;EvidenceCollapsibleDemo theme=&quot;light&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">원문 근거 펼치기 (다크)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Dark = () =&gt; &lt;EvidenceCollapsibleDemo theme=&quot;dark&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-companyavatar"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="CompanyAvatar">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> CompanyAvatar</h2>
+      <div class="badges">
+        <label for="c-6-ui-components-companyavatar-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-6-ui-components-companyavatar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-ui-components-companyavatar-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/CompanyAvatar/index.stories.tsx">ui-components-companyavatar · ./ui/components/CompanyAvatar/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-ui-components-companyavatar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-ui-components-companyavatar-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-ui-components-companyavatar-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/CompanyAvatar/index.tsx::CompanyAvatar</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 배경 HEX 색상 (예: &#39;#1b3a8c&#39;). 미지정 시 기본 모노크롬 톤 사용
+ */
+color?: string
+
+/**
+ * 아바타 안에 표시할 1~2글자 이니셜 (예: &#39;삼성&#39;, &#39;SK&#39;)
+ */
+label: string
+
+/**
+ * 크기: sm(36px, 목록 헤더), md(40px, 홈 피드), lg(44px, 상세 헤더)
+ */
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &#39;md&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { CompanyAvatar } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Sizes = () =&gt; (
+  &lt;div className=&quot;flex items-center gap-4&quot;&gt;
+    &lt;div className=&quot;flex flex-col items-center gap-1.5&quot;&gt;
+      &lt;CompanyAvatar label=&quot;삼성&quot; color=&quot;#1b3a8c&quot; size=&quot;sm&quot; /&gt;
+      &lt;span className=&quot;text-micro text-faint&quot;&gt;sm · 36px&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div className=&quot;flex flex-col items-center gap-1.5&quot;&gt;
+      &lt;CompanyAvatar label=&quot;삼성&quot; color=&quot;#1b3a8c&quot; size=&quot;md&quot; /&gt;
+      &lt;span className=&quot;text-micro text-faint&quot;&gt;md · 40px&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div className=&quot;flex flex-col items-center gap-1.5&quot;&gt;
+      &lt;CompanyAvatar label=&quot;삼성&quot; color=&quot;#1b3a8c&quot; size=&quot;lg&quot; /&gt;
+      &lt;span className=&quot;text-micro text-faint&quot;&gt;lg · 44px&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Palette</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Palette = () =&gt; (
+  &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+    &lt;CompanyAvatar label=&quot;삼성&quot; color=&quot;#1b3a8c&quot; /&gt;
+    &lt;CompanyAvatar label=&quot;SK&quot; color=&quot;#a61e34&quot; /&gt;
+    &lt;CompanyAvatar label=&quot;NA&quot; color=&quot;#03a94d&quot; /&gt;
+    &lt;CompanyAvatar label=&quot;현대&quot; color=&quot;#002c5f&quot; /&gt;
+    &lt;CompanyAvatar label=&quot;LG&quot; color=&quot;#a50034&quot; /&gt;
+    &lt;CompanyAvatar label=&quot;기본&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-correctionbanner"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="CorrectionBanner">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> CorrectionBanner</h2>
+      <div class="badges">
+        <label for="c-7-ui-components-correctionbanner-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-7-ui-components-correctionbanner-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-ui-components-correctionbanner-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/CorrectionBanner/index.stories.tsx">ui-components-correctionbanner · ./ui/components/CorrectionBanner/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-ui-components-correctionbanner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-ui-components-correctionbanner-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-ui-components-correctionbanner-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/CorrectionBanner/index.tsx::CorrectionBanner</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 정정일 (예: &#39;11.02&#39;)
+ */
+correctionDateLabel: string
+
+/**
+ * 최신 정정 공시로 이동 (superseded일 때 표시)
+ */
+onViewLatest?: () =&gt; void
+
+/**
+ * superseded: 정정된 과거 공시(v1.5 노란 경고) / final: 정정 최종본 안내
+ */
+variant: &quot;superseded&quot; | &quot;final&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { CorrectionBanner } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Superseded</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Superseded = () =&gt; (
+  &lt;CorrectionBanner variant=&quot;superseded&quot; correctionDateLabel=&quot;11.02&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Final Version</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FinalVersion = () =&gt; (
+  &lt;CorrectionBanner variant=&quot;final&quot; correctionDateLabel=&quot;11.02&quot; /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-dartstickycta"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DartStickyCta">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DartStickyCta</h2>
+      <div class="badges">
+        <label for="c-8-ui-components-dartstickycta-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-8-ui-components-dartstickycta-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-ui-components-dartstickycta-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/DartStickyCta/index.stories.tsx">ui-components-dartstickycta · ./ui/components/DartStickyCta/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-8-ui-components-dartstickycta-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-ui-components-dartstickycta-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-ui-components-dartstickycta-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/DartStickyCta/index.tsx::DartStickyCta</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+href: string
+
+label?: string = &#39;DART 원문 보기&#39;
+
+position?: &quot;fixed&quot; | &quot;sticky&quot; | &quot;static&quot; = &#39;sticky&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DartStickyCta } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;DartStickyCta
+    href=&quot;https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087&quot;
+    position=&quot;static&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="foundation-design-tokens"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DesignTokens">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> DesignTokens</h2>
+      <div class="badges">
+        <label for="c-9-foundation-design-tokens-err" class="badge err as-toggle">API error</label>
+        <label for="c-9-foundation-design-tokens-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-9-foundation-design-tokens-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./tokens/DesignTokens.stories.tsx">foundation-design-tokens · ./tokens/DesignTokens.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-9-foundation-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-9-foundation-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-foundation-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+tokens/DesignTokens.stories.tsx: (145:0)
+&gt; 145 | const meta: Meta = {
+      | ^
+
+./tokens/DesignTokens.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+
+const NEUTRAL_TOKENS = [
+  { name: &#39;--bg&#39;, label: &#39;배경&#39;, className: &#39;bg-bg&#39; },
+  { name: &#39;--card&#39;, label: &#39;카드&#39;, className: &#39;bg-card&#39; },
+  { name: &#39;--soft&#39;, label: &#39;보조&#39;, className: &#39;bg-soft&#39; },
+  { name: &#39;--line&#39;, label: &#39;구분선&#39;, className: &#39;bg-line&#39; },
+  { name: &#39;--faint&#39;, label: &#39;캡션&#39;, className: &#39;bg-faint&#39; },
+  { name: &#39;--sub&#39;, label: &#39;보조 글자&#39;, className: &#39;bg-sub&#39; },
+  { name: &#39;--ink&#39;, label: &#39;본문 / 블랙&#39;, className: &#39;bg-ink&#39; },
+] as const;
+
+const SEMANTIC_TOKENS = [
+  { name: &#39;--primary&#39;, label: &#39;Primary&#39;, className: &#39;bg-primary&#39; },
+  { name: &#39;--brand&#39;, label: &#39;AI / 링크&#39;, className: &#39;bg-brand&#39; },
+  { name: &#39;--up&#39;, label: &#39;상승 (▲)&#39;, className: &#39;bg-up&#39; },
+  { name: &#39;--down&#39;, label: &#39;하락 (▼)&#39;, className: &#39;bg-down&#39; },
+  { name: &#39;--ok&#39;, label: &#39;숫자 검증&#39;, className: &#39;bg-ok&#39; },
+  { name: &#39;--warn&#39;, label: &#39;정정 경고&#39;, className: &#39;bg-warn&#39; },
+] as const;
+
+const RADIUS_TOKENS = [
+  { name: &#39;xs&#39;, px: &#39;6px&#39;, usage: &#39;칩 · 태그&#39;, className: &#39;rounded-xs&#39; },
+  { name: &#39;sm&#39;, px: &#39;10px&#39;, usage: &#39;작은 버튼 · 스켈레톤&#39;, className: &#39;rounded-sm&#39; },
+  { name: &#39;md&#39;, px: &#39;12px&#39;, usage: &#39;기본 버튼 · 검색바&#39;, className: &#39;rounded-md&#39; },
+  { name: &#39;lg&#39;, px: &#39;16px&#39;, usage: &#39;공시 카드 · AI 요약&#39;, className: &#39;rounded-lg&#39; },
+  { name: &#39;xl&#39;, px: &#39;24px&#39;, usage: &#39;바텀시트 상단&#39;, className: &#39;rounded-xl&#39; },
+  { name: &#39;full&#39;, px: &#39;9999px&#39;, usage: &#39;필 · Liquid Glass 바&#39;, className: &#39;rounded-full&#39; },
+] as const;
+
+function TokenBoard({ theme }: { theme: &#39;light&#39; | &#39;dark&#39; }) {
+  return (
+    &lt;div
+      data-theme={theme}
+      className=&quot;w-[760px] max-w-full space-y-8 rounded-xl border border-line bg-bg p-6 text-ink&quot;
+    &gt;
+      &lt;header className=&quot;flex items-center justify-between border-b border-line pb-4&quot;&gt;
+        &lt;div&gt;
+          &lt;h2 className=&quot;text-title font-bold&quot;&gt;
+            stock-insight Design Tokens ({theme === &#39;light&#39; ? &#39;Light&#39; : &#39;Dark&#39;})
+          &lt;/h2&gt;
+          &lt;p className=&quot;mt-0.5 text-caption text-sub&quot;&gt;
+            화이트 &amp;amp; 블랙 모노크롬 + Pretendard 5단계 + Radius 6단계 + 3단계 Elevation
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+
+      {/* 1. Colors */}
+      &lt;section className=&quot;space-y-4&quot;&gt;
+        &lt;h3 className=&quot;text-body font-bold&quot;&gt;1. 컬러 팔레트&lt;/h3&gt;
+        &lt;div className=&quot;grid grid-cols-4 gap-3 sm:grid-cols-7&quot;&gt;
+          {NEUTRAL_TOKENS.map((t) =&gt; (
+            &lt;div key={t.name} className=&quot;space-y-1.5&quot;&gt;
+              &lt;div className={`h-12 w-full rounded-md border border-line ${t.className}`} /&gt;
+              &lt;p className=&quot;text-micro font-bold text-ink&quot;&gt;{t.label}&lt;/p&gt;
+              &lt;p className=&quot;font-mono text-[10px] text-faint&quot;&gt;{t.name}&lt;/p&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+        &lt;div className=&quot;grid grid-cols-3 gap-3 sm:grid-cols-6&quot;&gt;
+          {SEMANTIC_TOKENS.map((t) =&gt; (
+            &lt;div key={t.name} className=&quot;space-y-1.5&quot;&gt;
+              &lt;div className={`h-12 w-full rounded-md border border-line ${t.className}`} /&gt;
+              &lt;p className=&quot;text-micro font-bold text-ink&quot;&gt;{t.label}&lt;/p&gt;
+              &lt;p className=&quot;font-mono text-[10px] text-faint&quot;&gt;{t.name}&lt;/p&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      {/* 2. Typography */}
+      &lt;section className=&quot;space-y-3&quot;&gt;
+        &lt;h3 className=&quot;text-body font-bold&quot;&gt;2. 타이포그래피 (Pretendard 5단계)&lt;/h3&gt;
+        &lt;div className=&quot;divide-y divide-line rounded-lg border border-line bg-card px-4 shadow-card&quot;&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-display font-bold&quot;&gt;86조 412억원&lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;display · 22px Bold&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-title font-bold&quot;&gt;삼성전자 공시 목록&lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;title · 18px Bold&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-body font-normal&quot;&gt;
+              3분기 영업이익이 9조 1,834억원으로 1년 전보다 277.4% 늘었어요.
+            &lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;body · 15px&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-caption text-sub&quot;&gt;
+              단위 억원 · 증감은 1년 전 대비 · 2026.10.29
+            &lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;caption · 13px&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-micro font-bold text-faint&quot;&gt;실적 · 정정 · 숫자 검증 · 홈&lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;micro · 11px&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      {/* 3. Radius */}
+      &lt;section className=&quot;space-y-3&quot;&gt;
+        &lt;h3 className=&quot;text-body font-bold&quot;&gt;3. 모서리 둥글기 (Radius 6단계)&lt;/h3&gt;
+        &lt;div className=&quot;grid grid-cols-3 gap-3 sm:grid-cols-6&quot;&gt;
+          {RADIUS_TOKENS.map((r) =&gt; (
+            &lt;div
+              key={r.name}
+              className=&quot;flex flex-col items-center gap-2 rounded-lg border border-line bg-card p-3 shadow-card&quot;
+            &gt;
+              &lt;div className={`h-11 w-11 border-2 border-ink bg-soft ${r.className}`} /&gt;
+              &lt;div className=&quot;text-center&quot;&gt;
+                &lt;p className=&quot;text-micro font-bold text-ink&quot;&gt;
+                  {r.name} ({r.px})
+                &lt;/p&gt;
+                &lt;p className=&quot;mt-0.5 text-[10px] text-faint&quot;&gt;{r.usage}&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      {/* 4. Elevation */}
+      &lt;section className=&quot;space-y-3&quot;&gt;
+        &lt;h3 className=&quot;text-body font-bold&quot;&gt;4. 그림자 (Elevation 3단계)&lt;/h3&gt;
+        &lt;div className=&quot;grid grid-cols-3 gap-4&quot;&gt;
+          &lt;div className=&quot;rounded-lg border border-line bg-card p-4 shadow-card&quot;&gt;
+            &lt;p className=&quot;text-caption font-bold&quot;&gt;shadow-card&lt;/p&gt;
+            &lt;p className=&quot;mt-1 text-micro text-faint&quot;&gt;일반 공시·KPI 카드&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;rounded-lg border border-line bg-card p-4 shadow-float&quot;&gt;
+            &lt;p className=&quot;text-caption font-bold&quot;&gt;shadow-float&lt;/p&gt;
+            &lt;p className=&quot;mt-1 text-micro text-faint&quot;&gt;Liquid Glass 바 · 드롭다운&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;rounded-lg border border-line bg-card p-4 shadow-sheet&quot;&gt;
+            &lt;p className=&quot;text-caption font-bold&quot;&gt;shadow-sheet&lt;/p&gt;
+            &lt;p className=&quot;mt-1 text-micro text-faint&quot;&gt;바텀시트 (Drawer)&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  );
+}
+
+const meta: Meta = {
+  title: &#39;Foundation/Design Tokens&#39;,
+  parameters: {
+    layout: &#39;padded&#39;,
+  },
+};
+
+export default meta;
+type Story = StoryObj;
+
+export const LightMode: Story = {
+  name: &#39;라이트 모드&#39;,
+  render: () =&gt; &lt;TokenBoard theme=&quot;light&quot; /&gt;,
+};
+
+export const DarkMode: Story = {
+  name: &#39;다크 모드&#39;,
+  render: () =&gt; &lt;TokenBoard theme=&quot;dark&quot; /&gt;,
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DesignTokens } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">라이트 모드</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LightMode = () =&gt; &lt;TokenBoard theme=&quot;light&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">다크 모드</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DarkMode = () =&gt; &lt;TokenBoard theme=&quot;dark&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-disclaimerfooter"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DisclaimerFooter">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DisclaimerFooter</h2>
+      <div class="badges">
+        <label for="c-10-ui-components-disclaimerfooter-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-10-ui-components-disclaimerfooter-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-ui-components-disclaimerfooter-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/DisclaimerFooter/index.stories.tsx">ui-components-disclaimerfooter · ./ui/components/DisclaimerFooter/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-10-ui-components-disclaimerfooter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-ui-components-disclaimerfooter-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-10-ui-components-disclaimerfooter-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/DisclaimerFooter/index.tsx::DisclaimerFooter</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 면책 문구 (기본값: 표준 투자 유의 문구)
+ */
+text?: string = &#39;투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DisclaimerFooter } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;div className=&quot;w-[360px] rounded-lg border border-line bg-bg px-4&quot;&gt;
+    &lt;DisclaimerFooter /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-disclosurecard"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DisclosureCard">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DisclosureCard</h2>
+      <div class="badges">
+        <label for="c-11-ui-components-disclosurecard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-11-ui-components-disclosurecard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-ui-components-disclosurecard-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/DisclosureCard/index.stories.tsx">ui-components-disclosurecard · ./ui/components/DisclosureCard/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-11-ui-components-disclosurecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-ui-components-disclosurecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-11-ui-components-disclosurecard-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">11 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/DisclosureCard/index.tsx::DisclosureCard</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * 기업 아바타 배경 색상
+ */
+avatarColor?: string
+
+/**
+ * 기업 아바타 이니셜 (미지정 시 corpName 앞 2글자)
+ */
+avatarLabel?: string
+
+className?: string
+
+/**
+ * 종목명 (showCompany가 true일 때 표시)
+ */
+corpName?: string
+
+/**
+ * 표시 날짜 (예: &#39;오늘&#39;, &#39;어제&#39;, &#39;10.29&#39;, &#39;25.10.29&#39;)
+ */
+dateLabel: string
+
+/**
+ * 정정 공시 여부 (최종본 표시 시 &#39;정정&#39; 배지 노출)
+ */
+isCorrection?: boolean = false
+
+onClick?: () =&gt; void
+
+/**
+ * 홈 피드에서 기업 아바타·종목명 노출 여부
+ */
+showCompany?: boolean = true
+
+/**
+ * AI 한 줄 요약 (null이면 &#39;요약을 준비 중이에요&#39; 폴백 표시)
+ */
+summaryLine?: string | null | undefined
+
+/**
+ * 보고서명 ([기재정정] 접두사 제거된 제목)
+ */
+title: string
+
+/**
+ * 공시 유형 라벨 (예: &#39;실적&#39;, &#39;회사계획&#39;, &#39;주주환원&#39;)
+ */
+typeLabel: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DisclosureCard, DisclosureCardSkeleton } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;DisclosureCard
+    corpName=&quot;삼성전자&quot;
+    avatarLabel=&quot;삼성&quot;
+    avatarColor=&quot;#1b3a8c&quot;
+    typeLabel=&quot;실적&quot;
+    title=&quot;연결재무제표기준영업(잠정)실적(공정공시)&quot;
+    summaryLine=&quot;3분기 매출 79조 1,000억원(+17.4%), 영업이익 9조 1,800억원으로 전년 대비 큰 폭 증가&quot;
+    dateLabel=&quot;오늘&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Correction</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Correction = () =&gt; (
+  &lt;DisclosureCard
+    corpName=&quot;SK하이닉스&quot;
+    avatarLabel=&quot;SK&quot;
+    avatarColor=&quot;#a61e34&quot;
+    typeLabel=&quot;실적&quot;
+    isCorrection
+    title=&quot;영업(잠정)실적(공정공시)&quot;
+    summaryLine=&quot;HBM3E 출하 확대 영향으로 영업이익 7조 300억원 기록, 역대 최대 분기 실적 달성&quot;
+    dateLabel=&quot;어제&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Summary</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoSummary = () =&gt; (
+  &lt;DisclosureCard
+    corpName=&quot;삼성전자&quot;
+    avatarLabel=&quot;삼성&quot;
+    avatarColor=&quot;#1b3a8c&quot;
+    typeLabel=&quot;주주환원&quot;
+    title=&quot;현금·현물배당 결정&quot;
+    summaryLine={null}
+    dateLabel=&quot;10.29&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Company</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithoutCompany = () =&gt; (
+  &lt;DisclosureCard
+    showCompany={false}
+    typeLabel=&quot;회사계획&quot;
+    title=&quot;단일판매·공급계약 체결&quot;
+    summaryLine=&quot;글로벌 고객사와 차세대 반도체 공급 계약 체결, 계약금액 1조 4,200억원 규모&quot;
+    dateLabel=&quot;10.15&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading Skeleton</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LoadingSkeleton = () =&gt; (
+  &lt;div className=&quot;space-y-2.5&quot;&gt;
+    &lt;DisclosureCardSkeleton /&gt;
+    &lt;DisclosureCardSkeleton /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-disclosuredetailheader"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DisclosureDetailHeader">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DisclosureDetailHeader</h2>
+      <div class="badges">
+        <label for="c-12-ui-components-disclosuredetailheader-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-12-ui-components-disclosuredetailheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-ui-components-disclosuredetailheader-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/DisclosureDetailHeader/index.stories.tsx">ui-components-disclosuredetailheader · ./ui/components/DisclosureDetailHeader/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-12-ui-components-disclosuredetailheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-ui-components-disclosuredetailheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-12-ui-components-disclosuredetailheader-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">11 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/DisclosureDetailHeader/index.tsx::DisclosureDetailHeader</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>avatarColor?: string
+
+avatarLabel?: string
+
+className?: string
+
+corpName?: string | null | undefined
+
+/**
+ * YYYY.MM.DD 형식 날짜
+ */
+dateLabel?: string
+
+fallbackTitle?: string = &#39;공시 상세&#39;
+
+isCorrection?: boolean = false
+
+onBack?: () =&gt; void
+
+reportName?: string
+
+stockCode?: string | null | undefined
+
+typeLabel?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DisclosureDetailHeader } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;DisclosureDetailHeader
+    corpName=&quot;삼성전자&quot;
+    stockCode=&quot;005930&quot;
+    avatarLabel=&quot;삼성&quot;
+    avatarColor=&quot;#1b3a8c&quot;
+    typeLabel=&quot;실적&quot;
+    isCorrection
+    reportName=&quot;연결재무제표기준영업(잠정)실적(공정공시)&quot;
+    dateLabel=&quot;2026.10.29&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-disclosuretypefilter"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DisclosureTypeFilter">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DisclosureTypeFilter</h2>
+      <div class="badges">
+        <label for="c-13-ui-components-disclosuretypefilter-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-13-ui-components-disclosuretypefilter-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-ui-components-disclosuretypefilter-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/DisclosureTypeFilter/index.stories.tsx">ui-components-disclosuretypefilter · ./ui/components/DisclosureTypeFilter/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-13-ui-components-disclosuretypefilter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-ui-components-disclosuretypefilter-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-13-ui-components-disclosuretypefilter-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/DisclosureTypeFilter/index.tsx::DisclosureTypeFilter</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+onChange?: (value: DisclosureTypeOption) =&gt; void
+
+value: &quot;all&quot; | &quot;실적&quot; | &quot;회사계획&quot; | &quot;주주환원&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DisclosureTypeFilter } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Interactive</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Interactive = () =&gt; &lt;InteractiveFilter /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-primitives-drawer"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Drawer">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Drawer</h2>
+      <div class="badges">
+        <label for="c-14-ui-primitives-drawer-props" class="badge ok as-toggle">29 prop types</label>
+        <label for="c-14-ui-primitives-drawer-info" class="badge info as-toggle">1 info</label>
+        <label for="c-14-ui-primitives-drawer-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/primitives/Drawer/index.stories.tsx">ui-primitives-drawer · ./ui/primitives/Drawer/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-14-ui-primitives-drawer-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-ui-primitives-drawer-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-14-ui-primitives-drawer-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">29 prop types</span>
+            </div>
+            <pre><code>Component: ui/primitives/Drawer/index.tsx::Drawer</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>activeSnapPoint?: string | number | null | undefined
+
+autoFocus?: boolean
+
+children?: ReactNode
+
+/**
+ * Number between 0 and 1 that determines when the drawer should be closed.
+ * Example: threshold of 0.5 would close the drawer if the user swiped for 50% of the height of the drawer or more.
+ */
+closeThreshold?: number = 0.25
+
+container?: HTMLElement | null | undefined
+
+/**
+ * Opened by default, skips initial enter animation. Still reacts to `open` state changes
+ */
+defaultOpen?: boolean = false
+
+/**
+ * Direction of the drawer. Can be `top` or `bottom`, `left`, `right`.
+ */
+direction?: &quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot; = &#39;bottom&#39;
+
+/**
+ * When set to `true` prevents scrolling on the document body on mount, and restores it on unmount.
+ */
+disablePreventScroll?: boolean = false
+
+/**
+ * When `false` dragging, clicking outside, pressing esc, etc. will not close the drawer.
+ * Use this in comination with the `open` prop, otherwise you won&#39;t be able to open/close the drawer.
+ */
+dismissible?: boolean = true
+
+/**
+ * Index of a `snapPoint` from which the overlay fade should be applied. Defaults to the last snap point.
+ */
+fadeFromIndex?: number | undefined
+
+/**
+ * When `true`, don&#39;t move the drawer upwards if there&#39;s space, but rather only change it&#39;s height so it&#39;s fully scrollable when the keyboard is open
+ */
+fixed?: boolean
+
+/**
+ * When `true` only allows the drawer to be dragged by the `&lt;Drawer.Handle /&gt;` component.
+ */
+handleOnly?: boolean = false
+
+/**
+ * When `false` it allows to interact with elements outside of the drawer without closing it.
+ */
+modal?: boolean = true
+
+nested?: boolean
+
+/**
+ * When `true` the `body` doesn&#39;t get any styles assigned from Vaul
+ */
+noBodyStyles?: boolean
+
+/**
+ * Gets triggered after the open or close animation ends, it receives an `open` argument with the `open` state of the drawer by the time the function was triggered.
+ * Useful to revert any state changes for example.
+ */
+onAnimationEnd?: (open: boolean) =&gt; void
+
+onClose?: () =&gt; void
+
+onDrag?: (event: PointerEvent&lt;HTMLDivElement&gt;, percentageDragged: number) =&gt; void
+
+onOpenChange?: (open: boolean) =&gt; void
+
+onRelease?: (event: PointerEvent&lt;HTMLDivElement&gt;, open: boolean) =&gt; void
+
+open?: boolean
+
+preventScrollRestoration?: boolean
+
+/**
+ * When `true` Vaul will reposition inputs rather than scroll then into view if the keyboard is in the way.
+ * Setting it to `false` will fall back to the default browser behavior.
+ */
+repositionInputs?: boolean = true when {@link snapPoints } is defined
+
+/**
+ * Duration for which the drawer is not draggable after scrolling content inside of the drawer.
+ */
+scrollLockTimeout?: number = 500ms
+
+setActiveSnapPoint?: (snapPoint: string | number | null) =&gt; void
+
+/**
+ * When `false` we don&#39;t change body&#39;s background color when the drawer is open.
+ */
+setBackgroundColorOnScale?: boolean = true
+
+shouldScaleBackground?: boolean
+
+/**
+ * Array of numbers from 0 to 100 that corresponds to % of the screen a given snap point should take up.
+ * Should go from least visible. Example `[0.2, 0.5, 0.8]`.
+ * You can also use px values, which doesn&#39;t take screen height into account.
+ */
+snapPoints?: (string | number)[] | undefined
+
+/**
+ * Disabled velocity based swiping for snap points.
+ * This means that a snap point won&#39;t be skipped even if the velocity is high enough.
+ * Useful if each snap point in a drawer is equally important.
+ */
+snapToSequentialPoint?: boolean = false</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button } from '../Button';
+import { Calendar, Check, ChevronDown } from 'lucide-react';
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '.';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">기간 선택 바텀시트 (라이트)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PeriodPickerLight = () =&gt; &lt;PeriodBottomSheetDemo theme=&quot;light&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">기간 선택 바텀시트 (다크)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PeriodPickerDark = () =&gt; &lt;PeriodBottomSheetDemo theme=&quot;dark&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-earningskpigrid"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="EarningsKpiGrid">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> EarningsKpiGrid</h2>
+      <div class="badges">
+        <label for="c-15-ui-components-earningskpigrid-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-15-ui-components-earningskpigrid-info" class="badge info as-toggle">1 info</label>
+        <label for="c-15-ui-components-earningskpigrid-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/EarningsKpiGrid/index.stories.tsx">ui-components-earningskpigrid · ./ui/components/EarningsKpiGrid/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-15-ui-components-earningskpigrid-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-ui-components-earningskpigrid-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-15-ui-components-earningskpigrid-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/EarningsKpiGrid/index.tsx::EarningsKpiGrid</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * scope === &#39;당해실적&#39; 행 중 매출액·영업이익 등을 자동 추출해 2열 카드로 표시
+ */
+numbers: readonly FinancialNumberRow[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { EarningsKpiGrid } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;EarningsKpiGrid
+    numbers={[
+      {
+        item: &#39;매출액&#39;,
+        scope: &#39;당해실적&#39;,
+        current: 860412,
+        year_ago: 790987,
+        year_ago_change_pct: 8.8,
+      },
+      {
+        item: &#39;영업이익&#39;,
+        scope: &#39;당해실적&#39;,
+        current: 121580,
+        year_ago: 91834,
+        year_ago_change_pct: 32.4,
+      },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-financialnumberstable"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FinancialNumbersTable">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FinancialNumbersTable</h2>
+      <div class="badges">
+        <label for="c-16-ui-components-financialnumberstable-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-16-ui-components-financialnumberstable-info" class="badge info as-toggle">1 info</label>
+        <label for="c-16-ui-components-financialnumberstable-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/FinancialNumbersTable/index.stories.tsx">ui-components-financialnumberstable · ./ui/components/FinancialNumbersTable/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-16-ui-components-financialnumberstable-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-16-ui-components-financialnumberstable-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-16-ui-components-financialnumberstable-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/FinancialNumbersTable/index.tsx::FinancialNumbersTable</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+defaultScope?: &quot;당해실적&quot; | &quot;누계실적&quot; = &#39;당해실적&#39;
+
+/**
+ * 실적 공시 여부 (빈 상태 안내 문구 분기용)
+ */
+isEarnings?: boolean = true
+
+numbers: readonly FinancialNumberRow[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { FinancialNumbersTable } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Cumulative Toggle</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithCumulativeToggle = () =&gt; (
+  &lt;FinancialNumbersTable
+    numbers={[
+      {
+        item: &#39;매출액&#39;,
+        scope: &#39;당해실적&#39;,
+        current: 860412,
+        year_ago: 790987,
+        year_ago_change_pct: 8.8,
+      },
+      {
+        item: &#39;영업이익&#39;,
+        scope: &#39;당해실적&#39;,
+        current: 121580,
+        year_ago: 91834,
+        year_ago_change_pct: 32.4,
+      },
+      {
+        item: &#39;당기순이익&#39;,
+        scope: &#39;당해실적&#39;,
+        current: null,
+        year_ago: null,
+        year_ago_change_pct: null,
+      },
+      {
+        item: &#39;매출액&#39;,
+        scope: &#39;누계실적&#39;,
+        current: 2341500,
+        year_ago: 2152300,
+        year_ago_change_pct: 8.8,
+      },
+      {
+        item: &#39;영업이익&#39;,
+        scope: &#39;누계실적&#39;,
+        current: 298400,
+        year_ago: 231900,
+        year_ago_change_pct: 28.7,
+      },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty Non Earnings</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyNonEarnings = () =&gt; (
+  &lt;FinancialNumbersTable numbers={[]} isEarnings={false} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty Earnings</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyEarnings = () =&gt; &lt;FinancialNumbersTable numbers={[]} isEarnings /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-homeheader"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="HomeHeader">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> HomeHeader</h2>
+      <div class="badges">
+        <label for="c-17-ui-components-homeheader-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-17-ui-components-homeheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-ui-components-homeheader-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/HomeHeader/index.stories.tsx">ui-components-homeheader · ./ui/components/HomeHeader/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-17-ui-components-homeheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-ui-components-homeheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-17-ui-components-homeheader-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/HomeHeader/index.tsx::HomeHeader</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 마지막 공시 수집 시각 텍스트 (예: &#39;12.04 16:10 기준&#39;). 없으면 숨김
+ */
+lastUpdatedLabel?: string | null | undefined</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { HomeHeader } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;div className=&quot;w-[360px] bg-bg p-4&quot;&gt;
+    &lt;HomeHeader lastUpdatedLabel=&quot;12.04 16:10 기준&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Timestamp</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithoutTimestamp = () =&gt; (
+  &lt;div className=&quot;w-[360px] bg-bg p-4&quot;&gt;
+    &lt;HomeHeader lastUpdatedLabel={null} /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-periodfilterbar"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="PeriodFilterBar">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> PeriodFilterBar</h2>
+      <div class="badges">
+        <label for="c-18-ui-components-periodfilterbar-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-18-ui-components-periodfilterbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-ui-components-periodfilterbar-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/PeriodFilterBar/index.stories.tsx">ui-components-periodfilterbar · ./ui/components/PeriodFilterBar/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-18-ui-components-periodfilterbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-ui-components-periodfilterbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-18-ui-components-periodfilterbar-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/PeriodFilterBar/index.tsx::PeriodFilterBar</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+onPeriodChange?: (period: DisclosurePeriodOption) =&gt; void
+
+period: &quot;1m&quot; | &quot;3m&quot; | &quot;6m&quot; | &quot;1y&quot;
+
+/**
+ * 조회된 전체 공시 건수 (로딩 중에는 undefined 전달 가능)
+ */
+totalCount?: number</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { PeriodFilterBar } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Interactive</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Interactive = () =&gt; &lt;InteractivePeriodBar /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="screens-s-01-홈-preview"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="S01HomeScreen">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> S01HomeScreen</h2>
+      <div class="badges">
+        <label for="c-19-screens-s-01-preview-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-19-screens-s-01-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-19-screens-s-01-preview-stories" class="badge ok as-toggle">8 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./screens/S-01-홈/S01Home.stories.tsx">screens-s-01-홈-preview · ./screens/S-01-홈/S01Home.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-19-screens-s-01-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-19-screens-s-01-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-19-screens-s-01-preview-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">13 prop types</span>
+            </div>
+            <pre><code>Component: screens/S-01-홈/S01HomeScreen.tsx::S01HomeScreen</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * 검색창 초기어 (스토리북 시뮬레이션용)
+ */
+defaultSearchQuery?: string = &#39;&#39;
+
+/**
+ * 미지원 종목 인라인 안내 초기값 (스토리북 시뮬레이션용)
+ */
+defaultUnsupportedStock?: StockSearchResult | null | undefined = null
+
+/**
+ * 최근 공시 목록 (최대 5건)
+ */
+disclosures: readonly HomeDisclosureItem[]
+
+/**
+ * 검색 드롭다운 강제 열림 (스토리북 시뮬레이션용)
+ */
+forceSearchDropdown?: boolean = false
+
+/**
+ * 헤더 우측 마지막 수집 시각 (null이면 숨김)
+ */
+lastUpdatedLabel?: string | null | undefined
+
+onRetry?: () =&gt; void
+
+onSelectDisclosure?: (rceptNo: string) =&gt; void
+
+onSelectStock?: (stockCode: string) =&gt; void
+
+/**
+ * 전체 상장사 검색 후보
+ */
+searchCandidates: readonly StockSearchResult[]
+
+/**
+ * 하단 Liquid Glass BottomNav 노출 여부 (v2+)
+ */
+showBottomNav?: boolean = true
+
+/**
+ * 피드 상태
+ */
+status?: &quot;default&quot; | &quot;loading&quot; | &quot;empty&quot; | &quot;error&quot; = &#39;default&#39;
+
+/**
+ * 지원 종목 목록 (stock_code 순)
+ */
+supportedStocks: readonly SupportedStockItem[]
+
+/**
+ * 이번 주 올라온 공시 건수 (0이면 숨김)
+ */
+weeklyCount?: number = 0</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { S01HomeScreen } from './S01HomeScreen';
+import { s01HomeFixtures } from './fixtures';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;S01HomeScreen
+    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}
+    weeklyCount={s01HomeFixtures.weeklyCount}
+    disclosures={s01HomeFixtures.recentDisclosures}
+    supportedStocks={s01HomeFixtures.supportedStocks}
+    searchCandidates={s01HomeFixtures.searchCandidates}
+    status=&quot;default&quot;
+    showBottomNav
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Search Dropdown</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SearchDropdown = () =&gt; (
+  &lt;S01HomeScreen
+    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}
+    weeklyCount={s01HomeFixtures.weeklyCount}
+    disclosures={s01HomeFixtures.recentDisclosures}
+    supportedStocks={s01HomeFixtures.supportedStocks}
+    searchCandidates={s01HomeFixtures.searchCandidates}
+    status=&quot;default&quot;
+    showBottomNav
+    defaultSearchQuery=&quot;삼성&quot;
+    forceSearchDropdown
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Unsupported Stock</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const UnsupportedStock = () =&gt; (
+  &lt;S01HomeScreen
+    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}
+    weeklyCount={s01HomeFixtures.weeklyCount}
+    disclosures={s01HomeFixtures.recentDisclosures}
+    supportedStocks={s01HomeFixtures.supportedStocks}
+    searchCandidates={s01HomeFixtures.searchCandidates}
+    status=&quot;default&quot;
+    showBottomNav
+    defaultSearchQuery=&quot;카카오&quot;
+    defaultUnsupportedStock={{
+      stockCode: &#39;035720&#39;,
+      corpName: &#39;카카오&#39;,
+      isSupported: false,
+    }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Search Match</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoSearchMatch = () =&gt; (
+  &lt;S01HomeScreen
+    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}
+    weeklyCount={s01HomeFixtures.weeklyCount}
+    disclosures={s01HomeFixtures.recentDisclosures}
+    supportedStocks={s01HomeFixtures.supportedStocks}
+    searchCandidates={s01HomeFixtures.searchCandidates}
+    status=&quot;default&quot;
+    showBottomNav
+    defaultSearchQuery=&quot;테슬라&quot;
+    forceSearchDropdown
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; (
+  &lt;S01HomeScreen
+    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}
+    weeklyCount={0}
+    disclosures={s01HomeFixtures.recentDisclosures}
+    supportedStocks={s01HomeFixtures.supportedStocks}
+    searchCandidates={s01HomeFixtures.searchCandidates}
+    status=&quot;loading&quot;
+    showBottomNav
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; (
+  &lt;S01HomeScreen
+    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}
+    weeklyCount={0}
+    disclosures={[]}
+    supportedStocks={s01HomeFixtures.supportedStocks}
+    searchCandidates={s01HomeFixtures.searchCandidates}
+    status=&quot;empty&quot;
+    showBottomNav
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Error = () =&gt; (
+  &lt;S01HomeScreen
+    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}
+    weeklyCount={0}
+    disclosures={[]}
+    supportedStocks={s01HomeFixtures.supportedStocks}
+    searchCandidates={s01HomeFixtures.searchCandidates}
+    status=&quot;error&quot;
+    showBottomNav
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Timestamp</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithoutTimestamp = () =&gt; (
+  &lt;S01HomeScreen
+    lastUpdatedLabel={null}
+    weeklyCount={s01HomeFixtures.weeklyCount}
+    disclosures={s01HomeFixtures.recentDisclosures}
+    supportedStocks={s01HomeFixtures.supportedStocks}
+    searchCandidates={s01HomeFixtures.searchCandidates}
+    status=&quot;default&quot;
+    showBottomNav
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="screens-s-02-종목-공시-목록-preview"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="S02StockListScreen">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> S02StockListScreen</h2>
+      <div class="badges">
+        <label for="c-20-screens-s-02-preview-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-20-screens-s-02-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-20-screens-s-02-preview-stories" class="badge ok as-toggle">8 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./screens/S-02-종목_공시_목록/S02StockList.stories.tsx">screens-s-02-종목-공시-목록-preview · ./screens/S-02-종목_공시_목록/S02StockList.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-20-screens-s-02-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-screens-s-02-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-20-screens-s-02-preview-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">14 prop types</span>
+            </div>
+            <pre><code>Component: screens/S-02-종목_공시_목록/S02StockListScreen.tsx::S02StockListScreen</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>avatarColor?: string
+
+avatarLabel?: string
+
+corpName?: string | null | undefined
+
+defaultPeriod?: &quot;1m&quot; | &quot;3m&quot; | &quot;6m&quot; | &quot;1y&quot; = &#39;3m&#39;
+
+defaultType?: &quot;all&quot; | &quot;실적&quot; | &quot;회사계획&quot; | &quot;주주환원&quot; = &#39;all&#39;
+
+disclosures: readonly StockDisclosureItem[]
+
+/**
+ * 목록 끝에 도달했는지 여부 (true면 &#39;더 이상 공시가 없어요&#39; 표시)
+ */
+isEndOfList?: boolean = true
+
+onBack?: () =&gt; void
+
+onGoHome?: () =&gt; void
+
+onRetry?: () =&gt; void
+
+onSelectDisclosure?: (rceptNo: string) =&gt; void
+
+/**
+ * 스토리북 문서용: 기간 선택 바텀시트 열린 상태 정적 프리뷰
+ */
+showPeriodSheetPreview?: boolean = false
+
+status?: &quot;default&quot; | &quot;loading&quot; | &quot;empty&quot; | &quot;notFound&quot; | &quot;error&quot; = &#39;default&#39;
+
+stockCode?: string | null | undefined</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { S02StockListScreen } from './S02StockListScreen';
+import { s02StockListFixtures } from './fixtures';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;S02StockListScreen
+    corpName={s02StockListFixtures.stock.corpName}
+    stockCode={s02StockListFixtures.stock.stockCode}
+    avatarLabel={s02StockListFixtures.stock.avatarLabel}
+    avatarColor={s02StockListFixtures.stock.avatarColor}
+    disclosures={s02StockListFixtures.disclosures}
+    status=&quot;default&quot;
+    defaultType=&quot;all&quot;
+    defaultPeriod=&quot;3m&quot;
+    isEndOfList
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Filtered By Earnings</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FilteredByEarnings = () =&gt; (
+  &lt;S02StockListScreen
+    corpName={s02StockListFixtures.stock.corpName}
+    stockCode={s02StockListFixtures.stock.stockCode}
+    avatarLabel={s02StockListFixtures.stock.avatarLabel}
+    avatarColor={s02StockListFixtures.stock.avatarColor}
+    disclosures={s02StockListFixtures.disclosures}
+    status=&quot;default&quot;
+    defaultType=&quot;실적&quot;
+    defaultPeriod=&quot;3m&quot;
+    isEndOfList
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Period Sheet Open</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PeriodSheetOpen = () =&gt; (
+  &lt;S02StockListScreen
+    corpName={s02StockListFixtures.stock.corpName}
+    stockCode={s02StockListFixtures.stock.stockCode}
+    avatarLabel={s02StockListFixtures.stock.avatarLabel}
+    avatarColor={s02StockListFixtures.stock.avatarColor}
+    disclosures={s02StockListFixtures.disclosures}
+    status=&quot;default&quot;
+    defaultType=&quot;all&quot;
+    defaultPeriod=&quot;3m&quot;
+    isEndOfList
+    showPeriodSheetPreview
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; (
+  &lt;S02StockListScreen
+    corpName={s02StockListFixtures.stock.corpName}
+    stockCode={s02StockListFixtures.stock.stockCode}
+    avatarLabel={s02StockListFixtures.stock.avatarLabel}
+    avatarColor={s02StockListFixtures.stock.avatarColor}
+    disclosures={s02StockListFixtures.disclosures}
+    status=&quot;loading&quot;
+    defaultType=&quot;all&quot;
+    defaultPeriod=&quot;3m&quot;
+    isEndOfList
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty All</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyAll = () =&gt; (
+  &lt;S02StockListScreen
+    corpName={s02StockListFixtures.stock.corpName}
+    stockCode={s02StockListFixtures.stock.stockCode}
+    avatarLabel={s02StockListFixtures.stock.avatarLabel}
+    avatarColor={s02StockListFixtures.stock.avatarColor}
+    disclosures={[]}
+    status=&quot;empty&quot;
+    defaultType=&quot;all&quot;
+    defaultPeriod=&quot;3m&quot;
+    isEndOfList
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty Filtered</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyFiltered = () =&gt; (
+  &lt;S02StockListScreen
+    corpName={s02StockListFixtures.stock.corpName}
+    stockCode={s02StockListFixtures.stock.stockCode}
+    avatarLabel={s02StockListFixtures.stock.avatarLabel}
+    avatarColor={s02StockListFixtures.stock.avatarColor}
+    disclosures={[]}
+    status=&quot;empty&quot;
+    defaultType=&quot;주주환원&quot;
+    defaultPeriod=&quot;1m&quot;
+    isEndOfList
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Not Found</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NotFound = () =&gt; (
+  &lt;S02StockListScreen
+    corpName={s02StockListFixtures.stock.corpName}
+    stockCode={s02StockListFixtures.stock.stockCode}
+    avatarLabel={s02StockListFixtures.stock.avatarLabel}
+    avatarColor={s02StockListFixtures.stock.avatarColor}
+    disclosures={[]}
+    status=&quot;notFound&quot;
+    defaultType=&quot;all&quot;
+    defaultPeriod=&quot;3m&quot;
+    isEndOfList
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Error = () =&gt; (
+  &lt;S02StockListScreen
+    corpName={s02StockListFixtures.stock.corpName}
+    stockCode={s02StockListFixtures.stock.stockCode}
+    avatarLabel={s02StockListFixtures.stock.avatarLabel}
+    avatarColor={s02StockListFixtures.stock.avatarColor}
+    disclosures={[]}
+    status=&quot;error&quot;
+    defaultType=&quot;all&quot;
+    defaultPeriod=&quot;3m&quot;
+    isEndOfList
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="screens-s-03-공시-상세-preview"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="S03DetailScreen">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> S03DetailScreen</h2>
+      <div class="badges">
+        <label for="c-21-screens-s-03-preview-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-21-screens-s-03-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-21-screens-s-03-preview-stories" class="badge ok as-toggle">10 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./screens/S-03-공시_상세/S03Detail.stories.tsx">screens-s-03-공시-상세-preview · ./screens/S-03-공시_상세/S03Detail.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-21-screens-s-03-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-21-screens-s-03-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-21-screens-s-03-preview-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">7 prop types</span>
+            </div>
+            <pre><code>Component: screens/S-03-공시_상세/S03DetailScreen.tsx::S03DetailScreen</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>defaultTab?: &quot;summary&quot; | &quot;numbers&quot; = &#39;summary&#39;
+
+detail?: S03DetailFixture | null | undefined
+
+onBack?: () =&gt; void
+
+onGoHome?: () =&gt; void
+
+onRetry?: () =&gt; void
+
+onViewLatestCorrection?: () =&gt; void
+
+status?: &quot;default&quot; | &quot;loading&quot; | &quot;notFound&quot; | &quot;error&quot; = &#39;default&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { S03DetailScreen } from './S03DetailScreen';
+import { disclosureDetailFixtures } from './fixtures';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;S03DetailScreen
+    detail={disclosureDetailFixtures.default}
+    status=&quot;default&quot;
+    defaultTab=&quot;summary&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Numbers Tab</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NumbersTab = () =&gt; (
+  &lt;S03DetailScreen
+    detail={disclosureDetailFixtures.default}
+    status=&quot;default&quot;
+    defaultTab=&quot;numbers&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Correction Superseded</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CorrectionSuperseded = () =&gt; (
+  &lt;S03DetailScreen
+    detail={disclosureDetailFixtures.superseded}
+    status=&quot;default&quot;
+    defaultTab=&quot;summary&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Correction Final</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const CorrectionFinal = () =&gt; (
+  &lt;S03DetailScreen
+    detail={disclosureDetailFixtures.correctionFinal}
+    status=&quot;default&quot;
+    defaultTab=&quot;summary&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Summary</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoSummary = () =&gt; (
+  &lt;S03DetailScreen
+    detail={disclosureDetailFixtures.noSummary}
+    status=&quot;default&quot;
+    defaultTab=&quot;summary&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Numbers Non Earnings</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoNumbersNonEarnings = () =&gt; (
+  &lt;S03DetailScreen
+    detail={disclosureDetailFixtures.noSummary}
+    status=&quot;default&quot;
+    defaultTab=&quot;numbers&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Numbers Earnings</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NoNumbersEarnings = () =&gt; (
+  &lt;S03DetailScreen
+    detail={disclosureDetailFixtures.noNumbersEarnings}
+    status=&quot;default&quot;
+    defaultTab=&quot;numbers&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; (
+  &lt;S03DetailScreen
+    detail={disclosureDetailFixtures.default}
+    status=&quot;loading&quot;
+    defaultTab=&quot;summary&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Not Found</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NotFound = () =&gt; (
+  &lt;S03DetailScreen detail={null} status=&quot;notFound&quot; defaultTab=&quot;summary&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Error = () =&gt; (
+  &lt;S03DetailScreen detail={null} status=&quot;error&quot; defaultTab=&quot;summary&quot; /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-primitives-skeleton"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="Skeleton">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-22-ui-primitives-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-22-ui-primitives-skeleton-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/primitives/Skeleton/index.stories.tsx">ui-primitives-skeleton · ./ui/primitives/Skeleton/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-22-ui-primitives-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-22-ui-primitives-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Skeleton } from '.';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">공시 카드 스켈레톤 (라이트)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Light = () =&gt; &lt;DisclosureSkeletonList theme=&quot;light&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">공시 카드 스켈레톤 (다크)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Dark = () =&gt; &lt;DisclosureSkeletonList theme=&quot;dark&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-stateview"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="StateView">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> StateView</h2>
+      <div class="badges">
+        <label for="c-23-ui-components-stateview-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-23-ui-components-stateview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-23-ui-components-stateview-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/StateView/index.stories.tsx">ui-components-stateview · ./ui/components/StateView/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-23-ui-components-stateview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-23-ui-components-stateview-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-23-ui-components-stateview-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/StateView/index.tsx::StateView</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>actionLabel?: string
+
+className?: string
+
+description?: string
+
+icon?: ReactNode
+
+onAction?: () =&gt; void
+
+title: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AlertCircle, Inbox } from 'lucide-react';
+import { StateView } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; (
+  &lt;div className=&quot;w-[360px]&quot;&gt;
+    &lt;StateView
+      icon={&lt;Inbox className=&quot;h-5 w-5&quot; /&gt;}
+      title=&quot;최근 90일 동안 올라온 공시가 없어요&quot;
+      description=&quot;새로운 공시가 올라오면 이곳에 바로 정리해 드릴게요.&quot;
+    /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Error = () =&gt; (
+  &lt;div className=&quot;w-[360px]&quot;&gt;
+    &lt;StateView
+      icon={&lt;AlertCircle className=&quot;h-5 w-5&quot; /&gt;}
+      title=&quot;공시를 불러오지 못했어요&quot;
+      description=&quot;잠시 후 다시 시도해 주세요.&quot;
+      actionLabel=&quot;다시 시도&quot;
+    /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-stocklistheader"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="StockListHeader">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> StockListHeader</h2>
+      <div class="badges">
+        <label for="c-24-ui-components-stocklistheader-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-24-ui-components-stocklistheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-24-ui-components-stocklistheader-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/StockListHeader/index.stories.tsx">ui-components-stocklistheader · ./ui/components/StockListHeader/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-24-ui-components-stocklistheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-ui-components-stocklistheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-24-ui-components-stocklistheader-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">8 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/StockListHeader/index.tsx::StockListHeader</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * 기업 아바타 배경 색상
+ */
+avatarColor?: string
+
+/**
+ * 기업 아바타 이니셜
+ */
+avatarLabel?: string
+
+className?: string
+
+/**
+ * 종목명 (없으면 fallbackTitle 표시)
+ */
+corpName?: string | null | undefined
+
+/**
+ * 종목 정보가 없을 때의 대체 제목
+ */
+fallbackTitle?: string = &#39;종목 공시&#39;
+
+onBack?: () =&gt; void
+
+/**
+ * 6자리 종목코드
+ */
+stockCode?: string | null | undefined
+
+/**
+ * 부제 꼬리표 (기본: &#39;공시 목록&#39;)
+ */
+subtitleSuffix?: string = &#39;공시 목록&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StockListHeader } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;StockListHeader
+    corpName=&quot;삼성전자&quot;
+    stockCode=&quot;005930&quot;
+    avatarLabel=&quot;삼성&quot;
+    avatarColor=&quot;#1b3a8c&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Fallback Header</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const FallbackHeader = () =&gt; (
+  &lt;StockListHeader corpName={null} stockCode={null} /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-stocksearchbar"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="StockSearchBar">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> StockSearchBar</h2>
+      <div class="badges">
+        <label for="c-25-ui-components-stocksearchbar-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-25-ui-components-stocksearchbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-25-ui-components-stocksearchbar-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/StockSearchBar/index.stories.tsx">ui-components-stocksearchbar · ./ui/components/StockSearchBar/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-25-ui-components-stocksearchbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-25-ui-components-stocksearchbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-25-ui-components-stocksearchbar-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">10 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/StockSearchBar/index.tsx::StockSearchBar</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * 검색 가능한 전체 상장사 목록 (클라이언트 필터링 또는 서버 결과 주입)
+ */
+candidates: readonly StockSearchResult[]
+
+className?: string
+
+/**
+ * 초기 선택된 미지원 종목 (스토리북 인라인 상태 시뮬레이션용)
+ */
+defaultUnsupportedStock?: StockSearchResult | null | undefined = null
+
+/**
+ * 비제어 모드 초기 검색어
+ */
+defaultValue?: string = &#39;&#39;
+
+/**
+ * 드롭다운 강제 열림 여부 (스토리북 상태 시뮬레이션용)
+ */
+forceDropdownOpen?: boolean = false
+
+onQueryChange?: (query: string) =&gt; void
+
+onSelectSupported?: (stock: StockSearchResult) =&gt; void
+
+placeholder?: string = &#39;종목명이나 종목코드를 검색해 보세요&#39;
+
+/**
+ * 미지원 종목 안내 시 추천할 지원 종목 목록
+ */
+supportedStocks?: readonly SupportedStockItem[] = []
+
+/**
+ * 제어 모드: 검색어
+ */
+value?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StockSearchBar } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;StockSearchBar
+    candidates={[
+      {
+        stockCode: &#39;005930&#39;,
+        corpName: &#39;삼성전자&#39;,
+        isSupported: true,
+        avatarLabel: &#39;삼성&#39;,
+        avatarColor: &#39;#1b3a8c&#39;,
+      },
+      {
+        stockCode: &#39;000660&#39;,
+        corpName: &#39;SK하이닉스&#39;,
+        isSupported: true,
+        avatarLabel: &#39;SK&#39;,
+        avatarColor: &#39;#a61e34&#39;,
+      },
+      { stockCode: &#39;006400&#39;, corpName: &#39;삼성SDI&#39;, isSupported: false },
+      { stockCode: &#39;207940&#39;, corpName: &#39;삼성바이오로직스&#39;, isSupported: false },
+      { stockCode: &#39;035420&#39;, corpName: &#39;NAVER&#39;, isSupported: false },
+      { stockCode: &#39;035720&#39;, corpName: &#39;카카오&#39;, isSupported: false },
+    ]}
+    supportedStocks={SAMPLE_CANDIDATES.filter((s) =&gt; s.isSupported)}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `SAMPLE_CANDIDATES` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Dropdown Results</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const WithDropdownResults = () =&gt; (
+  &lt;StockSearchBar
+    candidates={[
+      {
+        stockCode: &#39;005930&#39;,
+        corpName: &#39;삼성전자&#39;,
+        isSupported: true,
+        avatarLabel: &#39;삼성&#39;,
+        avatarColor: &#39;#1b3a8c&#39;,
+      },
+      {
+        stockCode: &#39;000660&#39;,
+        corpName: &#39;SK하이닉스&#39;,
+        isSupported: true,
+        avatarLabel: &#39;SK&#39;,
+        avatarColor: &#39;#a61e34&#39;,
+      },
+      { stockCode: &#39;006400&#39;, corpName: &#39;삼성SDI&#39;, isSupported: false },
+      { stockCode: &#39;207940&#39;, corpName: &#39;삼성바이오로직스&#39;, isSupported: false },
+      { stockCode: &#39;035420&#39;, corpName: &#39;NAVER&#39;, isSupported: false },
+      { stockCode: &#39;035720&#39;, corpName: &#39;카카오&#39;, isSupported: false },
+    ]}
+    supportedStocks={SAMPLE_CANDIDATES.filter((s) =&gt; s.isSupported)}
+    defaultValue=&quot;삼성&quot;
+    forceDropdownOpen
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `SAMPLE_CANDIDATES` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Unsupported Inline</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const UnsupportedInline = () =&gt; (
+  &lt;StockSearchBar
+    candidates={[
+      {
+        stockCode: &#39;005930&#39;,
+        corpName: &#39;삼성전자&#39;,
+        isSupported: true,
+        avatarLabel: &#39;삼성&#39;,
+        avatarColor: &#39;#1b3a8c&#39;,
+      },
+      {
+        stockCode: &#39;000660&#39;,
+        corpName: &#39;SK하이닉스&#39;,
+        isSupported: true,
+        avatarLabel: &#39;SK&#39;,
+        avatarColor: &#39;#a61e34&#39;,
+      },
+      { stockCode: &#39;006400&#39;, corpName: &#39;삼성SDI&#39;, isSupported: false },
+      { stockCode: &#39;207940&#39;, corpName: &#39;삼성바이오로직스&#39;, isSupported: false },
+      { stockCode: &#39;035420&#39;, corpName: &#39;NAVER&#39;, isSupported: false },
+      { stockCode: &#39;035720&#39;, corpName: &#39;카카오&#39;, isSupported: false },
+    ]}
+    supportedStocks={SAMPLE_CANDIDATES.filter((s) =&gt; s.isSupported)}
+    defaultValue=&quot;카카오&quot;
+    defaultUnsupportedStock={{ stockCode: &#39;035720&#39;, corpName: &#39;카카오&#39;, isSupported: false }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `SAMPLE_CANDIDATES` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Match</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const NoMatch = () =&gt; (
+  &lt;StockSearchBar
+    candidates={[
+      {
+        stockCode: &#39;005930&#39;,
+        corpName: &#39;삼성전자&#39;,
+        isSupported: true,
+        avatarLabel: &#39;삼성&#39;,
+        avatarColor: &#39;#1b3a8c&#39;,
+      },
+      {
+        stockCode: &#39;000660&#39;,
+        corpName: &#39;SK하이닉스&#39;,
+        isSupported: true,
+        avatarLabel: &#39;SK&#39;,
+        avatarColor: &#39;#a61e34&#39;,
+      },
+      { stockCode: &#39;006400&#39;, corpName: &#39;삼성SDI&#39;, isSupported: false },
+      { stockCode: &#39;207940&#39;, corpName: &#39;삼성바이오로직스&#39;, isSupported: false },
+      { stockCode: &#39;035420&#39;, corpName: &#39;NAVER&#39;, isSupported: false },
+      { stockCode: &#39;035720&#39;, corpName: &#39;카카오&#39;, isSupported: false },
+    ]}
+    supportedStocks={SAMPLE_CANDIDATES.filter((s) =&gt; s.isSupported)}
+    defaultValue=&quot;테슬라&quot;
+    forceDropdownOpen
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `SAMPLE_CANDIDATES` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-supportedstockchips"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="SupportedStockChips">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> SupportedStockChips</h2>
+      <div class="badges">
+        <label for="c-26-ui-components-supportedstockchips-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-26-ui-components-supportedstockchips-info" class="badge info as-toggle">1 info</label>
+        <label for="c-26-ui-components-supportedstockchips-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/SupportedStockChips/index.stories.tsx">ui-components-supportedstockchips · ./ui/components/SupportedStockChips/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-26-ui-components-supportedstockchips-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-26-ui-components-supportedstockchips-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-26-ui-components-supportedstockchips-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/SupportedStockChips/index.tsx::SupportedStockChips</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+onSelectStock?: (stock: SupportedStockItem) =&gt; void
+
+/**
+ * 지원 종목 목록 (stock_code 순 정렬 권장)
+ */
+stocks: readonly SupportedStockItem[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { SupportedStockChips } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;SupportedStockChips
+    stocks={[
+      { stockCode: &#39;000660&#39;, corpName: &#39;SK하이닉스&#39;, avatarLabel: &#39;SK&#39;, avatarColor: &#39;#a61e34&#39; },
+      { stockCode: &#39;005930&#39;, corpName: &#39;삼성전자&#39;, avatarLabel: &#39;삼성&#39;, avatarColor: &#39;#1b3a8c&#39; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-primitives-tabs"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Tabs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Tabs</h2>
+      <div class="badges">
+        <label for="c-27-ui-primitives-tabs-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-27-ui-primitives-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-27-ui-primitives-tabs-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/primitives/Tabs/index.stories.tsx">ui-primitives-tabs · ./ui/primitives/Tabs/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-27-ui-primitives-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-27-ui-primitives-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-27-ui-primitives-tabs-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">7 prop types</span>
+            </div>
+            <pre><code>Component: ui/primitives/Tabs/index.tsx::Tabs</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Whether a tab is activated automatically or manually.
+ */
+activationMode?: &quot;automatic&quot; | &quot;manual&quot; = automatic
+
+asChild?: boolean
+
+/**
+ * The value of the tab to select by default, if uncontrolled
+ */
+defaultValue?: string
+
+/**
+ * The direction of navigation between toolbar items.
+ */
+dir?: &quot;ltr&quot; | &quot;rtl&quot;
+
+/**
+ * A function called when a new tab is selected
+ */
+onValueChange?: (value: string) =&gt; void
+
+/**
+ * The orientation the tabs are layed out.
+ * Mainly so arrow navigation is done accordingly (left &amp; right vs. up &amp; down)
+ */
+orientation?: &quot;horizontal&quot; | &quot;vertical&quot; = horizontal
+
+/**
+ * The value for the selected tab, if controlled
+ */
+value?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Tabs, TabsContent, TabsList, TabsTrigger } from '.';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">요약 / 숫자 표 탭 (라이트)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Light = () =&gt; &lt;DetailTabsDemo theme=&quot;light&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">요약 / 숫자 표 탭 (다크)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Dark = () =&gt; &lt;DetailTabsDemo theme=&quot;dark&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-yoycomparisonchart"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="YoyComparisonChart">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> YoyComparisonChart</h2>
+      <div class="badges">
+        <label for="c-28-ui-components-yoycomparisonchart-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-28-ui-components-yoycomparisonchart-info" class="badge info as-toggle">1 info</label>
+        <label for="c-28-ui-components-yoycomparisonchart-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/YoyComparisonChart/index.stories.tsx">ui-components-yoycomparisonchart · ./ui/components/YoyComparisonChart/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-28-ui-components-yoycomparisonchart-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-28-ui-components-yoycomparisonchart-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-28-ui-components-yoycomparisonchart-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/YoyComparisonChart/index.tsx::YoyComparisonChart</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * scope === &#39;당해실적&#39; 행 중 최대 4개 항목을 가로 막대로 비교
+ */
+numbers: readonly FinancialNumberRow[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { YoyComparisonChart } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;YoyComparisonChart
+    numbers={[
+      {
+        item: &#39;매출액&#39;,
+        scope: &#39;당해실적&#39;,
+        current: 860412,
+        year_ago: 790987,
+        year_ago_change_pct: 8.8,
+      },
+      {
+        item: &#39;영업이익&#39;,
+        scope: &#39;당해실적&#39;,
+        current: 121580,
+        year_ago: 91834,
+        year_ago_change_pct: 32.4,
+      },
+      {
+        item: &#39;법인세차감전이익&#39;,
+        scope: &#39;당해실적&#39;,
+        current: 118420,
+        year_ago: 95100,
+        year_ago_change_pct: 24.5,
+      },
+      {
+        item: &#39;당기순이익&#39;,
+        scope: &#39;당해실적&#39;,
+        current: 89200,
+        year_ago: 94100,
+        year_ago_change_pct: -5.2,
+      },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component found</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DesignTokens">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> DesignTokens</h2>
+      <div class="badges">
+        <label for="c-error-0-foundation-design-tokens-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-foundation-design-tokens-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-0-foundation-design-tokens-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./tokens/DesignTokens.stories.tsx">foundation-design-tokens · ./tokens/DesignTokens.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-foundation-design-tokens-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-foundation-design-tokens-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-foundation-design-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+tokens/DesignTokens.stories.tsx: (145:0)
+&gt; 145 | const meta: Meta = {
+      | ^
+
+./tokens/DesignTokens.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+
+const NEUTRAL_TOKENS = [
+  { name: &#39;--bg&#39;, label: &#39;배경&#39;, className: &#39;bg-bg&#39; },
+  { name: &#39;--card&#39;, label: &#39;카드&#39;, className: &#39;bg-card&#39; },
+  { name: &#39;--soft&#39;, label: &#39;보조&#39;, className: &#39;bg-soft&#39; },
+  { name: &#39;--line&#39;, label: &#39;구분선&#39;, className: &#39;bg-line&#39; },
+  { name: &#39;--faint&#39;, label: &#39;캡션&#39;, className: &#39;bg-faint&#39; },
+  { name: &#39;--sub&#39;, label: &#39;보조 글자&#39;, className: &#39;bg-sub&#39; },
+  { name: &#39;--ink&#39;, label: &#39;본문 / 블랙&#39;, className: &#39;bg-ink&#39; },
+] as const;
+
+const SEMANTIC_TOKENS = [
+  { name: &#39;--primary&#39;, label: &#39;Primary&#39;, className: &#39;bg-primary&#39; },
+  { name: &#39;--brand&#39;, label: &#39;AI / 링크&#39;, className: &#39;bg-brand&#39; },
+  { name: &#39;--up&#39;, label: &#39;상승 (▲)&#39;, className: &#39;bg-up&#39; },
+  { name: &#39;--down&#39;, label: &#39;하락 (▼)&#39;, className: &#39;bg-down&#39; },
+  { name: &#39;--ok&#39;, label: &#39;숫자 검증&#39;, className: &#39;bg-ok&#39; },
+  { name: &#39;--warn&#39;, label: &#39;정정 경고&#39;, className: &#39;bg-warn&#39; },
+] as const;
+
+const RADIUS_TOKENS = [
+  { name: &#39;xs&#39;, px: &#39;6px&#39;, usage: &#39;칩 · 태그&#39;, className: &#39;rounded-xs&#39; },
+  { name: &#39;sm&#39;, px: &#39;10px&#39;, usage: &#39;작은 버튼 · 스켈레톤&#39;, className: &#39;rounded-sm&#39; },
+  { name: &#39;md&#39;, px: &#39;12px&#39;, usage: &#39;기본 버튼 · 검색바&#39;, className: &#39;rounded-md&#39; },
+  { name: &#39;lg&#39;, px: &#39;16px&#39;, usage: &#39;공시 카드 · AI 요약&#39;, className: &#39;rounded-lg&#39; },
+  { name: &#39;xl&#39;, px: &#39;24px&#39;, usage: &#39;바텀시트 상단&#39;, className: &#39;rounded-xl&#39; },
+  { name: &#39;full&#39;, px: &#39;9999px&#39;, usage: &#39;필 · Liquid Glass 바&#39;, className: &#39;rounded-full&#39; },
+] as const;
+
+function TokenBoard({ theme }: { theme: &#39;light&#39; | &#39;dark&#39; }) {
+  return (
+    &lt;div
+      data-theme={theme}
+      className=&quot;w-[760px] max-w-full space-y-8 rounded-xl border border-line bg-bg p-6 text-ink&quot;
+    &gt;
+      &lt;header className=&quot;flex items-center justify-between border-b border-line pb-4&quot;&gt;
+        &lt;div&gt;
+          &lt;h2 className=&quot;text-title font-bold&quot;&gt;
+            stock-insight Design Tokens ({theme === &#39;light&#39; ? &#39;Light&#39; : &#39;Dark&#39;})
+          &lt;/h2&gt;
+          &lt;p className=&quot;mt-0.5 text-caption text-sub&quot;&gt;
+            화이트 &amp;amp; 블랙 모노크롬 + Pretendard 5단계 + Radius 6단계 + 3단계 Elevation
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+
+      {/* 1. Colors */}
+      &lt;section className=&quot;space-y-4&quot;&gt;
+        &lt;h3 className=&quot;text-body font-bold&quot;&gt;1. 컬러 팔레트&lt;/h3&gt;
+        &lt;div className=&quot;grid grid-cols-4 gap-3 sm:grid-cols-7&quot;&gt;
+          {NEUTRAL_TOKENS.map((t) =&gt; (
+            &lt;div key={t.name} className=&quot;space-y-1.5&quot;&gt;
+              &lt;div className={`h-12 w-full rounded-md border border-line ${t.className}`} /&gt;
+              &lt;p className=&quot;text-micro font-bold text-ink&quot;&gt;{t.label}&lt;/p&gt;
+              &lt;p className=&quot;font-mono text-[10px] text-faint&quot;&gt;{t.name}&lt;/p&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+        &lt;div className=&quot;grid grid-cols-3 gap-3 sm:grid-cols-6&quot;&gt;
+          {SEMANTIC_TOKENS.map((t) =&gt; (
+            &lt;div key={t.name} className=&quot;space-y-1.5&quot;&gt;
+              &lt;div className={`h-12 w-full rounded-md border border-line ${t.className}`} /&gt;
+              &lt;p className=&quot;text-micro font-bold text-ink&quot;&gt;{t.label}&lt;/p&gt;
+              &lt;p className=&quot;font-mono text-[10px] text-faint&quot;&gt;{t.name}&lt;/p&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      {/* 2. Typography */}
+      &lt;section className=&quot;space-y-3&quot;&gt;
+        &lt;h3 className=&quot;text-body font-bold&quot;&gt;2. 타이포그래피 (Pretendard 5단계)&lt;/h3&gt;
+        &lt;div className=&quot;divide-y divide-line rounded-lg border border-line bg-card px-4 shadow-card&quot;&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-display font-bold&quot;&gt;86조 412억원&lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;display · 22px Bold&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-title font-bold&quot;&gt;삼성전자 공시 목록&lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;title · 18px Bold&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-body font-normal&quot;&gt;
+              3분기 영업이익이 9조 1,834억원으로 1년 전보다 277.4% 늘었어요.
+            &lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;body · 15px&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-caption text-sub&quot;&gt;
+              단위 억원 · 증감은 1년 전 대비 · 2026.10.29
+            &lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;caption · 13px&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;flex items-baseline justify-between gap-4 py-3&quot;&gt;
+            &lt;span className=&quot;text-micro font-bold text-faint&quot;&gt;실적 · 정정 · 숫자 검증 · 홈&lt;/span&gt;
+            &lt;span className=&quot;shrink-0 font-mono text-micro text-faint&quot;&gt;micro · 11px&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      {/* 3. Radius */}
+      &lt;section className=&quot;space-y-3&quot;&gt;
+        &lt;h3 className=&quot;text-body font-bold&quot;&gt;3. 모서리 둥글기 (Radius 6단계)&lt;/h3&gt;
+        &lt;div className=&quot;grid grid-cols-3 gap-3 sm:grid-cols-6&quot;&gt;
+          {RADIUS_TOKENS.map((r) =&gt; (
+            &lt;div
+              key={r.name}
+              className=&quot;flex flex-col items-center gap-2 rounded-lg border border-line bg-card p-3 shadow-card&quot;
+            &gt;
+              &lt;div className={`h-11 w-11 border-2 border-ink bg-soft ${r.className}`} /&gt;
+              &lt;div className=&quot;text-center&quot;&gt;
+                &lt;p className=&quot;text-micro font-bold text-ink&quot;&gt;
+                  {r.name} ({r.px})
+                &lt;/p&gt;
+                &lt;p className=&quot;mt-0.5 text-[10px] text-faint&quot;&gt;{r.usage}&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      {/* 4. Elevation */}
+      &lt;section className=&quot;space-y-3&quot;&gt;
+        &lt;h3 className=&quot;text-body font-bold&quot;&gt;4. 그림자 (Elevation 3단계)&lt;/h3&gt;
+        &lt;div className=&quot;grid grid-cols-3 gap-4&quot;&gt;
+          &lt;div className=&quot;rounded-lg border border-line bg-card p-4 shadow-card&quot;&gt;
+            &lt;p className=&quot;text-caption font-bold&quot;&gt;shadow-card&lt;/p&gt;
+            &lt;p className=&quot;mt-1 text-micro text-faint&quot;&gt;일반 공시·KPI 카드&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;rounded-lg border border-line bg-card p-4 shadow-float&quot;&gt;
+            &lt;p className=&quot;text-caption font-bold&quot;&gt;shadow-float&lt;/p&gt;
+            &lt;p className=&quot;mt-1 text-micro text-faint&quot;&gt;Liquid Glass 바 · 드롭다운&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;rounded-lg border border-line bg-card p-4 shadow-sheet&quot;&gt;
+            &lt;p className=&quot;text-caption font-bold&quot;&gt;shadow-sheet&lt;/p&gt;
+            &lt;p className=&quot;mt-1 text-micro text-faint&quot;&gt;바텀시트 (Drawer)&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  );
+}
+
+const meta: Meta = {
+  title: &#39;Foundation/Design Tokens&#39;,
+  parameters: {
+    layout: &#39;padded&#39;,
+  },
+};
+
+export default meta;
+type Story = StoryObj;
+
+export const LightMode: Story = {
+  name: &#39;라이트 모드&#39;,
+  render: () =&gt; &lt;TokenBoard theme=&quot;light&quot; /&gt;,
+};
+
+export const DarkMode: Story = {
+  name: &#39;다크 모드&#39;,
+  render: () =&gt; &lt;TokenBoard theme=&quot;dark&quot; /&gt;,
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DesignTokens } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">라이트 모드</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LightMode = () =&gt; &lt;TokenBoard theme=&quot;light&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">다크 모드</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DarkMode = () =&gt; &lt;TokenBoard theme=&quot;dark&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Screens/S-01 홈/Spec</h2>
+      <div class="badges">
+        
+        <label for="doc-0-screens-s-01-spec-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./screens/S-01-홈/spec.mdx">screens-s-01-홈-spec--docs · ./screens/S-01-홈/spec.mdx</div>
+    <div># S-01 홈 (`/`) ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획) - 서비스 진입점으로, 사용자가 **관심 종목을 빠르게 검색**하거나 **최근 90일 ...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-screens-s-01-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../.storybook/SpecStoryCarousel&#39;;
+import * as S01Stories from &#39;./S01Home.stories&#39;;
+
+&lt;Meta title=&quot;Screens/S-01 홈/Spec&quot; /&gt;
+
+# S-01 홈 (`/`)
+
+## 1. 화면 목적 &amp; 비즈니스 규칙 (기획)
+
+- 서비스 진입점으로, 사용자가 **관심 종목을 빠르게 검색**하거나 **최근 90일 내 올라온 주요 공시**를 한눈에 확인하고 공시 상세(`S-03`) 또는 종목 공시 목록(`S-02`)으로 이동한다.
+- **URL 규칙**: `/` (검색어는 URL 쿼리에 반영하지 않음).
+- **헤더**: `BrandSymbol` + `stock-insight` 워드마크 + 마지막 수집 시각 배지(예: `12.04 16:10 기준`). 수집 시각 조회에 실패하거나 값이 없으면 배지를 숨긴다.
+- **종목 검색**:
+  - 전체 상장사 대상으로 종목명·6자리 종목코드를 검색한다.
+  - 드롭다운 결과는 최대 5건까지 표시하며, **지원 종목을 우선 정렬**하고 미지원 종목은 우측에 `준비 중` 배지를 표기한다.
+  - 미지원 종목 선택 시 별도 페이지 이동 없이 인라인 안내(`&quot;{종목명}은/는 아직 준비 중이에요&quot;` + 지원 종목 칩 + DART 원문 검색 링크)를 노출한다. (`&quot;곧&quot;` 등 기한 약속 표현 금지)
+  - 일치하는 종목이 없으면 `&quot;‘{query}’과/와 맞는 회사가 없어요&quot;`를 표시한다.
+- **최근 공시 피드**:
+  - 최근 90일 내 주요 유형(`실적 · 회사계획 · 주주환원`) 공시 최대 5건을 최신순(동일 날짜는 `rcept_no` 내림차순)으로 노출한다.
+  - 정정 공시는 **최종본만 1건** 노출하고 `정정` 배지를 붙이며, 보고서명의 `[기재정정]` 접두사는 제거한다.
+  - 섹션 헤더에 `&quot;이번 주 N건&quot;`을 표기하되, `0`건이면 숨긴다.
+  - AI 요약이 아직 없는(`summary === null`) 공시는 회색 `&quot;요약을 준비 중이에요&quot;`로 표시한다.
+- **지원 종목**: `stock_code` 오름차순으로 높이 `44px` 터치 타겟 칩을 노출한다. (피드 **오류 상태에서는 숨김**, **빈 상태에서는 유지**)
+- **로딩·오류·면책**:
+  - 로딩은 `0.3s` 초과 시에만 스켈레톤 3개를 노출하고 최소 `0.5s` 유지(스피너 금지), 요청 타임아웃 `10s`.
+  - 하단에 고정 면책 문구(`&quot;투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.&quot;`)와 Liquid Glass 5탭 `BottomNav`를 배치한다.
+
+## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
+
+&lt;SpecStoryCarousel
+  cases={[
+    { label: &#39;기본 상태&#39;, of: S01Stories.Default },
+    {
+      label: &#39;검색 드롭다운&#39;,
+      description: &#39;지원 종목 우선 정렬 · 미지원 종목은 우측에 준비 중 배지 표기&#39;,
+      of: S01Stories.SearchDropdown,
+    },
+    {
+      label: &#39;미지원 종목 안내&#39;,
+      description: &#39;페이지 이동 없이 인라인 안내 + 지원 종목 칩 + DART 원문 링크 노출&#39;,
+      of: S01Stories.UnsupportedStock,
+    },
+    {
+      label: &#39;검색 결과 없음&#39;,
+      description: &#39;일치하는 상장사가 없을 때 안내 메시지 노출&#39;,
+      of: S01Stories.NoSearchMatch,
+    },
+    {
+      label: &#39;로딩 상태&#39;,
+      description: &#39;0.3s 초과 시 스켈레톤 3개 노출 (스피너 금지)&#39;,
+      of: S01Stories.Loading,
+    },
+    {
+      label: &#39;빈 상태&#39;,
+      description: &#39;최근 90일 공시 0건 · 지원 종목 칩은 유지&#39;,
+      of: S01Stories.Empty,
+    },
+    {
+      label: &#39;오류 상태&#39;,
+      description: &#39;재시도 버튼 노출 · 지원 종목 칩은 숨김&#39;,
+      of: S01Stories.Error,
+    },
+  ]}
+/&gt;
+
+## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
+
+| UI 영역          | 상태    | API 엔드포인트 / 필드                                     | Fallback / 비고                                      |
+| ---------------- | ------- | --------------------------------------------------------- | ---------------------------------------------------- |
+| 마지막 수집 시각 | BE 협의 | `GET /system/last-updated` _(신규 BE 과제 ①)_             | 응답 없거나 실패 시 배지 숨김, KST `MM.DD HH:mm`     |
+| 종목 검색 결과   | BE 협의 | `GET /stocks/search?q={query}&amp;limit=5` _(신규 BE 과제 ②)_ | 전체 상장사 대상, `is_supported` 우선 정렬           |
+| 최근 공시 목록   | 확정    | `GET /disclosures/recent?limit=5` (`items[]`)             | 최근 90일, 최대 5건, 최종본만 노출 _(BE 과제 ③)_     |
+| 공시 유형 배지   | 확정    | `item.type_label` (`실적` · `회사계획` · `주주환원`)      | `Badge variant=&quot;type&quot;`                               |
+| 정정 공시 배지   | BE 협의 | `item.is_correction` _(BE 과제 ③)_                        | `true`이면 `Badge variant=&quot;fix&quot;` + `[기재정정]` 제거 |
+| AI 한 줄 요약    | 확정    | `item.summary_line`                                       | `null`이면 `&quot;요약을 준비 중이에요&quot;`                  |
+| 이번 주 건수     | 확정    | 최근 공시 목록 또는 응답 메타(`weekly_count`)             | `0`이면 숨김                                         |
+| 지원 종목 칩     | 확정    | `GET /stocks` (`stock_code` 오름차순)                     | 에러 상태에서는 섹션 숨김, 빈 상태에서는 유지        |
+
+## 4. 엣지케이스 &amp; QA 체크리스트
+
+- [ ] 검색창에 지원 종목(`삼성전자`)과 미지원 종목(`삼성SDI`)이 함께 검색될 때 지원 종목이 상단에 노출되는가?
+- [ ] 미지원 종목 클릭 시 페이지 이동 없이 인라인 안내가 열리고, `&quot;곧&quot;` 같은 기한 약속 표현이 없는가?
+- [ ] 미지원 종목 안내의 DART 링크가 새 탭(`target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;`)으로 열리는가?
+- [ ] `summary_line`이 `null`인 공시 카드가 레이아웃 깨짐 없이 `&quot;요약을 준비 중이에요&quot;`를 표시하는가?
+- [ ] 정정 공시의 제목에서 `[기재정정]` 접두사가 제거되고 `정정` 배지가 함께 표시되는가?
+- [ ] 이번 주 공시가 0건일 때 `&quot;이번 주 0건&quot;`이 아니라 숨김 처리되는가?
+- [ ] 마지막 수집 시각 API가 실패해도 홈 전체가 에러 상태로 빠지지 않고 배지만 숨겨지는가?
+- [ ] 빈 상태에서는 지원 종목 칩이 유지되고, 오류 상태에서는 지원 종목 칩이 숨겨지는가?
+- [ ] Light / Dark 모드 모두에서 대비와 Liquid Glass `BottomNav` 가독성이 유지되는가?
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Screens/S-02 종목 공시 목록/Spec</h2>
+      <div class="badges">
+        
+        <label for="doc-1-screens-s-02-spec-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./screens/S-02-종목_공시_목록/spec.mdx">screens-s-02-종목-공시-목록-spec--docs · ./screens/S-02-종목_공시_목록/spec.mdx</div>
+    <div># S-02 종목 공시 목록 (`/stocks/`) ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획) - 특정 종목의 공시를 **유형별·기간별로 필터링**해 날짜 ...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-screens-s-02-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../.storybook/SpecStoryCarousel&#39;;
+import * as S02Stories from &#39;./S02StockList.stories&#39;;
+
+&lt;Meta title=&quot;Screens/S-02 종목 공시 목록/Spec&quot; /&gt;
+
+# S-02 종목 공시 목록 (`/stocks/{stock_code}`)
+
+## 1. 화면 목적 &amp; 비즈니스 규칙 (기획)
+
+- 특정 종목의 공시를 **유형별·기간별로 필터링**해 날짜 그룹 단위로 훑어보고, 공시 상세(`S-03`)로 이동한다.
+- **URL 규칙**: `/stocks/{stock_code}?type=실적&amp;period=3m`
+  - `type`: 생략 시 `전체`, 허용값 `실적 | 회사계획 | 주주환원`
+  - `period`: `1m | 3m | 6m | 1y`, 기본값 `3m`
+  - 존재하지 않거나 미지원 종목코드 진입 시 **404(`S-04`)** 상태를 표시한다.
+- **내비게이션 &amp; 히스토리 규칙**:
+  - 좌측 상단 뒤로가기(`44×44px`)는 앱 내 히스토리가 있으면 뒤로 이동하고, 외부 공유 링크로 직접 진입한 경우 `/`로 `replace` 이동한다.
+  - 유형 필터·기간 변경 시 URL 쿼리스트링은 `replace`로 갱신한다(히스토리 누적 금지).
+  - `S-03`에서 돌아올 때 스크롤 위치·선택된 유형·기간을 유지한다.
+  - 기간 바텀시트가 열려 있을 때 브라우저/기기 뒤로가기는 화면 이탈이 아니라 시트만 닫는다.
+  - `S-04`(404)의 `[홈으로]` 버튼은 `replace`로 `/`로 이동한다.
+- **목록 &amp; 페이지네이션 규칙**:
+  - 날짜별 그룹 헤더(`오늘`, `11.28`, `10.29`, 전년도 `25.10.29`) 아래에 종목명·아바타를 생략한 공시 카드를 노출한다.
+  - 정정 공시는 최종본 1건만 노출하며 `정정` 배지를 붙이고 `[기재정정]` 접두사를 제거한다.
+  - 무한 스크롤(`limit=20`, `offset`)로 추가 로드하며, 마지막 페이지 도달 시 하단에 `&quot;더 이상 공시가 없어요&quot;`를 표시한다.
+- **빈 상태 CTA 규칙**:
+  - `period !== &#39;1y&#39;`일 때 공시가 0건이면 `[최근 1년으로 보기]` CTA를 제공해 즉시 기간을 확장한다.
+  - `period === &#39;1y&#39;`에서 특정 유형이 0건이면 `[전체 공시 보기]` CTA를 제공한다.
+
+## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
+
+&lt;SpecStoryCarousel
+  cases={[
+    { label: &#39;기본 상태&#39;, of: S02Stories.Default },
+    {
+      label: &#39;유형 필터 (실적)&#39;,
+      description: &#39;type=실적 필터가 적용된 상태&#39;,
+      of: S02Stories.FilteredByEarnings,
+    },
+    {
+      label: &#39;기간 선택 시트&#39;,
+      description: &#39;1m · 3m · 6m · 1y 기간 선택 바텀시트 열린 상태&#39;,
+      of: S02Stories.PeriodSheetOpen,
+    },
+    { label: &#39;로딩 상태&#39;, description: &#39;스켈레톤 3개 노출&#39;, of: S02Stories.Loading },
+    {
+      label: &#39;빈 상태 (전체 0건)&#39;,
+      description: &#39;최근 1년으로 보기 CTA 노출&#39;,
+      of: S02Stories.EmptyAll,
+    },
+    {
+      label: &#39;빈 상태 (필터 0건)&#39;,
+      description: &#39;선택된 유형의 공시가 0건인 상태&#39;,
+      of: S02Stories.EmptyFiltered,
+    },
+    {
+      label: &#39;404 (S-04)&#39;,
+      description: &#39;존재하지 않거나 미지원 종목코드 진입 시&#39;,
+      of: S02Stories.NotFound,
+    },
+    { label: &#39;오류 상태&#39;, description: &#39;다시 시도 버튼 노출&#39;, of: S02Stories.Error },
+  ]}
+/&gt;
+
+## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
+
+| UI 영역          | 상태    | API 엔드포인트 / 필드                                                    | Fallback / 비고                                      |
+| ---------------- | ------- | ------------------------------------------------------------------------ | ---------------------------------------------------- |
+| 종목 헤더 정보   | 확정    | `GET /stocks/{stock_code}` (`corp_name`, `stock_code`)                   | 404 응답 시 `S-04` 화면 표시                         |
+| 공시 목록 &amp; 건수 | BE 협의 | `GET /stocks/{stock_code}/disclosures?type=&amp;period=3m&amp;limit=20&amp;offset=0` | `total`, `items[]` 페이지네이션 _(신규 BE 과제 ⑦)_   |
+| 공시 유형 배지   | 확정    | `item.type_label` (`실적` · `회사계획` · `주주환원`)                     | `Badge variant=&quot;type&quot;`                               |
+| 정정 공시 배지   | BE 협의 | `item.is_correction` _(BE 과제 ③)_                                       | `true`이면 `Badge variant=&quot;fix&quot;` + `[기재정정]` 제거 |
+| AI 한 줄 요약    | 확정    | `item.summary_line`                                                      | `null`이면 `&quot;요약을 준비 중이에요&quot;`                  |
+| 날짜 그룹 헤더   | 확정    | `item.rcept_dt` (KST 변환)                                               | `오늘` / `어제` / `MM.DD` / 전년도 `YY.MM.DD`        |
+
+## 4. 엣지케이스 &amp; QA 체크리스트
+
+- [ ] 유형 필터나 기간 변경 시 브라우저 히스토리가 쌓이지 않고 `replace`로 URL만 갱신되는가?
+- [ ] `S-03` 공시 상세로 진입 후 뒤로 돌아왔을 때 필터·기간·스크롤 위치가 유지되는가?
+- [ ] 기간 바텀시트가 열려 있을 때 뒤로가기 시 시트만 닫히는가?
+- [ ] `period`가 `1m`/`3m`/`6m`이고 결과가 0건일 때 `[최근 1년으로 보기]` CTA가 노출되는가?
+- [ ] 존재하지 않는 `stock_code` URL 직접 진입 시 `S-04` 상태(`&quot;찾을 수 없는 종목이에요&quot;` + `[홈으로]`)가 표시되는가?
+- [ ] 무한 스크롤 마지막 페이지에서 `&quot;더 이상 공시가 없어요&quot;` 문구가 중복 없이 1회 노출되는가?
+- [ ] Light / Dark 모드 모두에서 필터 필 활성/비활성 및 바텀시트 대비가 명확한가?
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Screens/S-03 공시 상세/Spec</h2>
+      <div class="badges">
+        
+        <label for="doc-2-screens-s-03-spec-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./screens/S-03-공시_상세/spec.mdx">screens-s-03-공시-상세-spec--docs · ./screens/S-03-공시_상세/spec.mdx</div>
+    <div># S-03 공시 상세 (`/disclosures/`) ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획) - 공시 1건의 **AI 요약**, **핵심 KPI 및 1...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-2-screens-s-03-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../.storybook/SpecStoryCarousel&#39;;
+import * as S03Stories from &#39;./S03Detail.stories&#39;;
+
+&lt;Meta title=&quot;Screens/S-03 공시 상세/Spec&quot; /&gt;
+
+# S-03 공시 상세 (`/disclosures/{rcept_no}`)
+
+## 1. 화면 목적 &amp; 비즈니스 규칙 (기획)
+
+- 공시 1건의 **AI 요약**, **핵심 KPI 및 1년 전 대비 비교 차트**, **실적 숫자 표**를 확인하고 필요 시 **DART 원문**으로 이동한다.
+- **URL 규칙**: `/disclosures/{rcept_no}?tab=numbers`
+  - `tab` 생략 시 `요약`, `tab=numbers`는 `숫자 표` 탭 활성화.
+  - 비실적 공시라도 `요약`·`숫자 표` 두 탭을 항상 노출한다(숫자 표 탭 진입 시 전용 빈 상태 안내).
+- **정정 공시 배너 규칙**:
+  - 정정 최종본: 상단에 차분한 안내 배너(`&quot;{MM.DD}에 정정된 최종 공시예요&quot;`)와 `정정` 배지를 표시한다.
+  - 정정된 과거 공시(v1.5): 상단에 노란 경고 배너(`&quot;정정된 공시가 있어요 / {MM.DD}에 숫자를 고쳐 다시 냈어요 / 최신 보기 ›&quot;`)를 표시한다.
+- **AI 요약 &amp; 숫자 표기 규칙**:
+  - 서버 숫자 검증을 통과한 요약(`summary !== null`)만 노출하며, `null`이면 회색 `&quot;요약을 준비 중이에요&quot;`를 표시한다. 클라이언트에서 숫자를 임의 변형하지 않는다.
+  - 원문 근거(`evidence[]`)는 `Collapsible`(`&quot;원문에서 확인하기&quot;`)로 토글하며, 빈 배열이면 숨긴다.
+  - 카드·차트 금액은 1조 이상 조·억 분리(`86조 412억원`), 1조 미만 `억원`, `.0` 제거.
+  - 숫자 표는 `억원` 단일 단위로 통일(`&quot;단위 억원 · 증감은 1년 전 대비&quot;`), `누계실적` 행이 없으면 `이번 분기 / 올해 누적` 토글을 숨긴다.
+  - 증감은 색상만으로 전달하지 않고 상승 빨강 `▲`, 하락 파랑 `▼` 기호를 함께 표기하며, `null` 값은 `&quot;-&quot;`로 표시한다.
+- **하단 고정 CTA**: `&quot;DART 원문 보기 ↗&quot;` 버튼은 새 탭(`target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;`)으로 오픈한다.
+
+## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
+
+&lt;SpecStoryCarousel
+  cases={[
+    { label: &#39;기본 상태&#39;, description: &#39;요약 탭 기본 화면&#39;, of: S03Stories.Default },
+    {
+      label: &#39;숫자 표 탭&#39;,
+      description: &#39;?tab=numbers · 이번 분기 / 올해 누적 토글&#39;,
+      of: S03Stories.NumbersTab,
+    },
+    {
+      label: &#39;정정 과거 공시&#39;,
+      description: &#39;v1.5 Superseded · 상단 노란 경고 배너 및 최신 보기 이동&#39;,
+      of: S03Stories.CorrectionSuperseded,
+    },
+    {
+      label: &#39;정정 최종본&#39;,
+      description: &#39;상단 차분한 정정 안내 배너 + 정정 배지&#39;,
+      of: S03Stories.CorrectionFinal,
+    },
+    {
+      label: &#39;요약 없음&#39;,
+      description: &#39;summary: null일 때 &quot;요약을 준비 중이에요&quot; 표시&#39;,
+      of: S03Stories.NoSummary,
+    },
+    {
+      label: &#39;숫자 표 없음 (비실적)&#39;,
+      description: &#39;비실적 공시의 숫자 표 탭 빈 상태 안내&#39;,
+      of: S03Stories.NoNumbersNonEarnings,
+    },
+    {
+      label: &#39;숫자 표 없음 (실적)&#39;,
+      description: &#39;실적 공시지만 추출된 숫자가 없을 때 안내&#39;,
+      of: S03Stories.NoNumbersEarnings,
+    },
+    { label: &#39;로딩 상태&#39;, of: S03Stories.Loading },
+    { label: &#39;404 상태&#39;, of: S03Stories.NotFound },
+    { label: &#39;오류 상태&#39;, of: S03Stories.Error },
+  ]}
+/&gt;
+
+## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
+
+| UI 영역         | 상태    | API 필드 (`GET /disclosures/{rcept_no}`)         | Fallback / 비고                                   |
+| --------------- | ------- | ------------------------------------------------ | ------------------------------------------------- |
+| 기업명·종목코드 | BE 협의 | `corp_name`, `stock_code` _(신규 BE 과제 ⑥)_     | 헤더 `44px` 아바타 + `&quot;{corp_name} {stock_code}&quot;` |
+| 공시 제목·날짜  | 확정    | `report_nm`, `rcept_dt`                          | `[기재정정]` 제거, `YYYY.MM.DD`                   |
+| 정정 공시 배너  | BE 협의 | `is_correction`, `latest_rcept_no` _(BE 과제 ④)_ | 과거 공시: 노란 경고 배너 / 최종본: 안내 배너     |
+| 1줄 헤드라인    | BE 협의 | `headline` / `summary_line` _(신규 BE 과제 ⑤)_   | 없으면 생략하고 `summary` 본문만 노출             |
+| AI 요약 본문    | 확정    | `summary`                                        | `null`이면 `&quot;요약을 준비 중이에요&quot;`               |
+| 원문 근거 문장  | 확정    | `evidence[]`                                     | 빈 배열이면 `&quot;원문에서 확인하기&quot;` 토글 숨김       |
+| KPI·YoY·숫자 표 | 확정    | `numbers[]` (`scope`: `당해실적` / `누계실적`)   | `null` 셀은 `&quot;-&quot;`, `누계실적` 없으면 토글 숨김    |
+| DART 원문 CTA   | 확정    | `dart_url`                                       | 하단 고정 버튼, 새 탭 오픈                        |
+
+## 4. 엣지케이스 &amp; QA 체크리스트
+
+- [ ] `summary`가 `null`일 때 깨지지 않고 `&quot;요약을 준비 중이에요&quot;`가 표시되는가?
+- [ ] `evidence`가 빈 배열일 때 `&quot;원문에서 확인하기&quot;` 토글이 숨겨지는가?
+- [ ] `numbers[]`에 `누계실적` 행이 없을 때 `이번 분기 / 올해 누적` 토글이 자동으로 숨겨지는가?
+- [ ] 비실적 공시와 실적 공시의 숫자 표 빈 상태 안내 문구가 올바르게 분기되는가?
+- [ ] 상승(`▲`)·하락(`▼`) 기호가 색상과 함께 표시되고 `null` 값이 `&quot;-&quot;`로 처리되는가?
+- [ ] 정정된 과거 공시(v1.5)에서 노란 경고 배너와 `[최신 보기 ›]`가 정상 표시되는가?
+- [ ] DART 원문 버튼이 `target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;`로 새 탭 오픈되는가?
+- [ ] 404 / 네트워크 오류 시 적절한 폴백 UI와 `[홈으로]` / `[다시 시도]` CTA가 노출되는가?
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> UI/Components/BottomNav/Spec</h2>
+      <div class="badges">
+        
+        <label for="doc-3-ui-components-bottomnav-spec-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/BottomNav/spec.mdx">ui-components-bottomnav-spec--docs · ./ui/components/BottomNav/spec.mdx</div>
+    <div># BottomNav — Liquid Glass 5탭 하단 내비바 ## 1. 변경 배경 &amp; 구성 원칙 (기획·디자인) - 기존 4탭(`홈 · 뉴스 · 관심 · 더...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-3-ui-components-bottomnav-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../../.storybook/SpecStoryCarousel&#39;;
+import * as BottomNavStories from &#39;./index.stories&#39;;
+
+&lt;Meta title=&quot;UI/Components/BottomNav/Spec&quot; /&gt;
+
+# BottomNav — Liquid Glass 5탭 하단 내비바
+
+## 1. 변경 배경 &amp; 구성 원칙 (기획·디자인)
+
+- 기존 4탭(`홈 · 뉴스 · 관심 · 더보기`)에서 중앙 브랜드 심볼 버튼을 추가한 **5탭(`홈 · 뉴스 · 심볼 · 관심 · 더보기`)** 구조로 개편한다.
+- 하단 고정 바를 화면 하단에서 띄운 **Liquid Glass 플로팅 캡슐** 스타일로 변경한다.
+  - 반투명 유리 질감(`backdrop-filter: blur(22px) saturate(180%)`) + 상단 스페큘러 하이라이트 + 부드러운 그림자.
+  - 활성 탭은 내부 반투명 필(`--glass-active-pill`)이 스프링 애니메이션으로 이동하며 강조된다(`prefers-reduced-motion` 시 즉시 전환).
+  - 중앙 **심볼**은 텍스트 라벨 없는 **원형 브랜드 플로팅 버튼(`56×56px`)**으로 배치한다. 클릭 시 동작은 추후 연결 예정이며 현재는 `onSymbolClick` 콜백만 제공한다.
+- 좌우 4개 탭 동작 규칙은 기존 내비게이션 정책을 유지한다:
+  - 다른 탭 클릭 → 해당 탭의 첫 화면으로 이동.
+  - 현재 탭 재클릭 → 스크롤 최상단으로 이동.
+
+## 2. 라이브 UI &amp; 상태 시뮬레이터
+
+&lt;SpecStoryCarousel
+  cases={[
+    {
+      label: &#39;기본 인터랙티브&#39;,
+      description: &#39;스크롤 투과 + 탭 전환 인터랙션&#39;,
+      of: BottomNavStories.Interactive,
+    },
+    {
+      label: &#39;배지 포함 상태&#39;,
+      description: &#39;새 소식 알림 점 / 관심 종목 개수 배지&#39;,
+      of: BottomNavStories.WithBadges,
+    },
+  ]}
+/&gt;
+
+## 3. Props 계약 (`@stock-insight/specs/ui`)
+
+| Prop            | 타입                                               | 기본값                 | 설명                                        |
+| --------------- | -------------------------------------------------- | ---------------------- | ------------------------------------------- |
+| `activeTab`     | `&#39;home&#39; \| &#39;news&#39; \| &#39;watchlist&#39; \| &#39;more&#39;`        | _(필수)_               | 현재 활성 탭                                |
+| `onTabChange`   | `(tab: BottomNavTab) =&gt; void`                      | —                      | 좌우 4개 탭 클릭 콜백                       |
+| `onSymbolClick` | `() =&gt; void`                                       | —                      | 중앙 브랜드 심볼 버튼 클릭 콜백 (추후 연결) |
+| `symbolActive`  | `boolean`                                          | `false`                | 중앙 심볼 버튼 활성 링 표시 여부            |
+| `symbolLabel`   | `string`                                           | `&#39;stock-insight 심볼&#39;` | 중앙 심볼 버튼 `aria-label`                 |
+| `badges`        | `Partial&lt;Record&lt;BottomNavTab, number \| boolean&gt;&gt;` | —                      | 탭별 알림 점(`true`) 또는 숫자 배지(`&gt; 0`)  |
+| `position`      | `&#39;fixed&#39; \| &#39;sticky&#39; \| &#39;static&#39;`                  | `&#39;static&#39;`             | 프로덕션은 `&#39;fixed&#39;`, 프리뷰는 `&#39;static&#39;`   |
+
+## 4. 엣지케이스 &amp; QA 체크리스트
+
+- [ ] `320px` 최소 뷰포트에서도 5개 항목이 겹치지 않고 터치 영역을 확보하는가?
+- [ ] iOS 안전 영역(`env(safe-area-inset-bottom)`)이 하단 여백에 반영되는가?
+- [ ] 라이트·다크 모드 모두에서 뒤쪽 카드 콘텐츠가 투과되면서도 아이콘·라벨 가독성이 유지되는가?
+- [ ] `prefers-reduced-motion: reduce` 환경에서 활성 필 이동이 즉시 전환되는가?
+- [ ] 키보드 포커스(`focus-visible`)와 `aria-current=&quot;page&quot;`가 올바르게 동작하는가?
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
+    
+  </div>
+</main>
+</body>
+</html>  

@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "docs": {
+    "screens-s-01-홈-spec--docs": {
+      "id": "screens-s-01-홈-spec--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/id-a13e10b8ab85355f.json#/components/screens-s-01-홈-spec--docs/docs/screens-s-01-홈-spec--docs"
+      },
+      "title": "Screens/S-01 홈/Spec",
+      "summary": "# S-01 홈 (`/`) ## 1. 화면 목적 & 비즈니스 규칙 (기획) - 서비스 진입점으로, 사용자가 **관심 종목을 빠르게 검색**하거나 **최근 90일 ..."
+    },
+    "screens-s-02-종목-공시-목록-spec--docs": {
+      "id": "screens-s-02-종목-공시-목록-spec--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/id-d41899d8b504e8b1.json#/components/screens-s-02-종목-공시-목록-spec--docs/docs/screens-s-02-종목-공시-목록-spec--docs"
+      },
+      "title": "Screens/S-02 종목 공시 목록/Spec",
+      "summary": "# S-02 종목 공시 목록 (`/stocks/`) ## 1. 화면 목적 & 비즈니스 규칙 (기획) - 특정 종목의 공시를 **유형별·기간별로 필터링**해 날짜 ..."
+    },
+    "screens-s-03-공시-상세-spec--docs": {
+      "id": "screens-s-03-공시-상세-spec--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/id-92c5ebf94e1ecff6.json#/components/screens-s-03-공시-상세-spec--docs/docs/screens-s-03-공시-상세-spec--docs"
+      },
+      "title": "Screens/S-03 공시 상세/Spec",
+      "summary": "# S-03 공시 상세 (`/disclosures/`) ## 1. 화면 목적 & 비즈니스 규칙 (기획) - 공시 1건의 **AI 요약**, **핵심 KPI 및 1..."
+    },
+    "ui-components-bottomnav-spec--docs": {
+      "id": "ui-components-bottomnav-spec--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/ui-components-bottomnav-spec--docs.json#/components/ui-components-bottomnav-spec--docs/docs/ui-components-bottomnav-spec--docs"
+      },
+      "title": "UI/Components/BottomNav/Spec",
+      "summary": "# BottomNav — Liquid Glass 5탭 하단 내비바 ## 1. 변경 배경 & 구성 원칙 (기획·디자인) - 기존 4탭(`홈 · 뉴스 · 관심 · 더..."
+    }
+  }
+}

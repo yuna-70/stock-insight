@@ -1,0 +1,1 @@
+import{j as s}from"./jsx-runtime-D_zvdyIk.js";import{c as o}from"./cn-B7WOaLOm.js";function t({children:a,className:m}){return s.jsx("main",{className:o("mx-auto min-h-dvh w-full max-w-[480px] space-y-4 px-4 py-6",m),children:a})}export{t as P};

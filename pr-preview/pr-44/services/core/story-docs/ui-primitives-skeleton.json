@@ -1,0 +1,29 @@
+{
+  "components": {
+    "ui-primitives-skeleton": {
+      "id": "ui-primitives-skeleton",
+      "name": "Skeleton",
+      "path": "./ui/primitives/Skeleton/index.stories.tsx",
+      "import": "import { Skeleton } from '.';",
+      "stories": {
+        "ui-primitives-skeleton--light": {
+          "id": "ui-primitives-skeleton--light",
+          "name": "공시 카드 스켈레톤 (라이트)",
+          "snippet": "const Light = () => <DisclosureSkeletonList theme=\"light\" />;",
+          "template": [
+            "const Light = () => <DisclosureSkeletonList theme=\"light\" />;"
+          ]
+        },
+        "ui-primitives-skeleton--dark": {
+          "id": "ui-primitives-skeleton--dark",
+          "name": "공시 카드 스켈레톤 (다크)",
+          "snippet": "const Dark = () => <DisclosureSkeletonList theme=\"dark\" />;",
+          "template": [
+            "const Dark = () => <DisclosureSkeletonList theme=\"dark\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
