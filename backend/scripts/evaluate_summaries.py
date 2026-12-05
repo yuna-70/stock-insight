@@ -3,7 +3,7 @@
 같은 공시를 RUNS번씩 요약해 grading.py의 기준으로 채점하고,
 기준별 통과율을 출력한 뒤 CSV로 저장한다.
 
-실행: python -m scripts.evaluate_summaries
+실행: python -m scripts.evaluate_summaries  (backend/ 폴더에서)
 """
 
 import asyncio
@@ -31,7 +31,11 @@ EVAL_SET = [
 ]
 RUNS = 3              # 공시 하나당 요약 횟수 (처음 확인할 때는 1)
 MAX_CONCURRENT = 3    # 동시에 보내는 LLM 요청 수
-OUT_DIR = Path("docs/eval")
+
+# 터미널 위치가 아니라 이 파일 위치를 기준으로 경로를 잡는다
+# (backend/에서 실행해도 맨 위 docs/eval에 저장되게)
+ROOT_DIR = Path(__file__).resolve().parents[2]   # backend/scripts/ → backend/ → 저장소 맨 위
+OUT_DIR = ROOT_DIR / "docs" / "eval"
 
 CRITERIA_NAMES = [name for name, _ in CRITERIA]   # CSV 열 이름·리포트 순서로 사용
 
