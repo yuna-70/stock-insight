@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Home, LayoutGrid, Newspaper, Star, type LucideIcon } from 'lucide-react';
+import { Heart, Home, LayoutGrid, Newspaper, type LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '../../cn';
 import { BrandSymbol } from '../../primitives/BrandSymbol';
@@ -30,13 +30,45 @@ interface NavItemConfig {
   icon: LucideIcon;
 }
 
+function NewsFilledIcon({ className }: { className?: string }) {
+  const maskId = `news-filled-mask-${useId()}`;
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={className}
+    >
+      <defs>
+        <mask id={maskId}>
+          <rect width="24" height="24" fill="white" />
+          {/* Lucide Newspaper 내부 요소와 100% 동일한 좌표 */}
+          <rect x="10" y="6" width="8" height="4" rx="1" fill="black" />
+          <path d="M18 14h-8" stroke="black" strokeWidth="2.1" strokeLinecap="round" />
+          <path d="M15 18h-5" stroke="black" strokeWidth="2.1" strokeLinecap="round" />
+        </mask>
+      </defs>
+      <path
+        d="M8 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2Z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+        mask={`url(#${maskId})`}
+      />
+    </svg>
+  );
+}
+
 const LEFT_TABS: readonly NavItemConfig[] = [
   { id: 'home', label: '홈', icon: Home },
   { id: 'news', label: '뉴스', icon: Newspaper },
 ];
 
 const RIGHT_TABS: readonly NavItemConfig[] = [
-  { id: 'watchlist', label: '관심', icon: Star },
+  { id: 'watchlist', label: '관심', icon: Heart },
   { id: 'more', label: '더보기', icon: LayoutGrid },
 ];
 
@@ -68,7 +100,7 @@ function TabButton({
       aria-current={isActive ? 'page' : undefined}
       className={cn(
         'relative flex h-[50px] min-w-[56px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full px-1 transition-transform duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-95',
-        isActive ? 'text-brand' : 'text-faint hover:text-ink',
+        isActive ? 'text-ink' : 'text-faint hover:text-ink',
       )}
     >
       {isActive && (
@@ -85,13 +117,15 @@ function TabButton({
       )}
 
       <span className="relative z-10 flex items-center justify-center">
-        <Icon
-          className="h-[22px] w-[22px] transition-colors"
-          strokeWidth={isActive ? 2.3 : 1.85}
-          fill={
-            isActive && (item.id === 'home' || item.id === 'watchlist') ? 'currentColor' : 'none'
-          }
-        />
+        {isActive && item.id === 'news' ? (
+          <NewsFilledIcon className="h-[22px] w-[22px] transition-colors" />
+        ) : (
+          <Icon
+            className="h-[22px] w-[22px] transition-colors"
+            strokeWidth={isActive ? 2.1 : 1.85}
+            fill={isActive ? 'currentColor' : 'none'}
+          />
+        )}
 
         {showDot && (
           <span
@@ -103,7 +137,7 @@ function TabButton({
         {showCount && (
           <span
             aria-label={`${badge}개`}
-            className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] leading-none font-bold text-white tabular-nums shadow-xs"
+            className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-none font-bold text-primary-fg tabular-nums shadow-xs"
           >
             {badge > 99 ? '99+' : badge}
           </span>
@@ -178,16 +212,11 @@ export function BottomNav({
             aria-label={symbolLabel}
             aria-pressed={symbolActive || undefined}
             className={cn(
-              'liquid-glass-symbol relative flex h-[56px] w-[56px] -translate-y-1.5 cursor-pointer items-center justify-center rounded-full text-white transition-transform duration-150 select-none hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand active:scale-95',
-              symbolActive && 'ring-3 ring-brand/40',
+              'liquid-glass-symbol relative flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full transition-transform duration-150 select-none hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-95',
+              symbolActive && 'ring-2 ring-primary/30',
             )}
           >
-            {/* 버튼 상단 유리 하이라이트 */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-1 rounded-full bg-gradient-to-b from-white/30 via-transparent to-transparent"
-            />
-            <BrandSymbol size="lg" className="relative z-10 drop-shadow-sm" />
+            <BrandSymbol size="md" className="h-9 w-9" />
           </button>
         </div>
 

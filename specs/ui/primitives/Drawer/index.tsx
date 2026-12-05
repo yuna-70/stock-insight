@@ -45,7 +45,7 @@ export function DrawerContent({
       <DrawerPrimitive.Content
         data-slot="drawer-content"
         className={cn(
-          'fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[85dvh] w-full max-w-[480px] flex-col rounded-t-[24px] border-t border-line bg-card pb-[max(16px,env(safe-area-inset-bottom))] text-ink shadow-2xl outline-none',
+          'fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[85dvh] w-full max-w-[480px] flex-col rounded-t-xl border-t border-line bg-card pb-[max(16px,env(safe-area-inset-bottom))] text-ink shadow-sheet outline-none',
           className,
         )}
         {...props}
