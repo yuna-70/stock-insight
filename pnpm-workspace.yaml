@@ -1,0 +1,6 @@
+packages:
+  - "specs"
+  - "frontend"
+
+allowBuilds:
+  esbuild: true

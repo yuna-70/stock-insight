@@ -1,0 +1,56 @@
+name: Frontend & Specs CI
+
+on:
+  pull_request:
+    paths:
+      - 'specs/**'
+      - 'frontend/**'
+      - 'pnpm-workspace.yaml'
+      - 'pnpm-lock.yaml'
+      - 'package.json'
+      - 'eslint.config.mjs'
+      - 'stylelint.config.mjs'
+      - '.prettierrc'
+  push:
+    branches: [main]
+    paths:
+      - 'specs/**'
+      - 'frontend/**'
+      - 'pnpm-workspace.yaml'
+      - 'pnpm-lock.yaml'
+      - 'package.json'
+      - 'eslint.config.mjs'
+      - 'stylelint.config.mjs'
+      - '.prettierrc'
+
+jobs:
+  build-and-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: 'pnpm'
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint JS/TS (ESLint)
+        run: pnpm lint
+
+      - name: Lint CSS (Stylelint)
+        run: pnpm lint:css
+
+      - name: Check formatting (Prettier)
+        run: pnpm format:check
+
+      - name: Typecheck specs & frontend
+        run: pnpm typecheck
+
+      - name: Build frontend
+        run: pnpm build:fe
+
+      - name: Build Storybook (@specs)
+        run: pnpm build:specs
