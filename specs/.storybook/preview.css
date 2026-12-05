@@ -1,0 +1,40 @@
+/* Storybook Docs (MDX) 전용 스타일 — frontend 프로덕션 번들에는 포함되지 않음 */
+.sbdocs table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.sbdocs th,
+.sbdocs td {
+  border: 1px solid #e5e7eb;
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sbdocs th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #111827;
+}
+
+.sbdocs td code {
+  background-color: #f3f4f6;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.sbdocs ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sbdocs li.task-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}

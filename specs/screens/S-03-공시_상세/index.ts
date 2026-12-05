@@ -1,0 +1,1 @@
+export { disclosureDetailFixtures } from './fixtures';

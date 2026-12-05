@@ -1,0 +1,10 @@
+node_modules/
+dist/
+storybook-static/
+pnpm-lock.yaml
+app/
+scripts/
+sql/
+tests/
+docs/
+specs/api/generated.ts

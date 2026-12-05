@@ -224,3 +224,10 @@ __marimo__/
 
 # practice
 practice/
+
+# Frontend & Specs (Node / Vite / Storybook)
+node_modules/
+dist/
+storybook-static/
+*.tsbuildinfo
+.pnpm-store/
