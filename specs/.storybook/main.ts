@@ -4,8 +4,11 @@ import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
   stories: [
+    '../tokens/**/*.mdx',
+    '../tokens/**/*.stories.@(ts|tsx)',
     '../screens/**/*.mdx',
     '../screens/**/*.stories.@(ts|tsx)',
+    '../ui/**/*.mdx',
     '../ui/**/*.stories.@(ts|tsx)',
   ],
   addons: [
