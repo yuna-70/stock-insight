@@ -1,0 +1,7 @@
+import{j as e}from"./jsx-runtime-D_zvdyIk.js";import{c as u}from"./cn-B7WOaLOm.js";function r({className:t,...n}){return e.jsx("div",{"data-slot":"skeleton","aria-hidden":"true",className:u("animate-pulse rounded-[8px] bg-track",t),...n})}function p({theme:t="light"}){return e.jsx("div",{"data-theme":t,className:"w-[360px] space-y-3 rounded-[20px] border border-line bg-bg p-4",children:[0,1,2].map(n=>e.jsxs("div",{className:"space-y-2.5 rounded-[14px] border border-line bg-card p-4",children:[e.jsxs("div",{className:"flex items-center gap-2",children:[e.jsx(r,{className:"h-5 w-11 rounded-[6px]"}),e.jsx(r,{className:"h-4 w-12"})]}),e.jsx(r,{className:"h-4 w-full"}),e.jsx(r,{className:"h-4 w-4/5"})]},n))})}const g={title:"UI/Primitives/Skeleton",component:r,parameters:{layout:"centered"}},s={name:"공시 카드 스켈레톤 (라이트)",render:()=>e.jsx(p,{theme:"light"})},a={name:"공시 카드 스켈레톤 (다크)",render:()=>e.jsx(p,{theme:"dark"})},j=["Light","Dark"];var o,c,d;s.parameters={...s.parameters,docs:{...(o=s.parameters)==null?void 0:o.docs,source:{originalSource:`{
+  name: '공시 카드 스켈레톤 (라이트)',
+  render: () => <DisclosureSkeletonList theme="light" />,
+}`,...(d=(c=s.parameters)==null?void 0:c.docs)==null?void 0:d.source}}};var m,i,l;a.parameters={...a.parameters,docs:{...(m=a.parameters)==null?void 0:m.docs,source:{originalSource:`{
+  name: '공시 카드 스켈레톤 (다크)',
+  render: () => <DisclosureSkeletonList theme="dark" />,
+}`,...(l=(i=a.parameters)==null?void 0:i.docs)==null?void 0:l.source}}};export{a as Dark,s as Light,j as __namedExportsOrder,g as default};
