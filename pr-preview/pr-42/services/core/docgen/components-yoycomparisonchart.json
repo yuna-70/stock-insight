@@ -1,0 +1,91 @@
+{
+  "components": {
+    "components-yoycomparisonchart": {
+      "id": "components-yoycomparisonchart",
+      "path": "./ui/components/YoyComparisonChart/index.stories.tsx",
+      "name": "YoyComparisonChart",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "YoyComparisonChart",
+        "exportName": "YoyComparisonChart",
+        "filePath": "ui/components/YoyComparisonChart/index.tsx",
+        "props": {
+          "numbers": {
+            "name": "numbers",
+            "required": true,
+            "type": {
+              "name": "readonly FinancialNumberRow[]",
+              "element": {
+                "name": "FinancialNumberRow"
+              }
+            },
+            "description": "scope === '당해실적' 행 중 최대 4개 항목을 가로 막대로 비교",
+            "defaultValue": null,
+            "parent": {
+              "name": "YoyComparisonChartProps",
+              "fileName": "ui/components/YoyComparisonChart/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "YoyComparisonChartProps",
+                "fileName": "ui/components/YoyComparisonChart/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "YoyComparisonChartProps",
+              "fileName": "ui/components/YoyComparisonChart/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "YoyComparisonChartProps",
+                "fileName": "ui/components/YoyComparisonChart/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "numbers": {
+          "name": "numbers",
+          "description": "scope === '당해실적' 행 중 최대 4개 항목을 가로 막대로 비교",
+          "type": {
+            "required": true,
+            "raw": "readonly FinancialNumberRow[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "FinancialNumberRow"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly FinancialNumberRow[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
