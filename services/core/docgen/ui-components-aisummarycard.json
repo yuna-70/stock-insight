@@ -1,0 +1,225 @@
+{
+  "components": {
+    "ui-components-aisummarycard": {
+      "id": "ui-components-aisummarycard",
+      "path": "./ui/components/AiSummaryCard/index.stories.tsx",
+      "name": "AiSummaryCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AiSummaryCard",
+        "exportName": "AiSummaryCard",
+        "filePath": "ui/components/AiSummaryCard/index.tsx",
+        "props": {
+          "headline": {
+            "name": "headline",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "1줄 굵은 핵심 헤드라인 (선택)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AiSummaryCardProps",
+              "fileName": "ui/components/AiSummaryCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AiSummaryCardProps",
+                "fileName": "ui/components/AiSummaryCard/index.tsx"
+              }
+            ]
+          },
+          "summary": {
+            "name": "summary",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "3~4문장 AI 요약 본문 (null이면 '요약을 준비 중이에요' 폴백)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AiSummaryCardProps",
+              "fileName": "ui/components/AiSummaryCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AiSummaryCardProps",
+                "fileName": "ui/components/AiSummaryCard/index.tsx"
+              }
+            ]
+          },
+          "evidence": {
+            "name": "evidence",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "원문 근거 문장 목록 (빈 배열이면 토글 숨김)",
+            "defaultValue": null,
+            "parent": {
+              "name": "AiSummaryCardProps",
+              "fileName": "ui/components/AiSummaryCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AiSummaryCardProps",
+                "fileName": "ui/components/AiSummaryCard/index.tsx"
+              }
+            ]
+          },
+          "isVerified": {
+            "name": "isVerified",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "서버 숫자 검증 통과 여부",
+            "defaultValue": null,
+            "parent": {
+              "name": "AiSummaryCardProps",
+              "fileName": "ui/components/AiSummaryCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AiSummaryCardProps",
+                "fileName": "ui/components/AiSummaryCard/index.tsx"
+              }
+            ]
+          },
+          "defaultEvidenceOpen": {
+            "name": "defaultEvidenceOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "원문 근거 초기 펼침 여부",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AiSummaryCardProps",
+              "fileName": "ui/components/AiSummaryCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AiSummaryCardProps",
+                "fileName": "ui/components/AiSummaryCard/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AiSummaryCardProps",
+              "fileName": "ui/components/AiSummaryCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AiSummaryCardProps",
+                "fileName": "ui/components/AiSummaryCard/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "headline": {
+          "name": "headline",
+          "description": "1줄 굵은 핵심 헤드라인 (선택)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "summary": {
+          "name": "summary",
+          "description": "3~4문장 AI 요약 본문 (null이면 '요약을 준비 중이에요' 폴백)",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "evidence": {
+          "name": "evidence",
+          "description": "원문 근거 문장 목록 (빈 배열이면 토글 숨김)",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "isVerified": {
+          "name": "isVerified",
+          "description": "서버 숫자 검증 통과 여부",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultEvidenceOpen": {
+          "name": "defaultEvidenceOpen",
+          "description": "원문 근거 초기 펼침 여부",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

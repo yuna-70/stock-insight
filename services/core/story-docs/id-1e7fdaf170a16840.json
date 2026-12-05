@@ -45,45 +45,6 @@
             "\n  />\n);"
           ]
         },
-        "screens-s-03-공시-상세-preview--dark-mode": {
-          "id": "screens-s-03-공시-상세-preview--dark-mode",
-          "name": "Dark Mode",
-          "snippet": "const DarkMode = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.default}\n    status=\"default\"\n    defaultTab=\"summary\"\n  />\n);",
-          "template": [
-            "const DarkMode = () => (\n  <S03DetailScreen",
-            {
-              "kind": "attr",
-              "arg": "detail",
-              "text": "\n    detail={disclosureDetailFixtures.default}",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "status",
-              "text": "\n    status=\"default\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "defaultTab",
-              "text": "\n    defaultTab=\"summary\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attrs",
-              "spread": true,
-              "except": [
-                "detail",
-                "status",
-                "defaultTab"
-              ],
-              "separator": "\n    ",
-              "text": "",
-              "space": "\n    "
-            },
-            "\n  />\n);"
-          ]
-        },
         "screens-s-03-공시-상세-preview--numbers-tab": {
           "id": "screens-s-03-공시-상세-preview--numbers-tab",
           "name": "Numbers Tab",

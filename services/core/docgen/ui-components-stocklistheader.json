@@ -1,0 +1,288 @@
+{
+  "components": {
+    "ui-components-stocklistheader": {
+      "id": "ui-components-stocklistheader",
+      "path": "./ui/components/StockListHeader/index.stories.tsx",
+      "name": "StockListHeader",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StockListHeader",
+        "exportName": "StockListHeader",
+        "filePath": "ui/components/StockListHeader/index.tsx",
+        "props": {
+          "corpName": {
+            "name": "corpName",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "종목명 (없으면 fallbackTitle 표시)",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          },
+          "stockCode": {
+            "name": "stockCode",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "6자리 종목코드",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          },
+          "avatarLabel": {
+            "name": "avatarLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "기업 아바타 이니셜",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          },
+          "avatarColor": {
+            "name": "avatarColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "기업 아바타 배경 색상",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          },
+          "subtitleSuffix": {
+            "name": "subtitleSuffix",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "부제 꼬리표 (기본: '공시 목록')",
+            "defaultValue": {
+              "value": "'공시 목록'"
+            },
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          },
+          "fallbackTitle": {
+            "name": "fallbackTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "종목 정보가 없을 때의 대체 제목",
+            "defaultValue": {
+              "value": "'종목 공시'"
+            },
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          },
+          "onBack": {
+            "name": "onBack",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "corpName": {
+          "name": "corpName",
+          "description": "종목명 (없으면 fallbackTitle 표시)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "stockCode": {
+          "name": "stockCode",
+          "description": "6자리 종목코드",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "avatarLabel": {
+          "name": "avatarLabel",
+          "description": "기업 아바타 이니셜",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "avatarColor": {
+          "name": "avatarColor",
+          "description": "기업 아바타 배경 색상",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "subtitleSuffix": {
+          "name": "subtitleSuffix",
+          "description": "부제 꼬리표 (기본: '공시 목록')",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'공시 목록'"
+            }
+          }
+        },
+        "fallbackTitle": {
+          "name": "fallbackTitle",
+          "description": "종목 정보가 없을 때의 대체 제목",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'종목 공시'"
+            }
+          }
+        },
+        "onBack": {
+          "name": "onBack",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

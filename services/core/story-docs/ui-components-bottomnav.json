@@ -6,28 +6,20 @@
       "path": "./ui/components/BottomNav/index.stories.tsx",
       "import": "import { BottomNav } from '.';",
       "stories": {
-        "ui-components-bottomnav--light-interactive": {
-          "id": "ui-components-bottomnav--light-interactive",
-          "name": "라이트 모드 (인터랙티브)",
-          "snippet": "const LightInteractive = () => <InteractivePhoneFrame theme=\"light\" />;",
+        "ui-components-bottomnav--interactive": {
+          "id": "ui-components-bottomnav--interactive",
+          "name": "기본 (인터랙티브)",
+          "snippet": "const Interactive = () => <InteractivePhoneFrame />;",
           "template": [
-            "const LightInteractive = () => <InteractivePhoneFrame theme=\"light\" />;"
-          ]
-        },
-        "ui-components-bottomnav--dark-interactive": {
-          "id": "ui-components-bottomnav--dark-interactive",
-          "name": "다크 모드 (인터랙티브)",
-          "snippet": "const DarkInteractive = () => <InteractivePhoneFrame theme=\"dark\" />;",
-          "template": [
-            "const DarkInteractive = () => <InteractivePhoneFrame theme=\"dark\" />;"
+            "const Interactive = () => <InteractivePhoneFrame />;"
           ]
         },
         "ui-components-bottomnav--with-badges": {
           "id": "ui-components-bottomnav--with-badges",
           "name": "배지 포함 상태",
-          "snippet": "const WithBadges = () => (\n  <InteractivePhoneFrame theme=\"light\" initialTab=\"home\" badges={{ news: true, watchlist: 2 }} />\n);",
+          "snippet": "const WithBadges = () => <InteractivePhoneFrame initialTab=\"home\" badges={{ news: true, watchlist: 2 }} />;",
           "template": [
-            "const WithBadges = () => (\n  <InteractivePhoneFrame theme=\"light\" initialTab=\"home\" badges={{ news: true, watchlist: 2 }} />\n);"
+            "const WithBadges = () => <InteractivePhoneFrame initialTab=\"home\" badges={{ news: true, watchlist: 2 }} />;"
           ]
         },
         "ui-components-bottomnav--standalone-controls": {

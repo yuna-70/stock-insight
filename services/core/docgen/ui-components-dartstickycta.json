@@ -1,0 +1,175 @@
+{
+  "components": {
+    "ui-components-dartstickycta": {
+      "id": "ui-components-dartstickycta",
+      "path": "./ui/components/DartStickyCta/index.stories.tsx",
+      "name": "DartStickyCta",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DartStickyCta",
+        "exportName": "DartStickyCta",
+        "filePath": "ui/components/DartStickyCta/index.tsx",
+        "props": {
+          "href": {
+            "name": "href",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DartStickyCtaProps",
+              "fileName": "ui/components/DartStickyCta/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DartStickyCtaProps",
+                "fileName": "ui/components/DartStickyCta/index.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'DART 원문 보기'"
+            },
+            "parent": {
+              "name": "DartStickyCtaProps",
+              "fileName": "ui/components/DartStickyCta/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DartStickyCtaProps",
+                "fileName": "ui/components/DartStickyCta/index.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fixed\" | \"sticky\" | \"static\"",
+              "value": [
+                {
+                  "value": "\"fixed\""
+                },
+                {
+                  "value": "\"sticky\""
+                },
+                {
+                  "value": "\"static\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'sticky'"
+            },
+            "parent": {
+              "name": "DartStickyCtaProps",
+              "fileName": "ui/components/DartStickyCta/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DartStickyCtaProps",
+                "fileName": "ui/components/DartStickyCta/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DartStickyCtaProps",
+              "fileName": "ui/components/DartStickyCta/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DartStickyCtaProps",
+                "fileName": "ui/components/DartStickyCta/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "href": {
+          "name": "href",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'DART 원문 보기'"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"fixed\" | \"sticky\" | \"static\"",
+            "name": "enum",
+            "value": [
+              "fixed",
+              "sticky",
+              "static"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fixed\" | \"sticky\" | \"static\""
+            },
+            "defaultValue": {
+              "summary": "'sticky'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

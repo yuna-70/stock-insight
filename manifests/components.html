@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/29 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/29 without API description</a><span class="filter-pill ok" aria-disabled="true">85 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/85 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">4 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/29 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/29 without API description</a><span class="filter-pill ok" aria-disabled="true">81 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/81 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">4 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -632,7 +632,7 @@
     <div class="grid" role="list">
       
 <article
-  id="components-aisummarycard"
+  id="ui-components-aisummarycard"
   class="card 
   no-error
   has-info
@@ -646,14 +646,14 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> AiSummaryCard</h2>
       <div class="badges">
-        <label for="c-0-components-aisummarycard-props" class="badge ok as-toggle">6 prop types</label>
-        <label for="c-0-components-aisummarycard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-components-aisummarycard-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-0-ui-components-aisummarycard-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-0-ui-components-aisummarycard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-ui-components-aisummarycard-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/AiSummaryCard/index.stories.tsx">components-aisummarycard · ./ui/components/AiSummaryCard/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/AiSummaryCard/index.stories.tsx">ui-components-aisummarycard · ./ui/components/AiSummaryCard/index.stories.tsx</div>
     
     
     
@@ -661,11 +661,11 @@
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-0-components-aisummarycard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-0-components-aisummarycard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-0-ui-components-aisummarycard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-ui-components-aisummarycard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-0-components-aisummarycard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-0-ui-components-aisummarycard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -934,7 +934,7 @@ summary: string | null</code></pre>
       <div class="badges">
         <label for="c-2-ui-components-bottomnav-props" class="badge ok as-toggle">8 prop types</label>
         <label for="c-2-ui-components-bottomnav-info" class="badge info as-toggle">1 info</label>
-        <label for="c-2-ui-components-bottomnav-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-2-ui-components-bottomnav-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -1025,22 +1025,12 @@ symbolLabel?: string = &#39;stock-insight 심볼&#39;</code></pre>
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">라이트 모드 (인터랙티브)</span>
+                <span class="ex-name">기본 (인터랙티브)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const LightInteractive = () =&gt; &lt;InteractivePhoneFrame theme=&quot;light&quot; /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">다크 모드 (인터랙티브)</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const DarkInteractive = () =&gt; &lt;InteractivePhoneFrame theme=&quot;dark&quot; /&gt;;</code></pre>
+              <pre><code>const Interactive = () =&gt; &lt;InteractivePhoneFrame /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1050,9 +1040,7 @@ symbolLabel?: string = &#39;stock-insight 심볼&#39;</code></pre>
               </div>
               
               
-              <pre><code>const WithBadges = () =&gt; (
-  &lt;InteractivePhoneFrame theme=&quot;light&quot; initialTab=&quot;home&quot; badges={{ news: true, watchlist: 2 }} /&gt;
-);</code></pre>
+              <pre><code>const WithBadges = () =&gt; &lt;InteractivePhoneFrame initialTab=&quot;home&quot; badges={{ news: true, watchlist: 2 }} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1422,7 +1410,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '.';</code><
   </div>
 </article>
 <article
-  id="components-companyavatar"
+  id="ui-components-companyavatar"
   class="card 
   no-error
   has-info
@@ -1436,14 +1424,14 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '.';</code><
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CompanyAvatar</h2>
       <div class="badges">
-        <label for="c-6-components-companyavatar-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-6-components-companyavatar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-components-companyavatar-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-6-ui-components-companyavatar-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-6-ui-components-companyavatar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-ui-components-companyavatar-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/CompanyAvatar/index.stories.tsx">components-companyavatar · ./ui/components/CompanyAvatar/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/CompanyAvatar/index.stories.tsx">ui-components-companyavatar · ./ui/components/CompanyAvatar/index.stories.tsx</div>
     
     
     
@@ -1451,11 +1439,11 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '.';</code><
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-6-components-companyavatar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-components-companyavatar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-ui-components-companyavatar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-ui-components-companyavatar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-components-companyavatar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-6-ui-components-companyavatar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1557,7 +1545,7 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &#39;md&#39;</code></p
   </div>
 </article>
 <article
-  id="components-correctionbanner"
+  id="ui-components-correctionbanner"
   class="card 
   no-error
   has-info
@@ -1571,14 +1559,14 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &#39;md&#39;</code></p
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CorrectionBanner</h2>
       <div class="badges">
-        <label for="c-7-components-correctionbanner-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-7-components-correctionbanner-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-components-correctionbanner-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-7-ui-components-correctionbanner-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-7-ui-components-correctionbanner-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-ui-components-correctionbanner-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/CorrectionBanner/index.stories.tsx">components-correctionbanner · ./ui/components/CorrectionBanner/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/CorrectionBanner/index.stories.tsx">ui-components-correctionbanner · ./ui/components/CorrectionBanner/index.stories.tsx</div>
     
     
     
@@ -1586,11 +1574,11 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; = &#39;md&#39;</code></p
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-7-components-correctionbanner-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-components-correctionbanner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-ui-components-correctionbanner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-ui-components-correctionbanner-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-components-correctionbanner-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-7-ui-components-correctionbanner-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1672,7 +1660,7 @@ variant: &quot;superseded&quot; | &quot;final&quot;</code></pre>
   </div>
 </article>
 <article
-  id="components-dartstickycta"
+  id="ui-components-dartstickycta"
   class="card 
   no-error
   has-info
@@ -1686,14 +1674,14 @@ variant: &quot;superseded&quot; | &quot;final&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DartStickyCta</h2>
       <div class="badges">
-        <label for="c-8-components-dartstickycta-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-8-components-dartstickycta-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-components-dartstickycta-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-8-ui-components-dartstickycta-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-8-ui-components-dartstickycta-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-ui-components-dartstickycta-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/DartStickyCta/index.stories.tsx">components-dartstickycta · ./ui/components/DartStickyCta/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/DartStickyCta/index.stories.tsx">ui-components-dartstickycta · ./ui/components/DartStickyCta/index.stories.tsx</div>
     
     
     
@@ -1701,11 +1689,11 @@ variant: &quot;superseded&quot; | &quot;final&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-8-components-dartstickycta-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-components-dartstickycta-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-ui-components-dartstickycta-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-ui-components-dartstickycta-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-components-dartstickycta-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-ui-components-dartstickycta-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2029,7 +2017,7 @@ export const DarkMode: Story = {
   </div>
 </article>
 <article
-  id="components-disclaimerfooter"
+  id="ui-components-disclaimerfooter"
   class="card 
   no-error
   has-info
@@ -2043,14 +2031,14 @@ export const DarkMode: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DisclaimerFooter</h2>
       <div class="badges">
-        <label for="c-10-components-disclaimerfooter-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-10-components-disclaimerfooter-info" class="badge info as-toggle">1 info</label>
-        <label for="c-10-components-disclaimerfooter-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-10-ui-components-disclaimerfooter-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-10-ui-components-disclaimerfooter-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-ui-components-disclaimerfooter-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/DisclaimerFooter/index.stories.tsx">components-disclaimerfooter · ./ui/components/DisclaimerFooter/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/DisclaimerFooter/index.stories.tsx">ui-components-disclaimerfooter · ./ui/components/DisclaimerFooter/index.stories.tsx</div>
     
     
     
@@ -2058,11 +2046,11 @@ export const DarkMode: Story = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-10-components-disclaimerfooter-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-10-components-disclaimerfooter-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-ui-components-disclaimerfooter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-ui-components-disclaimerfooter-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-components-disclaimerfooter-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-ui-components-disclaimerfooter-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2124,7 +2112,7 @@ text?: string = &#39;투자 권유가 아니며, 판단의 근거는 원문 공�
   </div>
 </article>
 <article
-  id="components-disclosurecard"
+  id="ui-components-disclosurecard"
   class="card 
   no-error
   has-info
@@ -2138,14 +2126,14 @@ text?: string = &#39;투자 권유가 아니며, 판단의 근거는 원문 공�
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DisclosureCard</h2>
       <div class="badges">
-        <label for="c-11-components-disclosurecard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-11-components-disclosurecard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-components-disclosurecard-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-11-ui-components-disclosurecard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-11-ui-components-disclosurecard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-ui-components-disclosurecard-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/DisclosureCard/index.stories.tsx">components-disclosurecard · ./ui/components/DisclosureCard/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/DisclosureCard/index.stories.tsx">ui-components-disclosurecard · ./ui/components/DisclosureCard/index.stories.tsx</div>
     
     
     
@@ -2153,11 +2141,11 @@ text?: string = &#39;투자 권유가 아니며, 판단의 근거는 원문 공�
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-11-components-disclosurecard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-components-disclosurecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-ui-components-disclosurecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-ui-components-disclosurecard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-11-components-disclosurecard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-ui-components-disclosurecard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2341,7 +2329,7 @@ typeLabel: string</code></pre>
   </div>
 </article>
 <article
-  id="components-disclosuredetailheader"
+  id="ui-components-disclosuredetailheader"
   class="card 
   no-error
   has-info
@@ -2355,14 +2343,14 @@ typeLabel: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DisclosureDetailHeader</h2>
       <div class="badges">
-        <label for="c-12-components-disclosuredetailheader-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-12-components-disclosuredetailheader-info" class="badge info as-toggle">1 info</label>
-        <label for="c-12-components-disclosuredetailheader-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-12-ui-components-disclosuredetailheader-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-12-ui-components-disclosuredetailheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-ui-components-disclosuredetailheader-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/DisclosureDetailHeader/index.stories.tsx">components-disclosuredetailheader · ./ui/components/DisclosureDetailHeader/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/DisclosureDetailHeader/index.stories.tsx">ui-components-disclosuredetailheader · ./ui/components/DisclosureDetailHeader/index.stories.tsx</div>
     
     
     
@@ -2370,11 +2358,11 @@ typeLabel: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-12-components-disclosuredetailheader-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-12-components-disclosuredetailheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-ui-components-disclosuredetailheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-ui-components-disclosuredetailheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-components-disclosuredetailheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-ui-components-disclosuredetailheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2461,7 +2449,7 @@ typeLabel?: string</code></pre>
   </div>
 </article>
 <article
-  id="components-disclosuretypefilter"
+  id="ui-components-disclosuretypefilter"
   class="card 
   no-error
   has-info
@@ -2475,14 +2463,14 @@ typeLabel?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DisclosureTypeFilter</h2>
       <div class="badges">
-        <label for="c-13-components-disclosuretypefilter-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-13-components-disclosuretypefilter-info" class="badge info as-toggle">1 info</label>
-        <label for="c-13-components-disclosuretypefilter-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-13-ui-components-disclosuretypefilter-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-13-ui-components-disclosuretypefilter-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-ui-components-disclosuretypefilter-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/DisclosureTypeFilter/index.stories.tsx">components-disclosuretypefilter · ./ui/components/DisclosureTypeFilter/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/DisclosureTypeFilter/index.stories.tsx">ui-components-disclosuretypefilter · ./ui/components/DisclosureTypeFilter/index.stories.tsx</div>
     
     
     
@@ -2490,11 +2478,11 @@ typeLabel?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-13-components-disclosuretypefilter-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-13-components-disclosuretypefilter-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-ui-components-disclosuretypefilter-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-ui-components-disclosuretypefilter-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-13-components-disclosuretypefilter-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-ui-components-disclosuretypefilter-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2769,7 +2757,7 @@ import {
   </div>
 </article>
 <article
-  id="components-earningskpigrid"
+  id="ui-components-earningskpigrid"
   class="card 
   no-error
   has-info
@@ -2783,14 +2771,14 @@ import {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> EarningsKpiGrid</h2>
       <div class="badges">
-        <label for="c-15-components-earningskpigrid-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-15-components-earningskpigrid-info" class="badge info as-toggle">1 info</label>
-        <label for="c-15-components-earningskpigrid-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-15-ui-components-earningskpigrid-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-15-ui-components-earningskpigrid-info" class="badge info as-toggle">1 info</label>
+        <label for="c-15-ui-components-earningskpigrid-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/EarningsKpiGrid/index.stories.tsx">components-earningskpigrid · ./ui/components/EarningsKpiGrid/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/EarningsKpiGrid/index.stories.tsx">ui-components-earningskpigrid · ./ui/components/EarningsKpiGrid/index.stories.tsx</div>
     
     
     
@@ -2798,11 +2786,11 @@ import {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-15-components-earningskpigrid-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-15-components-earningskpigrid-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-ui-components-earningskpigrid-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-ui-components-earningskpigrid-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-15-components-earningskpigrid-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-15-ui-components-earningskpigrid-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2879,7 +2867,7 @@ numbers: readonly FinancialNumberRow[]</code></pre>
   </div>
 </article>
 <article
-  id="components-financialnumberstable"
+  id="ui-components-financialnumberstable"
   class="card 
   no-error
   has-info
@@ -2893,14 +2881,14 @@ numbers: readonly FinancialNumberRow[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FinancialNumbersTable</h2>
       <div class="badges">
-        <label for="c-16-components-financialnumberstable-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-16-components-financialnumberstable-info" class="badge info as-toggle">1 info</label>
-        <label for="c-16-components-financialnumberstable-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-16-ui-components-financialnumberstable-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-16-ui-components-financialnumberstable-info" class="badge info as-toggle">1 info</label>
+        <label for="c-16-ui-components-financialnumberstable-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/FinancialNumbersTable/index.stories.tsx">components-financialnumberstable · ./ui/components/FinancialNumbersTable/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/FinancialNumbersTable/index.stories.tsx">ui-components-financialnumberstable · ./ui/components/FinancialNumbersTable/index.stories.tsx</div>
     
     
     
@@ -2908,11 +2896,11 @@ numbers: readonly FinancialNumberRow[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-16-components-financialnumberstable-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-16-components-financialnumberstable-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-16-ui-components-financialnumberstable-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-16-ui-components-financialnumberstable-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-16-components-financialnumberstable-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-16-ui-components-financialnumberstable-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3036,7 +3024,7 @@ numbers: readonly FinancialNumberRow[]</code></pre>
   </div>
 </article>
 <article
-  id="components-homeheader"
+  id="ui-components-homeheader"
   class="card 
   no-error
   has-info
@@ -3050,14 +3038,14 @@ numbers: readonly FinancialNumberRow[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> HomeHeader</h2>
       <div class="badges">
-        <label for="c-17-components-homeheader-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-17-components-homeheader-info" class="badge info as-toggle">1 info</label>
-        <label for="c-17-components-homeheader-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-17-ui-components-homeheader-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-17-ui-components-homeheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-ui-components-homeheader-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/HomeHeader/index.stories.tsx">components-homeheader · ./ui/components/HomeHeader/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/HomeHeader/index.stories.tsx">ui-components-homeheader · ./ui/components/HomeHeader/index.stories.tsx</div>
     
     
     
@@ -3065,11 +3053,11 @@ numbers: readonly FinancialNumberRow[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-17-components-homeheader-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-17-components-homeheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-ui-components-homeheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-ui-components-homeheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-17-components-homeheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-ui-components-homeheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3145,7 +3133,7 @@ lastUpdatedLabel?: string | null | undefined</code></pre>
   </div>
 </article>
 <article
-  id="components-periodfilterbar"
+  id="ui-components-periodfilterbar"
   class="card 
   no-error
   has-info
@@ -3159,14 +3147,14 @@ lastUpdatedLabel?: string | null | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PeriodFilterBar</h2>
       <div class="badges">
-        <label for="c-18-components-periodfilterbar-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-18-components-periodfilterbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-18-components-periodfilterbar-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-18-ui-components-periodfilterbar-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-18-ui-components-periodfilterbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-ui-components-periodfilterbar-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/PeriodFilterBar/index.stories.tsx">components-periodfilterbar · ./ui/components/PeriodFilterBar/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/PeriodFilterBar/index.stories.tsx">ui-components-periodfilterbar · ./ui/components/PeriodFilterBar/index.stories.tsx</div>
     
     
     
@@ -3174,11 +3162,11 @@ lastUpdatedLabel?: string | null | undefined</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-18-components-periodfilterbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-18-components-periodfilterbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-18-ui-components-periodfilterbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-ui-components-periodfilterbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-18-components-periodfilterbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-18-ui-components-periodfilterbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3256,7 +3244,7 @@ totalCount?: number</code></pre>
       <div class="badges">
         <label for="c-19-screens-s-01-preview-props" class="badge ok as-toggle">13 prop types</label>
         <label for="c-19-screens-s-01-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-19-screens-s-01-preview-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-19-screens-s-01-preview-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -3373,26 +3361,6 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
               
               
               <pre><code>const Default = () =&gt; (
-  &lt;S01HomeScreen
-    lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}
-    weeklyCount={s01HomeFixtures.weeklyCount}
-    disclosures={s01HomeFixtures.recentDisclosures}
-    supportedStocks={s01HomeFixtures.supportedStocks}
-    searchCandidates={s01HomeFixtures.searchCandidates}
-    status=&quot;default&quot;
-    showBottomNav
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Dark Mode</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const DarkMode = () =&gt; (
   &lt;S01HomeScreen
     lastUpdatedLabel={s01HomeFixtures.lastUpdatedLabel}
     weeklyCount={s01HomeFixtures.weeklyCount}
@@ -3577,7 +3545,7 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
       <div class="badges">
         <label for="c-20-screens-s-02-preview-props" class="badge ok as-toggle">14 prop types</label>
         <label for="c-20-screens-s-02-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-20-screens-s-02-preview-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-20-screens-s-02-preview-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -3672,28 +3640,6 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
               
               
               <pre><code>const Default = () =&gt; (
-  &lt;S02StockListScreen
-    corpName={s02StockListFixtures.stock.corpName}
-    stockCode={s02StockListFixtures.stock.stockCode}
-    avatarLabel={s02StockListFixtures.stock.avatarLabel}
-    avatarColor={s02StockListFixtures.stock.avatarColor}
-    disclosures={s02StockListFixtures.disclosures}
-    status=&quot;default&quot;
-    defaultType=&quot;all&quot;
-    defaultPeriod=&quot;3m&quot;
-    isEndOfList
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Dark Mode</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const DarkMode = () =&gt; (
   &lt;S02StockListScreen
     corpName={s02StockListFixtures.stock.corpName}
     stockCode={s02StockListFixtures.stock.stockCode}
@@ -3885,7 +3831,7 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
       <div class="badges">
         <label for="c-21-screens-s-03-preview-props" class="badge ok as-toggle">7 prop types</label>
         <label for="c-21-screens-s-03-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-21-screens-s-03-preview-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-21-screens-s-03-preview-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -3960,22 +3906,6 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
               
               
               <pre><code>const Default = () =&gt; (
-  &lt;S03DetailScreen
-    detail={disclosureDetailFixtures.default}
-    status=&quot;default&quot;
-    defaultTab=&quot;summary&quot;
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Dark Mode</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const DarkMode = () =&gt; (
   &lt;S03DetailScreen
     detail={disclosureDetailFixtures.default}
     status=&quot;default&quot;
@@ -4211,7 +4141,7 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
   </div>
 </article>
 <article
-  id="components-stateview"
+  id="ui-components-stateview"
   class="card 
   no-error
   has-info
@@ -4225,14 +4155,14 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StateView</h2>
       <div class="badges">
-        <label for="c-23-components-stateview-props" class="badge ok as-toggle">6 prop types</label>
-        <label for="c-23-components-stateview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-23-components-stateview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-23-ui-components-stateview-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-23-ui-components-stateview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-23-ui-components-stateview-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/StateView/index.stories.tsx">components-stateview · ./ui/components/StateView/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/StateView/index.stories.tsx">ui-components-stateview · ./ui/components/StateView/index.stories.tsx</div>
     
     
     
@@ -4240,11 +4170,11 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-23-components-stateview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-23-components-stateview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-23-ui-components-stateview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-23-ui-components-stateview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-23-components-stateview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-23-ui-components-stateview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4335,7 +4265,7 @@ import { StateView } from './index';</code></pre>
   </div>
 </article>
 <article
-  id="components-stocklistheader"
+  id="ui-components-stocklistheader"
   class="card 
   no-error
   has-info
@@ -4349,14 +4279,14 @@ import { StateView } from './index';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StockListHeader</h2>
       <div class="badges">
-        <label for="c-24-components-stocklistheader-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-24-components-stocklistheader-info" class="badge info as-toggle">1 info</label>
-        <label for="c-24-components-stocklistheader-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-24-ui-components-stocklistheader-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-24-ui-components-stocklistheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-24-ui-components-stocklistheader-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/StockListHeader/index.stories.tsx">components-stocklistheader · ./ui/components/StockListHeader/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/StockListHeader/index.stories.tsx">ui-components-stocklistheader · ./ui/components/StockListHeader/index.stories.tsx</div>
     
     
     
@@ -4364,11 +4294,11 @@ import { StateView } from './index';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-24-components-stocklistheader-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-24-components-stocklistheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-ui-components-stocklistheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-ui-components-stocklistheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-24-components-stocklistheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-24-ui-components-stocklistheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4472,7 +4402,7 @@ subtitleSuffix?: string = &#39;공시 목록&#39;</code></pre>
   </div>
 </article>
 <article
-  id="components-stocksearchbar"
+  id="ui-components-stocksearchbar"
   class="card 
   no-error
   has-info
@@ -4486,14 +4416,14 @@ subtitleSuffix?: string = &#39;공시 목록&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StockSearchBar</h2>
       <div class="badges">
-        <label for="c-25-components-stocksearchbar-props" class="badge ok as-toggle">10 prop types</label>
-        <label for="c-25-components-stocksearchbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-25-components-stocksearchbar-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        <label for="c-25-ui-components-stocksearchbar-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-25-ui-components-stocksearchbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-25-ui-components-stocksearchbar-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/StockSearchBar/index.stories.tsx">components-stocksearchbar · ./ui/components/StockSearchBar/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/StockSearchBar/index.stories.tsx">ui-components-stocksearchbar · ./ui/components/StockSearchBar/index.stories.tsx</div>
     
     
     
@@ -4501,11 +4431,11 @@ subtitleSuffix?: string = &#39;공시 목록&#39;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-25-components-stocksearchbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-25-components-stocksearchbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-25-ui-components-stocksearchbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-25-ui-components-stocksearchbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-25-components-stocksearchbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-25-ui-components-stocksearchbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4726,7 +4656,7 @@ value?: string</code></pre>
   </div>
 </article>
 <article
-  id="components-supportedstockchips"
+  id="ui-components-supportedstockchips"
   class="card 
   no-error
   has-info
@@ -4740,14 +4670,14 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SupportedStockChips</h2>
       <div class="badges">
-        <label for="c-26-components-supportedstockchips-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-26-components-supportedstockchips-info" class="badge info as-toggle">1 info</label>
-        <label for="c-26-components-supportedstockchips-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-26-ui-components-supportedstockchips-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-26-ui-components-supportedstockchips-info" class="badge info as-toggle">1 info</label>
+        <label for="c-26-ui-components-supportedstockchips-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/SupportedStockChips/index.stories.tsx">components-supportedstockchips · ./ui/components/SupportedStockChips/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/SupportedStockChips/index.stories.tsx">ui-components-supportedstockchips · ./ui/components/SupportedStockChips/index.stories.tsx</div>
     
     
     
@@ -4755,11 +4685,11 @@ value?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-26-components-supportedstockchips-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-26-components-supportedstockchips-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-26-ui-components-supportedstockchips-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-26-ui-components-supportedstockchips-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-26-components-supportedstockchips-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-26-ui-components-supportedstockchips-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4953,7 +4883,7 @@ value?: string</code></pre>
   </div>
 </article>
 <article
-  id="components-yoycomparisonchart"
+  id="ui-components-yoycomparisonchart"
   class="card 
   no-error
   has-info
@@ -4967,14 +4897,14 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> YoyComparisonChart</h2>
       <div class="badges">
-        <label for="c-28-components-yoycomparisonchart-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-28-components-yoycomparisonchart-info" class="badge info as-toggle">1 info</label>
-        <label for="c-28-components-yoycomparisonchart-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-28-ui-components-yoycomparisonchart-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-28-ui-components-yoycomparisonchart-info" class="badge info as-toggle">1 info</label>
+        <label for="c-28-ui-components-yoycomparisonchart-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./ui/components/YoyComparisonChart/index.stories.tsx">components-yoycomparisonchart · ./ui/components/YoyComparisonChart/index.stories.tsx</div>
+    <div class="meta" title="./ui/components/YoyComparisonChart/index.stories.tsx">ui-components-yoycomparisonchart · ./ui/components/YoyComparisonChart/index.stories.tsx</div>
     
     
     
@@ -4982,11 +4912,11 @@ value?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-28-components-yoycomparisonchart-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-28-components-yoycomparisonchart-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-28-ui-components-yoycomparisonchart-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-28-ui-components-yoycomparisonchart-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-28-components-yoycomparisonchart-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-28-ui-components-yoycomparisonchart-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5376,7 +5306,8 @@ export const DarkMode: Story = {
     
         <div class="panel panel-content">
           <div class="mdx-content">
-            <pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../.storybook/SpecStoryCarousel&#39;;
 import * as S01Stories from &#39;./S01Home.stories&#39;;
 
 &lt;Meta title=&quot;Screens/S-01 홈/Spec&quot; /&gt;
@@ -5405,37 +5336,41 @@ import * as S01Stories from &#39;./S01Home.stories&#39;;
 
 ## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
 
-### 기본 상태 (Light)
-
-&lt;Canvas of={S01Stories.Default} /&gt;
-
-### 다크 모드 (Dark)
-
-&lt;Canvas of={S01Stories.DarkMode} /&gt;
-
-### 종목 검색 — 드롭다운 결과 (지원 종목 우선 · 미지원 `준비 중`)
-
-&lt;Canvas of={S01Stories.SearchDropdown} /&gt;
-
-### 종목 검색 — 미지원 종목 인라인 안내
-
-&lt;Canvas of={S01Stories.UnsupportedStock} /&gt;
-
-### 종목 검색 — 검색 결과 없음
-
-&lt;Canvas of={S01Stories.NoSearchMatch} /&gt;
-
-### 로딩 상태 (스켈레톤 3개)
-
-&lt;Canvas of={S01Stories.Loading} /&gt;
-
-### 빈 상태 (최근 90일 공시 0건 · 지원 종목 유지)
-
-&lt;Canvas of={S01Stories.Empty} /&gt;
-
-### 오류 상태 (재시도 버튼 · 지원 종목 숨김)
-
-&lt;Canvas of={S01Stories.Error} /&gt;
+&lt;SpecStoryCarousel
+  cases={[
+    { label: &#39;기본 상태&#39;, of: S01Stories.Default },
+    {
+      label: &#39;검색 드롭다운&#39;,
+      description: &#39;지원 종목 우선 정렬 · 미지원 종목은 우측에 준비 중 배지 표기&#39;,
+      of: S01Stories.SearchDropdown,
+    },
+    {
+      label: &#39;미지원 종목 안내&#39;,
+      description: &#39;페이지 이동 없이 인라인 안내 + 지원 종목 칩 + DART 원문 링크 노출&#39;,
+      of: S01Stories.UnsupportedStock,
+    },
+    {
+      label: &#39;검색 결과 없음&#39;,
+      description: &#39;일치하는 상장사가 없을 때 안내 메시지 노출&#39;,
+      of: S01Stories.NoSearchMatch,
+    },
+    {
+      label: &#39;로딩 상태&#39;,
+      description: &#39;0.3s 초과 시 스켈레톤 3개 노출 (스피너 금지)&#39;,
+      of: S01Stories.Loading,
+    },
+    {
+      label: &#39;빈 상태&#39;,
+      description: &#39;최근 90일 공시 0건 · 지원 종목 칩은 유지&#39;,
+      of: S01Stories.Empty,
+    },
+    {
+      label: &#39;오류 상태&#39;,
+      description: &#39;재시도 버튼 노출 · 지원 종목 칩은 숨김&#39;,
+      of: S01Stories.Error,
+    },
+  ]}
+/&gt;
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
@@ -5491,7 +5426,8 @@ import * as S01Stories from &#39;./S01Home.stories&#39;;
     
         <div class="panel panel-content">
           <div class="mdx-content">
-            <pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../.storybook/SpecStoryCarousel&#39;;
 import * as S02Stories from &#39;./S02StockList.stories&#39;;
 
 &lt;Meta title=&quot;Screens/S-02 종목 공시 목록/Spec&quot; /&gt;
@@ -5521,41 +5457,38 @@ import * as S02Stories from &#39;./S02StockList.stories&#39;;
 
 ## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
 
-### 기본 상태 (Light)
-
-&lt;Canvas of={S02Stories.Default} /&gt;
-
-### 다크 모드 (Dark)
-
-&lt;Canvas of={S02Stories.DarkMode} /&gt;
-
-### 유형 필터 적용 (`type=실적`)
-
-&lt;Canvas of={S02Stories.FilteredByEarnings} /&gt;
-
-### 기간 선택 바텀시트 (`1m · 3m · 6m · 1y`)
-
-&lt;Canvas of={S02Stories.PeriodSheetOpen} /&gt;
-
-### 로딩 상태 (스켈레톤)
-
-&lt;Canvas of={S02Stories.Loading} /&gt;
-
-### 빈 상태 — 전체 0건 (`[최근 1년으로 보기]`)
-
-&lt;Canvas of={S02Stories.EmptyAll} /&gt;
-
-### 빈 상태 — 유형 필터 0건
-
-&lt;Canvas of={S02Stories.EmptyFiltered} /&gt;
-
-### 404 상태 (`S-04` — 찾을 수 없는 종목)
-
-&lt;Canvas of={S02Stories.NotFound} /&gt;
-
-### 오류 상태 (`[다시 시도]`)
-
-&lt;Canvas of={S02Stories.Error} /&gt;
+&lt;SpecStoryCarousel
+  cases={[
+    { label: &#39;기본 상태&#39;, of: S02Stories.Default },
+    {
+      label: &#39;유형 필터 (실적)&#39;,
+      description: &#39;type=실적 필터가 적용된 상태&#39;,
+      of: S02Stories.FilteredByEarnings,
+    },
+    {
+      label: &#39;기간 선택 시트&#39;,
+      description: &#39;1m · 3m · 6m · 1y 기간 선택 바텀시트 열린 상태&#39;,
+      of: S02Stories.PeriodSheetOpen,
+    },
+    { label: &#39;로딩 상태&#39;, description: &#39;스켈레톤 3개 노출&#39;, of: S02Stories.Loading },
+    {
+      label: &#39;빈 상태 (전체 0건)&#39;,
+      description: &#39;최근 1년으로 보기 CTA 노출&#39;,
+      of: S02Stories.EmptyAll,
+    },
+    {
+      label: &#39;빈 상태 (필터 0건)&#39;,
+      description: &#39;선택된 유형의 공시가 0건인 상태&#39;,
+      of: S02Stories.EmptyFiltered,
+    },
+    {
+      label: &#39;404 (S-04)&#39;,
+      description: &#39;존재하지 않거나 미지원 종목코드 진입 시&#39;,
+      of: S02Stories.NotFound,
+    },
+    { label: &#39;오류 상태&#39;, description: &#39;다시 시도 버튼 노출&#39;, of: S02Stories.Error },
+  ]}
+/&gt;
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
@@ -5607,7 +5540,8 @@ import * as S02Stories from &#39;./S02StockList.stories&#39;;
     
         <div class="panel panel-content">
           <div class="mdx-content">
-            <pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../.storybook/SpecStoryCarousel&#39;;
 import * as S03Stories from &#39;./S03Detail.stories&#39;;
 
 &lt;Meta title=&quot;Screens/S-03 공시 상세/Spec&quot; /&gt;
@@ -5633,43 +5567,44 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
 
 ## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
 
-### 기본 상태 — 요약 탭 (Light)
-
-&lt;Canvas of={S03Stories.Default} /&gt;
-
-### 다크 모드 (Dark)
-
-&lt;Canvas of={S03Stories.DarkMode} /&gt;
-
-### 숫자 표 탭 (`?tab=numbers` · 이번 분기 / 올해 누적 토글)
-
-&lt;Canvas of={S03Stories.NumbersTab} /&gt;
-
-### 정정된 과거 공시 배너 (v1.5 Superseded)
-
-&lt;Canvas of={S03Stories.CorrectionSuperseded} /&gt;
-
-### 정정 최종본 공시
-
-&lt;Canvas of={S03Stories.CorrectionFinal} /&gt;
-
-### 요약 없음 상태 (`summary: null`)
-
-&lt;Canvas of={S03Stories.NoSummary} /&gt;
-
-### 숫자 표 없음 — 비실적 공시 / 실적 공시
-
-&lt;Canvas of={S03Stories.NoNumbersNonEarnings} /&gt;
-
-&lt;Canvas of={S03Stories.NoNumbersEarnings} /&gt;
-
-### 로딩 · 404 · 오류 상태
-
-&lt;Canvas of={S03Stories.Loading} /&gt;
-
-&lt;Canvas of={S03Stories.NotFound} /&gt;
-
-&lt;Canvas of={S03Stories.Error} /&gt;
+&lt;SpecStoryCarousel
+  cases={[
+    { label: &#39;기본 상태&#39;, description: &#39;요약 탭 기본 화면&#39;, of: S03Stories.Default },
+    {
+      label: &#39;숫자 표 탭&#39;,
+      description: &#39;?tab=numbers · 이번 분기 / 올해 누적 토글&#39;,
+      of: S03Stories.NumbersTab,
+    },
+    {
+      label: &#39;정정 과거 공시&#39;,
+      description: &#39;v1.5 Superseded · 상단 노란 경고 배너 및 최신 보기 이동&#39;,
+      of: S03Stories.CorrectionSuperseded,
+    },
+    {
+      label: &#39;정정 최종본&#39;,
+      description: &#39;상단 차분한 정정 안내 배너 + 정정 배지&#39;,
+      of: S03Stories.CorrectionFinal,
+    },
+    {
+      label: &#39;요약 없음&#39;,
+      description: &#39;summary: null일 때 &quot;요약을 준비 중이에요&quot; 표시&#39;,
+      of: S03Stories.NoSummary,
+    },
+    {
+      label: &#39;숫자 표 없음 (비실적)&#39;,
+      description: &#39;비실적 공시의 숫자 표 탭 빈 상태 안내&#39;,
+      of: S03Stories.NoNumbersNonEarnings,
+    },
+    {
+      label: &#39;숫자 표 없음 (실적)&#39;,
+      description: &#39;실적 공시지만 추출된 숫자가 없을 때 안내&#39;,
+      of: S03Stories.NoNumbersEarnings,
+    },
+    { label: &#39;로딩 상태&#39;, of: S03Stories.Loading },
+    { label: &#39;404 상태&#39;, of: S03Stories.NotFound },
+    { label: &#39;오류 상태&#39;, of: S03Stories.Error },
+  ]}
+/&gt;
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
@@ -5724,7 +5659,8 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
     
         <div class="panel panel-content">
           <div class="mdx-content">
-            <pre><code>import { Canvas, Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../../.storybook/SpecStoryCarousel&#39;;
 import * as BottomNavStories from &#39;./index.stories&#39;;
 
 &lt;Meta title=&quot;UI/Components/BottomNav/Spec&quot; /&gt;
@@ -5744,17 +5680,20 @@ import * as BottomNavStories from &#39;./index.stories&#39;;
 
 ## 2. 라이브 UI &amp; 상태 시뮬레이터
 
-### 라이트 모드 (스크롤 투과 + 탭 전환)
-
-&lt;Canvas of={BottomNavStories.LightInteractive} /&gt;
-
-### 다크 모드
-
-&lt;Canvas of={BottomNavStories.DarkInteractive} /&gt;
-
-### 배지 포함 상태 (새 소식 점 / 관심 종목 개수)
-
-&lt;Canvas of={BottomNavStories.WithBadges} /&gt;
+&lt;SpecStoryCarousel
+  cases={[
+    {
+      label: &#39;기본 인터랙티브&#39;,
+      description: &#39;스크롤 투과 + 탭 전환 인터랙션&#39;,
+      of: BottomNavStories.Interactive,
+    },
+    {
+      label: &#39;배지 포함 상태&#39;,
+      description: &#39;새 소식 알림 점 / 관심 종목 개수 배지&#39;,
+      of: BottomNavStories.WithBadges,
+    },
+  ]}
+/&gt;
 
 ## 3. Props 계약 (`@stock-insight/specs/ui`)
 
