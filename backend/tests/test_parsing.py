@@ -4,7 +4,7 @@
 인터넷(DART) 없이 표 모양만 직접 넣어서, 지금까지 잡은 함정들이 다시 생기지 않는지 확인한다.
 (fetch와 parse를 나눠둔 덕분에 가능)
 
-실행: pytest   (저장소 맨 위에서)
+실행: pytest   (backend/ 폴더에서)
 """
 
 from decimal import Decimal

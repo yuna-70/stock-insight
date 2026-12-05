@@ -1,11 +1,11 @@
 # AGENTS.md — stock-insight 개발 및 스펙 작성 규칙
 
-이 레포지토리는 **기획·디자인·API 계약(`specs/`)**, **BE(`app/`)**, **FE(`frontend/`)**가 공존하는 모노레포입니다.
+이 레포지토리는 **기획·디자인·API 계약(`specs/`)**, **BE(`backend/app/`)**, **FE(`frontend/`)**가 공존하는 모노레포입니다.
 
 ## 1. 아키텍처 및 의존성 경계 (필수)
 
-- **순수 단방향 의존성**: `specs/` → `frontend/`, `specs/` → `app/`
-- `specs/`는 `frontend/`나 `app/`을 절대 import하지 않습니다. (ESLint `no-restricted-imports`로 강제됨)
+- **순수 단방향 의존성**: `specs/` → `frontend/`, `specs/` → `backend/app/`
+- `specs/`는 `frontend/`나 `backend/app/`을 절대 import하지 않습니다. (ESLint `no-restricted-imports`로 강제됨)
 - `@stock-insight/specs/ui`는 `PageShell`과 도메인 섹션/블록 컴포넌트만 소유합니다.
   - 탭 전환·아코디언·바텀시트 등 순수 로컬 UI 상태는 허용합니다.
   - API 호출(`fetch`, `@tanstack/react-query`)과 라우터(`react-router-dom`) 의존성은 금지하며, 모든 데이터와 이벤트는 Props로 주입받습니다.

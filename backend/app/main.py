@@ -2,7 +2,7 @@
 FastAPI 시작점
 
 앱을 만들고, 기능별 라우터를 연결한다.
-실행: uvicorn app.main:app --reload  (저장소 맨 위 폴더에서)
+실행: uvicorn app.main:app --reload  (backend/ 폴더에서)
 확인: http://127.0.0.1:8000/docs
 """
 

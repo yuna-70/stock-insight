@@ -5,7 +5,7 @@ DB 연결 확인 스크립트
 버전과 테이블 목록을 출력한다.
 
 실행 전: docker ps로 stock-insight-db 컨테이너가 Up인지 확인
-실행:    python scripts/check_db.py  (저장소 맨 위에서)
+실행:    python scripts/check_db.py  (backend/ 폴더에서)
 """
 
 import os

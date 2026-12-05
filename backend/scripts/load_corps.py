@@ -5,7 +5,7 @@ DART corpCode.xml을 받아서 상장사(stock_code가 있는 회사)만 corps �
 여러 번 실행해도 안전하게: 이미 있는 회사는 종목코드·이름만 최신으로 고친다.
 
 실행 전: docker ps로 stock-insight-db 컨테이너가 Up인지 확인
-실행:    python -m scripts.load_corps  (저장소 맨 위에서)
+실행:    python -m scripts.load_corps  (backend/ 폴더에서)
 """
 
 import io

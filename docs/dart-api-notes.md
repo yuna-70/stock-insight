@@ -13,9 +13,9 @@ stock-insight에서 OpenDART API를 쓰면서 확인한 내용을 정리한 문�
 
 | API | 응답 형식 | 용도 | 사용하는 곳 |
 |---|---|---|---|
-| `corpCode.xml` | ZIP (안에 XML) | 전체 회사의 고유번호·종목코드·회사명 | `scripts/load_corps.py` |
-| `list.json` | JSON | 회사별 기간 내 공시 목록 | `scripts/load_disclosures.py` |
-| `document.xml` | ZIP (안에 HTML) | 공시 원문 | `scripts/explore_numbers.py` (`fetch_table_rows`) |
+| `corpCode.xml` | ZIP (안에 XML) | 전체 회사의 고유번호·종목코드·회사명 | `backend/scripts/load_corps.py` |
+| `list.json` | JSON | 회사별 기간 내 공시 목록 | `backend/scripts/load_disclosures.py` |
+| `document.xml` | ZIP (안에 HTML) | 공시 원문 | `backend/scripts/explore_numbers.py` (`fetch_table_rows`) |
 
 모든 요청에 인증키 `crtfc_key`가 필요합니다. 키는 `.env`의 `DART_API_KEY`에서 읽습니다.
 

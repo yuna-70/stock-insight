@@ -5,7 +5,7 @@
 (채점기를 채점하는 테스트)
 각 테스트는 GOOD에서 '한 부분만' 바꾼 요약으로, 확인하는 기준 함수 하나만 부른다.
 
-실행: pytest   (저장소 맨 위에서)
+실행: pytest   (backend/ 폴더에서)
 """
 
 from app.llm.grading import (
