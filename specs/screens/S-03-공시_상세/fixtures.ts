@@ -1,13 +1,32 @@
 import type { DisclosureDetail } from '../../api';
 
-export const disclosureDetailFixtures: Record<'default' | 'noSummary', DisclosureDetail> = {
+export interface S03DetailFixture extends DisclosureDetail {
+  stock_code: string;
+  avatar_label: string;
+  avatar_color: string;
+  headline: string | null;
+  is_correction?: boolean;
+  correction_banner?: {
+    variant: 'superseded' | 'final';
+    correctionDateLabel: string;
+  } | null;
+}
+
+export const disclosureDetailFixtures: Record<
+  'default' | 'noSummary' | 'correctionFinal' | 'superseded' | 'noNumbersEarnings',
+  S03DetailFixture
+> = {
   default: {
     rcept_no: '20261029800087',
     rcept_dt: '2026-10-29',
     report_nm: '연결재무제표기준영업(잠정)실적(공정공시)',
     type: '실적',
     corp_name: '삼성전자',
+    stock_code: '005930',
+    avatar_label: '삼성',
+    avatar_color: '#1b3a8c',
     dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087',
+    headline: '3분기 영업이익 12조 1,580억원, 1년 전보다 32.4% 증가',
     numbers: [
       {
         item: '매출액',
@@ -29,9 +48,49 @@ export const disclosureDetailFixtures: Record<'default' | 'noSummary', Disclosur
         year_ago: 91834,
         year_ago_change_pct: 32.4,
       },
+      {
+        item: '법인세차감전이익',
+        scope: '당해실적',
+        unit: '억원',
+        current: 118420,
+        previous: 101200,
+        previous_change_pct: 17.0,
+        year_ago: 95100,
+        year_ago_change_pct: 24.5,
+      },
+      {
+        item: '당기순이익',
+        scope: '당해실적',
+        unit: '억원',
+        current: 89200,
+        previous: 92400,
+        previous_change_pct: -3.5,
+        year_ago: 94100,
+        year_ago_change_pct: -5.2,
+      },
+      {
+        item: '매출액',
+        scope: '누계실적',
+        unit: '억원',
+        current: 2341500,
+        previous: null,
+        previous_change_pct: null,
+        year_ago: 2152300,
+        year_ago_change_pct: 8.8,
+      },
+      {
+        item: '영업이익',
+        scope: '누계실적',
+        unit: '억원',
+        current: 298400,
+        previous: null,
+        previous_change_pct: null,
+        year_ago: 231900,
+        year_ago_change_pct: 28.7,
+      },
     ],
     summary:
-      '3분기 매출액은 860,412억원으로 1년 전보다 8.8% 늘었고, 영업이익은 121,580억원으로 32.4% 증가했습니다.',
+      '3분기 매출액은 86조 412억원으로 1년 전보다 8.8% 늘었고, 영업이익은 12조 1,580억원으로 32.4% 증가했습니다. 직전 분기 대비로도 매출과 영업이익 모두 두 자릿수 성장세를 이어갔습니다.',
     evidence: [
       '매출액: 당기 860,412억원 / 전년동기 790,987억원 (+8.8%)',
       '영업이익: 당기 121,580억원 / 전년동기 91,834억원 (+32.4%)',
@@ -49,11 +108,133 @@ export const disclosureDetailFixtures: Record<'default' | 'noSummary', Disclosur
     report_nm: '신규시설투자등',
     type: '회사계획',
     corp_name: 'SK하이닉스',
+    stock_code: '000660',
+    avatar_label: 'SK',
+    avatar_color: '#a61e34',
     dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028800012',
+    headline: null,
     numbers: [],
     summary: null,
     evidence: [],
     summary_info: null,
+    disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
+  },
+  correctionFinal: {
+    rcept_no: '20261102800044',
+    rcept_dt: '2026-11-02',
+    report_nm: '영업(잠정)실적(공정공시)',
+    type: '실적',
+    corp_name: 'SK하이닉스',
+    stock_code: '000660',
+    avatar_label: 'SK',
+    avatar_color: '#a61e34',
+    dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800044',
+    is_correction: true,
+    correction_banner: {
+      variant: 'final',
+      correctionDateLabel: '11.02',
+    },
+    headline: 'HBM3E 출하 확대로 3분기 영업이익 7조 300억원 기록',
+    numbers: [
+      {
+        item: '매출액',
+        scope: '당해실적',
+        unit: '억원',
+        current: 175731,
+        previous: 164233,
+        previous_change_pct: 7.0,
+        year_ago: 90662,
+        year_ago_change_pct: 93.8,
+      },
+      {
+        item: '영업이익',
+        scope: '당해실적',
+        unit: '억원',
+        current: 70300,
+        previous: 54685,
+        previous_change_pct: 28.6,
+        year_ago: 17920,
+        year_ago_change_pct: 292.3,
+      },
+    ],
+    summary:
+      '정정 반영된 3분기 매출액은 17조 5,731억원, 영업이익은 7조 300억원으로 집계됐습니다. 고부가 메모리 제품 비중이 확대되면서 수익성이 크게 개선됐습니다.',
+    evidence: ['매출액: 당기 175,731억원 / 영업이익: 당기 70,300억원 (정정 반영)'],
+    summary_info: {
+      model: 'claude-sonnet',
+      prompt_version: 'v2',
+      created_at: '2026-11-02T17:40:00+09:00',
+    },
+    disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
+  },
+  superseded: {
+    rcept_no: '20261029800010',
+    rcept_dt: '2026-10-29',
+    report_nm: '영업(잠정)실적(공정공시)',
+    type: '실적',
+    corp_name: 'SK하이닉스',
+    stock_code: '000660',
+    avatar_label: 'SK',
+    avatar_color: '#a61e34',
+    dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800010',
+    is_correction: false,
+    correction_banner: {
+      variant: 'superseded',
+      correctionDateLabel: '11.02',
+    },
+    headline: '정정 이전 원공시 기준 3분기 영업이익 7조 100억원',
+    numbers: [
+      {
+        item: '매출액',
+        scope: '당해실적',
+        unit: '억원',
+        current: 175500,
+        previous: 164233,
+        previous_change_pct: 6.9,
+        year_ago: 90662,
+        year_ago_change_pct: 93.6,
+      },
+      {
+        item: '영업이익',
+        scope: '당해실적',
+        unit: '억원',
+        current: 70100,
+        previous: 54685,
+        previous_change_pct: 28.2,
+        year_ago: 17920,
+        year_ago_change_pct: 291.2,
+      },
+    ],
+    summary:
+      '원공시 기준 3분기 매출액은 17조 5,500억원, 영업이익은 7조 100억원으로 공시됐습니다. 이후 11.02 정정 공시에서 숫자가 수정됐습니다.',
+    evidence: ['매출액: 당기 175,500억원 / 영업이익: 당기 70,100억원'],
+    summary_info: {
+      model: 'claude-sonnet',
+      prompt_version: 'v2',
+      created_at: '2026-10-29T16:10:00+09:00',
+    },
+    disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
+  },
+  noNumbersEarnings: {
+    rcept_no: '20261020800031',
+    rcept_dt: '2026-10-20',
+    report_nm: '매출액또는손익구조30%(대규모법인은15%)이상변동',
+    type: '실적',
+    corp_name: '삼성전자',
+    stock_code: '005930',
+    avatar_label: '삼성',
+    avatar_color: '#1b3a8c',
+    dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020800031',
+    headline: '메모리 업황 개선으로 연간 손익 구조 큰 폭 개선',
+    numbers: [],
+    summary:
+      '전년 대비 매출액 및 영업이익 변동 폭이 공시 기준을 초과하여 공시됐습니다. 세부 재무 수치는 DART 원문에서 직접 확인할 수 있습니다.',
+    evidence: ['매출액 또는 손익구조 변동 주요 원인: 반도체 부문 수익성 회복'],
+    summary_info: {
+      model: 'claude-sonnet',
+      prompt_version: 'v2',
+      created_at: '2026-10-20T17:05:00+09:00',
+    },
     disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
   },
 };

@@ -7,31 +7,81 @@ import * as S03Stories from './S03Detail.stories';
 
 ## 1. 화면 목적 & 비즈니스 규칙 (기획)
 
-- 공시 1건의 AI 요약과 원문 숫자를 대조 확인하고, 필요 시 DART 원문으로 이동한다.
-- 서버 숫자 검증을 통과한 요약(`summary !== null`)만 노출한다.
+- 공시 1건의 **AI 요약**, **핵심 KPI 및 1년 전 대비 비교 차트**, **실적 숫자 표**를 확인하고 필요 시 **DART 원문**으로 이동한다.
+- **URL 규칙**: `/disclosures/{rcept_no}?tab=numbers`
+  - `tab` 생략 시 `요약`, `tab=numbers`는 `숫자 표` 탭 활성화.
+  - 비실적 공시라도 `요약`·`숫자 표` 두 탭을 항상 노출한다(숫자 표 탭 진입 시 전용 빈 상태 안내).
+- **정정 공시 배너 규칙**:
+  - 정정 최종본: 상단에 차분한 안내 배너(`"{MM.DD}에 정정된 최종 공시예요"`)와 `정정` 배지를 표시한다.
+  - 정정된 과거 공시(v1.5): 상단에 노란 경고 배너(`"정정된 공시가 있어요 / {MM.DD}에 숫자를 고쳐 다시 냈어요 / 최신 보기 ›"`)를 표시한다.
+- **AI 요약 & 숫자 표기 규칙**:
+  - 서버 숫자 검증을 통과한 요약(`summary !== null`)만 노출하며, `null`이면 회색 `"요약을 준비 중이에요"`를 표시한다. 클라이언트에서 숫자를 임의 변형하지 않는다.
+  - 원문 근거(`evidence[]`)는 `Collapsible`(`"원문에서 확인하기"`)로 토글하며, 빈 배열이면 숨긴다.
+  - 카드·차트 금액은 1조 이상 조·억 분리(`86조 412억원`), 1조 미만 `억원`, `.0` 제거.
+  - 숫자 표는 `억원` 단일 단위로 통일(`"단위 억원 · 증감은 1년 전 대비"`), `누계실적` 행이 없으면 `이번 분기 / 올해 누적` 토글을 숨긴다.
+  - 증감은 색상만으로 전달하지 않고 상승 빨강 `▲`, 하락 파랑 `▼` 기호를 함께 표기하며, `null` 값은 `"-"`로 표시한다.
+- **하단 고정 CTA**: `"DART 원문 보기 ↗"` 버튼은 새 탭(`target="_blank" rel="noopener noreferrer"`)으로 오픈한다.
 
 ## 2. 라이브 UI & 상태 시뮬레이터 (디자인)
 
-### 기본 상태 (요약 + 원문 근거)
+### 기본 상태 — 요약 탭 (Light)
 
 <Canvas of={S03Stories.Default} />
+
+### 다크 모드 (Dark)
+
+<Canvas of={S03Stories.DarkMode} />
+
+### 숫자 표 탭 (`?tab=numbers` · 이번 분기 / 올해 누적 토글)
+
+<Canvas of={S03Stories.NumbersTab} />
+
+### 정정된 과거 공시 배너 (v1.5 Superseded)
+
+<Canvas of={S03Stories.CorrectionSuperseded} />
+
+### 정정 최종본 공시
+
+<Canvas of={S03Stories.CorrectionFinal} />
 
 ### 요약 없음 상태 (`summary: null`)
 
 <Canvas of={S03Stories.NoSummary} />
 
+### 숫자 표 없음 — 비실적 공시 / 실적 공시
+
+<Canvas of={S03Stories.NoNumbersNonEarnings} />
+
+<Canvas of={S03Stories.NoNumbersEarnings} />
+
+### 로딩 · 404 · 오류 상태
+
+<Canvas of={S03Stories.Loading} />
+
+<Canvas of={S03Stories.NotFound} />
+
+<Canvas of={S03Stories.Error} />
+
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
-| UI 영역        | 상태    | API 필드 (`GET /disclosures/{rcept_no}`) | Fallback / 비고                       |
-| -------------- | ------- | ---------------------------------------- | ------------------------------------- |
-| AI 요약 본문   | 확정    | `DisclosureDetail.summary`               | `null`이면 `"요약을 준비 중이에요."`  |
-| 원문 근거 문장 | 확정    | `DisclosureDetail.evidence[]`            | 빈 배열이면 근거 토글 숨김            |
-| 실적 숫자 표   | 확정    | `DisclosureDetail.numbers[]`             | `scope`(`당해실적`/`누계실적`)로 분기 |
-| DART 원문 링크 | 확정    | `DisclosureDetail.dart_url`              | 새 탭 오픈                            |
-| 정정 공시 배너 | BE 협의 | _(추후 `openapi.yaml`에 추가 예정)_      | —                                     |
+| UI 영역         | 상태    | API 필드 (`GET /disclosures/{rcept_no}`)         | Fallback / 비고                                   |
+| --------------- | ------- | ------------------------------------------------ | ------------------------------------------------- |
+| 기업명·종목코드 | BE 협의 | `corp_name`, `stock_code` _(신규 BE 과제 ⑥)_     | 헤더 `44px` 아바타 + `"{corp_name} {stock_code}"` |
+| 공시 제목·날짜  | 확정    | `report_nm`, `rcept_dt`                          | `[기재정정]` 제거, `YYYY.MM.DD`                   |
+| 정정 공시 배너  | BE 협의 | `is_correction`, `latest_rcept_no` _(BE 과제 ④)_ | 과거 공시: 노란 경고 배너 / 최종본: 안내 배너     |
+| 1줄 헤드라인    | BE 협의 | `headline` / `summary_line` _(신규 BE 과제 ⑤)_   | 없으면 생략하고 `summary` 본문만 노출             |
+| AI 요약 본문    | 확정    | `summary`                                        | `null`이면 `"요약을 준비 중이에요"`               |
+| 원문 근거 문장  | 확정    | `evidence[]`                                     | 빈 배열이면 `"원문에서 확인하기"` 토글 숨김       |
+| KPI·YoY·숫자 표 | 확정    | `numbers[]` (`scope`: `당해실적` / `누계실적`)   | `null` 셀은 `"-"`, `누계실적` 없으면 토글 숨김    |
+| DART 원문 CTA   | 확정    | `dart_url`                                       | 하단 고정 버튼, 새 탭 오픈                        |
 
 ## 4. 엣지케이스 & QA 체크리스트
 
-- [ ] `summary`가 `null`일 때 깨지지 않고 안내 문구가 표시되는가?
-- [ ] `evidence`가 빈 배열일 때 근거 버튼이 숨겨지는가?
-- [ ] API 404 / 네트워크 오류 시 적절한 폴백 UI가 노출되는가?
+- [ ] `summary`가 `null`일 때 깨지지 않고 `"요약을 준비 중이에요"`가 표시되는가?
+- [ ] `evidence`가 빈 배열일 때 `"원문에서 확인하기"` 토글이 숨겨지는가?
+- [ ] `numbers[]`에 `누계실적` 행이 없을 때 `이번 분기 / 올해 누적` 토글이 자동으로 숨겨지는가?
+- [ ] 비실적 공시와 실적 공시의 숫자 표 빈 상태 안내 문구가 올바르게 분기되는가?
+- [ ] 상승(`▲`)·하락(`▼`) 기호가 색상과 함께 표시되고 `null` 값이 `"-"`로 처리되는가?
+- [ ] 정정된 과거 공시(v1.5)에서 노란 경고 배너와 `[최신 보기 ›]`가 정상 표시되는가?
+- [ ] DART 원문 버튼이 `target="_blank" rel="noopener noreferrer"`로 새 탭 오픈되는가?
+- [ ] 404 / 네트워크 오류 시 적절한 폴백 UI와 `[홈으로]` / `[다시 시도]` CTA가 노출되는가?
