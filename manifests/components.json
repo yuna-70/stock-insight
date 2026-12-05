@@ -1,0 +1,109 @@
+{
+  "v": 1,
+  "components": {
+    "foundation-design-tokens": {
+      "id": "foundation-design-tokens",
+      "name": "DesignTokens",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-design-tokens.json#/components/foundation-design-tokens"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-design-tokens.json#/components/foundation-design-tokens"
+      }
+    },
+    "screens-s-03-공시-상세-aisummarycard": {
+      "id": "screens-s-03-공시-상세-aisummarycard",
+      "name": "AiSummaryCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-ff93ef79d19e239c.json#/components/screens-s-03-공시-상세-aisummarycard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-ff93ef79d19e239c.json#/components/screens-s-03-공시-상세-aisummarycard"
+      }
+    },
+    "ui-components-bottomnav": {
+      "id": "ui-components-bottomnav",
+      "name": "BottomNav",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-bottomnav.json#/components/ui-components-bottomnav"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-bottomnav.json#/components/ui-components-bottomnav"
+      }
+    },
+    "ui-primitives-badge": {
+      "id": "ui-primitives-badge",
+      "name": "Badge",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-badge.json#/components/ui-primitives-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-badge.json#/components/ui-primitives-badge"
+      }
+    },
+    "ui-primitives-brandsymbol": {
+      "id": "ui-primitives-brandsymbol",
+      "name": "BrandSymbol",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-brandsymbol.json#/components/ui-primitives-brandsymbol"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-brandsymbol.json#/components/ui-primitives-brandsymbol"
+      }
+    },
+    "ui-primitives-button": {
+      "id": "ui-primitives-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-button.json#/components/ui-primitives-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-button.json#/components/ui-primitives-button"
+      }
+    },
+    "ui-primitives-collapsible": {
+      "id": "ui-primitives-collapsible",
+      "name": "Collapsible",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-collapsible.json#/components/ui-primitives-collapsible"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-collapsible.json#/components/ui-primitives-collapsible"
+      }
+    },
+    "ui-primitives-drawer": {
+      "id": "ui-primitives-drawer",
+      "name": "Drawer",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-drawer.json#/components/ui-primitives-drawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-drawer.json#/components/ui-primitives-drawer"
+      }
+    },
+    "ui-primitives-skeleton": {
+      "id": "ui-primitives-skeleton",
+      "name": "Skeleton",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-skeleton.json#/components/ui-primitives-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-skeleton.json#/components/ui-primitives-skeleton"
+      }
+    },
+    "ui-primitives-tabs": {
+      "id": "ui-primitives-tabs",
+      "name": "Tabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-tabs.json#/components/ui-primitives-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-tabs.json#/components/ui-primitives-tabs"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}
