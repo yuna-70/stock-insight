@@ -13,7 +13,7 @@
 실행 전: load_numbers.py로 disclosure_numbers가 채워져 있어야 함
 실행:    python -m scripts.load_summaries            (아직 요약 없는 공시만)
          python -m scripts.load_summaries --force    (전부 다시)
-         (저장소 맨 위에서, -m 필수: app 패키지를 import하므로)
+         (backend/ 폴더에서, -m 필수: app 패키지를 import하므로)
 """
 
 import asyncio

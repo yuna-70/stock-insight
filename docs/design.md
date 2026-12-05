@@ -89,16 +89,16 @@ flowchart LR
 
 | 경로 | 역할 |
 |---|---|
-| `app/main.py` | FastAPI 앱 생성, 라우터 연결, `/health` |
-| `app/api/` | 요청 주소와 상태코드 처리 |
-| `app/services/` | SQL 실행, 응답 모양 조립 (FastAPI에 의존하지 않음) |
-| `app/db.py` | DB 연결 함수 |
-| `app/llm/summarizer.py` | LLM 입력 생성, 요약 호출, 숫자 검증 |
-| `app/llm/grading.py` | 요약 채점 기준 7개 |
-| `scripts/load_*.py` | 수집 파이프라인 4단계 |
-| `scripts/explore_numbers.py` | 실적 표 파싱 함수 |
-| `scripts/evaluate_summaries.py` | 반복 평가 |
-| `sql/schema.sql` | 테이블 정의 |
+| `backend/app/main.py` | FastAPI 앱 생성, 라우터 연결, `/health` |
+| `backend/app/api/` | 요청 주소와 상태코드 처리 |
+| `backend/app/services/` | SQL 실행, 응답 모양 조립 (FastAPI에 의존하지 않음) |
+| `backend/app/db.py` | DB 연결 함수 |
+| `backend/app/llm/summarizer.py` | LLM 입력 생성, 요약 호출, 숫자 검증 |
+| `backend/app/llm/grading.py` | 요약 채점 기준 7개 |
+| `backend/scripts/load_*.py` | 수집 파이프라인 4단계 |
+| `backend/scripts/explore_numbers.py` | 실적 표 파싱 함수 |
+| `backend/scripts/evaluate_summaries.py` | 반복 평가 |
+| `backend/sql/schema.sql` | 테이블 정의 |
 
 `api`와 `services`를 나눈 덕분에 API 테스트에서 서비스 함수만 바꿔 끼워 DB 없이 테스트할 수 있습니다. 또 요약 스크립트가 API의 `get_disclosure`를 그대로 쓰기 때문에, LLM에 들어가는 숫자와 사용자가 보는 숫자가 항상 같습니다.
 
@@ -218,7 +218,7 @@ erDiagram
 | GET | `/disclosures/{rcept_no}` | 공시 상세 (숫자 표, 요약, 근거) |
 | GET | `/health` | 서버 상태 확인 |
 
-최신 명세는 서버의 `/docs`에서 볼 수 있습니다. 칸 이름과 설명은 `app/schemas.py`의 응답 모델이 원본이고, 아래 표는 그 내용을 옮긴 것입니다.
+최신 명세는 서버의 `/docs`에서 볼 수 있습니다. 칸 이름과 설명은 `backend/app/schemas.py`의 응답 모델이 원본이고, 아래 표는 그 내용을 옮긴 것입니다.
 
 ### 7.2 공시 목록
 
@@ -561,7 +561,7 @@ LLM에는 원문 대신 코드가 추출한 숫자만 줍니다. 이 입력 문�
 
 ## 12. 테스트 계획
 
-### 12.1 현재 (pytest 43개)
+### 12.1 현재 (pytest 53개)
 
 | 파일 | 대상 | 방법 |
 |---|---|---|
@@ -595,7 +595,7 @@ LLM에는 원문 대신 코드가 추출한 숫자만 줍니다. 이 입력 문�
 | 입력에 없는 이유를 지어내는 문장 | 숫자 검증으로는 잡지 못함 | 프롬프트로 금지, 채점 기준 추가 검토 |
 | 접수일의 숫자(`2026`, `10`, `29`)가 허용 목록에 포함 | 검증이 조금 느슨함 | 숫자 칸만 따로 추출하도록 개선 |
 | 문장 수를 '다.'로 셈 | 말투가 바뀌면 부정확 | 문장 분리 방식 개선 |
-| 파싱 함수가 `scripts/explore_numbers.py`에 있음 | 서비스 코드와 탐색 코드가 섞임 | `app/` 아래로 이동 (v1.5) |
+| 파싱 함수가 `backend/scripts/explore_numbers.py`에 있음 | 서비스 코드와 탐색 코드가 섞임 | `backend/app/` 아래로 이동 (v1.5) |
 | `created_at`이 TIMESTAMP | 서버 시간대가 바뀌면 혼동 | TIMESTAMPTZ로 변경 (v1.5) |
 | 비동기 요약 중 DB 조회는 동기 | 동시 실행이 많아지면 대기 발생 | 현재 동시 3개라 영향 작음, 필요 시 비동기 연결로 |
 
@@ -615,3 +615,4 @@ LLM에는 원문 대신 코드가 추출한 숫자만 줍니다. 이 입력 문�
 | 2026-12-04 | 7장: `type` 파라미터를 정해진 네 값만 받도록 반영 (#29) |
 | 2026-12-04 | 7장: 지원 종목(7.4) · 최근 공시(7.5) API 추가, 7.6 상태 수정 (#31) · 14장: 최근 공시 API 결정 |
 | 2026-12-04 | 7.6 · 10장: CORS 설정 반영, 10.2 계획에서 10.1 현재로 옮김 (#33) |
+| 2026-12-05 | 파일 경로를 backend/ 기준으로 수정, pytest 53개로 갱신 (#37) |

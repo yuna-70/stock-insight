@@ -7,7 +7,7 @@ LLM이 돌려준 숫자가 입력에 진짜 있는지 다시 코드로 검사한
 
 흐름: build_message(입력 글자) → summarize(LLM 호출) → find_unknown_numbers(검증)
 
-실행(테스트): python -m app.llm.summarizer   (저장소 맨 위에서)
+실행(테스트): python -m app.llm.summarizer   (backend/ 폴더에서)
 """
 
 import asyncio

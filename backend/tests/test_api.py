@@ -10,7 +10,7 @@ services 함수를 가짜로 바꿔치기해서, api 층이 하는 일만 확인
 진짜 서비스 → 진짜 DB까지 가서, DB가 켜져 있을 때만 우연히 통과한다.
 (도커를 끈 상태로 pytest를 돌려 보면 확인할 수 있다)
 
-실행: pytest   (저장소 맨 위에서)
+실행: pytest   (backend/ 폴더에서)
 """
 
 from fastapi.testclient import TestClient

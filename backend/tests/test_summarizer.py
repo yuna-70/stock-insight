@@ -5,7 +5,7 @@
 - extract_numbers: 부호 떼기(v2, SK하이닉스 -58.7% 오탐 방지)
 - find_unknown_numbers: 지어낸 숫자, 부분 일치('1,952'), 본문에만 있는 숫자까지 잡기
 
-실행: pytest   (저장소 맨 위에서)
+실행: pytest   (backend/ 폴더에서)
 """
 
 from decimal import Decimal

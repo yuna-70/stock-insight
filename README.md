@@ -27,7 +27,7 @@ LLM은 문장은 자연스럽게 쓰지만 숫자를 바꾸거나 직접 계산�
 | 파싱 | 실적 숫자 200줄, 단위 3종(백만원·억원·조원)을 억원으로 통일 |
 | 요약 검증 | 프롬프트 v1 → v2 수정 후 첫 실행 통과 3/4 → 4/4 |
 | 반복 평가 | 함정 공시 4건 × 3회 = 12회, 숫자 검증과 채점 기준 7개 모두 통과 |
-| 테스트 | pytest 43개 (파싱, 분류, 요약 검증, API, 채점) |
+| 테스트 | pytest 53개 (파싱, 분류, 요약 검증, API, 채점) |
 
 ## 트러블슈팅
 
@@ -42,10 +42,14 @@ LLM은 문장은 자연스럽게 쓰지만 숫자를 바꾸거나 직접 계산�
 ## 빠른 시작
 
 ```bash
+
+# 0. 백엔드 폴더로 이동 (아래 명령은 모두 backend/에서 실행)
+cd backend
+
 # 1. 패키지 설치
 pip install -r requirements.txt
 
-# 2. .env 작성 (.env.example 참고)
+# 2. .env 작성 (backend/.env.example 참고, backend/.env로 저장)
 
 # 3. DB 실행 및 테이블 생성
 docker run -d --name stock-insight-db -e POSTGRES_PASSWORD=<비밀번호> -e POSTGRES_DB=stock_insight -p 5432:5432 postgres:16
@@ -62,7 +66,7 @@ uvicorn app.main:app --reload
 ```
 
 ```bash
-# 테스트, 요약 평가
+# 테스트, 요약 평가 (backend/에서)
 pytest
 python -m scripts.evaluate_summaries
 ```
@@ -71,7 +75,9 @@ python -m scripts.evaluate_summaries
 
 | Method | URL | 설명 |
 |---|---|---|
+| GET | `/stocks` | 공시를 모으고 있는 종목 목록 |
 | GET | `/stocks/{stock_code}/disclosures` | 종목별 공시 목록 (`type`, `start`, `end`로 필터) |
+| GET | `/disclosures/recent` | 지원 종목 전체의 최근 공시와 최근 7일 공시 수 |
 | GET | `/disclosures/{rcept_no}` | 공시 상세 (파싱한 숫자, 요약, 근거) |
 | GET | `/health` | 서버 상태 확인 |
 
@@ -92,18 +98,21 @@ FastAPI              공시 목록 / 공시 상세 조회
 
 ```
 stock-insight/
-├── app/
-│   ├── api/           # API 라우터
-│   ├── services/      # 조회 로직 (SQL)
-│   ├── llm/           # 요약, 숫자 검증, 채점 기준
-│   ├── db.py
-│   └── main.py
-├── scripts/           # 수집·적재·평가 스크립트
-├── sql/schema.sql     # 테이블 정의
-├── tests/             # pytest
+├── backend/
+│   ├── app/
+│   │   ├── api/           # API 라우터
+│   │   ├── services/      # 조회 로직 (SQL)
+│   │   ├── llm/           # 요약, 숫자 검증, 채점 기준
+│   │   ├── db.py
+│   │   └── main.py
+│   ├── scripts/           # 수집·적재·평가 스크립트
+│   ├── sql/schema.sql     # 테이블 정의
+│   └── tests/             # pytest
+├── frontend/              # 화면 (Vite + React)
+├── specs/                 # 화면 명세 · API 계약 · Storybook
 └── docs/
-    ├── design.md      # 기술 설계서
-    └── eval/          # 프롬프트 버전별 평가 결과
+    ├── design.md          # 기술 설계서
+    └── eval/              # 프롬프트 버전별 평가 결과
 ```
 
 ## 기술 스택

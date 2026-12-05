@@ -4,7 +4,7 @@
 -- 회사 하나 → 공시 여러 개 → 공시마다 파싱 숫자 여러 줄 · 요약 여러 개
 -- 숫자는 코드가 파싱하고(disclosure_numbers), 해석은 LLM이 한다(summaries)
 --
--- 실행 (저장소 맨 위에서):
+-- 실행 (backend/ 폴더에서):
 --   docker exec -i stock-insight-db psql -U postgres -d stock_insight < sql\schema.sql
 --
 -- 순서 주의: FK가 가리키는 테이블이 먼저 있어야 해서

@@ -12,7 +12,7 @@ disclosures에서 type='실적'인 공시를 꺼내, 원문 표를 파싱해서 
 중복 방지는 두 겹: 코드(지우고 다시 넣기) + DB(UNIQUE rcept_no, item, scope, period)
 
 실행 전: load_disclosures.py로 disclosures가 채워져 있어야 함 (FK)
-실행:    python -m scripts.load_numbers  (저장소 맨 위에서)
+실행:    python -m scripts.load_numbers  (backend/ 폴더에서)
 """
 
 import os

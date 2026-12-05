@@ -1,7 +1,7 @@
 # stock-insight Living Spec 작성 가이드 (`@specs`)
 
 이 디렉토리는 **기획 · 디자인 · UI 블록 · API 계약**의 단일 진실 공급원(SSOT)입니다.
-`specs/`는 `frontend/`나 `app/`을 절대 import하지 않으며, **`specs → frontend`, `specs → app` 단방향 의존성**만 허용합니다.
+`specs/`는 `frontend/`나 `backend/app/`을 절대 import하지 않으며, **`specs → frontend`, `specs → backend` 단방향 의존성**만 허용합니다.
 
 ## 1. 브랜치 수명주기 (엄격한 Spec First)
 
