@@ -55,7 +55,7 @@ export const newsFeedItemsFixture: NewsFeedItem[] = [
     summaryLine: '3분기 매출이 작년보다 17.4% 늘며 분기 최대 실적을 냈어요',
     highlights: [
       { label: '매출', value: '+17.4%', tone: 'up' },
-      { label: '영업이익', value: '9조 1,800억', tone: 'neutral' },
+      { label: '영업이익', value: '+32.4%', tone: 'up' },
     ],
     dateLabel: '오늘',
   },
@@ -96,8 +96,8 @@ export const newsFeedItemsFixture: NewsFeedItem[] = [
     title: '영업(잠정)실적(공정공시)',
     summaryLine: 'HBM 판매 호조로 영업이익 7조 300억원을 기록하며 흑자 전환했어요',
     highlights: [
-      { label: '영업이익', value: '7조 300억', tone: 'neutral' },
-      { label: '영업이익률', value: '40%', tone: 'neutral' },
+      { label: '매출', value: '+93.8%', tone: 'up' },
+      { label: '영업이익', value: '7조', tone: 'neutral' },
     ],
     dateLabel: '오늘',
   },
@@ -113,7 +113,6 @@ export const newsFeedItemsFixture: NewsFeedItem[] = [
     isCorrection: false,
     title: '주식소각 결정',
     summaryLine: '주주가치를 높이기 위해 자사주 4,000억원 규모를 소각하기로 했어요',
-    highlights: [{ label: '소각규모', value: '4,000억원', tone: 'neutral' }],
     dateLabel: '어제',
   },
   {

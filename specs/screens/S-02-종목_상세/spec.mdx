@@ -71,15 +71,15 @@ import * as S02Stories from './S02StockDetail.stories';
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
-| UI 영역        | 상태    | API 엔드포인트 / 필드                                                          | Fallback / 비고                                |
-| -------------- | ------- | ------------------------------------------------------------------------------ | ---------------------------------------------- |
-| 종목 헤더      | 확정    | `GET /stocks/{stock_code}/disclosures` (`corp_name`, `stock_code`)             | 404 시 `notFound` 상태 전환                    |
-| 종목 브리핑    | BE 협의 | 최근 실적(`numbers`) + 최근 흐름 2줄 요약 + 다음 실적 예정(`결산실적공시예고`) | 미제공 항목은 숨김(부분 노출 가능)             |
-| AI 추천 질문   | BE 협의 | `ai_prompt` (최신 소식 기반 1줄 질문)                                          | 미제공 시 `요즘 {종목명} 어때?` 폴백           |
-| 관심 종목 토글 | BE 협의 | 추후 관심 종목 API (v1은 로컬 상태)                                            | 우측 하트 버튼 (`aria-pressed`)                |
-| 공시 목록      | 확정    | `GET /stocks/{stock_code}/disclosures?type=&limit=20&offset=`                  | 최신순 무한 스크롤                             |
-| 핵심 수치 칩   | BE 협의 | `item.highlights[]` (`label`, `value`, `tone`)                                 | 없으면 영역 숨김                               |
-| 뉴스 목록      | v2 예정 | `GET /stocks/{stock_code}/news` _(v2 신규)_                                    | v1은 빈 상태(`아직 준비된 뉴스가 없어요`) 노출 |
+| UI 영역        | 상태    | API 엔드포인트 / 필드                                                          | Fallback / 비고                                                                              |
+| -------------- | ------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| 종목 헤더      | 확정    | `GET /stocks/{stock_code}/disclosures` (`corp_name`, `stock_code`)             | 404 시 `notFound` 상태 전환                                                                  |
+| 종목 브리핑    | BE 협의 | 최근 실적(`numbers`) + 최근 흐름 2줄 요약 + 다음 실적 예정(`결산실적공시예고`) | 미제공 항목은 숨김(부분 노출 가능)                                                           |
+| AI 추천 질문   | BE 협의 | `ai_prompt` (최신 소식 기반 1줄 질문)                                          | 미제공 시 `요즘 {종목명} 어때?` 폴백                                                         |
+| 관심 종목 토글 | BE 협의 | 추후 관심 종목 API (v1은 로컬 상태)                                            | 우측 하트 버튼 (`aria-pressed`)                                                              |
+| 공시 목록      | 확정    | `GET /stocks/{stock_code}/disclosures?type=&limit=20&offset=`                  | 최신순 무한 스크롤                                                                           |
+| 핵심 수치 칩   | BE 협의 | `item.highlights[]` (원시 숫자: `label`, `amount_eok` 등, `change_pct`)        | FE `formatHighlightMetric` 포맷팅(증감률 우선 `+17.4%`, 비교값 없으면 `7조`), 실적·배당 위주 |
+| 뉴스 목록      | v2 예정 | `GET /stocks/{stock_code}/news` _(v2 신규)_                                    | v1은 빈 상태(`아직 준비된 뉴스가 없어요`) 노출                                               |
 
 ## 4. 엣지케이스 & QA 체크리스트
 

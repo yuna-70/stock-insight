@@ -42,8 +42,8 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     title: '연결재무제표기준영업(잠정)실적(공정공시)',
     summaryLine: '3분기 매출과 영업이익이 작년보다 크게 늘었어요',
     highlights: [
-      { label: '매출', value: '79.1조 (+17.4%)', tone: 'up' },
-      { label: '영업이익', value: '9.2조', tone: 'neutral' },
+      { label: '매출', value: '+17.4%', tone: 'up' },
+      { label: '영업이익', value: '+32.4%', tone: 'up' },
     ],
     dateLabel: '오늘',
   },
@@ -57,8 +57,8 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     title: '영업(잠정)실적(공정공시)',
     summaryLine: 'HBM3E 판매 호조로 역대 최대 분기 영업이익을 냈어요',
     highlights: [
-      { label: '영업이익', value: '7조 300억', tone: 'neutral' },
-      { label: '기록', value: '역대 최대', tone: 'neutral' },
+      { label: '매출', value: '+93.8%', tone: 'up' },
+      { label: '영업이익', value: '7조', tone: 'neutral' },
     ],
     dateLabel: '어제',
   },
@@ -73,7 +73,7 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     summaryLine: '보통주 1주당 361원씩 분기 배당을 주기로 했어요',
     highlights: [
       { label: '주당 배당', value: '361원', tone: 'neutral' },
-      { label: '총 규모', value: '2조 4,521억', tone: 'neutral' },
+      { label: '총 규모', value: '2.5조', tone: 'neutral' },
     ],
     dateLabel: '11.28',
   },
@@ -86,7 +86,6 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     isCorrection: false,
     title: '신규시설투자등',
     summaryLine: '청주 M15X 공장 장비와 인프라에 대규모 투자를 결정했어요',
-    highlights: [{ label: '투자 규모', value: '5조 3,000억', tone: 'neutral' }],
     dateLabel: '11.19',
   },
   {

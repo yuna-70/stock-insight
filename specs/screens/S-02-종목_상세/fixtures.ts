@@ -81,7 +81,7 @@ export const stockDisclosuresFixture: StockDisclosureItem[] = [
     summaryLine: '3분기 매출이 작년보다 17.4% 늘며 분기 최대 실적을 냈어요',
     highlights: [
       { label: '매출', value: '+17.4%', tone: 'up' },
-      { label: '영업이익', value: '9조 1,800억', tone: 'neutral' },
+      { label: '영업이익', value: '+32.4%', tone: 'up' },
     ],
     dateLabel: '오늘',
   },
@@ -91,7 +91,6 @@ export const stockDisclosuresFixture: StockDisclosureItem[] = [
     isCorrection: true,
     title: '단일판매·공급계약 체결',
     summaryLine: '차세대 파운드리 공정 공급계약 금액을 2조 1,400억원으로 정정했어요',
-    highlights: [{ label: '계약규모', value: '2조 1,400억', tone: 'neutral' }],
     dateLabel: '오늘',
   },
   {
@@ -101,8 +100,8 @@ export const stockDisclosuresFixture: StockDisclosureItem[] = [
     title: '현금·현물배당 결정',
     summaryLine: '보통주 1주당 361원씩 총 2조 4,521억원 분기배당을 결정했어요',
     highlights: [
-      { label: '분기배당', value: '주당 361원', tone: 'neutral' },
-      { label: '총액', value: '2조 4,521억', tone: 'neutral' },
+      { label: '주당 배당', value: '361원', tone: 'neutral' },
+      { label: '총 규모', value: '2.5조', tone: 'neutral' },
     ],
     dateLabel: '11.28',
   },
@@ -120,7 +119,6 @@ export const stockDisclosuresFixture: StockDisclosureItem[] = [
     isCorrection: false,
     title: '분기보고서 (2026.09)',
     summaryLine: '메모리 수익성 회복과 플래그십 스마트폰 호조로 영업이익률 11.6%를 기록했어요',
-    highlights: [{ label: '영업이익률', value: '11.6%', tone: 'neutral' }],
     dateLabel: '10.15',
   },
 ];

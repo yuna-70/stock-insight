@@ -34,6 +34,12 @@ const KIND_FILTER_OPTIONS: readonly { value: S05KindFilter; label: string }[] = 
   { value: 'news', label: '뉴스' },
 ];
 
+const HIGHLIGHT_TONE_CLASS = {
+  up: 'bg-up-soft text-up',
+  down: 'bg-down-soft text-down',
+  neutral: 'bg-soft text-ink',
+} as const;
+
 export function S05NewsScreen({
   status = 'default',
   items,
@@ -193,10 +199,13 @@ export function S05NewsScreen({
                               {item.highlights.map((chip) => (
                                 <span
                                   key={`${chip.label}-${chip.value}`}
-                                  className="inline-flex items-center gap-1 rounded-xs bg-soft px-2 py-0.5 text-micro tabular-nums"
+                                  className={cn(
+                                    'inline-flex items-center gap-1 rounded-xs px-2 py-0.5 text-micro font-semibold tabular-nums',
+                                    HIGHLIGHT_TONE_CLASS[chip.tone ?? 'neutral'],
+                                  )}
                                 >
-                                  <span className="font-medium text-faint">{chip.label}</span>
-                                  <span className="font-semibold text-ink">{chip.value}</span>
+                                  <span className="font-medium opacity-75">{chip.label}</span>
+                                  <span>{chip.value}</span>
                                 </span>
                               ))}
                             </div>

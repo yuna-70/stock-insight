@@ -32,6 +32,8 @@ export {
   SupportedStockChips,
   YoyComparisonChart,
   formatChangePct,
+  formatCompactKoreanWonFromEok,
+  formatHighlightMetric,
   formatKoreanWonFromEok,
   formatTableNumber,
   getPeriodLabel,

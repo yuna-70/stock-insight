@@ -62,4 +62,10 @@ export {
   type SupportedStockItem,
 } from './SupportedStockChips';
 export { YoyComparisonChart, type YoyComparisonChartProps } from './YoyComparisonChart';
-export { formatChangePct, formatKoreanWonFromEok, formatTableNumber } from './formatAmount';
+export {
+  formatChangePct,
+  formatCompactKoreanWonFromEok,
+  formatHighlightMetric,
+  formatKoreanWonFromEok,
+  formatTableNumber,
+} from './formatAmount';

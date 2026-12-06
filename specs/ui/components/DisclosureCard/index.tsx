@@ -44,6 +44,12 @@ export interface DisclosureCardProps {
   className?: string;
 }
 
+const HIGHLIGHT_TONE_CLASS: Record<NonNullable<DisclosureMetricHighlight['tone']>, string> = {
+  up: 'bg-up-soft text-up',
+  down: 'bg-down-soft text-down',
+  neutral: 'bg-soft text-ink',
+};
+
 export function DisclosureCard({
   typeLabel,
   isCorrection = false,
@@ -122,10 +128,13 @@ export function DisclosureCard({
             {highlights.map((metric) => (
               <span
                 key={`${metric.label}-${metric.value}`}
-                className="inline-flex items-center gap-1 rounded-xs bg-soft px-2 py-0.5 text-micro tabular-nums"
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-xs px-2 py-0.5 text-micro font-semibold tabular-nums',
+                  HIGHLIGHT_TONE_CLASS[metric.tone ?? 'neutral'],
+                )}
               >
-                <span className="font-medium text-faint">{metric.label}</span>
-                <span className="font-semibold text-ink">{metric.value}</span>
+                <span className="font-medium opacity-75">{metric.label}</span>
+                <span>{metric.value}</span>
               </span>
             ))}
           </div>

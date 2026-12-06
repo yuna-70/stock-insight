@@ -49,15 +49,15 @@ import * as S01Stories from './S01Home.stories';
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
-| UI 영역          | 상태    | API 엔드포인트 / 필드                               | Fallback / 비고                                  |
-| ---------------- | ------- | --------------------------------------------------- | ------------------------------------------------ |
-| AI 닉네임        | 확정    | 사용자 설정 또는 기본값 `'젤리'`                    | 미지정 시 `'젤리'`, 조사(`과/와`) 자동 처리      |
-| AI 추천 질문     | BE 협의 | 정적 추천 질문 또는 `GET /chat/prompts`             | 3개 노출, 탭 시 `S-04`로 질문 즉시 전송          |
-| 주요 소식 목록   | 확정    | `GET /disclosures/recent?limit=3` (`items[]`)       | 최근 90일, 최대 3건, 최종본만 노출 _(BE 과제 ③)_ |
-| 종목명 · 아바타  | 확정    | `item.corp_name`, `item.stock_code`                 | `CompanyAvatar` 20px 원형 + 종목명 · `dateLabel` |
-| AI 한 줄 요약    | 확정    | `item.summary_line`                                 | `null`이면 원문 제목 + `"요약을 준비 중이에요"`  |
-| 핵심 수치 칩     | BE 협의 | `item.highlights[]` (`label`, `value`, `tone`)      | `up`/`down`/`neutral` 톤 매핑, 없으면 영역 숨김  |
-| 주요 소식 더보기 | 확정    | 목록 총 개수 또는 `has_more` (`hasMoreDisclosures`) | 3건 이후 소식이 있으면 카드 하단 푸터 버튼 노출  |
+| UI 영역          | 상태    | API 엔드포인트 / 필드                                                   | Fallback / 비고                                                                              |
+| ---------------- | ------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| AI 닉네임        | 확정    | 사용자 설정 또는 기본값 `'젤리'`                                        | 미지정 시 `'젤리'`, 조사(`과/와`) 자동 처리                                                  |
+| AI 추천 질문     | BE 협의 | 정적 추천 질문 또는 `GET /chat/prompts`                                 | 3개 노출, 탭 시 `S-04`로 질문 즉시 전송                                                      |
+| 주요 소식 목록   | 확정    | `GET /disclosures/recent?limit=3` (`items[]`)                           | 최근 90일, 최대 3건, 최종본만 노출 _(BE 과제 ③)_                                             |
+| 종목명 · 아바타  | 확정    | `item.corp_name`, `item.stock_code`                                     | `CompanyAvatar` 20px 원형 + 종목명 · `dateLabel`                                             |
+| AI 한 줄 요약    | 확정    | `item.summary_line`                                                     | `null`이면 원문 제목 + `"요약을 준비 중이에요"`                                              |
+| 핵심 수치 칩     | BE 협의 | `item.highlights[]` (원시 숫자: `label`, `amount_eok` 등, `change_pct`) | FE `formatHighlightMetric` 포맷팅(증감률 우선 `+17.4%`, 비교값 없으면 `7조`), 실적·배당 위주 |
+| 주요 소식 더보기 | 확정    | 목록 총 개수 또는 `has_more` (`hasMoreDisclosures`)                     | 3건 이후 소식이 있으면 카드 하단 푸터 버튼 노출                                              |
 
 ## 4. 엣지케이스 & QA 체크리스트
 

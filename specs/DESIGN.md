@@ -31,3 +31,11 @@
 
 - 모든 화면 Preview 스토리는 `MobilePreviewFrame`(`390×844`)으로 감싸고, 스토리 `name`은 한글로 작성합니다.
 - Light / Dark 모드 모두 CSS 변수 토큰(`specs/tokens/tokens.css`) 기준으로 대비와 가독성이 유지되어야 합니다.
+
+## 6. 숫자 표기 & 목록 칩 규칙
+
+- **BE ↔ FE 역할 분리**: BE는 원시 숫자(`amount_eok`, `change_pct` 등)만 내려주고, 화면별 문자열 포맷팅은 FE가 `specs/ui/components/formatAmount.ts`로 처리합니다.
+- **상세 카드·차트 (`S-03`)**: `formatKoreanWonFromEok` 정밀 표기 — 1조 이상 조·억 분리(`86조 412억원`), 1조 미만 `억원`(`9,180억원`), `.0` 제거.
+- **목록 수치 칩 (`S-01` · `S-02` · `S-05`)**: `formatHighlightMetric` / `formatCompactKoreanWonFromEok` 컴팩트 표기 — **증감률 우선(`+17.4%` / `-3.2%`)**, 비교값이 없거나 0일 때만 컴팩트 금액(1조 이상 소수 1자리 `79.1조`·`7조`, 1조 미만 `9,180억`, `.0` 제거)으로 폴백하여 390px 화면에서도 칩 2개가 한 줄에 들어가도록 유지.
+  - **대상 공시(v1)**: 실적 공시(`매출`, `영업이익` — 이번 분기 기준, 작년 같은 분기 대비) 및 분기 배당 공시(`주당 배당`, `총 규모`). 투자·소각 등 기타 공시와 `역대 최대` 라벨은 추후 확장.
+  - **시각 톤**: 증감률이 있는 상승 칩은 `bg-up-soft text-up`, 하락 칩은 `bg-down-soft text-down`, 비교값 없는 금액·배당 칩은 `bg-soft text-ink`(라벨 `opacity-75`)으로 통일합니다.
