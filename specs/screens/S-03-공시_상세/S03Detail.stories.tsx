@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';
 import { disclosureDetailFixtures } from './fixtures';
 import { S03DetailScreen } from './S03DetailScreen';
 
@@ -10,9 +11,9 @@ const meta: Meta<typeof S03DetailScreen> = {
   },
   decorators: [
     (Story) => (
-      <div className="h-[844px] w-[390px] overflow-hidden rounded-[28px] border border-line bg-bg shadow-float">
+      <MobilePreviewFrame>
         <Story />
-      </div>
+      </MobilePreviewFrame>
     ),
   ],
   args: {

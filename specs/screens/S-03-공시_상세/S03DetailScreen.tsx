@@ -48,7 +48,7 @@ export function S03DetailScreen({
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-bg text-ink">
       <div className="no-scrollbar flex-1 overflow-y-auto">
-        <PageShell className="min-h-full space-y-5 py-4 pb-6">
+        <PageShell className="min-h-full space-y-5 pt-[calc(var(--safe-area-top)+16px)] pb-6">
           {/* 1. 상세 헤더 */}
           <DisclosureDetailHeader
             corpName={status === 'default' && detail ? detail.corp_name : null}

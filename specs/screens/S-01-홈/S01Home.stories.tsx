@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';
 import { s01HomeFixtures } from './fixtures';
 import { S01HomeScreen } from './S01HomeScreen';
 
@@ -10,9 +11,9 @@ const meta: Meta<typeof S01HomeScreen> = {
   },
   decorators: [
     (Story) => (
-      <div className="h-[844px] w-[390px] overflow-hidden rounded-[28px] border border-line bg-bg shadow-float">
+      <MobilePreviewFrame>
         <Story />
-      </div>
+      </MobilePreviewFrame>
     ),
   ],
   args: {

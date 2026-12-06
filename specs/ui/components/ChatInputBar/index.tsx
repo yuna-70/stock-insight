@@ -48,7 +48,7 @@ export function ChatInputBar({
     <form
       onSubmit={handleSubmit}
       className={cn(
-        'pointer-events-none px-3 pt-2 pb-[max(12px,env(safe-area-inset-bottom))]',
+        'pointer-events-none px-3 pt-2 pb-[max(12px,var(--safe-area-bottom))]',
         className,
       )}
     >

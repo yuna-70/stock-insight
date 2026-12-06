@@ -62,7 +62,7 @@ export function S04ChatScreen({
 
       {/* 2. 대화 영역 */}
       <div className="no-scrollbar flex-1 overflow-y-auto">
-        <PageShell className="min-h-full space-y-4 pt-20 pb-24">
+        <PageShell className="min-h-full space-y-4 pt-[calc(var(--safe-area-top)+80px)] pb-24">
           {isEmpty ? (
             <section className="flex flex-col items-center px-2 pt-14 text-center">
               <h2 className="text-title font-bold text-ink">무엇이 궁금하세요?</h2>

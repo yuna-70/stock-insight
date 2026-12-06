@@ -76,7 +76,7 @@ export function ChatHeader({
   return (
     <header
       className={cn(
-        'pointer-events-none grid grid-cols-[1fr_auto_1fr] items-center px-3 py-2.5',
+        'pointer-events-none grid grid-cols-[1fr_auto_1fr] items-center px-3 pt-[calc(var(--safe-area-top)+10px)] pb-2.5',
         className,
       )}
     >

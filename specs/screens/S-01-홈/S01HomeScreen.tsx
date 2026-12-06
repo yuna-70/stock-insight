@@ -5,7 +5,6 @@ import {
   DisclaimerFooter,
   DisclosureCard,
   DisclosureCardSkeleton,
-  HomeHeader,
   PageShell,
   StateView,
   StockSearchBar,
@@ -64,11 +63,12 @@ export function S01HomeScreen({
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-bg text-ink">
       <div className="no-scrollbar flex-1 overflow-y-auto">
-        <PageShell className={`min-h-full space-y-6 py-4 ${showBottomNav ? 'pb-24' : 'pb-6'}`}>
-          {/* 1. 브랜드 헤더 */}
-          <HomeHeader lastUpdatedLabel={lastUpdatedLabel} />
+        <PageShell
+          className={`min-h-full space-y-6 pt-[calc(var(--safe-area-top)+16px)] ${showBottomNav ? 'pb-24' : 'pb-6'}`}
+        >
+          <h1 className="sr-only">홈</h1>
 
-          {/* 2. 종목 검색 */}
+          {/* 1. 종목 검색 */}
           <section aria-label="종목 검색">
             <StockSearchBar
               candidates={searchCandidates}
@@ -80,7 +80,7 @@ export function S01HomeScreen({
             />
           </section>
 
-          {/* 3. 최근 공시 피드 */}
+          {/* 2. 최근 공시 피드 */}
           <section aria-label="최근 공시" className="space-y-3">
             <div className="flex items-baseline justify-between gap-2">
               <div className="flex items-baseline gap-2">
@@ -91,7 +91,14 @@ export function S01HomeScreen({
                   </span>
                 )}
               </div>
-              <span className="text-micro font-medium text-faint">최근 90일</span>
+              {lastUpdatedLabel ? (
+                <span className="inline-flex items-center gap-1.5 text-micro font-medium text-faint tabular-nums">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ok" />
+                  {lastUpdatedLabel}
+                </span>
+              ) : (
+                <span className="text-micro font-medium text-faint">최근 90일</span>
+              )}
             </div>
 
             {status === 'loading' && (

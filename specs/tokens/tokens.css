@@ -45,6 +45,10 @@
   --glass-highlight: rgb(255 255 255 / 96%);
   --glass-active-pill: rgb(17 18 21 / 8%);
 
+  /* Safe area insets (mobile WebView status bar & home indicator) */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+
   /* Motion durations */
   --duration-fast: 120ms;
   --duration-normal: 200ms;
