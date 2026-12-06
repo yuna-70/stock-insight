@@ -23,6 +23,8 @@ export interface S01HomeScreenProps {
   disclosures: readonly HomeDisclosureItem[];
   /** 이번 주 올라온 공시 건수 (0이면 숨김) */
   weeklyCount?: number;
+  /** AI 닉네임 (예: '공시봇' → '공시봇에게 바로 물어보세요') */
+  assistantName?: string;
   /** AI 추천 질문 목록 */
   aiPrompts?: readonly string[];
   /** 하단 Liquid Glass BottomNav 노출 여부 (v2+) */
@@ -38,6 +40,7 @@ export function S01HomeScreen({
   status = 'default',
   disclosures,
   weeklyCount = 0,
+  assistantName,
   aiPrompts = [],
   showBottomNav = true,
   onSelectPrompt,
@@ -57,6 +60,7 @@ export function S01HomeScreen({
 
           {/* 1. AI 추천 질문 */}
           <HomeAiPromptCard
+            assistantName={assistantName}
             prompts={aiPrompts}
             onSelectPrompt={onSelectPrompt}
             onOpenChat={onOpenChat}

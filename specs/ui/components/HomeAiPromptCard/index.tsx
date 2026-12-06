@@ -3,7 +3,9 @@ import { cn } from '../../cn';
 import { BrandSymbol } from '../../primitives/BrandSymbol';
 
 export interface HomeAiPromptCardProps {
-  /** 섹션 제목 */
+  /** AI 닉네임 — title 미지정 시 `${assistantName}에게 바로 물어보세요`로 표시된다 (기본: '젤리') */
+  assistantName?: string;
+  /** 섹션 제목을 직접 덮어쓸 때 사용 */
   title?: string;
   /** 보조 설명 */
   subtitle?: string;
@@ -16,9 +18,18 @@ export interface HomeAiPromptCardProps {
   className?: string;
 }
 
+function particleWith(word: string): string {
+  const trimmed = word.trim();
+  if (!trimmed) return '와';
+  const lastCode = trimmed.charCodeAt(trimmed.length - 1);
+  if (lastCode < 0xac00 || lastCode > 0xd7a3) return '와';
+  return (lastCode - 0xac00) % 28 !== 0 ? '과' : '와';
+}
+
 export function HomeAiPromptCard({
-  title = 'AI에게 바로 물어보세요',
-  subtitle = '공시 근거를 찾아 쉬운 말로 알려드려요',
+  assistantName = '젤리',
+  title,
+  subtitle,
   prompts,
   onSelectPrompt,
   onOpenChat,
@@ -26,8 +37,13 @@ export function HomeAiPromptCard({
 }: HomeAiPromptCardProps) {
   if (prompts.length === 0) return null;
 
+  const trimmedName = assistantName.trim() || '젤리';
+  const resolvedTitle = title ?? `${trimmedName}에게 바로 물어보세요`;
+  const resolvedSubtitle =
+    subtitle ?? `어려운 주식 ${trimmedName}${particleWith(trimmedName)} 함께 알아봐요`;
+
   return (
-    <section aria-label="AI 추천 질문" className={cn('space-y-3', className)}>
+    <section aria-label={`${trimmedName} 추천 질문`} className={cn('space-y-3', className)}>
       <button
         type="button"
         onClick={onOpenChat}
@@ -35,8 +51,8 @@ export function HomeAiPromptCard({
       >
         <BrandSymbol size="md" />
         <div className="min-w-0">
-          <h2 className="truncate text-body font-bold text-ink">{title}</h2>
-          {subtitle && <p className="truncate text-micro text-faint">{subtitle}</p>}
+          <h2 className="truncate text-body font-bold text-ink">{resolvedTitle}</h2>
+          {resolvedSubtitle && <p className="truncate text-micro text-faint">{resolvedSubtitle}</p>}
         </div>
       </button>
 

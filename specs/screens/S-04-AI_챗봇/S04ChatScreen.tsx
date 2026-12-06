@@ -21,6 +21,8 @@ import {
 export type S04ChatStatus = 'default' | 'thinking' | 'error' | 'rateLimited';
 
 export interface S04ChatScreenProps {
+  /** AI 닉네임 (예: '공시봇') */
+  assistantName?: string;
   /** 지금까지의 대화 (브라우저에 저장된 대화를 복원해 넣는다) */
   messages: readonly ChatMessageItem[];
   status?: S04ChatStatus;
@@ -35,6 +37,7 @@ export interface S04ChatScreenProps {
 }
 
 export function S04ChatScreen({
+  assistantName,
   messages,
   status = 'default',
   examples = [],
@@ -57,7 +60,7 @@ export function S04ChatScreen({
     <div className="relative flex h-full flex-col overflow-hidden bg-bg text-ink">
       {/* 1. 플로팅 Liquid Glass 헤더 — 하단 탭은 숨기고 뒤로 가기로 원래 보던 화면에 돌아간다 */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-30">
-        <ChatHeader mood={headerMood} onBack={onBack} />
+        <ChatHeader assistantName={assistantName} mood={headerMood} onBack={onBack} />
       </div>
 
       {/* 2. 대화 영역 */}

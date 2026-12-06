@@ -15,6 +15,7 @@ const meta: Meta<typeof HomeAiPromptCard> = {
     ),
   ],
   args: {
+    assistantName: '젤리',
     prompts: [
       '삼성전자 이번 3분기 실적 어땠어?',
       'SK하이닉스 영업이익이 얼마나 늘었어?',
@@ -27,3 +28,10 @@ export default meta;
 type Story = StoryObj<typeof HomeAiPromptCard>;
 
 export const Default: Story = {};
+
+export const WithNickname: Story = {
+  name: '닉네임 설정',
+  args: {
+    assistantName: '공시봇',
+  },
+};

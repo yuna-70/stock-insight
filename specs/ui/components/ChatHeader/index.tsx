@@ -7,6 +7,8 @@ import { BrandSymbol, type BrandSymbolPose } from '../../primitives/BrandSymbol'
 export type ChatHeaderMood = 'idle' | 'thinking' | 'error';
 
 export interface ChatHeaderProps {
+  /** AI 닉네임 — title 미지정 시 `${assistantName}에게 물어보기`로 접근성 제목에 반영된다 */
+  assistantName?: string;
   /** 헤더 제목 (접근성용 숨김 제목) */
   title?: string;
   /** 제목 아래 보조 문구 (하위 호환용) */
@@ -47,11 +49,13 @@ const POSE_MOTION: Record<BrandSymbolPose, TargetAndTransition> = {
 };
 
 export function ChatHeader({
-  title = 'AI에게 물어보기',
+  assistantName = '젤리',
+  title,
   mood = 'idle',
   onBack,
   className,
 }: ChatHeaderProps) {
+  const resolvedTitle = title ?? `${assistantName.trim() || '젤리'}에게 물어보기`;
   const prefersReducedMotion = useReducedMotion() ?? false;
   const [poseIndex, setPoseIndex] = useState(0);
   const isThinking = mood === 'thinking';
@@ -111,7 +115,7 @@ export function ChatHeader({
             </motion.span>
           </AnimatePresence>
         </motion.span>
-        <h1 className="sr-only">{title}</h1>
+        <h1 className="sr-only">{resolvedTitle}</h1>
       </div>
 
       <div aria-hidden="true" />

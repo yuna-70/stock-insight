@@ -20,6 +20,7 @@ const meta: Meta<typeof S01HomeScreen> = {
     lastUpdatedLabel: s01HomeFixtures.lastUpdatedLabel,
     weeklyCount: s01HomeFixtures.weeklyCount,
     disclosures: s01HomeFixtures.recentDisclosures,
+    assistantName: '젤리',
     aiPrompts: s01HomeFixtures.aiPrompts,
     status: 'default',
     showBottomNav: true,
