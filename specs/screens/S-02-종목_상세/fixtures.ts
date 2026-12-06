@@ -38,6 +38,15 @@ export interface StockEarningsSnapshot {
   operatingProfitTone?: 'up' | 'down' | 'neutral';
 }
 
+export interface StockNextEarningsSchedule {
+  /** 예정 실적 라벨 (예: '2026 4분기 잠정 실적 예정') */
+  label: string;
+  /** 예정 날짜 라벨 (예: '1월 8일') */
+  dateLabel: string;
+  /** 디데이 라벨 (예: 'D-33', '오늘') */
+  dDayLabel: string;
+}
+
 export const samsungStockMeta = {
   stockCode: '005930',
   corpName: '삼성전자',
@@ -46,8 +55,8 @@ export const samsungStockMeta = {
 };
 
 export const samsungEarningsSnapshot: StockEarningsSnapshot = {
-  periodLabel: '2026 3분기 잠정 실적',
-  asOfLabel: '12.04 기준',
+  periodLabel: '2026 3분기 실적',
+  asOfLabel: '11.14 기준',
   rceptNo: '20261204000412',
   revenue: '79.1조',
   revenueYoy: '전년 대비 +17.4%',
@@ -55,6 +64,12 @@ export const samsungEarningsSnapshot: StockEarningsSnapshot = {
   operatingProfit: '9.2조',
   operatingProfitYoy: '전년 대비 +277.4%',
   operatingProfitTone: 'up',
+};
+
+export const samsungNextEarningsSchedule: StockNextEarningsSchedule = {
+  label: '4분기 잠정 실적 예정',
+  dateLabel: '1월 8일',
+  dDayLabel: 'D-33',
 };
 
 export const stockDisclosuresFixture: StockDisclosureItem[] = [
@@ -154,6 +169,7 @@ export const s02StockDetailFixtures = {
   latestEarnings: samsungEarningsSnapshot,
   aiSummary:
     '3분기 역대 최대 매출과 HBM3E 출하 확대가 이어지며 실적 모멘텀이 강해요. 분기배당 361원 기조도 그대로 유지됐어요.',
+  nextEarnings: samsungNextEarningsSchedule,
   aiPrompt: '요즘 삼성전자 어때?',
   disclosures: stockDisclosuresFixture,
   news: stockNewsFixture,

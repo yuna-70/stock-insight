@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { AlertCircle, ArrowUpRight, ChevronRight, Inbox, Newspaper, SearchX } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowUpRight,
+  Calendar,
+  ChevronRight,
+  Inbox,
+  Newspaper,
+  RotateCw,
+  SearchX,
+} from 'lucide-react';
 import {
   BrandSymbol,
   DisclaimerFooter,
@@ -16,9 +25,15 @@ import {
   TabsTrigger,
   type DisclosureTypeOption,
 } from '../../ui';
-import type { StockDisclosureItem, StockEarningsSnapshot, StockNewsItem } from './fixtures';
+import type {
+  StockDisclosureItem,
+  StockEarningsSnapshot,
+  StockNewsItem,
+  StockNextEarningsSchedule,
+} from './fixtures';
 
 export type S02DetailStatus = 'default' | 'loading' | 'empty' | 'notFound' | 'error';
+export type S02SectionStatus = 'default' | 'loading' | 'error';
 export type S02DetailTab = 'disclosures' | 'news';
 
 export interface S02StockDetailScreenProps {
@@ -30,12 +45,18 @@ export interface S02StockDetailScreenProps {
   status?: S02DetailStatus;
   /** 뉴스 탭 상태 (v2 확장) */
   newsStatus?: Exclude<S02DetailStatus, 'notFound'>;
+  /** 종목 브리핑 카드 상태 (독립 API 제어) */
+  briefingStatus?: S02SectionStatus;
+  /** 다음 실적 발표 예정 일정 상태 (독립 API 제어) */
+  scheduleStatus?: S02SectionStatus;
   /** 초기 활성 탭 */
   defaultTab?: S02DetailTab;
   /** 최근 분기 실적 스냅샷 (없으면 숨김) */
   latestEarnings?: StockEarningsSnapshot | null;
   /** 최근 공시·뉴스 2줄 흐름 요약 (없으면 숨김) */
   aiSummary?: string | null;
+  /** 다음 실적 발표 예정 일정 (없으면 숨김) */
+  nextEarnings?: StockNextEarningsSchedule | null;
   /** AI 닉네임 (기본: '젤리') */
   assistantName?: string;
   /** 최신 소식 기반 AI 추천 질문 (없으면 `요즘 {종목명} 어때?` 폴백) */
@@ -53,6 +74,8 @@ export interface S02StockDetailScreenProps {
   onToggleWatchlist?: (next: boolean) => void;
   onRetry?: () => void;
   onRetryNews?: () => void;
+  onRetryBriefing?: () => void;
+  onRetrySchedule?: () => void;
   onSelectDisclosure?: (rceptNo: string) => void;
   onSelectNews?: (newsId: string) => void;
 }
@@ -77,9 +100,12 @@ export function S02StockDetailScreen({
   avatarColor,
   status = 'default',
   newsStatus = 'default',
+  briefingStatus = 'default',
+  scheduleStatus = 'default',
   defaultTab = 'disclosures',
   latestEarnings,
   aiSummary,
+  nextEarnings,
   assistantName = '젤리',
   aiPrompt,
   defaultWatchlisted = false,
@@ -93,6 +119,8 @@ export function S02StockDetailScreen({
   onToggleWatchlist,
   onRetry,
   onRetryNews,
+  onRetryBriefing,
+  onRetrySchedule,
   onSelectDisclosure,
   onSelectNews,
 }: S02StockDetailScreenProps) {
@@ -150,12 +178,68 @@ export function S02StockDetailScreen({
                 description="종목코드를 다시 확인하거나 다른 종목을 선택해 보세요."
                 actionLabel="홈으로"
                 onAction={onGoHome}
+                className="border-0 bg-transparent"
               />
             </div>
           ) : (
             <>
               {/* 1-b. 종목 브리핑 카드 (최근 실적 스냅샷 + 최근 흐름 2줄 요약) */}
+              {corpName && briefingStatus === 'loading' && (
+                <div
+                  aria-busy="true"
+                  aria-label="종목 최근 요약 불러오는 중"
+                  className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+                >
+                  <div className="px-4 py-3.5" aria-hidden="true">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <Skeleton className="h-3.5 w-24" />
+                      <Skeleton className="h-3.5 w-14" />
+                    </div>
+                    <div className="grid grid-cols-2 divide-x divide-line/60">
+                      <div className="space-y-1.5 pr-3">
+                        <Skeleton className="h-3 w-8" />
+                        <Skeleton className="h-6 w-20" />
+                        <Skeleton className="h-3 w-24" />
+                      </div>
+                      <div className="space-y-1.5 pl-4">
+                        <Skeleton className="h-3 w-12" />
+                        <Skeleton className="h-6 w-16" />
+                        <Skeleton className="h-3 w-24" />
+                      </div>
+                    </div>
+                  </div>
+                  <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                  <div className="space-y-2 px-4 py-3" aria-hidden="true">
+                    <Skeleton className="h-3.5 w-full" />
+                    <Skeleton className="h-3.5 w-4/5" />
+                  </div>
+                </div>
+              )}
+
+              {corpName && briefingStatus === 'error' && (
+                <div
+                  role="alert"
+                  className="flex items-center justify-between gap-3 rounded-lg bg-card px-4 py-3.5 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+                >
+                  <div className="flex min-w-0 items-center gap-2 text-caption text-sub">
+                    <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-up" />
+                    <span className="truncate">종목 요약을 불러오지 못했어요</span>
+                  </div>
+                  {onRetryBriefing && (
+                    <button
+                      type="button"
+                      onClick={onRetryBriefing}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xs bg-soft px-2.5 py-1.5 text-micro font-semibold text-ink transition-colors hover:bg-line/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]"
+                    >
+                      <RotateCw aria-hidden="true" className="h-3 w-3" />
+                      다시 시도
+                    </button>
+                  )}
+                </div>
+              )}
+
               {corpName &&
+                briefingStatus === 'default' &&
                 (latestEarnings || aiSummary) &&
                 (() => {
                   const canOpenDisclosure = Boolean(latestEarnings?.rceptNo);
@@ -253,6 +337,61 @@ export function S02StockDetailScreen({
                   );
                 })()}
 
+              {/* 1-c. 다음 실적 발표 예정 일정 (독립 블록) */}
+              {corpName && scheduleStatus === 'loading' && (
+                <div
+                  aria-busy="true"
+                  aria-label="실적 발표 예정 일정 불러오는 중"
+                  className="flex items-center justify-between gap-2 rounded-lg bg-card px-4 py-3 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+                >
+                  <Skeleton className="h-3.5 w-32" />
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <Skeleton className="h-3.5 w-10" />
+                    <Skeleton className="h-5 w-11 rounded-full" />
+                  </div>
+                </div>
+              )}
+
+              {corpName && scheduleStatus === 'error' && (
+                <div
+                  role="alert"
+                  className="flex items-center justify-between gap-3 rounded-lg bg-card px-4 py-2.5 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+                >
+                  <div className="flex min-w-0 items-center gap-2 text-micro text-sub">
+                    <AlertCircle aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-up" />
+                    <span className="truncate">실적 일정을 불러오지 못했어요</span>
+                  </div>
+                  {onRetrySchedule && (
+                    <button
+                      type="button"
+                      onClick={onRetrySchedule}
+                      className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xs bg-soft px-2.5 py-1 text-micro font-semibold text-ink transition-colors hover:bg-line/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]"
+                    >
+                      <RotateCw aria-hidden="true" className="h-3 w-3" />
+                      다시 시도
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {corpName && scheduleStatus === 'default' && nextEarnings && (
+                <div
+                  aria-label="다음 실적 발표 예정"
+                  className="flex items-center justify-between gap-2 rounded-lg bg-card px-4 py-2.5 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+                >
+                  <span className="inline-flex min-w-0 items-center gap-1.5 text-micro font-medium text-sub">
+                    <Calendar aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-faint" />
+                    <span className="truncate">{nextEarnings.label}</span>
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-micro tabular-nums">
+                    <span className="font-medium text-faint">{nextEarnings.dateLabel}</span>
+                    <span className="rounded-full bg-soft px-2 py-0.5 font-bold text-ink">
+                      {nextEarnings.dDayLabel}
+                    </span>
+                  </span>
+                </div>
+              )}
+
               {/* 2. AI 챗봇 진입 말풍선 배너 */}
               {corpName && (
                 <button
@@ -327,11 +466,13 @@ export function S02StockDetailScreen({
 
                   {effectiveStatus === 'error' && (
                     <StateView
+                      tone="error"
                       icon={<AlertCircle className="h-5 w-5" />}
                       title="공시를 불러오지 못했어요"
                       description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."
                       actionLabel="다시 시도"
                       onAction={onRetry}
+                      className="border-0 bg-transparent"
                     />
                   )}
 
@@ -350,6 +491,7 @@ export function S02StockDetailScreen({
                       }
                       actionLabel={selectedType !== 'all' ? '전체 공시 보기' : undefined}
                       onAction={selectedType !== 'all' ? () => setSelectedType('all') : undefined}
+                      className="border-0 bg-transparent"
                     />
                   )}
 
@@ -410,11 +552,13 @@ export function S02StockDetailScreen({
 
                   {effectiveNewsStatus === 'error' && (
                     <StateView
+                      tone="error"
                       icon={<AlertCircle className="h-5 w-5" />}
                       title="뉴스를 불러오지 못했어요"
                       description="잠시 후 다시 시도해 주세요."
                       actionLabel="다시 시도"
                       onAction={onRetryNews}
+                      className="border-0 bg-transparent"
                     />
                   )}
 
@@ -423,6 +567,7 @@ export function S02StockDetailScreen({
                       icon={<Newspaper className="h-5 w-5" />}
                       title="아직 준비된 뉴스가 없어요"
                       description="종목별 뉴스 요약 기능은 순차적으로 준비하고 있어요. 먼저 공시 탭에서 핵심 내용을 확인해 보세요."
+                      className="border-0 bg-transparent"
                     />
                   )}
 

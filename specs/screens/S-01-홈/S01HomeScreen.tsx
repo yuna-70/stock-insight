@@ -103,6 +103,7 @@ export function S01HomeScreen({
 
             {status === 'error' && (
               <StateView
+                tone="error"
                 icon={<AlertCircle className="h-5 w-5" />}
                 title="소식을 불러오지 못했어요"
                 description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."

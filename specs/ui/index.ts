@@ -68,6 +68,7 @@ export {
   type PeriodFilterBarProps,
   type PeriodOptionListProps,
   type StateViewProps,
+  type StateViewTone,
   type StockListHeaderProps,
   type StockSearchBarProps,
   type StockSearchResult,

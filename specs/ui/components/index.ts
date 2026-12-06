@@ -53,7 +53,7 @@ export {
   getPeriodLabel,
   type DisclosurePeriodOption,
 } from './PeriodFilterBar/options';
-export { StateView, type StateViewProps } from './StateView';
+export { StateView, type StateViewProps, type StateViewTone } from './StateView';
 export { StockListHeader, type StockListHeaderProps } from './StockListHeader';
 export { StockSearchBar, type StockSearchBarProps, type StockSearchResult } from './StockSearchBar';
 export {

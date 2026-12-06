@@ -88,7 +88,7 @@ export function HomeAiPromptCard({
           className="flex items-center justify-between gap-3 rounded-2xl rounded-br-xs bg-soft/65 px-4 py-3"
         >
           <div className="flex min-w-0 items-center gap-2 text-caption text-sub">
-            <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-faint" />
+            <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-up" />
             <span className="truncate">추천 질문을 불러오지 못했어요</span>
           </div>
           {onRetry && (

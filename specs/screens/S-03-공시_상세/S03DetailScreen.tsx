@@ -109,6 +109,7 @@ export function S03DetailScreen({
           {status === 'error' && (
             <div className="pt-8">
               <StateView
+                tone="error"
                 icon={<AlertCircle className="h-5 w-5" />}
                 title="공시를 불러오지 못했어요"
                 description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."

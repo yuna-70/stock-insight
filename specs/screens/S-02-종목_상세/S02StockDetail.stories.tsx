@@ -25,10 +25,13 @@ const meta: Meta<typeof S02StockDetailScreen> = {
     news: s02StockDetailFixtures.news,
     latestEarnings: s02StockDetailFixtures.latestEarnings,
     aiSummary: s02StockDetailFixtures.aiSummary,
+    nextEarnings: s02StockDetailFixtures.nextEarnings,
     assistantName: '젤리',
     aiPrompt: s02StockDetailFixtures.aiPrompt,
     status: 'default',
     newsStatus: 'default',
+    briefingStatus: 'default',
+    scheduleStatus: 'default',
     defaultTab: 'disclosures',
     defaultType: 'all',
     isEndOfList: true,
@@ -68,6 +71,8 @@ export const Loading: Story = {
   name: '로딩 상태',
   args: {
     status: 'loading',
+    briefingStatus: 'loading',
+    scheduleStatus: 'loading',
   },
 };
 
@@ -77,6 +82,7 @@ export const EmptyAll: Story = {
     status: 'empty',
     latestEarnings: null,
     aiSummary: null,
+    nextEarnings: null,
     aiPrompt: null,
     disclosures: [],
     defaultType: 'all',
@@ -95,6 +101,10 @@ export const Error: Story = {
   name: '오류 상태',
   args: {
     status: 'error',
+    briefingStatus: 'error',
+    scheduleStatus: 'error',
+    onRetryBriefing: () => undefined,
+    onRetrySchedule: () => undefined,
     disclosures: [],
   },
 };

@@ -2,12 +2,16 @@ import type { ReactNode } from 'react';
 import { cn } from '../../cn';
 import { Button } from '../../primitives/Button';
 
+export type StateViewTone = 'neutral' | 'error';
+
 export interface StateViewProps {
   icon?: ReactNode;
   title: string;
   description?: string;
   actionLabel?: string;
   onAction?: () => void;
+  /** 시각적 톤 ('neutral': 빈 상태·안내 / 'error': 오류 강조) */
+  tone?: StateViewTone;
   className?: string;
 }
 
@@ -17,6 +21,7 @@ export function StateView({
   description,
   actionLabel,
   onAction,
+  tone = 'neutral',
   className,
 }: StateViewProps) {
   return (
@@ -27,7 +32,12 @@ export function StateView({
       )}
     >
       {icon && (
-        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-soft text-sub">
+        <div
+          className={cn(
+            'mb-3 flex h-11 w-11 items-center justify-center rounded-full',
+            tone === 'error' ? 'bg-up-soft text-up' : 'bg-soft text-sub',
+          )}
+        >
           {icon}
         </div>
       )}
