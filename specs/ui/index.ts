@@ -38,6 +38,7 @@ export {
   type BottomNavProps,
   type BottomNavTab,
   type ChatAnswerKind,
+  type ChatHeaderMood,
   type ChatHeaderProps,
   type ChatInputBarProps,
   type ChatMessageItem,
@@ -93,6 +94,7 @@ export {
   TabsList,
   TabsTrigger,
   type BadgeProps,
+  type BrandSymbolPose,
   type BrandSymbolProps,
   type ButtonProps,
 } from './primitives';

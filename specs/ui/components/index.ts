@@ -1,6 +1,6 @@
 export { AiSummaryCard, type AiSummaryCardProps } from './AiSummaryCard';
 export { BottomNav, type BottomNavProps, type BottomNavTab } from './BottomNav';
-export { ChatHeader, type ChatHeaderProps } from './ChatHeader';
+export { ChatHeader, type ChatHeaderMood, type ChatHeaderProps } from './ChatHeader';
 export { CHAT_QUESTION_MAX_LENGTH, ChatInputBar, type ChatInputBarProps } from './ChatInputBar';
 export {
   ChatMessage,
