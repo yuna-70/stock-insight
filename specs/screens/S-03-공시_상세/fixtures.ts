@@ -26,7 +26,7 @@ export const disclosureDetailFixtures: Record<
     avatar_label: '삼성',
     avatar_color: '#1b3a8c',
     dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087',
-    headline: '3분기 영업이익 12조 1,580억원, 1년 전보다 32.4% 증가',
+    headline: '3분기 영업이익 12조 1,580억원, 작년보다 32.4% 증가',
     numbers: [
       {
         item: '매출액',
@@ -90,7 +90,7 @@ export const disclosureDetailFixtures: Record<
       },
     ],
     summary:
-      '3분기 매출액은 86조 412억원으로 1년 전보다 8.8% 늘었고, 영업이익은 12조 1,580억원으로 32.4% 증가했습니다. 직전 분기 대비로도 매출과 영업이익 모두 두 자릿수 성장세를 이어갔습니다.',
+      '3분기 매출액은 86조 412억원으로 작년보다 8.8% 늘었고, 영업이익은 12조 1,580억원으로 32.4% 증가했습니다. 직전 분기 대비로도 매출과 영업이익 모두 두 자릿수 성장세를 이어갔습니다.',
     evidence: [
       '매출액: 당기 860,412억원 / 전년동기 790,987억원 (+8.8%)',
       '영업이익: 당기 121,580억원 / 전년동기 91,834억원 (+32.4%)',
@@ -228,7 +228,7 @@ export const disclosureDetailFixtures: Record<
     headline: '메모리 업황 개선으로 연간 손익 구조 큰 폭 개선',
     numbers: [],
     summary:
-      '전년 대비 매출액 및 영업이익 변동 폭이 공시 기준을 초과하여 공시됐습니다. 세부 재무 수치는 DART 원문에서 직접 확인할 수 있습니다.',
+      '작년 대비 매출액 및 영업이익 변동 폭이 공시 기준을 초과하여 공시됐습니다. 세부 재무 수치는 DART 원문에서 직접 확인할 수 있습니다.',
     evidence: ['매출액 또는 손익구조 변동 주요 원인: 반도체 부문 수익성 회복'],
     summary_info: {
       model: 'claude-sonnet',

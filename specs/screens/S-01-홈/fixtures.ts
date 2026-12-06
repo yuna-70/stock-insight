@@ -40,7 +40,7 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     typeLabel: '실적',
     isCorrection: false,
     title: '연결재무제표기준영업(잠정)실적(공정공시)',
-    summaryLine: '3분기 매출과 영업이익이 1년 전보다 크게 늘었어요',
+    summaryLine: '3분기 매출과 영업이익이 작년보다 크게 늘었어요',
     highlights: [
       { label: '매출', value: '79.1조 (+17.4%)', tone: 'up' },
       { label: '영업이익', value: '9.2조', tone: 'neutral' },

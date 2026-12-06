@@ -59,10 +59,10 @@ export const samsungEarningsSnapshot: StockEarningsSnapshot = {
   asOfLabel: '11.14 기준',
   rceptNo: '20261204000412',
   revenue: '79.1조',
-  revenueYoy: '전년 대비 +17.4%',
+  revenueYoy: '작년 대비 +17.4%',
   revenueTone: 'up',
   operatingProfit: '9.2조',
-  operatingProfitYoy: '전년 대비 +277.4%',
+  operatingProfitYoy: '작년 대비 +277.4%',
   operatingProfitTone: 'up',
 };
 

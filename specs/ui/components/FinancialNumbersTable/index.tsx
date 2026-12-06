@@ -32,9 +32,9 @@ export function FinancialNumbersTable({
         description={
           isEarnings
             ? '아래 DART 원문 보기에서 정확한 숫자를 확인해 주세요.'
-            : '요약 탭과 DART 원문에서 주요 내용을 확인할 수 있어요.'
+            : '요약과 DART 원문에서 주요 내용을 확인할 수 있어요.'
         }
-        className={className}
+        className={cn('border-0 bg-transparent', className)}
       />
     );
   }
@@ -78,15 +78,15 @@ export function FinancialNumbersTable({
         </div>
       )}
 
-      <p className="text-right text-micro font-medium text-faint">단위 억원 · 증감은 1년 전 대비</p>
+      <p className="text-right text-micro font-medium text-faint">단위 억원 · 증감은 작년 대비</p>
 
-      <div className="overflow-hidden rounded-lg border border-line bg-card shadow-card">
+      <div className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]">
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-line bg-soft/60 text-micro font-semibold text-sub">
               <th className="px-3.5 py-2.5">항목</th>
               <th className="px-2.5 py-2.5 text-right">이번</th>
-              <th className="px-2.5 py-2.5 text-right">1년 전</th>
+              <th className="px-2.5 py-2.5 text-right">작년</th>
               <th className="px-3.5 py-2.5 text-right">증감</th>
             </tr>
           </thead>

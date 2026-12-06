@@ -38,7 +38,7 @@ export function formatTableNumber(value: number | null | undefined): string {
 }
 
 /**
- * 증감률(%) 포맷: ▲/▼ 기호 포함, .0 제거, null → "-"
+ * 증감률(%) 포맷: +/- 기호 포함, .0 제거, null → "-"
  */
 export function formatChangePct(pct: number | null | undefined): {
   text: string;
@@ -50,10 +50,10 @@ export function formatChangePct(pct: number | null | undefined): {
   const abs = Number(Math.abs(pct).toFixed(1));
   const numStr = Number.isInteger(abs) ? String(abs) : abs.toFixed(1);
   if (pct > 0) {
-    return { text: `▲ ${numStr}%`, direction: 'up' };
+    return { text: `+${numStr}%`, direction: 'up' };
   }
   if (pct < 0) {
-    return { text: `▼ ${numStr}%`, direction: 'down' };
+    return { text: `-${numStr}%`, direction: 'down' };
   }
   return { text: '0%', direction: 'flat' };
 }
