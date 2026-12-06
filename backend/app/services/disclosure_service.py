@@ -139,29 +139,31 @@ def build_highlights(rows: list[dict]) -> dict[str, list[dict]]:
     - 칩 순서는 HIGHLIGHT_LABELS 순서 (매출 → 영업이익)
     - 금액도 증감률도 없는 칩은 보여 줄 게 없어서 뺀다
     """
-    # 1. (공시, 항목)마다 칩 하나로 모은다 (group_numbers와 같은 방식)
-    chips = {}  # (rcept_no, item) → 칩
+    # 1. 공시별 → 항목별로 칩을 모은다: {rcept_no: {item: 칩}}  (rows는 한 번만 순회)
+    chips_by_rcept = {}
     for r in rows:
-        key = (r["rcept_no"], r["item"])
-        if key not in chips:
-            chips[key] = {"label": HIGHLIGHT_LABELS[r["item"]], "amount_eok": None, "change_pct": None}
+        # setdefault: 키가 없으면 기본값을 넣고, 있으면 있는 값을 돌려준다 (돌려준 값은 안에 든 그 딕셔너리)
+        chips = chips_by_rcept.setdefault(r["rcept_no"], {})
+        chip = chips.setdefault(
+            r["item"], {"label": HIGHLIGHT_LABELS[r["item"]], "amount_eok": None, "change_pct": None}
+        )
 
         if r["period"] == "당기":
-            chips[key]["amount_eok"] = r["value"]
+            chip["amount_eok"] = r["value"]
         elif r["period"] == "전년동기대비":
-            chips[key]["change_pct"] = r["value"]
+            chip["change_pct"] = r["value"]
 
-    # 2. 정한 순서대로 공시별 목록에 담는다
+    # 2. 공시마다 정한 순서(매출 → 영업이익)로 꺼내고, 숫자가 없는 칩은 뺀다
     result = {}  # rcept_no → [칩, 칩]
-    for item in HIGHLIGHT_LABELS:                       # 매출액 → 영업이익
-        for (rcept_no, chip_item), chip in chips.items():
-            if chip_item != item:
-                continue
-            if chip["amount_eok"] is None and chip["change_pct"] is None:
-                continue                                # 보여 줄 숫자가 없는 칩
-            if rcept_no not in result:
-                result[rcept_no] = []
-            result[rcept_no].append(chip)
+    for rcept_no, chips in chips_by_rcept.items():
+        ordered = [
+            chips[item]
+            for item in HIGHLIGHT_LABELS
+            if item in chips
+            and not (chips[item]["amount_eok"] is None and chips[item]["change_pct"] is None)
+        ]
+        if ordered:  # 칩이 하나도 안 남은 공시는 결과에서 뺀다
+            result[rcept_no] = ordered
 
     return result
 
