@@ -1,1 +1,0 @@
-import{j as t}from"./jsx-runtime-D_zvdyIk.js";import{c as o}from"./cn-B7WOaLOm.js";const s="투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.";function n({text:e=s,className:r}){return t.jsx("footer",{className:o("py-4 text-center",r),children:t.jsx("p",{className:"text-micro text-faint",children:e})})}export{n as D};
