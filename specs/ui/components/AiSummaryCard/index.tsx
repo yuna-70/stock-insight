@@ -1,5 +1,5 @@
 import { cn } from '../../cn';
-import { BrandSymbol } from '../../primitives/BrandSymbol';
+import { BrandSymbol } from '../../primitives';
 
 export interface AiSummaryCardProps {
   /** AI 닉네임 (하위 호환용, 기본: '젤리') */
@@ -25,21 +25,16 @@ export function AiSummaryCard({ dateLabel, headline, summary, className }: AiSum
     : '공시를 읽기 좋게 정리해 봤어요';
 
   return (
-    <section
-      className={cn(
-        'space-y-3 rounded-lg bg-card p-4 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]',
-        className,
-      )}
-    >
+    <section className={cn('space-y-2.5 py-1', className)}>
       <div className="flex items-center gap-2">
-        <BrandSymbol size="sm" className="h-6 w-6 shrink-0" />
-        <p className="min-w-0 text-caption font-semibold text-sub">{introText}</p>
+        <BrandSymbol size="sm" pose="reading" className="h-7 w-7" />
+        <p className="text-caption font-semibold text-sub">{introText}</p>
       </div>
 
       {summary ? (
         <div className="space-y-2">
           {headline && <p className="text-body font-bold text-ink">{headline}</p>}
-          <p className="text-body leading-relaxed text-sub">{summary}</p>
+          <p className="text-body leading-relaxed text-ink">{summary}</p>
         </div>
       ) : (
         <p className="py-2 text-body text-faint">요약을 준비 중이에요</p>

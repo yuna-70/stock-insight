@@ -1,19 +1,32 @@
 import type { DisclosureDetail } from '../../api';
 
+export interface S03KeyMetric {
+  label: string;
+  value: string;
+  subLabel?: string;
+}
+
+export interface S03KeyFact {
+  label: string;
+  value: string;
+}
+
 export interface S03DetailFixture extends DisclosureDetail {
   stock_code: string;
   avatar_label: string;
   avatar_color: string;
   headline: string | null;
   is_correction?: boolean;
-  correction_banner?: {
-    variant: 'superseded' | 'final';
-    correctionDateLabel: string;
-  } | null;
+  /** 비실적 공시(주주환원·회사계획 등) 핵심 숫자 2열 KPI */
+  key_metrics?: S03KeyMetric[];
+  /** 비실적 공시 핵심 일정·조건 Key-Value 목록 */
+  key_facts?: S03KeyFact[];
+  /** 공시별 추천 질문 */
+  ai_prompt?: string;
 }
 
 export const disclosureDetailFixtures: Record<
-  'default' | 'noSummary' | 'correctionFinal' | 'superseded' | 'noNumbersEarnings',
+  'default' | 'dividend' | 'noSummary' | 'noNumbersEarnings',
   S03DetailFixture
 > = {
   default: {
@@ -102,6 +115,39 @@ export const disclosureDetailFixtures: Record<
     },
     disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
   },
+  dividend: {
+    rcept_no: '20261128000194',
+    rcept_dt: '2026-11-28',
+    report_nm: '현금ㆍ현물배당 결정',
+    type: '주주환원',
+    corp_name: '삼성전자',
+    stock_code: '005930',
+    avatar_label: '삼성',
+    avatar_color: '#1b3a8c',
+    dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261128000194',
+    headline: '보통주 1주당 361원, 총 2조 4,521억원 분기배당 결정',
+    numbers: [],
+    key_metrics: [
+      { label: '1주당 배당금', value: '361원', subLabel: '보통주 기준' },
+      { label: '배당 총액', value: '2조 4,521억원', subLabel: '분기 현금배당' },
+    ],
+    key_facts: [
+      { label: '배당 기준일', value: '2026.09.30' },
+      { label: '시가배당률', value: '0.6%' },
+      { label: '지급 예정일', value: '2026.12.18' },
+      { label: '배당 종류', value: '분기 현금배당' },
+    ],
+    ai_prompt: '이번 배당 나도 받을 수 있어?',
+    summary:
+      '삼성전자가 3분기 분기배당으로 보통주 1주당 361원을 현금 지급하기로 결정했어요. 기존 주주환원 정책에 맞춘 연간 9.8조원 규모의 정기 배당 기조가 그대로 유지되고 있어요.',
+    evidence: [],
+    summary_info: {
+      model: 'claude-sonnet',
+      prompt_version: 'v2',
+      created_at: '2026-11-28T16:12:00+09:00',
+    },
+    disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
+  },
   noSummary: {
     rcept_no: '20261028800012',
     rcept_dt: '2026-10-28',
@@ -117,102 +163,6 @@ export const disclosureDetailFixtures: Record<
     summary: null,
     evidence: [],
     summary_info: null,
-    disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
-  },
-  correctionFinal: {
-    rcept_no: '20261102800044',
-    rcept_dt: '2026-11-02',
-    report_nm: '영업(잠정)실적(공정공시)',
-    type: '실적',
-    corp_name: 'SK하이닉스',
-    stock_code: '000660',
-    avatar_label: 'SK',
-    avatar_color: '#a61e34',
-    dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800044',
-    is_correction: true,
-    correction_banner: {
-      variant: 'final',
-      correctionDateLabel: '11.02',
-    },
-    headline: 'HBM3E 출하 확대로 3분기 영업이익 7조 300억원 기록',
-    numbers: [
-      {
-        item: '매출액',
-        scope: '당해실적',
-        unit: '억원',
-        current: 175731,
-        previous: 164233,
-        previous_change_pct: 7.0,
-        year_ago: 90662,
-        year_ago_change_pct: 93.8,
-      },
-      {
-        item: '영업이익',
-        scope: '당해실적',
-        unit: '억원',
-        current: 70300,
-        previous: 54685,
-        previous_change_pct: 28.6,
-        year_ago: 17920,
-        year_ago_change_pct: 292.3,
-      },
-    ],
-    summary:
-      '정정 반영된 3분기 매출액은 17조 5,731억원, 영업이익은 7조 300억원으로 집계됐습니다. 고부가 메모리 제품 비중이 확대되면서 수익성이 크게 개선됐습니다.',
-    evidence: ['매출액: 당기 175,731억원 / 영업이익: 당기 70,300억원 (정정 반영)'],
-    summary_info: {
-      model: 'claude-sonnet',
-      prompt_version: 'v2',
-      created_at: '2026-11-02T17:40:00+09:00',
-    },
-    disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
-  },
-  superseded: {
-    rcept_no: '20261029800010',
-    rcept_dt: '2026-10-29',
-    report_nm: '영업(잠정)실적(공정공시)',
-    type: '실적',
-    corp_name: 'SK하이닉스',
-    stock_code: '000660',
-    avatar_label: 'SK',
-    avatar_color: '#a61e34',
-    dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800010',
-    is_correction: false,
-    correction_banner: {
-      variant: 'superseded',
-      correctionDateLabel: '11.02',
-    },
-    headline: '정정 이전 원공시 기준 3분기 영업이익 7조 100억원',
-    numbers: [
-      {
-        item: '매출액',
-        scope: '당해실적',
-        unit: '억원',
-        current: 175500,
-        previous: 164233,
-        previous_change_pct: 6.9,
-        year_ago: 90662,
-        year_ago_change_pct: 93.6,
-      },
-      {
-        item: '영업이익',
-        scope: '당해실적',
-        unit: '억원',
-        current: 70100,
-        previous: 54685,
-        previous_change_pct: 28.2,
-        year_ago: 17920,
-        year_ago_change_pct: 291.2,
-      },
-    ],
-    summary:
-      '원공시 기준 3분기 매출액은 17조 5,500억원, 영업이익은 7조 100억원으로 공시됐습니다. 이후 11.02 정정 공시에서 숫자가 수정됐습니다.',
-    evidence: ['매출액: 당기 175,500억원 / 영업이익: 당기 70,100억원'],
-    summary_info: {
-      model: 'claude-sonnet',
-      prompt_version: 'v2',
-      created_at: '2026-10-29T16:10:00+09:00',
-    },
     disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
   },
   noNumbersEarnings: {
