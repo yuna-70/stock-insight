@@ -23,7 +23,6 @@ from pydantic import BaseModel, ConfigDict, Field
 # Literal: 이 값들 중 하나만 허용. /docs에도 고를 수 있는 값 목록으로 보인다
 DisclosureType = Literal["earnings", "plan", "shareholder_return", "other"]
 Scope = Literal["당해실적", "누계실적"]
-ToneType = Literal["up", "down", "neutral"]  # highlights의 색: 늘었음 / 줄었음 / 변화 없음·비교 불가
 
 # 공시 유형 바꾸는 표 (#43)
 # API의 type은 영어, DB의 type은 한글이라 서비스가 이 표로 바꾼다
@@ -94,19 +93,20 @@ class DisclosureDetail(DisclosureBase):
 
 
 # ── 공시 목록 ─────────────────────────────────────────
-class Highlight(BaseModel):
-    """홈, 종목 카드에 보여줄 핵심 숫자 한 칸 (실적 공시의 매출액·영업이익)
 
-    숫자는 DB의 당해실적에서 코드가 꺼낸다 (LLM 사용 안 함, 결정 1)
-    증감률은 전년동기대비. 0%이거나 값이 없으면 금액만 보여 주고 tone은 neutral
+class Highlight(BaseModel):
+    """목록 카드(홈, 종목 상세, 소식)에 보여줄 핵심 숫자 한 칸 (실적 공시의 매출·영업이익)
+
+    BE는 DB의 당해실적에서 숫자만 꺼낸다 (LLM 사용 안 함, 결정 1)
+    칩 글자(+17.4%, 79.1조)와 색은 FE가 formatHighlightMetric으로 만든다 (specs/DESIGN.md 6장)
     """
 
-    label: str = Field(description="항목 이름", examples=["매출액"])
-    value: str = Field(
-        description="금액과 전년동기대비 증감률. 증감률이 0%이거나 없으면 금액만",
-        examples=["86조 412억원 (+8.8%)"],
+    label: str = Field(description="항목 이름", examples=["매출"])
+    amount_eok: float | None = Field(default=None, description="이번 분기 금액(억원). 원문이 '-'면 null")
+    change_pct: float | None = Field(
+        default=None,
+        description="작년 같은 분기 대비 증감률(%). 음수면 감소, 비교할 값이 없으면 null",
     )
-    tone: ToneType = Field(description="증감률이 +면 up, -면 down, 0%이거나 없으면 neutral")
 
 
 class DisclosureItem(DisclosureBase):
@@ -143,8 +143,6 @@ class StockList(BaseModel):
 
 
 # ── 여러 종목의 최근 공시 (홈) ──────────────────────────
-
-
 
 class RecentDisclosureItem(DisclosureItem):
     """최근 공시 목록의 한 줄. 여러 종목이 섞여 나오니까 어느 회사인지 칸이 더 있다"""
