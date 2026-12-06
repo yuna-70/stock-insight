@@ -51,6 +51,28 @@ const dividendAnswer: ChatMessageItem = {
   ],
 };
 
+const hynixQuestion: ChatMessageItem = {
+  id: 'u-hynix',
+  role: 'user',
+  content: 'SK하이닉스는 어때? 요즘 실적 좋았나?',
+};
+
+const hynixAnswer: ChatMessageItem = {
+  id: 'a-hynix',
+  role: 'assistant',
+  kind: 'answered',
+  content:
+    'SK하이닉스는 12월 3일에 3분기 잠정 실적을 발표했어요.\n\n영업이익이 7조 300억원으로 역대 최대 분기 실적을 기록했어요. AI 서버에 들어가는 HBM3E 메모리 판매가 크게 늘어난 영향이에요.',
+  sources: [
+    {
+      rceptNo: '20261203000289',
+      corpName: 'SK하이닉스',
+      reportName: '영업(잠정)실적(공정공시)',
+      dateLabel: '2026.12.03',
+    },
+  ],
+};
+
 export const chatConversationFixtures: Record<
   'empty' | 'thinking' | 'answered' | 'restored' | 'clarify' | 'refused' | 'unknownCompany',
   readonly ChatMessageItem[]
@@ -58,8 +80,15 @@ export const chatConversationFixtures: Record<
   empty: [],
   thinking: [samsungQuestion],
   answered: [samsungQuestion, samsungAnswer],
-  /** 나갔다가 다시 들어와도 대화가 남아 있고, 이어서 물어본 상태 */
-  restored: [samsungQuestion, samsungAnswer, dividendQuestion, dividendAnswer],
+  /** 나갔다가 다시 들어와도 대화가 남아 있고, 이어서 물어본 상태 (스크롤 확인용 3턴) */
+  restored: [
+    samsungQuestion,
+    samsungAnswer,
+    dividendQuestion,
+    dividendAnswer,
+    hynixQuestion,
+    hynixAnswer,
+  ],
   clarify: [
     { id: 'u-vague', role: 'user', content: '요즘 실적 어때?' },
     {

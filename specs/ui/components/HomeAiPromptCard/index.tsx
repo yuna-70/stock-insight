@@ -33,9 +33,7 @@ export function HomeAiPromptCard({
         onClick={onOpenChat}
         className="group flex w-full cursor-pointer items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft">
-          <BrandSymbol size="sm" className="h-6 w-6" />
-        </span>
+        <BrandSymbol size="md" />
         <div className="min-w-0">
           <h2 className="truncate text-body font-bold text-ink">{title}</h2>
           {subtitle && <p className="truncate text-micro text-faint">{subtitle}</p>}

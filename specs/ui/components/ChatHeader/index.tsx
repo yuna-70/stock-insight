@@ -91,10 +91,10 @@ export function ChatHeader({
         </button>
       </div>
 
-      <div className="liquid-glass pointer-events-auto flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full">
+      <div className="liquid-glass pointer-events-auto flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full">
         <motion.span
           animate={prefersReducedMotion ? undefined : POSE_MOTION[pose]}
-          className="relative flex h-8 w-8 shrink-0 items-center justify-center"
+          className="relative flex h-11 w-11 shrink-0 items-center justify-center"
         >
           <AnimatePresence initial={false}>
             <motion.span
@@ -107,7 +107,7 @@ export function ChatHeader({
               }
               className="absolute inset-0 flex items-center justify-center"
             >
-              <BrandSymbol size="md" pose={pose} className="h-8 w-8" />
+              <BrandSymbol size="lg" pose={pose} className="h-11 w-11" />
             </motion.span>
           </AnimatePresence>
         </motion.span>
