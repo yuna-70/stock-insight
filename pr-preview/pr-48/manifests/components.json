@@ -1,0 +1,369 @@
+{
+  "v": 1,
+  "components": {
+    "foundation-design-tokens": {
+      "id": "foundation-design-tokens",
+      "name": "DesignTokens",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundation-design-tokens.json#/components/foundation-design-tokens"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundation-design-tokens.json#/components/foundation-design-tokens"
+      }
+    },
+    "screens-s-01-홈-preview": {
+      "id": "screens-s-01-홈-preview",
+      "name": "S01HomeScreen",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-a4edd09e2fff90b3.json#/components/screens-s-01-홈-preview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-a4edd09e2fff90b3.json#/components/screens-s-01-홈-preview"
+      }
+    },
+    "screens-s-02-종목-공시-목록-preview": {
+      "id": "screens-s-02-종목-공시-목록-preview",
+      "name": "S02StockListScreen",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-df57ffbe6e8cbf19.json#/components/screens-s-02-종목-공시-목록-preview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-df57ffbe6e8cbf19.json#/components/screens-s-02-종목-공시-목록-preview"
+      }
+    },
+    "screens-s-03-공시-상세-preview": {
+      "id": "screens-s-03-공시-상세-preview",
+      "name": "S03DetailScreen",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-1e7fdaf170a16840.json#/components/screens-s-03-공시-상세-preview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-1e7fdaf170a16840.json#/components/screens-s-03-공시-상세-preview"
+      }
+    },
+    "screens-s-04-ai-챗봇-preview": {
+      "id": "screens-s-04-ai-챗봇-preview",
+      "name": "S04ChatScreen",
+      "docgen": {
+        "$ref": "../services/core/docgen/id-d4e0ffea804516a3.json#/components/screens-s-04-ai-챗봇-preview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/id-d4e0ffea804516a3.json#/components/screens-s-04-ai-챗봇-preview"
+      }
+    },
+    "ui-components-aisummarycard": {
+      "id": "ui-components-aisummarycard",
+      "name": "AiSummaryCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-aisummarycard.json#/components/ui-components-aisummarycard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-aisummarycard.json#/components/ui-components-aisummarycard"
+      }
+    },
+    "ui-components-bottomnav": {
+      "id": "ui-components-bottomnav",
+      "name": "BottomNav",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-bottomnav.json#/components/ui-components-bottomnav"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-bottomnav.json#/components/ui-components-bottomnav"
+      }
+    },
+    "ui-components-chatheader": {
+      "id": "ui-components-chatheader",
+      "name": "ChatHeader",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatheader.json#/components/ui-components-chatheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatheader.json#/components/ui-components-chatheader"
+      }
+    },
+    "ui-components-chatinputbar": {
+      "id": "ui-components-chatinputbar",
+      "name": "ChatInputBar",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatinputbar.json#/components/ui-components-chatinputbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatinputbar.json#/components/ui-components-chatinputbar"
+      }
+    },
+    "ui-components-chatmessage": {
+      "id": "ui-components-chatmessage",
+      "name": "ChatMessage",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatmessage.json#/components/ui-components-chatmessage"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatmessage.json#/components/ui-components-chatmessage"
+      }
+    },
+    "ui-components-chatsuggestionchips": {
+      "id": "ui-components-chatsuggestionchips",
+      "name": "ChatSuggestionChips",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatsuggestionchips.json#/components/ui-components-chatsuggestionchips"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatsuggestionchips.json#/components/ui-components-chatsuggestionchips"
+      }
+    },
+    "ui-components-chatthinking": {
+      "id": "ui-components-chatthinking",
+      "name": "ChatThinking",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-chatthinking.json#/components/ui-components-chatthinking"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-chatthinking.json#/components/ui-components-chatthinking"
+      }
+    },
+    "ui-components-companyavatar": {
+      "id": "ui-components-companyavatar",
+      "name": "CompanyAvatar",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-companyavatar.json#/components/ui-components-companyavatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-companyavatar.json#/components/ui-components-companyavatar"
+      }
+    },
+    "ui-components-correctionbanner": {
+      "id": "ui-components-correctionbanner",
+      "name": "CorrectionBanner",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-correctionbanner.json#/components/ui-components-correctionbanner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-correctionbanner.json#/components/ui-components-correctionbanner"
+      }
+    },
+    "ui-components-dartstickycta": {
+      "id": "ui-components-dartstickycta",
+      "name": "DartStickyCta",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-dartstickycta.json#/components/ui-components-dartstickycta"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-dartstickycta.json#/components/ui-components-dartstickycta"
+      }
+    },
+    "ui-components-disclaimerfooter": {
+      "id": "ui-components-disclaimerfooter",
+      "name": "DisclaimerFooter",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-disclaimerfooter.json#/components/ui-components-disclaimerfooter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-disclaimerfooter.json#/components/ui-components-disclaimerfooter"
+      }
+    },
+    "ui-components-disclosurecard": {
+      "id": "ui-components-disclosurecard",
+      "name": "DisclosureCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-disclosurecard.json#/components/ui-components-disclosurecard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-disclosurecard.json#/components/ui-components-disclosurecard"
+      }
+    },
+    "ui-components-disclosuredetailheader": {
+      "id": "ui-components-disclosuredetailheader",
+      "name": "DisclosureDetailHeader",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-disclosuredetailheader.json#/components/ui-components-disclosuredetailheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-disclosuredetailheader.json#/components/ui-components-disclosuredetailheader"
+      }
+    },
+    "ui-components-disclosuretypefilter": {
+      "id": "ui-components-disclosuretypefilter",
+      "name": "DisclosureTypeFilter",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-disclosuretypefilter.json#/components/ui-components-disclosuretypefilter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-disclosuretypefilter.json#/components/ui-components-disclosuretypefilter"
+      }
+    },
+    "ui-components-earningskpigrid": {
+      "id": "ui-components-earningskpigrid",
+      "name": "EarningsKpiGrid",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-earningskpigrid.json#/components/ui-components-earningskpigrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-earningskpigrid.json#/components/ui-components-earningskpigrid"
+      }
+    },
+    "ui-components-financialnumberstable": {
+      "id": "ui-components-financialnumberstable",
+      "name": "FinancialNumbersTable",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-financialnumberstable.json#/components/ui-components-financialnumberstable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-financialnumberstable.json#/components/ui-components-financialnumberstable"
+      }
+    },
+    "ui-components-homeaipromptcard": {
+      "id": "ui-components-homeaipromptcard",
+      "name": "HomeAiPromptCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-homeaipromptcard.json#/components/ui-components-homeaipromptcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-homeaipromptcard.json#/components/ui-components-homeaipromptcard"
+      }
+    },
+    "ui-components-homeheader": {
+      "id": "ui-components-homeheader",
+      "name": "HomeHeader",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-homeheader.json#/components/ui-components-homeheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-homeheader.json#/components/ui-components-homeheader"
+      }
+    },
+    "ui-components-periodfilterbar": {
+      "id": "ui-components-periodfilterbar",
+      "name": "PeriodFilterBar",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-periodfilterbar.json#/components/ui-components-periodfilterbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-periodfilterbar.json#/components/ui-components-periodfilterbar"
+      }
+    },
+    "ui-components-stateview": {
+      "id": "ui-components-stateview",
+      "name": "StateView",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-stateview.json#/components/ui-components-stateview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-stateview.json#/components/ui-components-stateview"
+      }
+    },
+    "ui-components-stocklistheader": {
+      "id": "ui-components-stocklistheader",
+      "name": "StockListHeader",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-stocklistheader.json#/components/ui-components-stocklistheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-stocklistheader.json#/components/ui-components-stocklistheader"
+      }
+    },
+    "ui-components-stocksearchbar": {
+      "id": "ui-components-stocksearchbar",
+      "name": "StockSearchBar",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-stocksearchbar.json#/components/ui-components-stocksearchbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-stocksearchbar.json#/components/ui-components-stocksearchbar"
+      }
+    },
+    "ui-components-supportedstockchips": {
+      "id": "ui-components-supportedstockchips",
+      "name": "SupportedStockChips",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-supportedstockchips.json#/components/ui-components-supportedstockchips"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-supportedstockchips.json#/components/ui-components-supportedstockchips"
+      }
+    },
+    "ui-components-yoycomparisonchart": {
+      "id": "ui-components-yoycomparisonchart",
+      "name": "YoyComparisonChart",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-yoycomparisonchart.json#/components/ui-components-yoycomparisonchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-yoycomparisonchart.json#/components/ui-components-yoycomparisonchart"
+      }
+    },
+    "ui-primitives-badge": {
+      "id": "ui-primitives-badge",
+      "name": "Badge",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-badge.json#/components/ui-primitives-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-badge.json#/components/ui-primitives-badge"
+      }
+    },
+    "ui-primitives-brandsymbol": {
+      "id": "ui-primitives-brandsymbol",
+      "name": "BrandSymbol",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-brandsymbol.json#/components/ui-primitives-brandsymbol"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-brandsymbol.json#/components/ui-primitives-brandsymbol"
+      }
+    },
+    "ui-primitives-button": {
+      "id": "ui-primitives-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-button.json#/components/ui-primitives-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-button.json#/components/ui-primitives-button"
+      }
+    },
+    "ui-primitives-collapsible": {
+      "id": "ui-primitives-collapsible",
+      "name": "Collapsible",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-collapsible.json#/components/ui-primitives-collapsible"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-collapsible.json#/components/ui-primitives-collapsible"
+      }
+    },
+    "ui-primitives-drawer": {
+      "id": "ui-primitives-drawer",
+      "name": "Drawer",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-drawer.json#/components/ui-primitives-drawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-drawer.json#/components/ui-primitives-drawer"
+      }
+    },
+    "ui-primitives-skeleton": {
+      "id": "ui-primitives-skeleton",
+      "name": "Skeleton",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-skeleton.json#/components/ui-primitives-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-skeleton.json#/components/ui-primitives-skeleton"
+      }
+    },
+    "ui-primitives-tabs": {
+      "id": "ui-primitives-tabs",
+      "name": "Tabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-tabs.json#/components/ui-primitives-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-tabs.json#/components/ui-primitives-tabs"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

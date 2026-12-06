@@ -1,0 +1,225 @@
+{
+  "components": {
+    "screens-s-01-홈-preview": {
+      "id": "screens-s-01-홈-preview",
+      "name": "S01HomeScreen",
+      "path": "./screens/S-01-홈/S01Home.stories.tsx",
+      "import": "import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';\nimport { S01HomeScreen } from './S01HomeScreen';\nimport { s01HomeFixtures } from './fixtures';",
+      "stories": {
+        "screens-s-01-홈-preview--default": {
+          "id": "screens-s-01-홈-preview--default",
+          "name": "기본 상태",
+          "snippet": "const Default = () => (\n  <S01HomeScreen\n    disclosures={s01HomeFixtures.recentDisclosures}\n    assistantName=\"젤리\"\n    aiPrompts={s01HomeFixtures.aiPrompts}\n    status=\"default\"\n    showBottomNav\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s01HomeFixtures.recentDisclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompts",
+              "text": "\n    aiPrompts={s01HomeFixtures.aiPrompts}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disclosures",
+                "assistantName",
+                "aiPrompts",
+                "status",
+                "showBottomNav"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--loading": {
+          "id": "screens-s-01-홈-preview--loading",
+          "name": "로딩 상태",
+          "snippet": "const Loading = () => (\n  <S01HomeScreen\n    disclosures={s01HomeFixtures.recentDisclosures}\n    assistantName=\"젤리\"\n    aiPrompts={s01HomeFixtures.aiPrompts}\n    status=\"loading\"\n    showBottomNav\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s01HomeFixtures.recentDisclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompts",
+              "text": "\n    aiPrompts={s01HomeFixtures.aiPrompts}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disclosures",
+                "assistantName",
+                "aiPrompts",
+                "status",
+                "showBottomNav"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--empty": {
+          "id": "screens-s-01-홈-preview--empty",
+          "name": "빈 상태",
+          "snippet": "const Empty = () => (\n  <S01HomeScreen\n    disclosures={[]}\n    assistantName=\"젤리\"\n    aiPrompts={s01HomeFixtures.aiPrompts}\n    status=\"empty\"\n    showBottomNav\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompts",
+              "text": "\n    aiPrompts={s01HomeFixtures.aiPrompts}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"empty\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disclosures",
+                "assistantName",
+                "aiPrompts",
+                "status",
+                "showBottomNav"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-01-홈-preview--error": {
+          "id": "screens-s-01-홈-preview--error",
+          "name": "오류 상태",
+          "snippet": "const Error = () => (\n  <S01HomeScreen\n    disclosures={[]}\n    assistantName=\"젤리\"\n    aiPrompts={s01HomeFixtures.aiPrompts}\n    status=\"error\"\n    showBottomNav\n  />\n);",
+          "template": [
+            "const Error = () => (\n  <S01HomeScreen",
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompts",
+              "text": "\n    aiPrompts={s01HomeFixtures.aiPrompts}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showBottomNav",
+              "text": "\n    showBottomNav",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disclosures",
+                "assistantName",
+                "aiPrompts",
+                "status",
+                "showBottomNav"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
