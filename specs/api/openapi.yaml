@@ -399,6 +399,12 @@ components:
           - type: 'null'
           title: Summary
           description: 목록용 한 줄 요약. 아직 없으면 null
+        highlights:
+          items:
+            $ref: '#/components/schemas/Highlight'
+          type: array
+          title: Highlights
+          description: 핵심 숫자 (매출액, 영업이익). 실적 공시만 있고, 아니면 빈 목록
       type: object
       required:
       - rcept_no
@@ -442,6 +448,36 @@ components:
           title: Detail
       type: object
       title: HTTPValidationError
+    Highlight:
+      properties:
+        label:
+          type: string
+          title: Label
+          description: 항목 이름
+          examples:
+          - 매출
+        amount_eok:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Amount Eok
+          description: 이번 분기 금액(억원). 원문이 '-'면 null
+        change_pct:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Change Pct
+          description: 작년 같은 분기 대비 증감률(%). 음수면 감소, 비교할 값이 없으면 null
+      type: object
+      required:
+      - label
+      title: Highlight
+      description: '목록 카드(홈, 종목 상세, 소식)에 보여줄 핵심 숫자 한 칸 (실적 공시의 매출·영업이익)
+
+
+        BE는 DB의 당해실적에서 숫자만 꺼낸다 (LLM 사용 안 함, 결정 1)
+
+        칩 글자(+17.4%, 79.1조)와 색은 FE가 formatHighlightMetric으로 만든다 (specs/DESIGN.md 6장)'
     NumberRow:
       properties:
         item:
@@ -533,6 +569,12 @@ components:
           - type: 'null'
           title: Summary
           description: 목록용 한 줄 요약. 아직 없으면 null
+        highlights:
+          items:
+            $ref: '#/components/schemas/Highlight'
+          type: array
+          title: Highlights
+          description: 핵심 숫자 (매출액, 영업이익). 실적 공시만 있고, 아니면 빈 목록
         corp_name:
           type: string
           title: Corp Name
@@ -564,10 +606,15 @@ components:
           type: array
           title: Disclosures
           description: 지원 종목 전체의 최근 공시. 최신순
+        has_more:
+          type: boolean
+          title: Has More
+          description: limit보다 공시가 더 있으면 true (홈의 '더보기' 버튼 표시용)
       type: object
       required:
       - week_count
       - disclosures
+      - has_more
       title: RecentDisclosureList
       description: GET /disclosures/recent 응답
     StockItem:

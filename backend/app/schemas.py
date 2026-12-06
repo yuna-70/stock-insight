@@ -94,10 +94,29 @@ class DisclosureDetail(DisclosureBase):
 
 # ── 공시 목록 ─────────────────────────────────────────
 
+class Highlight(BaseModel):
+    """목록 카드(홈, 종목 상세, 소식)에 보여줄 핵심 숫자 한 칸 (실적 공시의 매출·영업이익)
+
+    BE는 DB의 당해실적에서 숫자만 꺼낸다 (LLM 사용 안 함, 결정 1)
+    칩 글자(+17.4%, 79.1조)와 색은 FE가 formatHighlightMetric으로 만든다 (specs/DESIGN.md 6장)
+    """
+
+    label: str = Field(description="항목 이름", examples=["매출"])
+    amount_eok: float | None = Field(default=None, description="이번 분기 금액(억원). 원문이 '-'면 null")
+    change_pct: float | None = Field(
+        default=None,
+        description="작년 같은 분기 대비 증감률(%). 음수면 감소, 비교할 값이 없으면 null",
+    )
+
+
 class DisclosureItem(DisclosureBase):
     """목록 안의 공시 하나 (상세보다 칸이 적음)"""
 
     summary: str | None = Field(default=None, description="목록용 한 줄 요약. 아직 없으면 null")
+    highlights: list[Highlight] = Field(
+        default_factory=list,
+        description="핵심 숫자 (매출액, 영업이익). 실적 공시만 있고, 아니면 빈 목록",
+    )
 
 
 class DisclosureList(BaseModel):
@@ -137,4 +156,4 @@ class RecentDisclosureList(BaseModel):
 
     week_count: int = Field(description="최근 7일 공시 수")
     disclosures: list[RecentDisclosureItem] = Field(description="지원 종목 전체의 최근 공시. 최신순")
-
+    has_more: bool = Field(description="limit보다 공시가 더 있으면 true (홈의 '더보기' 버튼 표시용)")

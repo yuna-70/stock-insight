@@ -35,6 +35,13 @@ PERIOD_KEYS = {
     "전년동기대비": "year_ago_change_pct",
 }
 
+# 목록 수치 칩에 쓸 항목: DB 항목 이름 → 칩 이름 (적힌 순서 = 화면 칩 순서)
+HIGHLIGHT_LABELS = {
+    "매출액": "매출",
+    "영업이익": "영업이익",
+}
+
+
 # ── SQL ──────────────────────────────────────────────
 # 값은 전부 %s로 따로 넘긴다 (글자에 직접 붙이지 않음 → SQL 인젝션 방지)
 CORP_SQL = "SELECT corp_code, corp_name FROM corps WHERE stock_code = %s;"
@@ -82,6 +89,15 @@ WEEK_COUNT_SQL = (
     "WHERE d.type = ANY(%s) AND d.rcept_dt >= %s;"
 )
 
+# 목록 공시들의 수치 칩 재료를 한 번에 (공시 20개를 20번 조회하지 않음 → N+1 방지)
+# 칩은 이번 분기(당해실적) 금액(당기)과 작년 같은 분기 대비 증감률(전년동기대비)만 쓴다
+HIGHLIGHT_SQL = (
+    "SELECT rcept_no, item, period, value "
+    "FROM disclosure_numbers "
+    "WHERE rcept_no = ANY(%s) AND item = ANY(%s) "
+    "AND scope = %s AND period = ANY(%s);"
+)
+
 
 # ── 작은 도우미들 ─────────────────────────────────────
 def get_latest_summaries(cur, rcept_nos: list[str]) -> dict[str, dict]:
@@ -114,6 +130,51 @@ def group_numbers(rows: list[dict]) -> list[dict]:
         grouped[key][column] = r["value"]
 
     return list(grouped.values())
+
+def build_highlights(rows: list[dict]) -> dict[str, list[dict]]:
+    """DB 숫자 줄들을 공시별 수치 칩 목록으로 묶는다. DB 없이 테스트할 수 있게 계산만 한다.
+
+    [{rcept_no, item, period, value}, ...]
+     → {rcept_no: [{label, amount_eok, change_pct}, ...]}
+    - 칩 순서는 HIGHLIGHT_LABELS 순서 (매출 → 영업이익)
+    - 금액도 증감률도 없는 칩은 보여 줄 게 없어서 뺀다
+    """
+    # 1. 공시별 → 항목별로 칩을 모은다: {rcept_no: {item: 칩}}  (rows는 한 번만 순회)
+    chips_by_rcept = {}
+    for r in rows:
+        # setdefault: 키가 없으면 기본값을 넣고, 있으면 있는 값을 돌려준다 (돌려준 값은 안에 든 그 딕셔너리)
+        chips = chips_by_rcept.setdefault(r["rcept_no"], {})
+        chip = chips.setdefault(
+            r["item"], {"label": HIGHLIGHT_LABELS[r["item"]], "amount_eok": None, "change_pct": None}
+        )
+
+        if r["period"] == "당기":
+            chip["amount_eok"] = r["value"]
+        elif r["period"] == "전년동기대비":
+            chip["change_pct"] = r["value"]
+
+    # 2. 공시마다 정한 순서(매출 → 영업이익)로 꺼내고, 숫자가 없는 칩은 뺀다
+    result = {}  # rcept_no → [칩, 칩]
+    for rcept_no, chips in chips_by_rcept.items():
+        ordered = [
+            chips[item]
+            for item in HIGHLIGHT_LABELS
+            if item in chips
+            and not (chips[item]["amount_eok"] is None and chips[item]["change_pct"] is None)
+        ]
+        if ordered:  # 칩이 하나도 안 남은 공시는 결과에서 뺀다
+            result[rcept_no] = ordered
+
+    return result
+
+
+def get_highlights(cur, rcept_nos: list[str]) -> dict[str, list[dict]]:
+    """여러 공시의 수치 칩을 {접수번호: 칩 목록}으로. 칩이 없는 공시(실적이 아닌 공시)는 빠진다"""
+    if not rcept_nos:
+        return {}  # 공시가 0건이면 쿼리하지 않음
+
+    cur.execute(HIGHLIGHT_SQL, (rcept_nos, list(HIGHLIGHT_LABELS), "당해실적", ["당기", "전년동기대비"]))
+    return build_highlights(cur.fetchall())
 
 
 def summary_fields(summary_row: dict | None) -> dict:
@@ -181,6 +242,7 @@ def get_disclosures(
 
             # 3. 목록 공시들의 최신 요약을 한 번에
             summaries = get_latest_summaries(cur, [row["rcept_no"] for row in rows])
+            highlights = get_highlights(cur, [row["rcept_no"] for row in rows])
 
     # 4. 응답 모양 (목록에는 짧은 요약만, 아직 요약 안 한 공시는 None)
     disclosures = []
@@ -191,6 +253,7 @@ def get_disclosures(
             "type": DISCLOSURE_TYPE_KO_TO_EN[row["type"]],                    # DB 한글 → API 영어
             "summary": summary_row["short_summary"] if summary_row else None,
             "dart_url": DART_VIEWER_URL + row["rcept_no"],
+            "highlights": highlights.get(row["rcept_no"], []),   # 실적이 아니면 빈 목록
         })
 
     return {
@@ -211,14 +274,19 @@ def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
 
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
-            cur.execute(RECENT_SQL, (types, since, limit))
+            # limit+1개를 가져와서, 넘치면 '더 있다'로 판단 (전체 개수를 따로 세지 않아도 됨)
+            cur.execute(RECENT_SQL, (types, since, limit + 1))   # ① 1개 더
             rows = cur.fetchall()
+
+            has_more = len(rows) > limit   # ② limit보다 많이 왔으면 뒤에 더 있음
+            rows = rows[:limit]            #    응답에는 limit개만 (여분 1개는 버림)
 
             cur.execute(WEEK_COUNT_SQL, (types, week_since))
             week_count = cur.fetchone()["n"]
 
-            # 목록 공시들의 최신 요약을 한 번에 (get_disclosures와 같은 함수 재사용)
+            # 자른 뒤에 요약을 조회 → 버린 1개의 요약은 조회하지 않음
             summaries = get_latest_summaries(cur, [row["rcept_no"] for row in rows])
+            highlights = get_highlights(cur, [row["rcept_no"] for row in rows])
 
     # 응답 모양: 줄마다 짧은 요약과 DART 링크를 붙인다 (요약이 아직 없으면 None)
     disclosures = []
@@ -229,9 +297,10 @@ def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
             "type": DISCLOSURE_TYPE_KO_TO_EN[row["type"]],                    # DB 한글 → API 영어
             "summary": summary_row["short_summary"] if summary_row else None,
             "dart_url": DART_VIEWER_URL + row["rcept_no"],
+            "highlights": highlights.get(row["rcept_no"], []),   # 실적이 아니면 빈 목록
         })
 
-    return {"week_count": week_count, "disclosures": disclosures}
+    return {"week_count": week_count, "disclosures": disclosures, "has_more": has_more}
 
 # ── 상세 ──────────────────────────────────────────────
 def get_disclosure(rcept_no: str) -> dict | None:
