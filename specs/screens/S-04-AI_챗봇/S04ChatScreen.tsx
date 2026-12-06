@@ -1,6 +1,5 @@
 import { AlertCircle, Clock } from 'lucide-react';
 import {
-  BrandSymbol,
   Button,
   ChatHeader,
   ChatInputBar,
@@ -9,6 +8,7 @@ import {
   ChatThinking,
   DisclaimerFooter,
   PageShell,
+  type ChatHeaderMood,
   type ChatMessageItem,
 } from '../../ui';
 
@@ -21,6 +21,8 @@ import {
 export type S04ChatStatus = 'default' | 'thinking' | 'error' | 'rateLimited';
 
 export interface S04ChatScreenProps {
+  /** AI 닉네임 (예: '공시봇') */
+  assistantName?: string;
   /** 지금까지의 대화 (브라우저에 저장된 대화를 복원해 넣는다) */
   messages: readonly ChatMessageItem[];
   status?: S04ChatStatus;
@@ -35,6 +37,7 @@ export interface S04ChatScreenProps {
 }
 
 export function S04ChatScreen({
+  assistantName,
   messages,
   status = 'default',
   examples = [],
@@ -46,19 +49,26 @@ export function S04ChatScreen({
 }: S04ChatScreenProps) {
   const isEmpty = messages.length === 0;
   const isLocked = status === 'thinking' || status === 'rateLimited';
+  const headerMood: ChatHeaderMood =
+    status === 'thinking'
+      ? 'thinking'
+      : status === 'error' || status === 'rateLimited'
+        ? 'error'
+        : 'idle';
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-bg text-ink">
-      {/* 1. 헤더 — 하단 탭은 숨기고 뒤로 가기로 원래 보던 화면에 돌아간다 */}
-      <ChatHeader onBack={onBack} />
+      {/* 1. 플로팅 Liquid Glass 헤더 — 하단 탭은 숨기고 뒤로 가기로 원래 보던 화면에 돌아간다 */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30">
+        <ChatHeader assistantName={assistantName} mood={headerMood} onBack={onBack} />
+      </div>
 
       {/* 2. 대화 영역 */}
       <div className="no-scrollbar flex-1 overflow-y-auto">
-        <PageShell className="min-h-full space-y-4 py-4">
+        <PageShell className="min-h-full space-y-4 pt-[calc(var(--safe-area-top)+80px)] pb-24">
           {isEmpty ? (
-            <section className="flex flex-col items-center px-2 pt-10 text-center">
-              <BrandSymbol size="xl" className="h-16 w-16" />
-              <h2 className="mt-4 text-title font-bold text-ink">무엇이 궁금하세요?</h2>
+            <section className="flex flex-col items-center px-2 pt-14 text-center">
+              <h2 className="text-title font-bold text-ink">무엇이 궁금하세요?</h2>
               <p className="mt-2 max-w-[280px] text-caption text-sub">
                 회사가 직접 낸 공식 발표(공시)를 찾아서 쉬운 말로 알려드려요.
               </p>
@@ -117,8 +127,10 @@ export function S04ChatScreen({
         </PageShell>
       </div>
 
-      {/* 3. 입력창 */}
-      <ChatInputBar onSend={onSend} disabled={isLocked} />
+      {/* 3. 플로팅 Liquid Glass 입력창 */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
+        <ChatInputBar onSend={onSend} disabled={isLocked} />
+      </div>
     </div>
   );
 }

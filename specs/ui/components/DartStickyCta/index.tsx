@@ -25,7 +25,7 @@ export function DartStickyCta({
     <div
       className={cn(
         positionClass,
-        'mx-auto w-full max-w-[480px] border-t border-line bg-bg/90 px-4 pt-3 pb-[max(14px,env(safe-area-inset-bottom))] backdrop-blur-md',
+        'mx-auto w-full max-w-[480px] border-t border-line bg-bg/90 px-4 pt-3 pb-[max(14px,var(--safe-area-bottom))] backdrop-blur-md',
         className,
       )}
     >

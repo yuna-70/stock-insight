@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';
 import { s01HomeFixtures } from './fixtures';
 import { S01HomeScreen } from './S01HomeScreen';
 
@@ -10,17 +11,15 @@ const meta: Meta<typeof S01HomeScreen> = {
   },
   decorators: [
     (Story) => (
-      <div className="h-[844px] w-[390px] overflow-hidden rounded-[28px] border border-line bg-bg shadow-float">
+      <MobilePreviewFrame>
         <Story />
-      </div>
+      </MobilePreviewFrame>
     ),
   ],
   args: {
-    lastUpdatedLabel: s01HomeFixtures.lastUpdatedLabel,
-    weeklyCount: s01HomeFixtures.weeklyCount,
     disclosures: s01HomeFixtures.recentDisclosures,
-    supportedStocks: s01HomeFixtures.supportedStocks,
-    searchCandidates: s01HomeFixtures.searchCandidates,
+    assistantName: '젤리',
+    aiPrompts: s01HomeFixtures.aiPrompts,
     status: 'default',
     showBottomNav: true,
   },
@@ -29,58 +28,29 @@ const meta: Meta<typeof S01HomeScreen> = {
 export default meta;
 type Story = StoryObj<typeof S01HomeScreen>;
 
-export const Default: Story = {};
-
-export const SearchDropdown: Story = {
-  args: {
-    defaultSearchQuery: '삼성',
-    forceSearchDropdown: true,
-  },
-};
-
-export const UnsupportedStock: Story = {
-  args: {
-    defaultSearchQuery: '카카오',
-    defaultUnsupportedStock: {
-      stockCode: '035720',
-      corpName: '카카오',
-      isSupported: false,
-    },
-  },
-};
-
-export const NoSearchMatch: Story = {
-  args: {
-    defaultSearchQuery: '테슬라',
-    forceSearchDropdown: true,
-  },
+export const Default: Story = {
+  name: '기본 상태',
 };
 
 export const Loading: Story = {
+  name: '로딩 상태',
   args: {
     status: 'loading',
-    weeklyCount: 0,
   },
 };
 
 export const Empty: Story = {
+  name: '빈 상태',
   args: {
     status: 'empty',
     disclosures: [],
-    weeklyCount: 0,
   },
 };
 
 export const Error: Story = {
+  name: '오류 상태',
   args: {
     status: 'error',
     disclosures: [],
-    weeklyCount: 0,
-  },
-};
-
-export const WithoutTimestamp: Story = {
-  args: {
-    lastUpdatedLabel: null,
   },
 };

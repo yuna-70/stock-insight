@@ -181,7 +181,7 @@ export function BottomNav({
       aria-label="하단 내비게이션"
       className={cn(
         positionClass,
-        'pointer-events-none mx-auto w-full max-w-[480px] px-3 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]',
+        'pointer-events-none mx-auto w-full max-w-[480px] px-3 pt-3 pb-[max(12px,var(--safe-area-bottom))]',
         className,
       )}
     >

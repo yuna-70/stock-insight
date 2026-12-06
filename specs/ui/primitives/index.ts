@@ -1,5 +1,5 @@
 export { Badge, type BadgeProps } from './Badge';
-export { BrandSymbol, type BrandSymbolProps } from './BrandSymbol';
+export { BrandSymbol, type BrandSymbolPose, type BrandSymbolProps } from './BrandSymbol';
 export { Button, type ButtonProps } from './Button';
 export { Collapsible, CollapsibleContent, CollapsibleTrigger } from './Collapsible';
 export {

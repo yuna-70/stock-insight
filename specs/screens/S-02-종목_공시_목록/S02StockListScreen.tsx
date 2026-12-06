@@ -85,7 +85,7 @@ export function S02StockListScreen({
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-bg text-ink">
       <div className="no-scrollbar flex-1 overflow-y-auto">
-        <PageShell className="min-h-full space-y-4 py-4 pb-6">
+        <PageShell className="min-h-full space-y-4 pt-[calc(var(--safe-area-top)+16px)] pb-6">
           {/* 1. 종목 헤더 */}
           <StockListHeader
             corpName={isNotFound ? null : corpName}

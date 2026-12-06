@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';
 import { chatConversationFixtures, chatExamplesFixture } from './fixtures';
 import { S04ChatScreen } from './S04ChatScreen';
 
@@ -10,9 +11,9 @@ const meta: Meta<typeof S04ChatScreen> = {
   },
   decorators: [
     (Story) => (
-      <div className="h-[844px] w-[390px] overflow-hidden rounded-[28px] border border-line bg-bg shadow-float">
+      <MobilePreviewFrame>
         <Story />
-      </div>
+      </MobilePreviewFrame>
     ),
   ],
   args: {
@@ -25,9 +26,12 @@ const meta: Meta<typeof S04ChatScreen> = {
 export default meta;
 type Story = StoryObj<typeof S04ChatScreen>;
 
-export const Empty: Story = {};
+export const Empty: Story = {
+  name: '처음 화면',
+};
 
 export const Thinking: Story = {
+  name: '생각 중',
   args: {
     messages: chatConversationFixtures.thinking,
     status: 'thinking',
@@ -36,36 +40,42 @@ export const Thinking: Story = {
 };
 
 export const Answered: Story = {
+  name: '답변 + 근거',
   args: {
     messages: chatConversationFixtures.answered,
   },
 };
 
 export const Restored: Story = {
+  name: '복원된 대화',
   args: {
     messages: chatConversationFixtures.restored,
   },
 };
 
 export const Clarify: Story = {
+  name: '되묻기',
   args: {
     messages: chatConversationFixtures.clarify,
   },
 };
 
 export const Refused: Story = {
+  name: '판단 거절',
   args: {
     messages: chatConversationFixtures.refused,
   },
 };
 
 export const UnknownCompany: Story = {
+  name: '모르는 회사',
   args: {
     messages: chatConversationFixtures.unknownCompany,
   },
 };
 
 export const Error: Story = {
+  name: '오류',
   args: {
     messages: chatConversationFixtures.thinking,
     status: 'error',
@@ -73,6 +83,7 @@ export const Error: Story = {
 };
 
 export const RateLimited: Story = {
+  name: '사용 제한',
   args: {
     messages: chatConversationFixtures.answered,
     status: 'rateLimited',

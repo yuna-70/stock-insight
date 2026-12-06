@@ -47,32 +47,37 @@ export function ChatInputBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className={cn('flex items-center gap-2 border-t border-line bg-bg px-3 py-2.5', className)}
+      className={cn(
+        'pointer-events-none px-3 pt-2 pb-[max(12px,var(--safe-area-bottom))]',
+        className,
+      )}
     >
-      <label className="sr-only" htmlFor="chat-question">
-        질문 입력
-      </label>
-      <input
-        id="chat-question"
-        type="text"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-        onKeyDown={handleKeyDown}
-        maxLength={CHAT_QUESTION_MAX_LENGTH}
-        disabled={disabled}
-        placeholder={placeholder}
-        autoComplete="off"
-        enterKeyHint="send"
-        className="h-11 min-w-0 flex-1 rounded-full border border-line bg-card px-4 text-body text-ink placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:opacity-45"
-      />
-      <button
-        type="submit"
-        disabled={!canSend}
-        aria-label="질문 보내기"
-        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-fg transition-all duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-95 disabled:pointer-events-none disabled:opacity-35"
-      >
-        <ArrowUp className="h-5 w-5" />
-      </button>
+      <div className="liquid-glass pointer-events-auto relative flex h-[52px] items-center gap-1.5 rounded-full border-0! pr-1.5 pl-4 shadow-[inset_0_1px_0_var(--glass-highlight),var(--shadow-float)]!">
+        <label className="sr-only" htmlFor="chat-question">
+          질문 입력
+        </label>
+        <input
+          id="chat-question"
+          type="text"
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          onKeyDown={handleKeyDown}
+          maxLength={CHAT_QUESTION_MAX_LENGTH}
+          disabled={disabled}
+          placeholder={placeholder}
+          autoComplete="off"
+          enterKeyHint="send"
+          className="h-full min-w-0 flex-1 border-0 bg-transparent text-body text-ink placeholder:text-faint focus:outline-none disabled:opacity-45"
+        />
+        <button
+          type="submit"
+          disabled={!canSend}
+          aria-label="질문 보내기"
+          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-fg transition-all duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-95 disabled:pointer-events-none disabled:opacity-35"
+        >
+          <ArrowUp className="h-5 w-5" />
+        </button>
+      </div>
     </form>
   );
 }

@@ -1,6 +1,5 @@
 import { ChevronRight, FileText } from 'lucide-react';
 import { cn } from '../../cn';
-import { BrandSymbol } from '../../primitives/BrandSymbol';
 import { ChatSuggestionChips } from '../ChatSuggestionChips';
 
 export type ChatMessageRole = 'user' | 'assistant';
@@ -58,47 +57,44 @@ export function ChatMessage({
   const suggestions = message.suggestions ?? [];
 
   return (
-    <div className={cn('flex items-start gap-2', className)}>
-      <BrandSymbol size="md" className="mt-0.5" />
-      <div className="min-w-0 flex-1 space-y-2.5">
-        <p className="max-w-[92%] rounded-lg rounded-tl-xs border border-line bg-card px-3.5 py-2.5 text-body break-words whitespace-pre-wrap text-ink shadow-card">
-          {message.content}
-        </p>
+    <div className={cn('space-y-2.5', className)}>
+      <p className="max-w-[90%] rounded-lg rounded-tl-xs border border-line bg-card px-3.5 py-2.5 text-body break-words whitespace-pre-wrap text-ink shadow-card">
+        {message.content}
+      </p>
 
-        {sources.length > 0 && (
-          <div className="space-y-1.5">
-            <p className="px-1 text-micro font-semibold text-faint">근거 공시 {sources.length}건</p>
-            <ul className="space-y-1.5">
-              {sources.map((source) => (
-                <li key={source.rceptNo}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectSource?.(source.rceptNo)}
-                    className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-md border border-line bg-card px-3 py-2 text-left transition-colors hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
-                  >
-                    <FileText className="h-4 w-4 shrink-0 text-sub" aria-hidden="true" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-caption font-semibold text-ink">
-                        {source.corpName} · {source.reportName}
-                      </span>
-                      <span className="block text-micro text-faint tabular-nums">
-                        {source.dateLabel}
-                      </span>
+      {sources.length > 0 && (
+        <div className="space-y-1.5">
+          <p className="px-1 text-micro font-semibold text-faint">근거 공시 {sources.length}건</p>
+          <ul className="space-y-1.5">
+            {sources.map((source) => (
+              <li key={source.rceptNo}>
+                <button
+                  type="button"
+                  onClick={() => onSelectSource?.(source.rceptNo)}
+                  className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-md border border-line bg-card px-3 py-2 text-left transition-colors hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
+                >
+                  <FileText className="h-4 w-4 shrink-0 text-sub" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-caption font-semibold text-ink">
+                      {source.corpName} · {source.reportName}
                     </span>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-faint" aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+                    <span className="block text-micro text-faint tabular-nums">
+                      {source.dateLabel}
+                    </span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-faint" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
-        <ChatSuggestionChips
-          suggestions={suggestions}
-          onSelect={onSelectSuggestion}
-          disabled={suggestionsDisabled}
-        />
-      </div>
+      <ChatSuggestionChips
+        suggestions={suggestions}
+        onSelect={onSelectSuggestion}
+        disabled={suggestionsDisabled}
+      />
     </div>
   );
 }

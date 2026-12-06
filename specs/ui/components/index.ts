@@ -1,6 +1,6 @@
 export { AiSummaryCard, type AiSummaryCardProps } from './AiSummaryCard';
 export { BottomNav, type BottomNavProps, type BottomNavTab } from './BottomNav';
-export { ChatHeader, type ChatHeaderProps } from './ChatHeader';
+export { ChatHeader, type ChatHeaderMood, type ChatHeaderProps } from './ChatHeader';
 export { CHAT_QUESTION_MAX_LENGTH, ChatInputBar, type ChatInputBarProps } from './ChatInputBar';
 export {
   ChatMessage,
@@ -25,6 +25,7 @@ export {
   DisclosureCardSkeleton,
   type DisclosureCardProps,
   type DisclosureCardSkeletonProps,
+  type DisclosureMetricHighlight,
 } from './DisclosureCard';
 export { DisclosureDetailHeader, type DisclosureDetailHeaderProps } from './DisclosureDetailHeader';
 export { DisclosureTypeFilter, type DisclosureTypeFilterProps } from './DisclosureTypeFilter';
@@ -35,6 +36,7 @@ export {
   type FinancialNumberRow,
 } from './EarningsKpiGrid';
 export { FinancialNumbersTable, type FinancialNumbersTableProps } from './FinancialNumbersTable';
+export { HomeAiPromptCard, type HomeAiPromptCardProps } from './HomeAiPromptCard';
 export { HomeHeader, type HomeHeaderProps } from './HomeHeader';
 export {
   PeriodFilterBar,

@@ -5,115 +5,98 @@ import {
   DisclaimerFooter,
   DisclosureCard,
   DisclosureCardSkeleton,
-  HomeHeader,
+  HomeAiPromptCard,
   PageShell,
   StateView,
-  StockSearchBar,
-  SupportedStockChips,
   type BottomNavTab,
-  type StockSearchResult,
-  type SupportedStockItem,
 } from '../../ui';
 import type { HomeDisclosureItem } from './fixtures';
 
 export type S01FeedStatus = 'default' | 'loading' | 'empty' | 'error';
 
 export interface S01HomeScreenProps {
-  /** 헤더 우측 마지막 수집 시각 (null이면 숨김) */
-  lastUpdatedLabel?: string | null;
   /** 피드 상태 */
   status?: S01FeedStatus;
-  /** 최근 공시 목록 (최대 5건) */
+  /** 최근 공시 목록 (홈에서는 최대 3건 노출) */
   disclosures: readonly HomeDisclosureItem[];
-  /** 이번 주 올라온 공시 건수 (0이면 숨김) */
-  weeklyCount?: number;
-  /** 지원 종목 목록 (stock_code 순) */
-  supportedStocks: readonly SupportedStockItem[];
-  /** 전체 상장사 검색 후보 */
-  searchCandidates: readonly StockSearchResult[];
-  /** 검색창 초기어 (스토리북 시뮬레이션용) */
-  defaultSearchQuery?: string;
-  /** 검색 드롭다운 강제 열림 (스토리북 시뮬레이션용) */
-  forceSearchDropdown?: boolean;
-  /** 미지원 종목 인라인 안내 초기값 (스토리북 시뮬레이션용) */
-  defaultUnsupportedStock?: StockSearchResult | null;
+  /** AI 닉네임 (예: '공시봇' → '공시봇에게 바로 물어보세요') */
+  assistantName?: string;
+  /** AI 추천 질문 목록 */
+  aiPrompts?: readonly string[];
+  /** 3건 이후 더 많은 소식이 있는지 여부 (미지정 시 disclosures.length >= 3이면 true) */
+  hasMoreDisclosures?: boolean;
   /** 하단 Liquid Glass BottomNav 노출 여부 (v2+) */
   showBottomNav?: boolean;
+  onSelectPrompt?: (prompt: string) => void;
+  onOpenChat?: () => void;
   onSelectDisclosure?: (rceptNo: string) => void;
-  onSelectStock?: (stockCode: string) => void;
+  onViewMore?: () => void;
   onRetry?: () => void;
 }
 
 export function S01HomeScreen({
-  lastUpdatedLabel,
   status = 'default',
   disclosures,
-  weeklyCount = 0,
-  supportedStocks,
-  searchCandidates,
-  defaultSearchQuery = '',
-  forceSearchDropdown = false,
-  defaultUnsupportedStock = null,
+  assistantName,
+  aiPrompts = [],
+  hasMoreDisclosures,
   showBottomNav = true,
+  onSelectPrompt,
+  onOpenChat,
   onSelectDisclosure,
-  onSelectStock,
+  onViewMore,
   onRetry,
 }: S01HomeScreenProps) {
   const [activeTab, setActiveTab] = useState<BottomNavTab>('home');
+  const visibleDisclosures = disclosures.slice(0, 3);
+  const showMore = status === 'default' && (hasMoreDisclosures ?? disclosures.length >= 3);
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-bg text-ink">
       <div className="no-scrollbar flex-1 overflow-y-auto">
-        <PageShell className={`min-h-full space-y-6 py-4 ${showBottomNav ? 'pb-24' : 'pb-6'}`}>
-          {/* 1. 브랜드 헤더 */}
-          <HomeHeader lastUpdatedLabel={lastUpdatedLabel} />
+        <PageShell
+          className={`min-h-full space-y-6 pt-[calc(var(--safe-area-top)+16px)] ${showBottomNav ? 'pb-24' : 'pb-6'}`}
+        >
+          <h1 className="sr-only">홈</h1>
 
-          {/* 2. 종목 검색 */}
-          <section aria-label="종목 검색">
-            <StockSearchBar
-              candidates={searchCandidates}
-              supportedStocks={supportedStocks}
-              defaultValue={defaultSearchQuery}
-              forceDropdownOpen={forceSearchDropdown}
-              defaultUnsupportedStock={defaultUnsupportedStock}
-              onSelectSupported={(stock) => onSelectStock?.(stock.stockCode)}
-            />
-          </section>
+          {/* 1. AI 추천 질문 */}
+          <HomeAiPromptCard
+            assistantName={assistantName}
+            prompts={aiPrompts}
+            onSelectPrompt={onSelectPrompt}
+            onOpenChat={onOpenChat}
+          />
 
-          {/* 3. 최근 공시 피드 */}
-          <section aria-label="최근 공시" className="space-y-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="flex items-baseline gap-2">
-                <h2 className="text-title font-bold text-ink">최근 공시</h2>
-                {status === 'default' && weeklyCount > 0 && (
-                  <span className="text-caption font-semibold text-sub tabular-nums">
-                    이번 주 {weeklyCount}건
-                  </span>
-                )}
-              </div>
-              <span className="text-micro font-medium text-faint">최근 90일</span>
-            </div>
+          {/* 2. 주요 소식 피드 */}
+          <section aria-label="주요 소식" className="space-y-3">
+            <h2 className="text-title font-bold text-ink">주요 소식</h2>
 
             {status === 'loading' && (
-              <div className="space-y-2.5" aria-busy="true" aria-label="최근 공시 불러오는 중">
-                <DisclosureCardSkeleton />
-                <DisclosureCardSkeleton />
-                <DisclosureCardSkeleton />
+              <div
+                className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+                aria-busy="true"
+                aria-label="주요 소식 불러오는 중"
+              >
+                <DisclosureCardSkeleton variant="row" />
+                <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                <DisclosureCardSkeleton variant="row" />
+                <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                <DisclosureCardSkeleton variant="row" />
               </div>
             )}
 
             {status === 'empty' && (
               <StateView
                 icon={<Inbox className="h-5 w-5" />}
-                title="최근 90일 동안 올라온 공시가 없어요"
-                description="새로운 공시가 올라오면 이곳에 바로 정리해 드릴게요."
+                title="최근 90일 동안 올라온 소식이 없어요"
+                description="새로운 소식이 올라오면 이곳에 바로 정리해 드릴게요."
               />
             )}
 
             {status === 'error' && (
               <StateView
                 icon={<AlertCircle className="h-5 w-5" />}
-                title="공시를 불러오지 못했어요"
+                title="소식을 불러오지 못했어요"
                 description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."
                 actionLabel="다시 시도"
                 onAction={onRetry}
@@ -121,49 +104,58 @@ export function S01HomeScreen({
             )}
 
             {status === 'default' && (
-              <div className="space-y-2.5">
-                {disclosures.slice(0, 5).map((item) => (
-                  <DisclosureCard
-                    key={item.rceptNo}
-                    corpName={item.corpName}
-                    avatarLabel={item.avatarLabel}
-                    avatarColor={item.avatarColor}
-                    typeLabel={item.typeLabel}
-                    isCorrection={item.isCorrection}
-                    title={item.title}
-                    summaryLine={item.summaryLine}
-                    dateLabel={item.dateLabel}
-                    onClick={() => onSelectDisclosure?.(item.rceptNo)}
-                  />
-                ))}
+              <div className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]">
+                <div>
+                  {visibleDisclosures.map((item, index) => (
+                    <div key={item.rceptNo}>
+                      {index > 0 && <div aria-hidden="true" className="mx-4 h-px bg-line/60" />}
+                      <DisclosureCard
+                        variant="row"
+                        corpName={item.corpName}
+                        avatarLabel={item.avatarLabel}
+                        avatarColor={item.avatarColor}
+                        typeLabel={item.typeLabel}
+                        isCorrection={item.isCorrection}
+                        showBadges={false}
+                        showOriginalTitle={false}
+                        title={item.title}
+                        summaryLine={item.summaryLine}
+                        highlights={item.highlights}
+                        dateLabel={item.dateLabel}
+                        onClick={() => onSelectDisclosure?.(item.rceptNo)}
+                      />
+                    </div>
+                  ))}
+                </div>
+                {showMore && (
+                  <>
+                    <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                    <button
+                      type="button"
+                      onClick={onViewMore}
+                      className="flex h-12 w-full cursor-pointer items-center justify-center text-caption font-semibold text-sub transition-colors hover:bg-soft/40 hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary active:bg-soft/70"
+                    >
+                      주요 소식 더보기
+                    </button>
+                  </>
+                )}
               </div>
             )}
           </section>
 
-          {/* 4. 지원 종목 (에러 상태에서는 숨김) */}
-          {status !== 'error' && supportedStocks.length > 0 && (
-            <section aria-label="지원 종목" className="space-y-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-body font-bold text-ink">지원 종목</h2>
-                <span className="text-micro font-medium text-faint tabular-nums">
-                  {supportedStocks.length}개 종목
-                </span>
-              </div>
-              <SupportedStockChips
-                stocks={supportedStocks}
-                onSelectStock={(stock) => onSelectStock?.(stock.stockCode)}
-              />
-            </section>
-          )}
-
-          {/* 5. 면책 문구 */}
+          {/* 3. 면책 문구 */}
           <DisclaimerFooter />
         </PageShell>
       </div>
 
       {showBottomNav && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40">
-          <BottomNav activeTab={activeTab} onTabChange={setActiveTab} position="static" />
+          <BottomNav
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            onSymbolClick={onOpenChat}
+            position="static"
+          />
         </div>
       )}
     </div>
