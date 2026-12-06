@@ -65,25 +65,35 @@
               }
             ]
           },
-          "defaultTab": {
-            "name": "defaultTab",
+          "assistantName": {
+            "name": "assistantName",
             "required": false,
             "type": {
-              "name": "enum",
-              "raw": "\"summary\" | \"numbers\"",
-              "value": [
-                {
-                  "value": "\"summary\""
-                },
-                {
-                  "value": "\"numbers\""
-                }
-              ]
+              "name": "string"
             },
-            "description": "",
+            "description": "AI 닉네임 (기본: '젤리')",
             "defaultValue": {
-              "value": "'summary'"
+              "value": "'젤리'"
             },
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "aiPrompt": {
+            "name": "aiPrompt",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "공시 기반 추천 질문 (미지정 시 기본 질문 폴백)",
+            "defaultValue": null,
             "parent": {
               "name": "S03DetailScreenProps",
               "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
@@ -100,6 +110,44 @@
             "required": false,
             "type": {
               "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "onSelectStock": {
+            "name": "onSelectStock",
+            "required": false,
+            "type": {
+              "name": "(stockCode: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "onAskAi": {
+            "name": "onAskAi",
+            "required": false,
+            "type": {
+              "name": "(prompt: string) => void"
             },
             "description": "",
             "defaultValue": null,
@@ -135,25 +183,6 @@
           },
           "onRetry": {
             "name": "onRetry",
-            "required": false,
-            "type": {
-              "name": "() => void"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "S03DetailScreenProps",
-              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
-            },
-            "declarations": [
-              {
-                "name": "S03DetailScreenProps",
-                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
-              }
-            ]
-          },
-          "onViewLatestCorrection": {
-            "name": "onViewLatestCorrection",
             "required": false,
             "type": {
               "name": "() => void"
@@ -211,24 +240,33 @@
             }
           }
         },
-        "defaultTab": {
-          "name": "defaultTab",
-          "description": "",
+        "assistantName": {
+          "name": "assistantName",
+          "description": "AI 닉네임 (기본: '젤리')",
           "type": {
             "required": false,
-            "raw": "\"summary\" | \"numbers\"",
-            "name": "enum",
-            "value": [
-              "summary",
-              "numbers"
-            ]
+            "name": "string"
           },
           "table": {
             "type": {
-              "summary": "\"summary\" | \"numbers\""
+              "summary": "string"
             },
             "defaultValue": {
-              "summary": "'summary'"
+              "summary": "'젤리'"
+            }
+          }
+        },
+        "aiPrompt": {
+          "name": "aiPrompt",
+          "description": "공시 기반 추천 질문 (미지정 시 기본 질문 폴백)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
             }
           }
         },
@@ -243,6 +281,34 @@
           "table": {
             "type": {
               "summary": "() => void"
+            }
+          }
+        },
+        "onSelectStock": {
+          "name": "onSelectStock",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(stockCode: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(stockCode: string) => void"
+            }
+          }
+        },
+        "onAskAi": {
+          "name": "onAskAi",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(prompt: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(prompt: string) => void"
             }
           }
         },
@@ -262,20 +328,6 @@
         },
         "onRetry": {
           "name": "onRetry",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "() => void"
-          },
-          "table": {
-            "type": {
-              "summary": "() => void"
-            }
-          }
-        },
-        "onViewLatestCorrection": {
-          "name": "onViewLatestCorrection",
           "description": "",
           "type": {
             "required": false,

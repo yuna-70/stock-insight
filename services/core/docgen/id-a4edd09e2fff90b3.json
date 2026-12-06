@@ -46,6 +46,39 @@
               }
             ]
           },
+          "promptStatus": {
+            "name": "promptStatus",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"loading\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "AI 추천 질문 섹션 상태 (피드 상태와 독립 제어)",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "S01HomeScreenProps",
+              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S01HomeScreenProps",
+                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+              }
+            ]
+          },
           "disclosures": {
             "name": "disclosures",
             "required": true,
@@ -189,6 +222,25 @@
               }
             ]
           },
+          "onRetryPrompts": {
+            "name": "onRetryPrompts",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S01HomeScreenProps",
+              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S01HomeScreenProps",
+                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+              }
+            ]
+          },
           "onSelectDisclosure": {
             "name": "onSelectDisclosure",
             "required": false,
@@ -266,6 +318,28 @@
           "table": {
             "type": {
               "summary": "\"default\" | \"loading\" | \"empty\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "promptStatus": {
+          "name": "promptStatus",
+          "description": "AI 추천 질문 섹션 상태 (피드 상태와 독립 제어)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"loading\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "loading",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"loading\" | \"error\""
             },
             "defaultValue": {
               "summary": "'default'"
@@ -368,6 +442,20 @@
         },
         "onOpenChat": {
           "name": "onOpenChat",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onRetryPrompts": {
+          "name": "onRetryPrompts",
           "description": "",
           "type": {
             "required": false,

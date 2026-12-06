@@ -10,6 +10,44 @@
         "exportName": "AiSummaryCard",
         "filePath": "ui/components/AiSummaryCard/index.tsx",
         "props": {
+          "assistantName": {
+            "name": "assistantName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "AI 닉네임 (하위 호환용, 기본: '젤리')",
+            "defaultValue": null,
+            "parent": {
+              "name": "AiSummaryCardProps",
+              "fileName": "ui/components/AiSummaryCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AiSummaryCardProps",
+                "fileName": "ui/components/AiSummaryCard/index.tsx"
+              }
+            ]
+          },
+          "dateLabel": {
+            "name": "dateLabel",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "공시 날짜 표기 (예: '12월 4일' → '12월 4일 공시를 읽기 좋게 정리해 봤어요')",
+            "defaultValue": null,
+            "parent": {
+              "name": "AiSummaryCardProps",
+              "fileName": "ui/components/AiSummaryCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AiSummaryCardProps",
+                "fileName": "ui/components/AiSummaryCard/index.tsx"
+              }
+            ]
+          },
           "headline": {
             "name": "headline",
             "required": false,
@@ -50,14 +88,14 @@
           },
           "evidence": {
             "name": "evidence",
-            "required": true,
+            "required": false,
             "type": {
               "name": "string[]",
               "element": {
                 "name": "string"
               }
             },
-            "description": "원문 근거 문장 목록 (빈 배열이면 토글 숨김)",
+            "description": "",
             "defaultValue": null,
             "parent": {
               "name": "AiSummaryCardProps",
@@ -72,11 +110,11 @@
           },
           "isVerified": {
             "name": "isVerified",
-            "required": true,
+            "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "서버 숫자 검증 통과 여부",
+            "description": "",
             "defaultValue": null,
             "parent": {
               "name": "AiSummaryCardProps",
@@ -95,10 +133,8 @@
             "type": {
               "name": "boolean"
             },
-            "description": "원문 근거 초기 펼침 여부",
-            "defaultValue": {
-              "value": "false"
-            },
+            "description": "",
+            "defaultValue": null,
             "parent": {
               "name": "AiSummaryCardProps",
               "fileName": "ui/components/AiSummaryCard/index.tsx"
@@ -132,6 +168,33 @@
         }
       },
       "argTypes": {
+        "assistantName": {
+          "name": "assistantName",
+          "description": "AI 닉네임 (하위 호환용, 기본: '젤리')",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dateLabel": {
+          "name": "dateLabel",
+          "description": "공시 날짜 표기 (예: '12월 4일' → '12월 4일 공시를 읽기 좋게 정리해 봤어요')",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
         "headline": {
           "name": "headline",
           "description": "1줄 굵은 핵심 헤드라인 (선택)",
@@ -162,9 +225,9 @@
         },
         "evidence": {
           "name": "evidence",
-          "description": "원문 근거 문장 목록 (빈 배열이면 토글 숨김)",
+          "description": "",
           "type": {
-            "required": true,
+            "required": false,
             "raw": "string[]",
             "name": "array",
             "value": {
@@ -179,9 +242,9 @@
         },
         "isVerified": {
           "name": "isVerified",
-          "description": "서버 숫자 검증 통과 여부",
+          "description": "",
           "type": {
-            "required": true,
+            "required": false,
             "name": "boolean"
           },
           "table": {
@@ -192,7 +255,7 @@
         },
         "defaultEvidenceOpen": {
           "name": "defaultEvidenceOpen",
-          "description": "원문 근거 초기 펼침 여부",
+          "description": "",
           "type": {
             "required": false,
             "name": "boolean"
@@ -200,9 +263,6 @@
           "table": {
             "type": {
               "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
             }
           }
         },

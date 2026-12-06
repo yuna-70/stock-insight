@@ -73,7 +73,7 @@
             "type": {
               "name": "string"
             },
-            "description": "기업 아바타 배경 색상",
+            "description": "종목 브랜드 컬러 HEX (지정 시 중앙 종목 필에 연한 틴트 유리 적용)",
             "defaultValue": null,
             "parent": {
               "name": "StockListHeaderProps",
@@ -90,11 +90,11 @@
             "name": "subtitleSuffix",
             "required": false,
             "type": {
-              "name": "string"
+              "name": "string | null | undefined"
             },
-            "description": "부제 꼬리표 (기본: '공시 목록')",
+            "description": "부제 꼬리표 (기본: null, 지정 시 종목코드 뒤에 표시)",
             "defaultValue": {
-              "value": "'공시 목록'"
+              "value": "null"
             },
             "parent": {
               "name": "StockListHeaderProps",
@@ -115,8 +115,48 @@
             },
             "description": "종목 정보가 없을 때의 대체 제목",
             "defaultValue": {
-              "value": "'종목 공시'"
+              "value": "'종목 상세'"
             },
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          },
+          "isWatchlisted": {
+            "name": "isWatchlisted",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "관심 종목 등록 여부 (onToggleWatchlist 지정 시 우측 하트 버튼 노출)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StockListHeaderProps",
+              "fileName": "ui/components/StockListHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockListHeaderProps",
+                "fileName": "ui/components/StockListHeader/index.tsx"
+              }
+            ]
+          },
+          "onToggleWatchlist": {
+            "name": "onToggleWatchlist",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
             "parent": {
               "name": "StockListHeaderProps",
               "fileName": "ui/components/StockListHeader/index.tsx"
@@ -212,7 +252,7 @@
         },
         "avatarColor": {
           "name": "avatarColor",
-          "description": "기업 아바타 배경 색상",
+          "description": "종목 브랜드 컬러 HEX (지정 시 중앙 종목 필에 연한 틴트 유리 적용)",
           "type": {
             "required": false,
             "name": "string"
@@ -225,17 +265,15 @@
         },
         "subtitleSuffix": {
           "name": "subtitleSuffix",
-          "description": "부제 꼬리표 (기본: '공시 목록')",
+          "description": "부제 꼬리표 (기본: null, 지정 시 종목코드 뒤에 표시)",
           "type": {
             "required": false,
-            "name": "string"
+            "name": "other",
+            "value": "string | null | undefined"
           },
           "table": {
             "type": {
-              "summary": "string"
-            },
-            "defaultValue": {
-              "summary": "'공시 목록'"
+              "summary": "string | null | undefined"
             }
           }
         },
@@ -251,7 +289,37 @@
               "summary": "string"
             },
             "defaultValue": {
-              "summary": "'종목 공시'"
+              "summary": "'종목 상세'"
+            }
+          }
+        },
+        "isWatchlisted": {
+          "name": "isWatchlisted",
+          "description": "관심 종목 등록 여부 (onToggleWatchlist 지정 시 우측 하트 버튼 노출)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onToggleWatchlist": {
+          "name": "onToggleWatchlist",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
             }
           }
         },
