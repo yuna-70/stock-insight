@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { cn } from '../../cn';
 import { CompanyAvatar } from '../CompanyAvatar';
@@ -5,7 +6,9 @@ import { CompanyAvatar } from '../CompanyAvatar';
 export interface DisclosureDetailHeaderProps {
   corpName?: string | null;
   stockCode?: string | null;
+  /** 기업 아바타 이니셜 */
   avatarLabel?: string;
+  /** 종목 브랜드 컬러 HEX (지정 시 중앙 종목 필에 연한 틴트 유리 적용) */
   avatarColor?: string;
   fallbackTitle?: string;
   onBack?: () => void;
@@ -24,6 +27,14 @@ export function DisclosureDetailHeader({
   onSelectStock,
   className,
 }: DisclosureDetailHeaderProps) {
+  const brandPillStyle: CSSProperties | undefined =
+    corpName && avatarColor
+      ? {
+          backgroundColor: `color-mix(in srgb, ${avatarColor} 14%, var(--glass-bg))`,
+          borderColor: `color-mix(in srgb, ${avatarColor} 22%, var(--glass-border))`,
+        }
+      : undefined;
+
   const pillContent = corpName ? (
     <>
       <CompanyAvatar
@@ -37,7 +48,7 @@ export function DisclosureDetailHeader({
           {corpName}
         </span>
         {stockCode && (
-          <span className="block truncate text-[10px] leading-tight font-medium text-faint tabular-nums">
+          <span className="block truncate text-[10px] leading-tight font-medium text-sub tabular-nums">
             {stockCode}
           </span>
         )}
@@ -69,12 +80,16 @@ export function DisclosureDetailHeader({
         <button
           type="button"
           onClick={onSelectStock}
+          style={brandPillStyle}
           className="liquid-glass pointer-events-auto flex h-11 max-w-[232px] min-w-0 cursor-pointer items-center gap-2 rounded-full px-3.5 transition-transform duration-150 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-95"
         >
           {pillContent}
         </button>
       ) : (
-        <div className="liquid-glass pointer-events-auto flex h-11 max-w-[232px] min-w-0 items-center gap-2 rounded-full px-3.5">
+        <div
+          style={brandPillStyle}
+          className="liquid-glass pointer-events-auto flex h-11 max-w-[232px] min-w-0 items-center gap-2 rounded-full px-3.5"
+        >
           {pillContent}
         </div>
       )}

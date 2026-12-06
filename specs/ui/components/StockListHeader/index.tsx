@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ChevronLeft, Heart } from 'lucide-react';
 import { cn } from '../../cn';
 import { CompanyAvatar } from '../CompanyAvatar';
@@ -9,7 +10,7 @@ export interface StockListHeaderProps {
   stockCode?: string | null;
   /** 기업 아바타 이니셜 */
   avatarLabel?: string;
-  /** 기업 아바타 배경 색상 */
+  /** 종목 브랜드 컬러 HEX (지정 시 중앙 종목 필에 연한 틴트 유리 적용) */
   avatarColor?: string;
   /** 부제 꼬리표 (기본: null, 지정 시 종목코드 뒤에 표시) */
   subtitleSuffix?: string | null;
@@ -39,6 +40,14 @@ export function StockListHeader({
       ? `${stockCode} · ${subtitleSuffix}`
       : (stockCode ?? subtitleSuffix ?? '');
 
+  const brandPillStyle: CSSProperties | undefined =
+    corpName && avatarColor
+      ? {
+          backgroundColor: `color-mix(in srgb, ${avatarColor} 14%, var(--glass-bg))`,
+          borderColor: `color-mix(in srgb, ${avatarColor} 22%, var(--glass-border))`,
+        }
+      : undefined;
+
   return (
     <header
       className={cn(
@@ -57,7 +66,10 @@ export function StockListHeader({
         </button>
       </div>
 
-      <div className="liquid-glass pointer-events-auto flex h-11 max-w-[232px] min-w-0 items-center gap-2 rounded-full px-3.5">
+      <div
+        style={brandPillStyle}
+        className="liquid-glass pointer-events-auto flex h-11 max-w-[232px] min-w-0 items-center gap-2 rounded-full px-3.5"
+      >
         {corpName ? (
           <>
             <CompanyAvatar
@@ -69,7 +81,7 @@ export function StockListHeader({
             <div className="min-w-0 text-left">
               <h1 className="truncate text-caption leading-tight font-bold text-ink">{corpName}</h1>
               {subtitle && (
-                <p className="truncate text-[10px] leading-tight font-medium text-faint tabular-nums">
+                <p className="truncate text-[10px] leading-tight font-medium text-sub tabular-nums">
                   {subtitle}
                 </p>
               )}

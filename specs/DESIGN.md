@@ -6,6 +6,7 @@
 
 - 모든 상세·서브 화면의 **상단 헤더**(`StockListHeader`, `DisclosureDetailHeader`, `ChatHeader`)와 **하단 플로팅 바**(`BottomNav`, `ChatInputBar`, `DartStickyCta`)는 공용 `.liquid-glass` 토큰(`specs/tokens/tokens.css`의 `--glass-bg`, `blur(12px) saturate(180%)`)을 사용합니다.
 - 상단 헤더는 `pointer-events-none absolute inset-x-0 top-0 z-30` 플로팅 구조(`grid-cols-[1fr_auto_1fr]`: 좌측 원형 뒤로가기 `h-11 w-11`, 중앙 원형/필 `h-11`, 우측 액션)로 배치하며 불투명 배경·하단 보더(`border-b`)를 두지 않습니다.
+- 종목 헤더(`StockListHeader`, `DisclosureDetailHeader`)의 중앙 종목 필은 `avatarColor`가 있을 때 원형 종목 로고(`CompanyAvatar`)를 유지하고, 배경에는 연하고 투명한 브랜드 틴트 유리(`color-mix(in srgb, avatarColor 14%, var(--glass-bg))`)를 적용합니다.
 - 하단 플로팅 CTA·입력창도 불투명 배경·상단 보더(`border-t`) 없이 `.liquid-glass` 캡슐로 띄웁니다.
 
 ## 2. 모바일 웹뷰 Safe Area
