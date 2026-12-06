@@ -17,8 +17,6 @@ const meta: Meta<typeof S01HomeScreen> = {
     ),
   ],
   args: {
-    lastUpdatedLabel: s01HomeFixtures.lastUpdatedLabel,
-    weeklyCount: s01HomeFixtures.weeklyCount,
     disclosures: s01HomeFixtures.recentDisclosures,
     assistantName: '젤리',
     aiPrompts: s01HomeFixtures.aiPrompts,
@@ -38,7 +36,6 @@ export const Loading: Story = {
   name: '로딩 상태',
   args: {
     status: 'loading',
-    weeklyCount: 0,
   },
 };
 
@@ -47,7 +44,6 @@ export const Empty: Story = {
   args: {
     status: 'empty',
     disclosures: [],
-    weeklyCount: 0,
   },
 };
 
@@ -56,13 +52,5 @@ export const Error: Story = {
   args: {
     status: 'error',
     disclosures: [],
-    weeklyCount: 0,
-  },
-};
-
-export const WithoutTimestamp: Story = {
-  name: '수집 시각 없음',
-  args: {
-    lastUpdatedLabel: null,
   },
 };

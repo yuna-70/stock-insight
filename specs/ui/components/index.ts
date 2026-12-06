@@ -25,6 +25,7 @@ export {
   DisclosureCardSkeleton,
   type DisclosureCardProps,
   type DisclosureCardSkeletonProps,
+  type DisclosureMetricHighlight,
 } from './DisclosureCard';
 export { DisclosureDetailHeader, type DisclosureDetailHeaderProps } from './DisclosureDetailHeader';
 export { DisclosureTypeFilter, type DisclosureTypeFilterProps } from './DisclosureTypeFilter';

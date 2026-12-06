@@ -40,8 +40,11 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     typeLabel: '실적',
     isCorrection: false,
     title: '연결재무제표기준영업(잠정)실적(공정공시)',
-    summaryLine:
-      '3분기 매출 79조 1,000억원(+17.4%), 영업이익 9조 1,800억원으로 전년 대비 큰 폭 증가',
+    summaryLine: '3분기 매출과 영업이익이 1년 전보다 크게 늘었어요',
+    highlights: [
+      { label: '매출', value: '79.1조 (+17.4%)', tone: 'up' },
+      { label: '영업이익', value: '9.2조', tone: 'neutral' },
+    ],
     dateLabel: '오늘',
   },
   {
@@ -52,7 +55,11 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     typeLabel: '실적',
     isCorrection: true,
     title: '영업(잠정)실적(공정공시)',
-    summaryLine: 'HBM3E 출하 확대 영향으로 영업이익 7조 300억원 기록, 역대 최대 분기 실적 달성',
+    summaryLine: 'HBM3E 판매 호조로 역대 최대 분기 영업이익을 냈어요',
+    highlights: [
+      { label: '영업이익', value: '7조 300억', tone: 'up' },
+      { label: '기록', value: '역대 최대', tone: 'neutral' },
+    ],
     dateLabel: '어제',
   },
   {
@@ -63,7 +70,11 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     typeLabel: '주주환원',
     isCorrection: false,
     title: '현금·현물배당 결정',
-    summaryLine: '보통주 1주당 361원 분기배당 결정, 총 배당금 약 2조 4,521억원 규모',
+    summaryLine: '보통주 1주당 361원씩 분기 배당을 주기로 했어요',
+    highlights: [
+      { label: '주당 배당', value: '361원', tone: 'neutral' },
+      { label: '총 규모', value: '2조 4,521억', tone: 'neutral' },
+    ],
     dateLabel: '11.28',
   },
   {
@@ -74,7 +85,8 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     typeLabel: '회사계획',
     isCorrection: false,
     title: '신규시설투자등',
-    summaryLine: '청주 M15X 팹 장비 반입 및 인프라 구축에 5조 3,000억원 투자 결정',
+    summaryLine: '청주 M15X 공장 장비와 인프라에 대규모 투자를 결정했어요',
+    highlights: [{ label: '투자 규모', value: '5조 3,000억', tone: 'neutral' }],
     dateLabel: '11.19',
   },
   {

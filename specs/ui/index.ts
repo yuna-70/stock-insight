@@ -54,6 +54,7 @@ export {
   type DisclaimerFooterProps,
   type DisclosureCardProps,
   type DisclosureCardSkeletonProps,
+  type DisclosureMetricHighlight,
   type DisclosureDetailHeaderProps,
   type DisclosurePeriodOption,
   type DisclosureTypeFilterProps,

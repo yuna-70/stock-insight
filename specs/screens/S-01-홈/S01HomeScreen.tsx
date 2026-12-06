@@ -15,40 +15,41 @@ import type { HomeDisclosureItem } from './fixtures';
 export type S01FeedStatus = 'default' | 'loading' | 'empty' | 'error';
 
 export interface S01HomeScreenProps {
-  /** 마지막 수집 시각 (null이면 '최근 90일' 표시) */
-  lastUpdatedLabel?: string | null;
   /** 피드 상태 */
   status?: S01FeedStatus;
-  /** 최근 공시 목록 (최대 5건) */
+  /** 최근 공시 목록 (홈에서는 최대 3건 노출) */
   disclosures: readonly HomeDisclosureItem[];
-  /** 이번 주 올라온 공시 건수 (0이면 숨김) */
-  weeklyCount?: number;
   /** AI 닉네임 (예: '공시봇' → '공시봇에게 바로 물어보세요') */
   assistantName?: string;
   /** AI 추천 질문 목록 */
   aiPrompts?: readonly string[];
+  /** 3건 이후 더 많은 소식이 있는지 여부 (미지정 시 disclosures.length >= 3이면 true) */
+  hasMoreDisclosures?: boolean;
   /** 하단 Liquid Glass BottomNav 노출 여부 (v2+) */
   showBottomNav?: boolean;
   onSelectPrompt?: (prompt: string) => void;
   onOpenChat?: () => void;
   onSelectDisclosure?: (rceptNo: string) => void;
+  onViewMore?: () => void;
   onRetry?: () => void;
 }
 
 export function S01HomeScreen({
-  lastUpdatedLabel,
   status = 'default',
   disclosures,
-  weeklyCount = 0,
   assistantName,
   aiPrompts = [],
+  hasMoreDisclosures,
   showBottomNav = true,
   onSelectPrompt,
   onOpenChat,
   onSelectDisclosure,
+  onViewMore,
   onRetry,
 }: S01HomeScreenProps) {
   const [activeTab, setActiveTab] = useState<BottomNavTab>('home');
+  const visibleDisclosures = disclosures.slice(0, 3);
+  const showMore = status === 'default' && (hasMoreDisclosures ?? disclosures.length >= 3);
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-bg text-ink">
@@ -66,47 +67,36 @@ export function S01HomeScreen({
             onOpenChat={onOpenChat}
           />
 
-          {/* 2. 최근 공시 피드 */}
-          <section aria-label="최근 공시" className="space-y-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="flex items-baseline gap-2">
-                <h2 className="text-title font-bold text-ink">최근 공시</h2>
-                {status === 'default' && weeklyCount > 0 && (
-                  <span className="text-caption font-semibold text-sub tabular-nums">
-                    이번 주 {weeklyCount}건
-                  </span>
-                )}
-              </div>
-              {lastUpdatedLabel ? (
-                <span className="inline-flex items-center gap-1.5 text-micro font-medium text-faint tabular-nums">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ok" />
-                  {lastUpdatedLabel}
-                </span>
-              ) : (
-                <span className="text-micro font-medium text-faint">최근 90일</span>
-              )}
-            </div>
+          {/* 2. 주요 소식 피드 */}
+          <section aria-label="주요 소식" className="space-y-3">
+            <h2 className="text-title font-bold text-ink">주요 소식</h2>
 
             {status === 'loading' && (
-              <div className="space-y-2.5" aria-busy="true" aria-label="최근 공시 불러오는 중">
-                <DisclosureCardSkeleton />
-                <DisclosureCardSkeleton />
-                <DisclosureCardSkeleton />
+              <div
+                className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+                aria-busy="true"
+                aria-label="주요 소식 불러오는 중"
+              >
+                <DisclosureCardSkeleton variant="row" />
+                <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                <DisclosureCardSkeleton variant="row" />
+                <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                <DisclosureCardSkeleton variant="row" />
               </div>
             )}
 
             {status === 'empty' && (
               <StateView
                 icon={<Inbox className="h-5 w-5" />}
-                title="최근 90일 동안 올라온 공시가 없어요"
-                description="새로운 공시가 올라오면 이곳에 바로 정리해 드릴게요."
+                title="최근 90일 동안 올라온 소식이 없어요"
+                description="새로운 소식이 올라오면 이곳에 바로 정리해 드릴게요."
               />
             )}
 
             {status === 'error' && (
               <StateView
                 icon={<AlertCircle className="h-5 w-5" />}
-                title="공시를 불러오지 못했어요"
+                title="소식을 불러오지 못했어요"
                 description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."
                 actionLabel="다시 시도"
                 onAction={onRetry}
@@ -114,21 +104,41 @@ export function S01HomeScreen({
             )}
 
             {status === 'default' && (
-              <div className="space-y-2.5">
-                {disclosures.slice(0, 5).map((item) => (
-                  <DisclosureCard
-                    key={item.rceptNo}
-                    corpName={item.corpName}
-                    avatarLabel={item.avatarLabel}
-                    avatarColor={item.avatarColor}
-                    typeLabel={item.typeLabel}
-                    isCorrection={item.isCorrection}
-                    title={item.title}
-                    summaryLine={item.summaryLine}
-                    dateLabel={item.dateLabel}
-                    onClick={() => onSelectDisclosure?.(item.rceptNo)}
-                  />
-                ))}
+              <div className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]">
+                <div>
+                  {visibleDisclosures.map((item, index) => (
+                    <div key={item.rceptNo}>
+                      {index > 0 && <div aria-hidden="true" className="mx-4 h-px bg-line/60" />}
+                      <DisclosureCard
+                        variant="row"
+                        corpName={item.corpName}
+                        avatarLabel={item.avatarLabel}
+                        avatarColor={item.avatarColor}
+                        typeLabel={item.typeLabel}
+                        isCorrection={item.isCorrection}
+                        showBadges={false}
+                        showOriginalTitle={false}
+                        title={item.title}
+                        summaryLine={item.summaryLine}
+                        highlights={item.highlights}
+                        dateLabel={item.dateLabel}
+                        onClick={() => onSelectDisclosure?.(item.rceptNo)}
+                      />
+                    </div>
+                  ))}
+                </div>
+                {showMore && (
+                  <>
+                    <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                    <button
+                      type="button"
+                      onClick={onViewMore}
+                      className="flex h-12 w-full cursor-pointer items-center justify-center text-caption font-semibold text-sub transition-colors hover:bg-soft/40 hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary active:bg-soft/70"
+                    >
+                      주요 소식 더보기
+                    </button>
+                  </>
+                )}
               </div>
             )}
           </section>

@@ -62,7 +62,7 @@ export function HomeAiPromptCard({
             <button
               type="button"
               onClick={() => onSelectPrompt?.(prompt)}
-              className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg bg-card px-3.5 py-2.5 text-left shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)] transition-all duration-150 hover:shadow-float focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
+              className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg bg-card px-3.5 py-2.5 text-left shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)] transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
             >
               <span className="min-w-0 flex-1 text-caption font-medium text-ink">{prompt}</span>
               <ArrowUpRight
