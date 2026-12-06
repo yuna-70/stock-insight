@@ -12,6 +12,7 @@ from datetime import date, timedelta
 from psycopg.rows import dict_row
 
 from app.db import get_connection
+from app.schemas import DISCLOSURE_TYPE_EN_TO_KO, DISCLOSURE_TYPE_KO_TO_EN
 
 # ── 설정 ─────────────────────────────────────────────
 # type을 안 보내면 v1에서 다루는 종류만 (지분변동 등 '기타'는 기본 화면에서 뺌)
@@ -167,7 +168,7 @@ def get_disclosures(
                 params.append(list(V1_TYPES))
             else:
                 conditions.append("type = %s")
-                params.append(type)
+                params.append(DISCLOSURE_TYPE_EN_TO_KO[type])
 
             cur.execute(
                 "SELECT rcept_no, rcept_dt, report_nm, type "
@@ -187,6 +188,7 @@ def get_disclosures(
         summary_row = summaries.get(row["rcept_no"])
         disclosures.append({
             **row,                                                            # rcept_no, rcept_dt, report_nm, type
+            "type": DISCLOSURE_TYPE_KO_TO_EN[row["type"]],                    # DB 한글 → API 영어
             "summary": summary_row["short_summary"] if summary_row else None,
             "dart_url": DART_VIEWER_URL + row["rcept_no"],
         })
@@ -201,7 +203,7 @@ def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
     """지원 종목 전체의 최근 공시와 이번 주 건수. 홈 화면용"""
 
     # type이 하나여도 리스트로 감싸서, SQL을 = ANY(%s) 하나로 쓴다
-    types = list(V1_TYPES) if type is None else [type]
+    types = list(V1_TYPES) if type is None else [DISCLOSURE_TYPE_EN_TO_KO[type]]
 
     today = date.today()
     since = today - timedelta(days=DEFAULT_DAYS)   # 최근 90일
@@ -224,6 +226,7 @@ def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
         summary_row = summaries.get(row["rcept_no"])
         disclosures.append({
             **row,
+            "type": DISCLOSURE_TYPE_KO_TO_EN[row["type"]],                    # DB 한글 → API 영어
             "summary": summary_row["short_summary"] if summary_row else None,
             "dart_url": DART_VIEWER_URL + row["rcept_no"],
         })
@@ -252,6 +255,7 @@ def get_disclosure(rcept_no: str) -> dict | None:
 
     return {
         **row,                                   # rcept_no, rcept_dt, report_nm, type, corp_name
+        "type": DISCLOSURE_TYPE_KO_TO_EN[row["type"]],                    # DB 한글 → API 영어
         "numbers": group_numbers(number_rows),   # 원문 표처럼 10줄 (돈은 억원)
         **summary_fields(summary_row),           # summary, evidence, summary_info
         "dart_url": DART_VIEWER_URL + row["rcept_no"],
