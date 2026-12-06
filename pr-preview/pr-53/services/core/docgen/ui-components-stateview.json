@@ -105,6 +105,36 @@
               }
             ]
           },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "시각적 톤 ('neutral': 빈 상태·안내 / 'error': 오류 강조)",
+            "defaultValue": {
+              "value": "'neutral'"
+            },
+            "parent": {
+              "name": "StateViewProps",
+              "fileName": "ui/components/StateView/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StateViewProps",
+                "fileName": "ui/components/StateView/index.tsx"
+              }
+            ]
+          },
           "className": {
             "name": "className",
             "required": false,
@@ -191,6 +221,27 @@
           "table": {
             "type": {
               "summary": "() => void"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "시각적 톤 ('neutral': 빈 상태·안내 / 'error': 오류 강조)",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'neutral'"
             }
           }
         },

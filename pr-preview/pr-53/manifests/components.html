@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/36 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">36/36 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/36 without API description</a><span class="filter-pill ok" aria-disabled="true">103 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/103 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">5 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/37 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">37/37 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/37 without API description</a><span class="filter-pill ok" aria-disabled="true">106 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/106 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">6 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -646,7 +646,7 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> AiSummaryCard</h2>
       <div class="badges">
-        <label for="c-0-ui-components-aisummarycard-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-0-ui-components-aisummarycard-props" class="badge ok as-toggle">8 prop types</label>
         <label for="c-0-ui-components-aisummarycard-info" class="badge info as-toggle">1 info</label>
         <label for="c-0-ui-components-aisummarycard-stories" class="badge ok as-toggle">3 stories</label>
         
@@ -682,31 +682,32 @@
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="badge ok">8 prop types</span>
             </div>
             <pre><code>Component: ui/components/AiSummaryCard/index.tsx::AiSummaryCard</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>className?: string
+            <pre><code>/**
+ * AI 닉네임 (하위 호환용, 기본: &#39;젤리&#39;)
+ */
+assistantName?: string
+
+className?: string
 
 /**
- * 원문 근거 초기 펼침 여부
+ * 공시 날짜 표기 (예: &#39;12월 4일&#39; → &#39;12월 4일 공시를 읽기 좋게 정리해 봤어요&#39;)
  */
-defaultEvidenceOpen?: boolean = false
+dateLabel?: string | null | undefined
 
-/**
- * 원문 근거 문장 목록 (빈 배열이면 토글 숨김)
- */
-evidence: string[]
+defaultEvidenceOpen?: boolean
+
+evidence?: string[]
 
 /**
  * 1줄 굵은 핵심 헤드라인 (선택)
  */
 headline?: string | null | undefined
 
-/**
- * 서버 숫자 검증 통과 여부
- */
-isVerified: boolean
+isVerified?: boolean
 
 /**
  * 3~4문장 AI 요약 본문 (null이면 &#39;요약을 준비 중이에요&#39; 폴백)
@@ -1270,7 +1271,7 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | &quot;xl&quot; | null 
             </div>
             <pre><code>Component: ui/primitives/Button/index.tsx::Button</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>size?: &quot;default&quot; | &quot;sm&quot; | &quot;lg&quot; | &quot;icon&quot; | null | undefined
+            <pre><code>size?: &quot;sm&quot; | &quot;lg&quot; | &quot;default&quot; | &quot;icon&quot; | null | undefined
 
 variant?: &quot;primary&quot; | &quot;secondary&quot; | &quot;outline&quot; | &quot;ghost&quot; | null | undefined</code></pre>
           </div>
@@ -3042,7 +3043,7 @@ variant?: &quot;card&quot; | &quot;row&quot; = &#39;card&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DisclosureDetailHeader</h2>
       <div class="badges">
-        <label for="c-17-ui-components-disclosuredetailheader-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-17-ui-components-disclosuredetailheader-props" class="badge ok as-toggle">8 prop types</label>
         <label for="c-17-ui-components-disclosuredetailheader-info" class="badge info as-toggle">1 info</label>
         <label for="c-17-ui-components-disclosuredetailheader-stories" class="badge ok as-toggle">1 story</label>
         
@@ -3078,34 +3079,34 @@ variant?: &quot;card&quot; | &quot;row&quot; = &#39;card&#39;</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="badge ok">8 prop types</span>
             </div>
             <pre><code>Component: ui/components/DisclosureDetailHeader/index.tsx::DisclosureDetailHeader</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>avatarColor?: string
+            <pre><code>/**
+ * 종목 브랜드 컬러 HEX (지정 시 중앙 종목 필에 연한 틴트 유리 적용)
+ */
+avatarColor?: string
 
+/**
+ * 기업 아바타 이니셜
+ */
 avatarLabel?: string
 
 className?: string
 
 corpName?: string | null | undefined
 
-/**
- * YYYY.MM.DD 형식 날짜
- */
-dateLabel?: string
-
 fallbackTitle?: string = &#39;공시 상세&#39;
-
-isCorrection?: boolean = false
 
 onBack?: () =&gt; void
 
-reportName?: string
+/**
+ * 중앙 종목 필 클릭 시 종목 상세(S-02)로 이동
+ */
+onSelectStock?: () =&gt; void
 
-stockCode?: string | null | undefined
-
-typeLabel?: string</code></pre>
+stockCode?: string | null | undefined</code></pre>
           </div>
         </div>
     
@@ -3134,10 +3135,6 @@ typeLabel?: string</code></pre>
     stockCode=&quot;005930&quot;
     avatarLabel=&quot;삼성&quot;
     avatarColor=&quot;#1b3a8c&quot;
-    typeLabel=&quot;실적&quot;
-    isCorrection
-    reportName=&quot;연결재무제표기준영업(잠정)실적(공정공시)&quot;
-    dateLabel=&quot;2026.10.29&quot;
   /&gt;
 );</code></pre>
               
@@ -3737,9 +3734,9 @@ numbers: readonly FinancialNumberRow[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> HomeAiPromptCard</h2>
       <div class="badges">
-        <label for="c-22-ui-components-homeaipromptcard-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-22-ui-components-homeaipromptcard-props" class="badge ok as-toggle">9 prop types</label>
         <label for="c-22-ui-components-homeaipromptcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-22-ui-components-homeaipromptcard-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-22-ui-components-homeaipromptcard-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -3773,7 +3770,7 @@ numbers: readonly FinancialNumberRow[]</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="badge ok">9 prop types</span>
             </div>
             <pre><code>Component: ui/components/HomeAiPromptCard/index.tsx::HomeAiPromptCard</code></pre>
             <pre><code>Props:</code></pre>
@@ -3790,6 +3787,11 @@ className?: string
 onOpenChat?: () =&gt; void
 
 /**
+ * 오류 상태에서 다시 시도 클릭 핸들러
+ */
+onRetry?: () =&gt; void
+
+/**
  * 추천 질문 클릭 핸들러
  */
 onSelectPrompt?: (prompt: string) =&gt; void
@@ -3798,6 +3800,11 @@ onSelectPrompt?: (prompt: string) =&gt; void
  * 누르면 AI 챗봇으로 바로 이어지는 추천 질문 목록
  */
 prompts: readonly string[]
+
+/**
+ * 섹션 상태 (기본: &#39;default&#39;)
+ */
+status?: &quot;default&quot; | &quot;loading&quot; | &quot;error&quot; = &#39;default&#39;
 
 /**
  * 보조 설명
@@ -3825,7 +3832,7 @@ title?: string</code></pre>
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Default</span>
+                <span class="ex-name">기본 상태</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -3857,6 +3864,47 @@ title?: string</code></pre>
       &#39;SK하이닉스 영업이익이 얼마나 늘었어?&#39;,
       &#39;배당 결정 공시는 뭘 봐야 해?&#39;,
     ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">로딩 상태</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; (
+  &lt;HomeAiPromptCard
+    assistantName=&quot;젤리&quot;
+    prompts={[
+      &#39;삼성전자 이번 3분기 실적 어땠어?&#39;,
+      &#39;SK하이닉스 영업이익이 얼마나 늘었어?&#39;,
+      &#39;배당 결정 공시는 뭘 봐야 해?&#39;,
+    ]}
+    status=&quot;loading&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">오류 상태</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Error = () =&gt; (
+  &lt;HomeAiPromptCard
+    assistantName=&quot;젤리&quot;
+    prompts={[
+      &#39;삼성전자 이번 3분기 실적 어땠어?&#39;,
+      &#39;SK하이닉스 영업이익이 얼마나 늘었어?&#39;,
+      &#39;배당 결정 공시는 뭘 봐야 해?&#39;,
+    ]}
+    status=&quot;error&quot;
+    onRetry={() =&gt; undefined}
   /&gt;
 );</code></pre>
               
@@ -4085,7 +4133,7 @@ totalCount?: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S01HomeScreen</h2>
       <div class="badges">
-        <label for="c-25-screens-s-01-preview-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-25-screens-s-01-preview-props" class="badge ok as-toggle">13 prop types</label>
         <label for="c-25-screens-s-01-preview-info" class="badge info as-toggle">1 info</label>
         <label for="c-25-screens-s-01-preview-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -4121,7 +4169,7 @@ totalCount?: number</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="badge ok">13 prop types</span>
             </div>
             <pre><code>Component: screens/S-01-홈/S01HomeScreen.tsx::S01HomeScreen</code></pre>
             <pre><code>Props:</code></pre>
@@ -4149,11 +4197,18 @@ onOpenChat?: () =&gt; void
 
 onRetry?: () =&gt; void
 
+onRetryPrompts?: () =&gt; void
+
 onSelectDisclosure?: (rceptNo: string) =&gt; void
 
 onSelectPrompt?: (prompt: string) =&gt; void
 
 onViewMore?: () =&gt; void
+
+/**
+ * AI 추천 질문 섹션 상태 (피드 상태와 독립 제어)
+ */
+promptStatus?: &quot;default&quot; | &quot;loading&quot; | &quot;error&quot; = &#39;default&#39;
 
 /**
  * 하단 Liquid Glass BottomNav 노출 여부 (v2+)
@@ -4194,6 +4249,7 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
     assistantName=&quot;젤리&quot;
     aiPrompts={s01HomeFixtures.aiPrompts}
     status=&quot;default&quot;
+    promptStatus=&quot;default&quot;
     showBottomNav
   /&gt;
 );</code></pre>
@@ -4212,6 +4268,7 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
     assistantName=&quot;젤리&quot;
     aiPrompts={s01HomeFixtures.aiPrompts}
     status=&quot;loading&quot;
+    promptStatus=&quot;loading&quot;
     showBottomNav
   /&gt;
 );</code></pre>
@@ -4230,6 +4287,7 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
     assistantName=&quot;젤리&quot;
     aiPrompts={s01HomeFixtures.aiPrompts}
     status=&quot;empty&quot;
+    promptStatus=&quot;default&quot;
     showBottomNav
   /&gt;
 );</code></pre>
@@ -4248,7 +4306,9 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
     assistantName=&quot;젤리&quot;
     aiPrompts={s01HomeFixtures.aiPrompts}
     status=&quot;error&quot;
+    promptStatus=&quot;error&quot;
     showBottomNav
+    onRetryPrompts={() =&gt; undefined}
   /&gt;
 );</code></pre>
               
@@ -4259,7 +4319,7 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
   </div>
 </article>
 <article
-  id="screens-s-02-종목-공시-목록-preview"
+  id="screens-s-02-종목-상세-preview"
   class="card 
   no-error
   has-info
@@ -4268,19 +4328,19 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
   
   no-doc-error"
   role="listitem"
-  aria-label="S02StockListScreen">
+  aria-label="S02StockDetailScreen">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-ok"></span> S02StockListScreen</h2>
+      <h2><span class="status-dot dot-ok"></span> S02StockDetailScreen</h2>
       <div class="badges">
-        <label for="c-26-screens-s-02-preview-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-26-screens-s-02-preview-props" class="badge ok as-toggle">29 prop types</label>
         <label for="c-26-screens-s-02-preview-info" class="badge info as-toggle">1 info</label>
         <label for="c-26-screens-s-02-preview-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./screens/S-02-종목_공시_목록/S02StockList.stories.tsx">screens-s-02-종목-공시-목록-preview · ./screens/S-02-종목_공시_목록/S02StockList.stories.tsx</div>
+    <div class="meta" title="./screens/S-02-종목_상세/S02StockDetail.stories.tsx">screens-s-02-종목-상세-preview · ./screens/S-02-종목_상세/S02StockDetail.stories.tsx</div>
     
     
     
@@ -4309,19 +4369,47 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">14 prop types</span>
+              <span class="badge ok">29 prop types</span>
             </div>
-            <pre><code>Component: screens/S-02-종목_공시_목록/S02StockListScreen.tsx::S02StockListScreen</code></pre>
+            <pre><code>Component: screens/S-02-종목_상세/S02StockDetailScreen.tsx::S02StockDetailScreen</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>avatarColor?: string
+            <pre><code>/**
+ * 최신 소식 기반 AI 추천 질문 (없으면 `요즘 {종목명} 어때?` 폴백)
+ */
+aiPrompt?: string | null | undefined
+
+/**
+ * 최근 공시·뉴스 2줄 흐름 요약 (없으면 숨김)
+ */
+aiSummary?: string | null | undefined
+
+/**
+ * AI 닉네임 (기본: &#39;젤리&#39;)
+ */
+assistantName?: string = &#39;젤리&#39;
+
+avatarColor?: string
 
 avatarLabel?: string
 
+/**
+ * 종목 브리핑 카드 상태 (독립 API 제어)
+ */
+briefingStatus?: &quot;default&quot; | &quot;loading&quot; | &quot;error&quot; = &#39;default&#39;
+
 corpName?: string | null | undefined
 
-defaultPeriod?: &quot;1m&quot; | &quot;3m&quot; | &quot;6m&quot; | &quot;1y&quot; = &#39;3m&#39;
+/**
+ * 초기 활성 탭
+ */
+defaultTab?: &quot;disclosures&quot; | &quot;news&quot; = &#39;disclosures&#39;
 
 defaultType?: &quot;all&quot; | &quot;실적&quot; | &quot;회사계획&quot; | &quot;주주환원&quot; = &#39;all&#39;
+
+/**
+ * 관심 종목 초기 상태
+ */
+defaultWatchlisted?: boolean = false
 
 disclosures: readonly StockDisclosureItem[]
 
@@ -4330,19 +4418,51 @@ disclosures: readonly StockDisclosureItem[]
  */
 isEndOfList?: boolean = true
 
+/**
+ * 최근 분기 실적 스냅샷 (없으면 숨김)
+ */
+latestEarnings?: StockEarningsSnapshot | null | undefined
+
+news?: readonly StockNewsItem[] = []
+
+/**
+ * 뉴스 탭 상태 (v2 확장)
+ */
+newsStatus?: &quot;default&quot; | &quot;empty&quot; | &quot;error&quot; | &quot;loading&quot; = &#39;default&#39;
+
+/**
+ * 다음 실적 발표 예정 일정 (없으면 숨김)
+ */
+nextEarnings?: StockNextEarningsSchedule | null | undefined
+
+onAskAi?: (prompt: string) =&gt; void
+
 onBack?: () =&gt; void
 
 onGoHome?: () =&gt; void
 
 onRetry?: () =&gt; void
 
+onRetryBriefing?: () =&gt; void
+
+onRetryNews?: () =&gt; void
+
+onRetrySchedule?: () =&gt; void
+
 onSelectDisclosure?: (rceptNo: string) =&gt; void
 
-/**
- * 스토리북 문서용: 기간 선택 바텀시트 열린 상태 정적 프리뷰
- */
-showPeriodSheetPreview?: boolean = false
+onSelectNews?: (newsId: string) =&gt; void
 
+onToggleWatchlist?: (next: boolean) =&gt; void
+
+/**
+ * 다음 실적 발표 예정 일정 상태 (독립 API 제어)
+ */
+scheduleStatus?: &quot;default&quot; | &quot;loading&quot; | &quot;error&quot; = &#39;default&#39;
+
+/**
+ * 공시 탭 상태 (notFound는 종목 자체 404)
+ */
 status?: &quot;default&quot; | &quot;loading&quot; | &quot;empty&quot; | &quot;notFound&quot; | &quot;error&quot; = &#39;default&#39;
 
 stockCode?: string | null | undefined</code></pre>
@@ -4358,28 +4478,37 @@ stockCode?: string | null | undefined</code></pre>
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';
-import { S02StockListScreen } from './S02StockListScreen';
-import { s02StockListFixtures } from './fixtures';</code></pre>
+import { S02StockDetailScreen } from './S02StockDetailScreen';
+import { s02StockDetailFixtures } from './fixtures';</code></pre>
               </div>
           
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">기본 상태</span>
+                <span class="ex-name">기본 상태 (공시 탭)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
               <pre><code>const Default = () =&gt; (
-  &lt;S02StockListScreen
-    corpName={s02StockListFixtures.stock.corpName}
-    stockCode={s02StockListFixtures.stock.stockCode}
-    avatarLabel={s02StockListFixtures.stock.avatarLabel}
-    avatarColor={s02StockListFixtures.stock.avatarColor}
-    disclosures={s02StockListFixtures.disclosures}
+  &lt;S02StockDetailScreen
+    corpName={s02StockDetailFixtures.stock.corpName}
+    stockCode={s02StockDetailFixtures.stock.stockCode}
+    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}
+    avatarColor={s02StockDetailFixtures.stock.avatarColor}
+    disclosures={s02StockDetailFixtures.disclosures}
+    news={s02StockDetailFixtures.news}
+    latestEarnings={s02StockDetailFixtures.latestEarnings}
+    aiSummary={s02StockDetailFixtures.aiSummary}
+    nextEarnings={s02StockDetailFixtures.nextEarnings}
+    assistantName=&quot;젤리&quot;
+    aiPrompt={s02StockDetailFixtures.aiPrompt}
     status=&quot;default&quot;
+    newsStatus=&quot;default&quot;
+    briefingStatus=&quot;default&quot;
+    scheduleStatus=&quot;default&quot;
+    defaultTab=&quot;disclosures&quot;
     defaultType=&quot;all&quot;
-    defaultPeriod=&quot;3m&quot;
     isEndOfList
   /&gt;
 );</code></pre>
@@ -4387,45 +4516,93 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">유형 필터 (실적)</span>
+                <span class="ex-name">뉴스 탭 (v2)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NewsTab = () =&gt; (
+  &lt;S02StockDetailScreen
+    corpName={s02StockDetailFixtures.stock.corpName}
+    stockCode={s02StockDetailFixtures.stock.stockCode}
+    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}
+    avatarColor={s02StockDetailFixtures.stock.avatarColor}
+    disclosures={s02StockDetailFixtures.disclosures}
+    news={s02StockDetailFixtures.news}
+    latestEarnings={s02StockDetailFixtures.latestEarnings}
+    aiSummary={s02StockDetailFixtures.aiSummary}
+    nextEarnings={s02StockDetailFixtures.nextEarnings}
+    assistantName=&quot;젤리&quot;
+    aiPrompt={s02StockDetailFixtures.aiPrompt}
+    status=&quot;default&quot;
+    newsStatus=&quot;default&quot;
+    briefingStatus=&quot;default&quot;
+    scheduleStatus=&quot;default&quot;
+    defaultTab=&quot;news&quot;
+    defaultType=&quot;all&quot;
+    isEndOfList
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">뉴스 탭 (빈 상태)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NewsEmpty = () =&gt; (
+  &lt;S02StockDetailScreen
+    corpName={s02StockDetailFixtures.stock.corpName}
+    stockCode={s02StockDetailFixtures.stock.stockCode}
+    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}
+    avatarColor={s02StockDetailFixtures.stock.avatarColor}
+    disclosures={s02StockDetailFixtures.disclosures}
+    news={[]}
+    latestEarnings={s02StockDetailFixtures.latestEarnings}
+    aiSummary={s02StockDetailFixtures.aiSummary}
+    nextEarnings={s02StockDetailFixtures.nextEarnings}
+    assistantName=&quot;젤리&quot;
+    aiPrompt={s02StockDetailFixtures.aiPrompt}
+    status=&quot;default&quot;
+    newsStatus=&quot;default&quot;
+    briefingStatus=&quot;default&quot;
+    scheduleStatus=&quot;default&quot;
+    defaultTab=&quot;news&quot;
+    defaultType=&quot;all&quot;
+    isEndOfList
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">공시 유형 필터 (실적)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
               <pre><code>const FilteredByEarnings = () =&gt; (
-  &lt;S02StockListScreen
-    corpName={s02StockListFixtures.stock.corpName}
-    stockCode={s02StockListFixtures.stock.stockCode}
-    avatarLabel={s02StockListFixtures.stock.avatarLabel}
-    avatarColor={s02StockListFixtures.stock.avatarColor}
-    disclosures={s02StockListFixtures.disclosures}
+  &lt;S02StockDetailScreen
+    corpName={s02StockDetailFixtures.stock.corpName}
+    stockCode={s02StockDetailFixtures.stock.stockCode}
+    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}
+    avatarColor={s02StockDetailFixtures.stock.avatarColor}
+    disclosures={s02StockDetailFixtures.disclosures}
+    news={s02StockDetailFixtures.news}
+    latestEarnings={s02StockDetailFixtures.latestEarnings}
+    aiSummary={s02StockDetailFixtures.aiSummary}
+    nextEarnings={s02StockDetailFixtures.nextEarnings}
+    assistantName=&quot;젤리&quot;
+    aiPrompt={s02StockDetailFixtures.aiPrompt}
     status=&quot;default&quot;
+    newsStatus=&quot;default&quot;
+    briefingStatus=&quot;default&quot;
+    scheduleStatus=&quot;default&quot;
+    defaultTab=&quot;disclosures&quot;
     defaultType=&quot;실적&quot;
-    defaultPeriod=&quot;3m&quot;
     isEndOfList
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">기간 선택 시트</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const PeriodSheetOpen = () =&gt; (
-  &lt;S02StockListScreen
-    corpName={s02StockListFixtures.stock.corpName}
-    stockCode={s02StockListFixtures.stock.stockCode}
-    avatarLabel={s02StockListFixtures.stock.avatarLabel}
-    avatarColor={s02StockListFixtures.stock.avatarColor}
-    disclosures={s02StockListFixtures.disclosures}
-    status=&quot;default&quot;
-    defaultType=&quot;all&quot;
-    defaultPeriod=&quot;3m&quot;
-    isEndOfList
-    showPeriodSheetPreview
   /&gt;
 );</code></pre>
               
@@ -4438,15 +4615,24 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
               
               
               <pre><code>const Loading = () =&gt; (
-  &lt;S02StockListScreen
-    corpName={s02StockListFixtures.stock.corpName}
-    stockCode={s02StockListFixtures.stock.stockCode}
-    avatarLabel={s02StockListFixtures.stock.avatarLabel}
-    avatarColor={s02StockListFixtures.stock.avatarColor}
-    disclosures={s02StockListFixtures.disclosures}
+  &lt;S02StockDetailScreen
+    corpName={s02StockDetailFixtures.stock.corpName}
+    stockCode={s02StockDetailFixtures.stock.stockCode}
+    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}
+    avatarColor={s02StockDetailFixtures.stock.avatarColor}
+    disclosures={s02StockDetailFixtures.disclosures}
+    news={s02StockDetailFixtures.news}
+    latestEarnings={s02StockDetailFixtures.latestEarnings}
+    aiSummary={s02StockDetailFixtures.aiSummary}
+    nextEarnings={s02StockDetailFixtures.nextEarnings}
+    assistantName=&quot;젤리&quot;
+    aiPrompt={s02StockDetailFixtures.aiPrompt}
     status=&quot;loading&quot;
+    newsStatus=&quot;default&quot;
+    briefingStatus=&quot;loading&quot;
+    scheduleStatus=&quot;loading&quot;
+    defaultTab=&quot;disclosures&quot;
     defaultType=&quot;all&quot;
-    defaultPeriod=&quot;3m&quot;
     isEndOfList
   /&gt;
 );</code></pre>
@@ -4460,37 +4646,24 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
               
               
               <pre><code>const EmptyAll = () =&gt; (
-  &lt;S02StockListScreen
-    corpName={s02StockListFixtures.stock.corpName}
-    stockCode={s02StockListFixtures.stock.stockCode}
-    avatarLabel={s02StockListFixtures.stock.avatarLabel}
-    avatarColor={s02StockListFixtures.stock.avatarColor}
+  &lt;S02StockDetailScreen
+    corpName={s02StockDetailFixtures.stock.corpName}
+    stockCode={s02StockDetailFixtures.stock.stockCode}
+    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}
+    avatarColor={s02StockDetailFixtures.stock.avatarColor}
     disclosures={[]}
+    news={s02StockDetailFixtures.news}
+    latestEarnings={null}
+    aiSummary={null}
+    nextEarnings={null}
+    assistantName=&quot;젤리&quot;
+    aiPrompt={null}
     status=&quot;empty&quot;
+    newsStatus=&quot;default&quot;
+    briefingStatus=&quot;default&quot;
+    scheduleStatus=&quot;default&quot;
+    defaultTab=&quot;disclosures&quot;
     defaultType=&quot;all&quot;
-    defaultPeriod=&quot;3m&quot;
-    isEndOfList
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">빈 상태 (필터 0건)</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const EmptyFiltered = () =&gt; (
-  &lt;S02StockListScreen
-    corpName={s02StockListFixtures.stock.corpName}
-    stockCode={s02StockListFixtures.stock.stockCode}
-    avatarLabel={s02StockListFixtures.stock.avatarLabel}
-    avatarColor={s02StockListFixtures.stock.avatarColor}
-    disclosures={[]}
-    status=&quot;empty&quot;
-    defaultType=&quot;주주환원&quot;
-    defaultPeriod=&quot;1m&quot;
     isEndOfList
   /&gt;
 );</code></pre>
@@ -4504,15 +4677,24 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
               
               
               <pre><code>const NotFound = () =&gt; (
-  &lt;S02StockListScreen
-    corpName={s02StockListFixtures.stock.corpName}
-    stockCode={s02StockListFixtures.stock.stockCode}
-    avatarLabel={s02StockListFixtures.stock.avatarLabel}
-    avatarColor={s02StockListFixtures.stock.avatarColor}
+  &lt;S02StockDetailScreen
+    corpName={s02StockDetailFixtures.stock.corpName}
+    stockCode={s02StockDetailFixtures.stock.stockCode}
+    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}
+    avatarColor={s02StockDetailFixtures.stock.avatarColor}
     disclosures={[]}
+    news={s02StockDetailFixtures.news}
+    latestEarnings={s02StockDetailFixtures.latestEarnings}
+    aiSummary={s02StockDetailFixtures.aiSummary}
+    nextEarnings={s02StockDetailFixtures.nextEarnings}
+    assistantName=&quot;젤리&quot;
+    aiPrompt={s02StockDetailFixtures.aiPrompt}
     status=&quot;notFound&quot;
+    newsStatus=&quot;default&quot;
+    briefingStatus=&quot;default&quot;
+    scheduleStatus=&quot;default&quot;
+    defaultTab=&quot;disclosures&quot;
     defaultType=&quot;all&quot;
-    defaultPeriod=&quot;3m&quot;
     isEndOfList
   /&gt;
 );</code></pre>
@@ -4526,16 +4708,27 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
               
               
               <pre><code>const Error = () =&gt; (
-  &lt;S02StockListScreen
-    corpName={s02StockListFixtures.stock.corpName}
-    stockCode={s02StockListFixtures.stock.stockCode}
-    avatarLabel={s02StockListFixtures.stock.avatarLabel}
-    avatarColor={s02StockListFixtures.stock.avatarColor}
+  &lt;S02StockDetailScreen
+    corpName={s02StockDetailFixtures.stock.corpName}
+    stockCode={s02StockDetailFixtures.stock.stockCode}
+    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}
+    avatarColor={s02StockDetailFixtures.stock.avatarColor}
     disclosures={[]}
+    news={s02StockDetailFixtures.news}
+    latestEarnings={s02StockDetailFixtures.latestEarnings}
+    aiSummary={s02StockDetailFixtures.aiSummary}
+    nextEarnings={s02StockDetailFixtures.nextEarnings}
+    assistantName=&quot;젤리&quot;
+    aiPrompt={s02StockDetailFixtures.aiPrompt}
     status=&quot;error&quot;
+    newsStatus=&quot;default&quot;
+    briefingStatus=&quot;error&quot;
+    scheduleStatus=&quot;error&quot;
+    defaultTab=&quot;disclosures&quot;
     defaultType=&quot;all&quot;
-    defaultPeriod=&quot;3m&quot;
     isEndOfList
+    onRetryBriefing={() =&gt; undefined}
+    onRetrySchedule={() =&gt; undefined}
   /&gt;
 );</code></pre>
               
@@ -4560,9 +4753,9 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S03DetailScreen</h2>
       <div class="badges">
-        <label for="c-27-screens-s-03-preview-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-27-screens-s-03-preview-props" class="badge ok as-toggle">9 prop types</label>
         <label for="c-27-screens-s-03-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-27-screens-s-03-preview-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-27-screens-s-03-preview-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -4596,13 +4789,23 @@ import { s02StockListFixtures } from './fixtures';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="badge ok">9 prop types</span>
             </div>
             <pre><code>Component: screens/S-03-공시_상세/S03DetailScreen.tsx::S03DetailScreen</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>defaultTab?: &quot;summary&quot; | &quot;numbers&quot; = &#39;summary&#39;
+            <pre><code>/**
+ * 공시 기반 추천 질문 (미지정 시 기본 질문 폴백)
+ */
+aiPrompt?: string | null | undefined
+
+/**
+ * AI 닉네임 (기본: &#39;젤리&#39;)
+ */
+assistantName?: string = &#39;젤리&#39;
 
 detail?: S03DetailFixture | null | undefined
+
+onAskAi?: (prompt: string) =&gt; void
 
 onBack?: () =&gt; void
 
@@ -4610,7 +4813,7 @@ onGoHome?: () =&gt; void
 
 onRetry?: () =&gt; void
 
-onViewLatestCorrection?: () =&gt; void
+onSelectStock?: (stockCode: string) =&gt; void
 
 status?: &quot;default&quot; | &quot;loading&quot; | &quot;notFound&quot; | &quot;error&quot; = &#39;default&#39;</code></pre>
           </div>
@@ -4632,7 +4835,7 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">기본 상태</span>
+                <span class="ex-name">기본 상태 (실적)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -4641,55 +4844,23 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
   &lt;S03DetailScreen
     detail={disclosureDetailFixtures.default}
     status=&quot;default&quot;
-    defaultTab=&quot;summary&quot;
+    assistantName=&quot;젤리&quot;
   /&gt;
 );</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">숫자 표 탭</span>
+                <span class="ex-name">주주환원 (배당 결정)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const NumbersTab = () =&gt; (
+              <pre><code>const Dividend = () =&gt; (
   &lt;S03DetailScreen
-    detail={disclosureDetailFixtures.default}
+    detail={disclosureDetailFixtures.dividend}
     status=&quot;default&quot;
-    defaultTab=&quot;numbers&quot;
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">정정 과거 공시</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const CorrectionSuperseded = () =&gt; (
-  &lt;S03DetailScreen
-    detail={disclosureDetailFixtures.superseded}
-    status=&quot;default&quot;
-    defaultTab=&quot;summary&quot;
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">정정 최종본</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const CorrectionFinal = () =&gt; (
-  &lt;S03DetailScreen
-    detail={disclosureDetailFixtures.correctionFinal}
-    status=&quot;default&quot;
-    defaultTab=&quot;summary&quot;
+    assistantName=&quot;젤리&quot;
   /&gt;
 );</code></pre>
               
@@ -4705,23 +4876,7 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
   &lt;S03DetailScreen
     detail={disclosureDetailFixtures.noSummary}
     status=&quot;default&quot;
-    defaultTab=&quot;summary&quot;
-  /&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">숫자 표 없음 (비실적)</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const NoNumbersNonEarnings = () =&gt; (
-  &lt;S03DetailScreen
-    detail={disclosureDetailFixtures.noSummary}
-    status=&quot;default&quot;
-    defaultTab=&quot;numbers&quot;
+    assistantName=&quot;젤리&quot;
   /&gt;
 );</code></pre>
               
@@ -4737,7 +4892,7 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
   &lt;S03DetailScreen
     detail={disclosureDetailFixtures.noNumbersEarnings}
     status=&quot;default&quot;
-    defaultTab=&quot;numbers&quot;
+    assistantName=&quot;젤리&quot;
   /&gt;
 );</code></pre>
               
@@ -4753,7 +4908,7 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
   &lt;S03DetailScreen
     detail={disclosureDetailFixtures.default}
     status=&quot;loading&quot;
-    defaultTab=&quot;summary&quot;
+    assistantName=&quot;젤리&quot;
   /&gt;
 );</code></pre>
               
@@ -4766,7 +4921,7 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
               
               
               <pre><code>const NotFound = () =&gt; (
-  &lt;S03DetailScreen detail={null} status=&quot;notFound&quot; defaultTab=&quot;summary&quot; /&gt;
+  &lt;S03DetailScreen detail={null} status=&quot;notFound&quot; assistantName=&quot;젤리&quot; /&gt;
 );</code></pre>
               
             </div>
@@ -4778,7 +4933,7 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
               
               
               <pre><code>const Error = () =&gt; (
-  &lt;S03DetailScreen detail={null} status=&quot;error&quot; defaultTab=&quot;summary&quot; /&gt;
+  &lt;S03DetailScreen detail={null} status=&quot;error&quot; assistantName=&quot;젤리&quot; /&gt;
 );</code></pre>
               
             </div>
@@ -5039,6 +5194,172 @@ import { chatConversationFixtures, chatExamplesFixture } from './fixtures';</cod
   </div>
 </article>
 <article
+  id="screens-s-05-소식-preview"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="S05NewsScreen">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> S05NewsScreen</h2>
+      <div class="badges">
+        <label for="c-29-screens-s-05-preview-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-29-screens-s-05-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-29-screens-s-05-preview-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./screens/S-05-소식/S05News.stories.tsx">screens-s-05-소식-preview · ./screens/S-05-소식/S05News.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-29-screens-s-05-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-29-screens-s-05-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-29-screens-s-05-preview-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">9 prop types</span>
+            </div>
+            <pre><code>Component: screens/S-05-소식/S05NewsScreen.tsx::S05NewsScreen</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>defaultKind?: &quot;all&quot; | &quot;disclosure&quot; | &quot;news&quot; = &#39;all&#39;
+
+isEndOfList?: boolean = true
+
+items: readonly NewsFeedItem[]
+
+onOpenChat?: () =&gt; void
+
+onRetry?: () =&gt; void
+
+onSelectDisclosure?: (rceptNo: string) =&gt; void
+
+onSelectNews?: (url: string) =&gt; void
+
+showBottomNav?: boolean = true
+
+status?: &quot;default&quot; | &quot;loading&quot; | &quot;empty&quot; | &quot;error&quot; = &#39;default&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';
+import { S05NewsScreen } from './S05NewsScreen';
+import { s05NewsFixtures } from './fixtures';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">기본 상태 (통합 피드)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; (
+  &lt;S05NewsScreen
+    items={s05NewsFixtures.items}
+    status=&quot;default&quot;
+    defaultKind=&quot;all&quot;
+    isEndOfList
+    showBottomNav
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">로딩 상태</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; (
+  &lt;S05NewsScreen
+    items={s05NewsFixtures.items}
+    status=&quot;loading&quot;
+    defaultKind=&quot;all&quot;
+    isEndOfList
+    showBottomNav
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">빈 상태</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; (
+  &lt;S05NewsScreen
+    items={[]}
+    status=&quot;empty&quot;
+    defaultKind=&quot;all&quot;
+    isEndOfList
+    showBottomNav
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">오류 상태</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Error = () =&gt; (
+  &lt;S05NewsScreen
+    items={[]}
+    status=&quot;error&quot;
+    defaultKind=&quot;all&quot;
+    isEndOfList
+    showBottomNav
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="ui-primitives-skeleton"
   class="card 
   no-error
@@ -5054,8 +5375,8 @@ import { chatConversationFixtures, chatExamplesFixture } from './fixtures';</cod
       <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-29-ui-primitives-skeleton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-29-ui-primitives-skeleton-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-30-ui-primitives-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-30-ui-primitives-skeleton-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5068,8 +5389,8 @@ import { chatConversationFixtures, chatExamplesFixture } from './fixtures';</cod
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-29-ui-primitives-skeleton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-29-ui-primitives-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-30-ui-primitives-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-30-ui-primitives-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -5138,9 +5459,9 @@ import { chatConversationFixtures, chatExamplesFixture } from './fixtures';</cod
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StateView</h2>
       <div class="badges">
-        <label for="c-30-ui-components-stateview-props" class="badge ok as-toggle">6 prop types</label>
-        <label for="c-30-ui-components-stateview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-30-ui-components-stateview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-31-ui-components-stateview-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-31-ui-components-stateview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-31-ui-components-stateview-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5153,11 +5474,11 @@ import { chatConversationFixtures, chatExamplesFixture } from './fixtures';</cod
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-30-ui-components-stateview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-30-ui-components-stateview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-31-ui-components-stateview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-31-ui-components-stateview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-30-ui-components-stateview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-31-ui-components-stateview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5174,7 +5495,7 @@ import { chatConversationFixtures, chatExamplesFixture } from './fixtures';</cod
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="badge ok">7 prop types</span>
             </div>
             <pre><code>Component: ui/components/StateView/index.tsx::StateView</code></pre>
             <pre><code>Props:</code></pre>
@@ -5188,7 +5509,12 @@ icon?: ReactNode
 
 onAction?: () =&gt; void
 
-title: string</code></pre>
+title: string
+
+/**
+ * 시각적 톤 (&#39;neutral&#39;: 빈 상태·안내 / &#39;error&#39;: 오류 강조)
+ */
+tone?: &quot;neutral&quot; | &quot;error&quot; = &#39;neutral&#39;</code></pre>
           </div>
         </div>
     
@@ -5262,9 +5588,9 @@ import { StateView } from './index';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StockListHeader</h2>
       <div class="badges">
-        <label for="c-31-ui-components-stocklistheader-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-31-ui-components-stocklistheader-info" class="badge info as-toggle">1 info</label>
-        <label for="c-31-ui-components-stocklistheader-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-32-ui-components-stocklistheader-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-32-ui-components-stocklistheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-32-ui-components-stocklistheader-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5277,11 +5603,11 @@ import { StateView } from './index';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-31-ui-components-stocklistheader-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-31-ui-components-stocklistheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-32-ui-components-stocklistheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-32-ui-components-stocklistheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-31-ui-components-stocklistheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-32-ui-components-stocklistheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5298,12 +5624,12 @@ import { StateView } from './index';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">8 prop types</span>
+              <span class="badge ok">10 prop types</span>
             </div>
             <pre><code>Component: ui/components/StockListHeader/index.tsx::StockListHeader</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * 기업 아바타 배경 색상
+ * 종목 브랜드 컬러 HEX (지정 시 중앙 종목 필에 연한 틴트 유리 적용)
  */
 avatarColor?: string
 
@@ -5322,9 +5648,16 @@ corpName?: string | null | undefined
 /**
  * 종목 정보가 없을 때의 대체 제목
  */
-fallbackTitle?: string = &#39;종목 공시&#39;
+fallbackTitle?: string = &#39;종목 상세&#39;
+
+/**
+ * 관심 종목 등록 여부 (onToggleWatchlist 지정 시 우측 하트 버튼 노출)
+ */
+isWatchlisted?: boolean = false
 
 onBack?: () =&gt; void
+
+onToggleWatchlist?: () =&gt; void
 
 /**
  * 6자리 종목코드
@@ -5332,9 +5665,9 @@ onBack?: () =&gt; void
 stockCode?: string | null | undefined
 
 /**
- * 부제 꼬리표 (기본: &#39;공시 목록&#39;)
+ * 부제 꼬리표 (기본: null, 지정 시 종목코드 뒤에 표시)
  */
-subtitleSuffix?: string = &#39;공시 목록&#39;</code></pre>
+subtitleSuffix?: string | null | undefined = null</code></pre>
           </div>
         </div>
     
@@ -5399,9 +5732,9 @@ subtitleSuffix?: string = &#39;공시 목록&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StockSearchBar</h2>
       <div class="badges">
-        <label for="c-32-ui-components-stocksearchbar-props" class="badge ok as-toggle">10 prop types</label>
-        <label for="c-32-ui-components-stocksearchbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-32-ui-components-stocksearchbar-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        <label for="c-33-ui-components-stocksearchbar-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-33-ui-components-stocksearchbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-33-ui-components-stocksearchbar-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
@@ -5414,11 +5747,11 @@ subtitleSuffix?: string = &#39;공시 목록&#39;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-32-ui-components-stocksearchbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-32-ui-components-stocksearchbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-33-ui-components-stocksearchbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-33-ui-components-stocksearchbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-32-ui-components-stocksearchbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-33-ui-components-stocksearchbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5653,9 +5986,9 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SupportedStockChips</h2>
       <div class="badges">
-        <label for="c-33-ui-components-supportedstockchips-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-33-ui-components-supportedstockchips-info" class="badge info as-toggle">1 info</label>
-        <label for="c-33-ui-components-supportedstockchips-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-34-ui-components-supportedstockchips-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-34-ui-components-supportedstockchips-info" class="badge info as-toggle">1 info</label>
+        <label for="c-34-ui-components-supportedstockchips-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5668,11 +6001,11 @@ value?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-33-ui-components-supportedstockchips-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-33-ui-components-supportedstockchips-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-ui-components-supportedstockchips-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-34-ui-components-supportedstockchips-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-33-ui-components-supportedstockchips-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-34-ui-components-supportedstockchips-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5753,9 +6086,9 @@ stocks: readonly SupportedStockItem[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-34-ui-primitives-tabs-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-34-ui-primitives-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-34-ui-primitives-tabs-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-35-ui-primitives-tabs-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-35-ui-primitives-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-35-ui-primitives-tabs-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5768,11 +6101,11 @@ stocks: readonly SupportedStockItem[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-34-ui-primitives-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-34-ui-primitives-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-ui-primitives-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-35-ui-primitives-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-34-ui-primitives-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-35-ui-primitives-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5880,9 +6213,9 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> YoyComparisonChart</h2>
       <div class="badges">
-        <label for="c-35-ui-components-yoycomparisonchart-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-35-ui-components-yoycomparisonchart-info" class="badge info as-toggle">1 info</label>
-        <label for="c-35-ui-components-yoycomparisonchart-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-36-ui-components-yoycomparisonchart-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-36-ui-components-yoycomparisonchart-info" class="badge info as-toggle">1 info</label>
+        <label for="c-36-ui-components-yoycomparisonchart-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5895,11 +6228,11 @@ value?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-35-ui-components-yoycomparisonchart-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-35-ui-components-yoycomparisonchart-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-36-ui-components-yoycomparisonchart-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-36-ui-components-yoycomparisonchart-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-35-ui-components-yoycomparisonchart-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-36-ui-components-yoycomparisonchart-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5916,14 +6249,19 @@ value?: string</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">2 prop types</span>
+              <span class="badge ok">3 prop types</span>
             </div>
             <pre><code>Component: ui/components/YoyComparisonChart/index.tsx::YoyComparisonChart</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>className?: string
 
 /**
- * scope === &#39;당해실적&#39; 행 중 최대 4개 항목을 가로 막대로 비교
+ * 초기 집계 범위 (기본: &#39;당해실적&#39;)
+ */
+defaultScope?: &quot;당해실적&quot; | &quot;누계실적&quot; = &#39;당해실적&#39;
+
+/**
+ * 실적 숫자 행 목록 (당해실적 / 누계실적 토글 자동 지원)
  */
 numbers: readonly FinancialNumberRow[]</code></pre>
           </div>
@@ -6270,10 +6608,95 @@ export const DarkMode: Story = {
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> UI/Components/BottomNav/Spec</h2>
+      <div class="badges">
+        
+        <label for="doc-0-ui-components-bottomnav-spec-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/BottomNav/spec.mdx">ui-components-bottomnav-spec--docs · ./ui/components/BottomNav/spec.mdx</div>
+    <div># BottomNav — Liquid Glass 5탭 하단 내비바 ## 1. 변경 배경 &amp; 구성 원칙 (기획·디자인) - 기존 4탭(`홈 · 뉴스 · 관심 · 더...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-ui-components-bottomnav-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import { SpecStoryCarousel } from &#39;../../../.storybook/SpecStoryCarousel&#39;;
+import * as BottomNavStories from &#39;./index.stories&#39;;
+
+&lt;Meta title=&quot;UI/Components/BottomNav/Spec&quot; /&gt;
+
+# BottomNav — Liquid Glass 5탭 하단 내비바
+
+## 1. 변경 배경 &amp; 구성 원칙 (기획·디자인)
+
+- 기존 4탭(`홈 · 뉴스 · 관심 · 더보기`)에서 중앙 브랜드 심볼 버튼을 추가한 **5탭(`홈 · 뉴스 · 심볼 · 관심 · 더보기`)** 구조로 개편한다.
+- 하단 고정 바를 화면 하단에서 띄운 **Liquid Glass 플로팅 캡슐** 스타일로 변경한다.
+  - 반투명 유리 질감(`backdrop-filter: blur(22px) saturate(180%)`) + 상단 스페큘러 하이라이트 + 부드러운 그림자.
+  - 활성 탭은 내부 반투명 필(`--glass-active-pill`)이 스프링 애니메이션으로 이동하며 강조된다(`prefers-reduced-motion` 시 즉시 전환).
+  - 중앙 **심볼**은 텍스트 라벨 없는 **원형 브랜드 플로팅 버튼(`56×56px`)**으로 배치한다. 클릭 시 동작은 추후 연결 예정이며 현재는 `onSymbolClick` 콜백만 제공한다.
+- 좌우 4개 탭 동작 규칙은 기존 내비게이션 정책을 유지한다:
+  - 다른 탭 클릭 → 해당 탭의 첫 화면으로 이동.
+  - 현재 탭 재클릭 → 스크롤 최상단으로 이동.
+
+## 2. 라이브 UI &amp; 상태 시뮬레이터
+
+&lt;SpecStoryCarousel
+  cases={[
+    {
+      label: &#39;기본 인터랙티브&#39;,
+      description: &#39;스크롤 투과 + 탭 전환 인터랙션&#39;,
+      of: BottomNavStories.Interactive,
+    },
+    {
+      label: &#39;배지 포함 상태&#39;,
+      description: &#39;새 소식 알림 점 / 관심 종목 개수 배지&#39;,
+      of: BottomNavStories.WithBadges,
+    },
+  ]}
+/&gt;
+
+## 3. Props 계약 (`@stock-insight/specs/ui`)
+
+| Prop            | 타입                                               | 기본값                 | 설명                                        |
+| --------------- | -------------------------------------------------- | ---------------------- | ------------------------------------------- |
+| `activeTab`     | `&#39;home&#39; \| &#39;news&#39; \| &#39;watchlist&#39; \| &#39;more&#39;`        | _(필수)_               | 현재 활성 탭                                |
+| `onTabChange`   | `(tab: BottomNavTab) =&gt; void`                      | —                      | 좌우 4개 탭 클릭 콜백                       |
+| `onSymbolClick` | `() =&gt; void`                                       | —                      | 중앙 브랜드 심볼 버튼 클릭 콜백 (추후 연결) |
+| `symbolActive`  | `boolean`                                          | `false`                | 중앙 심볼 버튼 활성 링 표시 여부            |
+| `symbolLabel`   | `string`                                           | `&#39;stock-insight 심볼&#39;` | 중앙 심볼 버튼 `aria-label`                 |
+| `badges`        | `Partial&lt;Record&lt;BottomNavTab, number \| boolean&gt;&gt;` | —                      | 탭별 알림 점(`true`) 또는 숫자 배지(`&gt; 0`)  |
+| `position`      | `&#39;fixed&#39; \| &#39;sticky&#39; \| &#39;static&#39;`                  | `&#39;static&#39;`             | 프로덕션은 `&#39;fixed&#39;`, 프리뷰는 `&#39;static&#39;`   |
+
+## 4. 엣지케이스 &amp; QA 체크리스트
+
+- [ ] `320px` 최소 뷰포트에서도 5개 항목이 겹치지 않고 터치 영역을 확보하는가?
+- [ ] iOS 안전 영역(`env(safe-area-inset-bottom)`)이 하단 여백에 반영되는가?
+- [ ] 라이트·다크 모드 모두에서 뒤쪽 카드 콘텐츠가 투과되면서도 아이콘·라벨 가독성이 유지되는가?
+- [ ] `prefers-reduced-motion: reduce` 환경에서 활성 필 이동이 즉시 전환되는가?
+- [ ] 키보드 포커스(`focus-visible`)와 `aria-current=&quot;page&quot;`가 올바르게 동작하는가?
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> Screens/S-01 홈/Spec</h2>
       <div class="badges">
         
-        <label for="doc-0-screens-s-01-spec-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-1-screens-s-01-spec-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./screens/S-01-홈/spec.mdx">screens-s-01-홈-spec--docs · ./screens/S-01-홈/spec.mdx</div>
@@ -6282,7 +6705,7 @@ export const DarkMode: Story = {
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-0-screens-s-01-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-1-screens-s-01-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6340,15 +6763,15 @@ import * as S01Stories from &#39;./S01Home.stories&#39;;
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
-| UI 영역          | 상태    | API 엔드포인트 / 필드                               | Fallback / 비고                                  |
-| ---------------- | ------- | --------------------------------------------------- | ------------------------------------------------ |
-| AI 닉네임        | 확정    | 사용자 설정 또는 기본값 `&#39;젤리&#39;`                    | 미지정 시 `&#39;젤리&#39;`, 조사(`과/와`) 자동 처리      |
-| AI 추천 질문     | BE 협의 | 정적 추천 질문 또는 `GET /chat/prompts`             | 3개 노출, 탭 시 `S-04`로 질문 즉시 전송          |
-| 주요 소식 목록   | 확정    | `GET /disclosures/recent?limit=3` (`items[]`)       | 최근 90일, 최대 3건, 최종본만 노출 _(BE 과제 ③)_ |
-| 종목명 · 아바타  | 확정    | `item.corp_name`, `item.stock_code`                 | `CompanyAvatar` 20px 원형 + 종목명 · `dateLabel` |
-| AI 한 줄 요약    | 확정    | `item.summary_line`                                 | `null`이면 원문 제목 + `&quot;요약을 준비 중이에요&quot;`  |
-| 핵심 수치 칩     | BE 협의 | `item.highlights[]` (`label`, `value`, `tone`)      | `up`/`down`/`neutral` 톤 매핑, 없으면 영역 숨김  |
-| 주요 소식 더보기 | 확정    | 목록 총 개수 또는 `has_more` (`hasMoreDisclosures`) | 3건 이후 소식이 있으면 카드 하단 푸터 버튼 노출  |
+| UI 영역          | 상태    | API 엔드포인트 / 필드                                                   | Fallback / 비고                                                                              |
+| ---------------- | ------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| AI 닉네임        | 확정    | 사용자 설정 또는 기본값 `&#39;젤리&#39;`                                        | 미지정 시 `&#39;젤리&#39;`, 조사(`과/와`) 자동 처리                                                  |
+| AI 추천 질문     | BE 협의 | 정적 추천 질문 또는 `GET /chat/prompts`                                 | 3개 노출, 탭 시 `S-04`로 질문 즉시 전송                                                      |
+| 주요 소식 목록   | 확정    | `GET /disclosures/recent?limit=3` (`items[]`)                           | 최근 90일, 최대 3건, 최종본만 노출 _(BE 과제 ③)_                                             |
+| 종목명 · 아바타  | 확정    | `item.corp_name`, `item.stock_code`                                     | `CompanyAvatar` 20px 원형 + 종목명 · `dateLabel`                                             |
+| AI 한 줄 요약    | 확정    | `item.summary_line`                                                     | `null`이면 원문 제목 + `&quot;요약을 준비 중이에요&quot;`                                              |
+| 핵심 수치 칩     | BE 협의 | `item.highlights[]` (원시 숫자: `label`, `amount_eok` 등, `change_pct`) | FE `formatHighlightMetric` 포맷팅(증감률 우선 `+17.4%`, 비교값 없으면 `7조`), 실적·배당 위주 |
+| 주요 소식 더보기 | 확정    | 목록 총 개수 또는 `has_more` (`hasMoreDisclosures`)                     | 3건 이후 소식이 있으면 카드 하단 푸터 버튼 노출                                              |
 
 ## 4. 엣지케이스 &amp; QA 체크리스트
 
@@ -6370,19 +6793,19 @@ import * as S01Stories from &#39;./S01Home.stories&#39;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-ok"></span> Screens/S-02 종목 공시 목록/Spec</h2>
+      <h2><span class="status-dot dot-ok"></span> Screens/S-02 종목 상세/Spec</h2>
       <div class="badges">
         
-        <label for="doc-1-screens-s-02-spec-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-2-screens-s-02-spec-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./screens/S-02-종목_공시_목록/spec.mdx">screens-s-02-종목-공시-목록-spec--docs · ./screens/S-02-종목_공시_목록/spec.mdx</div>
-    <div># S-02 종목 공시 목록 (`/stocks/`) ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획) - 특정 종목의 공시를 **유형별·기간별로 필터링**해 날짜 ...</div>
+    <div class="meta" title="./screens/S-02-종목_상세/spec.mdx">screens-s-02-종목-상세-spec--docs · ./screens/S-02-종목_상세/spec.mdx</div>
+    <div># S-02 종목 상세 (`/stocks/`) ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획) - 특정 종목의 **공시**와 **뉴스(v2)**를 탭으로 나누어 ...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-1-screens-s-02-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-2-screens-s-02-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6391,88 +6814,94 @@ import * as S01Stories from &#39;./S01Home.stories&#39;;
           <div class="mdx-content">
             <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
 import { SpecStoryCarousel } from &#39;../../.storybook/SpecStoryCarousel&#39;;
-import * as S02Stories from &#39;./S02StockList.stories&#39;;
+import * as S02Stories from &#39;./S02StockDetail.stories&#39;;
 
-&lt;Meta title=&quot;Screens/S-02 종목 공시 목록/Spec&quot; /&gt;
+&lt;Meta title=&quot;Screens/S-02 종목 상세/Spec&quot; /&gt;
 
-# S-02 종목 공시 목록 (`/stocks/{stock_code}`)
+# S-02 종목 상세 (`/stocks/{stock_code}`)
 
 ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획)
 
-- 특정 종목의 공시를 **유형별·기간별로 필터링**해 날짜 그룹 단위로 훑어보고, 공시 상세(`S-03`)로 이동한다.
-- **URL 규칙**: `/stocks/{stock_code}?type=실적&amp;period=3m`
+- 특정 종목의 **공시**와 **뉴스(v2)**를 탭으로 나누어 확인하고, 관심 종목 등록·AI 질문(`S-04`)·공시 상세(`S-03`)로 이어지는 종목 허브 화면이다.
+- **URL 규칙**: `/stocks/{stock_code}?tab=disclosures&amp;type=실적`
+  - `tab`: 생략 시 `disclosures`(`공시`), `news`(`뉴스`)
   - `type`: 생략 시 `전체`, 허용값 `실적 | 회사계획 | 주주환원`
-  - `period`: `1m | 3m | 6m | 1y`, 기본값 `3m`
-  - 존재하지 않거나 미지원 종목코드 진입 시 **404(`S-04`)** 상태를 표시한다.
-- **내비게이션 &amp; 히스토리 규칙**:
-  - 좌측 상단 뒤로가기(`44×44px`)는 앱 내 히스토리가 있으면 뒤로 이동하고, 외부 공유 링크로 직접 진입한 경우 `/`로 `replace` 이동한다.
-  - 유형 필터·기간 변경 시 URL 쿼리스트링은 `replace`로 갱신한다(히스토리 누적 금지).
-  - `S-03`에서 돌아올 때 스크롤 위치·선택된 유형·기간을 유지한다.
-  - 기간 바텀시트가 열려 있을 때 브라우저/기기 뒤로가기는 화면 이탈이 아니라 시트만 닫는다.
-  - `S-04`(404)의 `[홈으로]` 버튼은 `replace`로 `/`로 이동한다.
-- **목록 &amp; 페이지네이션 규칙**:
-  - 날짜별 그룹 헤더(`오늘`, `11.28`, `10.29`, 전년도 `25.10.29`) 아래에 종목명·아바타를 생략한 공시 카드를 노출한다.
+  - 존재하지 않거나 미지원 종목코드 진입 시 **404** 상태를 표시한다.
+- **종목 헤더 · 브리핑 카드 · AI 진입**:
+  - 상단 헤더에 뒤로가기(`44×44px`), 기업 아바타·종목명·6자리 종목코드(연한 브랜드 컬러 틴트 유리), 우측 관심 종목 하트 토글을 배치한다.
+  - 헤더 바로 아래에 **종목 브리핑 카드**(최근 분기 실적 스냅샷 + 최근 흐름 2줄 요약)를 두어 카드 탭 시 해당 실적 공시(`S-03`)로 이동한다. 예정된 실적 발표(`결산실적공시예고`)가 있으면 아래에 독립된 1줄 D-day 일정 배너로 표시한다.
+  - 브리핑 카드 아래에 최신 소식 기반 AI 추천 질문 말풍선(`aiPrompt`, 없을 시 `&quot;요즘 {종목명} 어때?&quot;` 폴백)을 두어 탭 한 번으로 해당 질문을 `S-04 AI 챗봇`에 바로 전달한다.
+- **공시 탭 (`disclosures`)**:
+  - 큰 타이틀 타이포 토글(`공시` · `뉴스`) 아래에 유형 필터 칩을 두고, 카드 박스 없이 플랫 ROW 리스트(인셋 구분선)로 최신순 노출한다(각 ROW 우측에 `오늘`, `11.28`, 전년도 `25.10.15` 표기).
   - 정정 공시는 최종본 1건만 노출하며 `정정` 배지를 붙이고 `[기재정정]` 접두사를 제거한다.
-  - 무한 스크롤(`limit=20`, `offset`)로 추가 로드하며, 마지막 페이지 도달 시 하단에 `&quot;더 이상 공시가 없어요&quot;`를 표시한다.
-- **빈 상태 CTA 규칙**:
-  - `period !== &#39;1y&#39;`일 때 공시가 0건이면 `[최근 1년으로 보기]` CTA를 제공해 즉시 기간을 확장한다.
-  - `period === &#39;1y&#39;`에서 특정 유형이 0건이면 `[전체 공시 보기]` CTA를 제공한다.
+  - 무한 스크롤(`limit=20`, `offset`)로 과거 공시를 이어서 로드하며, 마지막 페이지 도달 시 `&quot;더 이상 공시가 없어요&quot;`를 표시한다.
+  - 빈 상태 CTA: 특정 유형 필터에서 0건이면 `[전체 공시 보기]`를 제공한다.
+- **뉴스 탭 (`news` · v2 확장)**:
+  - 같은 날 여러 건이 몰리는 뉴스 특성에 맞춰 날짜 그룹(`오늘`, `어제` 등)별 세로 타임라인(라인·도트 + 시각·언론사·제목·요약) 형태로 노출한다.
+  - 백엔드 뉴스 API 연동 전(v1)에는 빈 상태 안내를 표시한다.
 
 ## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
 
 &lt;SpecStoryCarousel
   cases={[
-    { label: &#39;기본 상태&#39;, of: S02Stories.Default },
+    { label: &#39;기본 상태 (공시 탭)&#39;, of: S02Stories.Default },
     {
-      label: &#39;유형 필터 (실적)&#39;,
+      label: &#39;뉴스 탭 (v2)&#39;,
+      description: &#39;종목 관련 뉴스 요약 리스트&#39;,
+      of: S02Stories.NewsTab,
+    },
+    {
+      label: &#39;뉴스 탭 (빈 상태)&#39;,
+      description: &#39;v1 또는 뉴스 0건 상태&#39;,
+      of: S02Stories.NewsEmpty,
+    },
+    {
+      label: &#39;공시 유형 필터 (실적)&#39;,
       description: &#39;type=실적 필터가 적용된 상태&#39;,
       of: S02Stories.FilteredByEarnings,
     },
     {
-      label: &#39;기간 선택 시트&#39;,
-      description: &#39;1m · 3m · 6m · 1y 기간 선택 바텀시트 열린 상태&#39;,
-      of: S02Stories.PeriodSheetOpen,
+      label: &#39;로딩 상태&#39;,
+      description: &#39;0.3s 초과 시 스켈레톤 3개 노출&#39;,
+      of: S02Stories.Loading,
     },
-    { label: &#39;로딩 상태&#39;, description: &#39;스켈레톤 3개 노출&#39;, of: S02Stories.Loading },
     {
       label: &#39;빈 상태 (전체 0건)&#39;,
-      description: &#39;최근 1년으로 보기 CTA 노출&#39;,
+      description: &#39;공시가 아직 없을 때 빈 상태 안내&#39;,
       of: S02Stories.EmptyAll,
     },
     {
-      label: &#39;빈 상태 (필터 0건)&#39;,
-      description: &#39;선택된 유형의 공시가 0건인 상태&#39;,
-      of: S02Stories.EmptyFiltered,
-    },
-    {
-      label: &#39;404 (S-04)&#39;,
-      description: &#39;존재하지 않거나 미지원 종목코드 진입 시&#39;,
+      label: &#39;찾을 수 없음 (404)&#39;,
+      description: &#39;잘못된 종목코드 진입 시 홈 이동&#39;,
       of: S02Stories.NotFound,
     },
-    { label: &#39;오류 상태&#39;, description: &#39;다시 시도 버튼 노출&#39;, of: S02Stories.Error },
+    {
+      label: &#39;오류 상태&#39;,
+      description: &#39;재시도 버튼 노출&#39;,
+      of: S02Stories.Error,
+    },
   ]}
 /&gt;
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
-| UI 영역          | 상태    | API 엔드포인트 / 필드                                                    | Fallback / 비고                                      |
-| ---------------- | ------- | ------------------------------------------------------------------------ | ---------------------------------------------------- |
-| 종목 헤더 정보   | 확정    | `GET /stocks/{stock_code}` (`corp_name`, `stock_code`)                   | 404 응답 시 `S-04` 화면 표시                         |
-| 공시 목록 &amp; 건수 | BE 협의 | `GET /stocks/{stock_code}/disclosures?type=&amp;period=3m&amp;limit=20&amp;offset=0` | `total`, `items[]` 페이지네이션 _(신규 BE 과제 ⑦)_   |
-| 공시 유형 배지   | 확정    | `item.type_label` (`실적` · `회사계획` · `주주환원`)                     | `Badge variant=&quot;type&quot;`                               |
-| 정정 공시 배지   | BE 협의 | `item.is_correction` _(BE 과제 ③)_                                       | `true`이면 `Badge variant=&quot;fix&quot;` + `[기재정정]` 제거 |
-| AI 한 줄 요약    | 확정    | `item.summary_line`                                                      | `null`이면 `&quot;요약을 준비 중이에요&quot;`                  |
-| 날짜 그룹 헤더   | 확정    | `item.rcept_dt` (KST 변환)                                               | `오늘` / `어제` / `MM.DD` / 전년도 `YY.MM.DD`        |
+| UI 영역        | 상태    | API 엔드포인트 / 필드                                                          | Fallback / 비고                                                                              |
+| -------------- | ------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| 종목 헤더      | 확정    | `GET /stocks/{stock_code}/disclosures` (`corp_name`, `stock_code`)             | 404 시 `notFound` 상태 전환                                                                  |
+| 종목 브리핑    | BE 협의 | 최근 실적(`numbers`) + 최근 흐름 2줄 요약 + 다음 실적 예정(`결산실적공시예고`) | 미제공 항목은 숨김(부분 노출 가능)                                                           |
+| AI 추천 질문   | BE 협의 | `ai_prompt` (최신 소식 기반 1줄 질문)                                          | 미제공 시 `요즘 {종목명} 어때?` 폴백                                                         |
+| 관심 종목 토글 | BE 협의 | 추후 관심 종목 API (v1은 로컬 상태)                                            | 우측 하트 버튼 (`aria-pressed`)                                                              |
+| 공시 목록      | 확정    | `GET /stocks/{stock_code}/disclosures?type=&amp;limit=20&amp;offset=`                  | 최신순 무한 스크롤                                                                           |
+| 핵심 수치 칩   | BE 협의 | `item.highlights[]` (원시 숫자: `label`, `amount_eok` 등, `change_pct`)        | FE `formatHighlightMetric` 포맷팅(증감률 우선 `+17.4%`, 비교값 없으면 `7조`), 실적·배당 위주 |
+| 뉴스 목록      | v2 예정 | `GET /stocks/{stock_code}/news` _(v2 신규)_                                    | v1은 빈 상태(`아직 준비된 뉴스가 없어요`) 노출                                               |
 
 ## 4. 엣지케이스 &amp; QA 체크리스트
 
-- [ ] 유형 필터나 기간 변경 시 브라우저 히스토리가 쌓이지 않고 `replace`로 URL만 갱신되는가?
-- [ ] `S-03` 공시 상세로 진입 후 뒤로 돌아왔을 때 필터·기간·스크롤 위치가 유지되는가?
-- [ ] 기간 바텀시트가 열려 있을 때 뒤로가기 시 시트만 닫히는가?
-- [ ] `period`가 `1m`/`3m`/`6m`이고 결과가 0건일 때 `[최근 1년으로 보기]` CTA가 노출되는가?
-- [ ] 존재하지 않는 `stock_code` URL 직접 진입 시 `S-04` 상태(`&quot;찾을 수 없는 종목이에요&quot;` + `[홈으로]`)가 표시되는가?
-- [ ] 무한 스크롤 마지막 페이지에서 `&quot;더 이상 공시가 없어요&quot;` 문구가 중복 없이 1회 노출되는가?
-- [ ] Light / Dark 모드 모두에서 필터 필 활성/비활성 및 바텀시트 대비가 명확한가?
+- [ ] `공시` ↔ `뉴스` 탭 전환 시 각 탭의 필터·스크롤 상태가 깨지지 않는가?
+- [ ] AI 추천 질문 배너 탭 시 해당 질문 문구가 `S-04`로 전달되는가? (`aiPrompt` 미제공 시 `요즘 {종목명} 어때?` 폴백 노출)
+- [ ] 존재하지 않는 종목코드(`/stocks/999999`) 진입 시 404 상태가 표시되고 `[홈으로]` 버튼이 동작하는가?
+- [ ] 특정 유형 필터에서 공시 0건 시 `[전체 공시 보기]` CTA가 노출되는가?
+- [ ] Light / Dark 모드 모두에서 대비와 단일 카드 ROW 구분선 가독성이 유지되는가?
 </code></pre>
           </div>
         </div>
@@ -6487,16 +6916,16 @@ import * as S02Stories from &#39;./S02StockList.stories&#39;;
       <h2><span class="status-dot dot-ok"></span> Screens/S-03 공시 상세/Spec</h2>
       <div class="badges">
         
-        <label for="doc-2-screens-s-03-spec-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-3-screens-s-03-spec-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./screens/S-03-공시_상세/spec.mdx">screens-s-03-공시-상세-spec--docs · ./screens/S-03-공시_상세/spec.mdx</div>
-    <div># S-03 공시 상세 (`/disclosures/`) ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획) - 공시 1건의 **AI 요약**, **핵심 KPI 및 1...</div>
+    <div># S-03 공시 상세 (`/disclosures/`) ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획) - 공시 1건의 **젤리 AI 요약**, **핵심 KPI ...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-2-screens-s-03-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-3-screens-s-03-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6513,50 +6942,36 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
 
 ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획)
 
-- 공시 1건의 **AI 요약**, **핵심 KPI 및 1년 전 대비 비교 차트**, **실적 숫자 표**를 확인하고 필요 시 **DART 원문**으로 이동한다.
-- **URL 규칙**: `/disclosures/{rcept_no}?tab=numbers`
-  - `tab` 생략 시 `요약`, `tab=numbers`는 `숫자 표` 탭 활성화.
-  - 비실적 공시라도 `요약`·`숫자 표` 두 탭을 항상 노출한다(숫자 표 탭 진입 시 전용 빈 상태 안내).
-- **정정 공시 배너 규칙**:
-  - 정정 최종본: 상단에 차분한 안내 배너(`&quot;{MM.DD}에 정정된 최종 공시예요&quot;`)와 `정정` 배지를 표시한다.
-  - 정정된 과거 공시(v1.5): 상단에 노란 경고 배너(`&quot;정정된 공시가 있어요 / {MM.DD}에 숫자를 고쳐 다시 냈어요 / 최신 보기 ›&quot;`)를 표시한다.
+- 공시 1건의 **젤리 AI 요약**, **핵심 KPI 2열 카드**, **통합 실적 비교 카드(`이번 분기 / 올해 누적`)**를 단일 스크롤로 확인하고, 필요 시 **젤리에게 이어서 질문(`S-04`)**하거나 **DART 원문**으로 이동한다.
+- **URL 규칙**: `/disclosures/{rcept_no}`
+  - 요약 · KPI · 작년 대비 통합 비교 카드를 한 화면에서 세로로 이어 보여준다.
+  - 비실적 공시 등 `numbers[]`가 빈 배열인 경우 KPI·비교 카드를 숨기고 요약과 젤리 질문 말풍선만 깔끔하게 노출한다(실적 공시인데 숫자가 비어있으면 전용 안내 표시).
+- **정정 공시 표기**: 정정 공시(`is_correction: true`)는 공시 유형 배지 옆에 `정정` 배지를 함께 표기한다. (과거 원공시 → 최신 정정 공시 연결 배너는 v1.5 백로그)
 - **AI 요약 &amp; 숫자 표기 규칙**:
   - 서버 숫자 검증을 통과한 요약(`summary !== null`)만 노출하며, `null`이면 회색 `&quot;요약을 준비 중이에요&quot;`를 표시한다. 클라이언트에서 숫자를 임의 변형하지 않는다.
-  - 원문 근거(`evidence[]`)는 `Collapsible`(`&quot;원문에서 확인하기&quot;`)로 토글하며, 빈 배열이면 숨긴다.
   - 카드·차트 금액은 1조 이상 조·억 분리(`86조 412억원`), 1조 미만 `억원`, `.0` 제거.
-  - 숫자 표는 `억원` 단일 단위로 통일(`&quot;단위 억원 · 증감은 1년 전 대비&quot;`), `누계실적` 행이 없으면 `이번 분기 / 올해 누적` 토글을 숨긴다.
-  - 증감은 색상만으로 전달하지 않고 상승 빨강 `▲`, 하락 파랑 `▼` 기호를 함께 표기하며, `null` 값은 `&quot;-&quot;`로 표시한다.
-- **하단 고정 CTA**: `&quot;DART 원문 보기 ↗&quot;` 버튼은 새 탭(`target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;`)으로 오픈한다.
+  - `올해 vs 작년` 카드에 `이번 분기 / 올해 누적` 토글과 `작년 {금액}`을 함께 표시해 별도 표 없이 한 번에 비교한다(`누계실적` 행이 없으면 토글 자동 숨김).
+  - 증감은 색상만으로 전달하지 않고 상승 빨강 `+`, 하락 파랑 `-` 기호를 함께 표기하며, `null` 값은 `&quot;-&quot;`로 표시한다.
+- **본문 하단 원문 링크**: v1에서는 본문 맨 아래 `&quot;DART 원문 보기 ↗&quot;` 인라인 버튼으로 새 탭(`target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;`) 오픈한다. v2에서는 DART `document.xml`을 가공해 `evidence[]` 근거 문장을 하이라이트하는 자체 원문 뷰어로 고도화 예정이다.
 
 ## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
 
 &lt;SpecStoryCarousel
   cases={[
-    { label: &#39;기본 상태&#39;, description: &#39;요약 탭 기본 화면&#39;, of: S03Stories.Default },
     {
-      label: &#39;숫자 표 탭&#39;,
-      description: &#39;?tab=numbers · 이번 분기 / 올해 누적 토글&#39;,
-      of: S03Stories.NumbersTab,
+      label: &#39;기본 상태 (실적)&#39;,
+      description: &#39;젤리 요약 · KPI · 올해 vs 작년(이번 분기/올해 누적) 단일 스크롤&#39;,
+      of: S03Stories.Default,
     },
     {
-      label: &#39;정정 과거 공시&#39;,
-      description: &#39;v1.5 Superseded · 상단 노란 경고 배너 및 최신 보기 이동&#39;,
-      of: S03Stories.CorrectionSuperseded,
+      label: &#39;주주환원 (배당 결정)&#39;,
+      description: &#39;젤리 요약 · 배당 핵심 KPI · 핵심 일정·조건 카드&#39;,
+      of: S03Stories.Dividend,
     },
     {
-      label: &#39;정정 최종본&#39;,
-      description: &#39;상단 차분한 정정 안내 배너 + 정정 배지&#39;,
-      of: S03Stories.CorrectionFinal,
-    },
-    {
-      label: &#39;요약 없음&#39;,
-      description: &#39;summary: null일 때 &quot;요약을 준비 중이에요&quot; 표시&#39;,
+      label: &#39;요약 없음 (비실적)&#39;,
+      description: &#39;summary: null일 때 &quot;요약을 준비 중이에요&quot; 표시, 숫자 섹션 숨김&#39;,
       of: S03Stories.NoSummary,
-    },
-    {
-      label: &#39;숫자 표 없음 (비실적)&#39;,
-      description: &#39;비실적 공시의 숫자 표 탭 빈 상태 안내&#39;,
-      of: S03Stories.NoNumbersNonEarnings,
     },
     {
       label: &#39;숫자 표 없음 (실적)&#39;,
@@ -6571,25 +6986,22 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
-| UI 영역         | 상태    | API 필드 (`GET /disclosures/{rcept_no}`)         | Fallback / 비고                                   |
-| --------------- | ------- | ------------------------------------------------ | ------------------------------------------------- |
-| 기업명·종목코드 | BE 협의 | `corp_name`, `stock_code` _(신규 BE 과제 ⑥)_     | 헤더 `44px` 아바타 + `&quot;{corp_name} {stock_code}&quot;` |
-| 공시 제목·날짜  | 확정    | `report_nm`, `rcept_dt`                          | `[기재정정]` 제거, `YYYY.MM.DD`                   |
-| 정정 공시 배너  | BE 협의 | `is_correction`, `latest_rcept_no` _(BE 과제 ④)_ | 과거 공시: 노란 경고 배너 / 최종본: 안내 배너     |
-| 1줄 헤드라인    | BE 협의 | `headline` / `summary_line` _(신규 BE 과제 ⑤)_   | 없으면 생략하고 `summary` 본문만 노출             |
-| AI 요약 본문    | 확정    | `summary`                                        | `null`이면 `&quot;요약을 준비 중이에요&quot;`               |
-| 원문 근거 문장  | 확정    | `evidence[]`                                     | 빈 배열이면 `&quot;원문에서 확인하기&quot;` 토글 숨김       |
-| KPI·YoY·숫자 표 | 확정    | `numbers[]` (`scope`: `당해실적` / `누계실적`)   | `null` 셀은 `&quot;-&quot;`, `누계실적` 없으면 토글 숨김    |
-| DART 원문 CTA   | 확정    | `dart_url`                                       | 하단 고정 버튼, 새 탭 오픈                        |
+| UI 영역         | 상태    | API 필드 (`GET /disclosures/{rcept_no}`)       | Fallback / 비고                                   |
+| --------------- | ------- | ---------------------------------------------- | ------------------------------------------------- |
+| 기업명·종목코드 | BE 협의 | `corp_name`, `stock_code` _(신규 BE 과제 ⑥)_   | 헤더 `44px` 아바타 + `&quot;{corp_name} {stock_code}&quot;` |
+| 공시 제목·날짜  | 확정    | `report_nm`, `rcept_dt`, `is_correction`       | `YYYY.MM.DD`, 정정 공시는 `정정` 배지 표시        |
+| 1줄 헤드라인    | BE 협의 | `headline` / `summary_line` _(신규 BE 과제 ⑤)_ | 없으면 생략하고 `summary` 본문만 노출             |
+| AI 요약 본문    | 확정    | `summary`                                      | `null`이면 `&quot;요약을 준비 중이에요&quot;`               |
+| KPI·YoY·숫자 표 | 확정    | `numbers[]` (`scope`: `당해실적` / `누계실적`) | `null` 셀은 `&quot;-&quot;`, `누계실적` 없으면 토글 숨김    |
+| 젤리 질문 진입  | 확정    | 공시 컨텍스트로 `S-04` 이동                    | 기본 문구 `&quot;이 공시 핵심만 더 쉽게 알려줘&quot;`       |
+| DART 원문 링크  | 확정    | `dart_url` (v2: `evidence[]` 하이라이트 뷰어)  | 본문 하단 인라인 버튼, 새 탭 오픈                 |
 
 ## 4. 엣지케이스 &amp; QA 체크리스트
 
 - [ ] `summary`가 `null`일 때 깨지지 않고 `&quot;요약을 준비 중이에요&quot;`가 표시되는가?
-- [ ] `evidence`가 빈 배열일 때 `&quot;원문에서 확인하기&quot;` 토글이 숨겨지는가?
 - [ ] `numbers[]`에 `누계실적` 행이 없을 때 `이번 분기 / 올해 누적` 토글이 자동으로 숨겨지는가?
 - [ ] 비실적 공시와 실적 공시의 숫자 표 빈 상태 안내 문구가 올바르게 분기되는가?
-- [ ] 상승(`▲`)·하락(`▼`) 기호가 색상과 함께 표시되고 `null` 값이 `&quot;-&quot;`로 처리되는가?
-- [ ] 정정된 과거 공시(v1.5)에서 노란 경고 배너와 `[최신 보기 ›]`가 정상 표시되는가?
+- [ ] 상승(`+`)·하락(`-`) 기호가 색상과 함께 표시되고 `null` 값이 `&quot;-&quot;`로 처리되는가?
 - [ ] DART 원문 버튼이 `target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;`로 새 탭 오픈되는가?
 - [ ] 404 / 네트워크 오류 시 적절한 폴백 UI와 `[홈으로]` / `[다시 시도]` CTA가 노출되는가?
 </code></pre>
@@ -6606,7 +7018,7 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
       <h2><span class="status-dot dot-ok"></span> Screens/S-04 AI 챗봇/Spec</h2>
       <div class="badges">
         
-        <label for="doc-3-screens-s-04-ai-spec-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-4-screens-s-04-ai-spec-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./screens/S-04-AI_챗봇/spec.mdx">screens-s-04-ai-챗봇-spec--docs · ./screens/S-04-AI_챗봇/spec.mdx</div>
@@ -6615,7 +7027,7 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-3-screens-s-04-ai-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-4-screens-s-04-ai-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6753,19 +7165,19 @@ import * as S04Stories from &#39;./S04Chat.stories&#39;;
   aria-label="Docs">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-ok"></span> UI/Components/BottomNav/Spec</h2>
+      <h2><span class="status-dot dot-ok"></span> Screens/S-05 소식/Spec</h2>
       <div class="badges">
         
-        <label for="doc-4-ui-components-bottomnav-spec-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-5-screens-s-05-spec-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./ui/components/BottomNav/spec.mdx">ui-components-bottomnav-spec--docs · ./ui/components/BottomNav/spec.mdx</div>
-    <div># BottomNav — Liquid Glass 5탭 하단 내비바 ## 1. 변경 배경 &amp; 구성 원칙 (기획·디자인) - 기존 4탭(`홈 · 뉴스 · 관심 · 더...</div>
+    <div class="meta" title="./screens/S-05-소식/spec.mdx">screens-s-05-소식-spec--docs · ./screens/S-05-소식/spec.mdx</div>
+    <div># S-05 소식 (`/news`) ## 1. 화면 목적 &amp; 비즈니스 규칙 (기획) - `BottomNav`의 **`소식` 탭**이자 `S-01 홈`의 **`주요...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-4-ui-components-bottomnav-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-5-screens-s-05-spec-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6773,60 +7185,71 @@ import * as S04Stories from &#39;./S04Chat.stories&#39;;
         <div class="panel panel-content">
           <div class="mdx-content">
             <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
-import { SpecStoryCarousel } from &#39;../../../.storybook/SpecStoryCarousel&#39;;
-import * as BottomNavStories from &#39;./index.stories&#39;;
+import { SpecStoryCarousel } from &#39;../../.storybook/SpecStoryCarousel&#39;;
+import * as S05Stories from &#39;./S05News.stories&#39;;
 
-&lt;Meta title=&quot;UI/Components/BottomNav/Spec&quot; /&gt;
+&lt;Meta title=&quot;Screens/S-05 소식/Spec&quot; /&gt;
 
-# BottomNav — Liquid Glass 5탭 하단 내비바
+# S-05 소식 (`/news`)
 
-## 1. 변경 배경 &amp; 구성 원칙 (기획·디자인)
+## 1. 화면 목적 &amp; 비즈니스 규칙 (기획)
 
-- 기존 4탭(`홈 · 뉴스 · 관심 · 더보기`)에서 중앙 브랜드 심볼 버튼을 추가한 **5탭(`홈 · 뉴스 · 심볼 · 관심 · 더보기`)** 구조로 개편한다.
-- 하단 고정 바를 화면 하단에서 띄운 **Liquid Glass 플로팅 캡슐** 스타일로 변경한다.
-  - 반투명 유리 질감(`backdrop-filter: blur(22px) saturate(180%)`) + 상단 스페큘러 하이라이트 + 부드러운 그림자.
-  - 활성 탭은 내부 반투명 필(`--glass-active-pill`)이 스프링 애니메이션으로 이동하며 강조된다(`prefers-reduced-motion` 시 즉시 전환).
-  - 중앙 **심볼**은 텍스트 라벨 없는 **원형 브랜드 플로팅 버튼(`56×56px`)**으로 배치한다. 클릭 시 동작은 추후 연결 예정이며 현재는 `onSymbolClick` 콜백만 제공한다.
-- 좌우 4개 탭 동작 규칙은 기존 내비게이션 정책을 유지한다:
-  - 다른 탭 클릭 → 해당 탭의 첫 화면으로 이동.
-  - 현재 탭 재클릭 → 스크롤 최상단으로 이동.
+- `BottomNav`의 **`소식` 탭**이자 `S-01 홈`의 **`주요 소식 더보기`** 목적지 화면으로, 지원 종목 전체의 최신 **공시 요약과 주요 뉴스를 하나의 시간순 통합 피드**로 모아 본다.
+- **URL 규칙**: `/news?kind=disclosure`
+  - `kind`: 생략 시 `전체`, 허용값 `disclosure | news`.
+- **필터 &amp; 통합 피드 규칙**:
+  - 상단에 소식 종류 필터(`전체 · 공시 · 뉴스`) 1줄만 배치해 가볍게 전환한다(종목별 소식은 `S-02 종목 상세`에서 확인).
+  - 날짜 그룹 헤더 없이 카드 박스 없는 단일 플랫 ROW 리스트와 얇은 인셋 구분선으로 공시와 뉴스를 동일한 3단 리듬으로 노출한다.
+    - **공시 행**: `[아바타] 종목명 · 공시 유형 배지 · 날짜` → AI 한 줄 요약 → 핵심 수치 칩 + 우측 `&gt;` (`S-03 공시 상세` 이동)
+    - **뉴스 행**: `[겹친 아바타(최대 3개)] 첫 번째 종목 +N · 언론사 · 날짜` → 뉴스 제목 → 1줄 요약 + 우측 `↗` (외부 기사 새 탭 오픈)
+  - 무한 스크롤(`limit=20`, `offset`)로 추가 로드하고, 마지막 페이지 도달 시 `&quot;더 이상 소식이 없어요&quot;`를 표시한다.
+- **로딩·빈 상태·오류**:
+  - 로딩 시 플랫 ROW 스켈레톤 4개를 노출한다.
+  - 필터 적용 결과가 0건이면 `[전체 소식 보기]` CTA로 종목·종류 필터를 한 번에 초기화한다.
+  - 하단에 고정 면책 문구와 `BottomNav`(`activeTab=&quot;news&quot;`)를 배치한다.
 
-## 2. 라이브 UI &amp; 상태 시뮬레이터
+## 2. 라이브 UI &amp; 상태 시뮬레이터 (디자인)
 
 &lt;SpecStoryCarousel
   cases={[
     {
-      label: &#39;기본 인터랙티브&#39;,
-      description: &#39;스크롤 투과 + 탭 전환 인터랙션&#39;,
-      of: BottomNavStories.Interactive,
+      label: &#39;기본 상태 (통합 피드)&#39;,
+      description: &#39;공시 요약과 주요 뉴스를 날짜 그룹 없이 플랫 ROW로 통합 노출&#39;,
+      of: S05Stories.Default,
     },
     {
-      label: &#39;배지 포함 상태&#39;,
-      description: &#39;새 소식 알림 점 / 관심 종목 개수 배지&#39;,
-      of: BottomNavStories.WithBadges,
+      label: &#39;로딩 상태&#39;,
+      description: &#39;플랫 ROW 스켈레톤 4개 노출&#39;,
+      of: S05Stories.Loading,
+    },
+    {
+      label: &#39;빈 상태&#39;,
+      description: &#39;조건 일치 0건 또는 최근 90일 소식 없음&#39;,
+      of: S05Stories.Empty,
+    },
+    {
+      label: &#39;오류 상태&#39;,
+      description: &#39;오류 강조 아이콘(tone=error)과 재시도 버튼 노출&#39;,
+      of: S05Stories.Error,
     },
   ]}
 /&gt;
 
-## 3. Props 계약 (`@stock-insight/specs/ui`)
+## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
-| Prop            | 타입                                               | 기본값                 | 설명                                        |
-| --------------- | -------------------------------------------------- | ---------------------- | ------------------------------------------- |
-| `activeTab`     | `&#39;home&#39; \| &#39;news&#39; \| &#39;watchlist&#39; \| &#39;more&#39;`        | _(필수)_               | 현재 활성 탭                                |
-| `onTabChange`   | `(tab: BottomNavTab) =&gt; void`                      | —                      | 좌우 4개 탭 클릭 콜백                       |
-| `onSymbolClick` | `() =&gt; void`                                       | —                      | 중앙 브랜드 심볼 버튼 클릭 콜백 (추후 연결) |
-| `symbolActive`  | `boolean`                                          | `false`                | 중앙 심볼 버튼 활성 링 표시 여부            |
-| `symbolLabel`   | `string`                                           | `&#39;stock-insight 심볼&#39;` | 중앙 심볼 버튼 `aria-label`                 |
-| `badges`        | `Partial&lt;Record&lt;BottomNavTab, number \| boolean&gt;&gt;` | —                      | 탭별 알림 점(`true`) 또는 숫자 배지(`&gt; 0`)  |
-| `position`      | `&#39;fixed&#39; \| &#39;sticky&#39; \| &#39;static&#39;`                  | `&#39;static&#39;`             | 프로덕션은 `&#39;fixed&#39;`, 프리뷰는 `&#39;static&#39;`   |
+| UI 영역       | 상태    | API 엔드포인트 / 필드                                                   | Fallback / 비고                                                                              |
+| ------------- | ------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| 공시 피드     | 확정    | `GET /disclosures/recent?limit=20` (`disclosures[]`)                    | 최근 90일 주요 공시 요약                                                                     |
+| 뉴스 피드     | BE 협의 | `GET /news/recent?limit=20` _(v2 신규)_                                 | 준비 전에는 공시 항목만 통합 피드에 노출                                                     |
+| 핵심 수치 칩  | BE 협의 | `item.highlights[]` (원시 숫자: `label`, `amount_eok` 등, `change_pct`) | FE `formatHighlightMetric` 포맷팅(증감률 우선 `+17.4%`, 비교값 없으면 `7조`), 실적·배당 위주 |
+| AI 한 줄 요약 | 확정    | `item.summary`                                                          | `null`이면 원문 제목 + `&quot;요약을 준비 중이에요&quot;`                                              |
 
 ## 4. 엣지케이스 &amp; QA 체크리스트
 
-- [ ] `320px` 최소 뷰포트에서도 5개 항목이 겹치지 않고 터치 영역을 확보하는가?
-- [ ] iOS 안전 영역(`env(safe-area-inset-bottom)`)이 하단 여백에 반영되는가?
-- [ ] 라이트·다크 모드 모두에서 뒤쪽 카드 콘텐츠가 투과되면서도 아이콘·라벨 가독성이 유지되는가?
-- [ ] `prefers-reduced-motion: reduce` 환경에서 활성 필 이동이 즉시 전환되는가?
-- [ ] 키보드 포커스(`focus-visible`)와 `aria-current=&quot;page&quot;`가 올바르게 동작하는가?
+- [ ] 홈(`S-01`)의 `주요 소식 더보기`와 `BottomNav`의 `소식` 탭 모두 `/news`로 이동하는가?
+- [ ] 공시 행 탭 시 `S-03 공시 상세`로, 뉴스 행 탭 시 외부 기사가 새 탭(`noopener noreferrer`)으로 열리는가?
+- [ ] 종류 필터(`전체 · 공시 · 뉴스`) 적용 결과가 0건이면 `[전체 소식 보기]`로 초기화되는가?
+- [ ] Light / Dark 모드 모두에서 선택된 필터 칩 대비와 `BottomNav` 가독성이 유지되는가?
 </code></pre>
           </div>
         </div>

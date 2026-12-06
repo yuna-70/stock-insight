@@ -8,8 +8,8 @@
       "stories": {
         "screens-s-03-공시-상세-preview--default": {
           "id": "screens-s-03-공시-상세-preview--default",
-          "name": "기본 상태",
-          "snippet": "const Default = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.default}\n    status=\"default\"\n    defaultTab=\"summary\"\n  />\n);",
+          "name": "기본 상태 (실적)",
+          "snippet": "const Default = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.default}\n    status=\"default\"\n    assistantName=\"젤리\"\n  />\n);",
           "template": [
             "const Default = () => (\n  <S03DetailScreen",
             {
@@ -26,8 +26,8 @@
             },
             {
               "kind": "attr",
-              "arg": "defaultTab",
-              "text": "\n    defaultTab=\"summary\"",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
               "space": "\n    "
             },
             {
@@ -36,7 +36,7 @@
               "except": [
                 "detail",
                 "status",
-                "defaultTab"
+                "assistantName"
               ],
               "separator": "\n    ",
               "text": "",
@@ -45,16 +45,16 @@
             "\n  />\n);"
           ]
         },
-        "screens-s-03-공시-상세-preview--numbers-tab": {
-          "id": "screens-s-03-공시-상세-preview--numbers-tab",
-          "name": "숫자 표 탭",
-          "snippet": "const NumbersTab = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.default}\n    status=\"default\"\n    defaultTab=\"numbers\"\n  />\n);",
+        "screens-s-03-공시-상세-preview--dividend": {
+          "id": "screens-s-03-공시-상세-preview--dividend",
+          "name": "주주환원 (배당 결정)",
+          "snippet": "const Dividend = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.dividend}\n    status=\"default\"\n    assistantName=\"젤리\"\n  />\n);",
           "template": [
-            "const NumbersTab = () => (\n  <S03DetailScreen",
+            "const Dividend = () => (\n  <S03DetailScreen",
             {
               "kind": "attr",
               "arg": "detail",
-              "text": "\n    detail={disclosureDetailFixtures.default}",
+              "text": "\n    detail={disclosureDetailFixtures.dividend}",
               "space": "\n    "
             },
             {
@@ -65,8 +65,8 @@
             },
             {
               "kind": "attr",
-              "arg": "defaultTab",
-              "text": "\n    defaultTab=\"numbers\"",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
               "space": "\n    "
             },
             {
@@ -75,85 +75,7 @@
               "except": [
                 "detail",
                 "status",
-                "defaultTab"
-              ],
-              "separator": "\n    ",
-              "text": "",
-              "space": "\n    "
-            },
-            "\n  />\n);"
-          ]
-        },
-        "screens-s-03-공시-상세-preview--correction-superseded": {
-          "id": "screens-s-03-공시-상세-preview--correction-superseded",
-          "name": "정정 과거 공시",
-          "snippet": "const CorrectionSuperseded = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.superseded}\n    status=\"default\"\n    defaultTab=\"summary\"\n  />\n);",
-          "template": [
-            "const CorrectionSuperseded = () => (\n  <S03DetailScreen",
-            {
-              "kind": "attr",
-              "arg": "detail",
-              "text": "\n    detail={disclosureDetailFixtures.superseded}",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "status",
-              "text": "\n    status=\"default\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "defaultTab",
-              "text": "\n    defaultTab=\"summary\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attrs",
-              "spread": true,
-              "except": [
-                "detail",
-                "status",
-                "defaultTab"
-              ],
-              "separator": "\n    ",
-              "text": "",
-              "space": "\n    "
-            },
-            "\n  />\n);"
-          ]
-        },
-        "screens-s-03-공시-상세-preview--correction-final": {
-          "id": "screens-s-03-공시-상세-preview--correction-final",
-          "name": "정정 최종본",
-          "snippet": "const CorrectionFinal = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.correctionFinal}\n    status=\"default\"\n    defaultTab=\"summary\"\n  />\n);",
-          "template": [
-            "const CorrectionFinal = () => (\n  <S03DetailScreen",
-            {
-              "kind": "attr",
-              "arg": "detail",
-              "text": "\n    detail={disclosureDetailFixtures.correctionFinal}",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "status",
-              "text": "\n    status=\"default\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "defaultTab",
-              "text": "\n    defaultTab=\"summary\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attrs",
-              "spread": true,
-              "except": [
-                "detail",
-                "status",
-                "defaultTab"
+                "assistantName"
               ],
               "separator": "\n    ",
               "text": "",
@@ -165,7 +87,7 @@
         "screens-s-03-공시-상세-preview--no-summary": {
           "id": "screens-s-03-공시-상세-preview--no-summary",
           "name": "요약 없음",
-          "snippet": "const NoSummary = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.noSummary}\n    status=\"default\"\n    defaultTab=\"summary\"\n  />\n);",
+          "snippet": "const NoSummary = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.noSummary}\n    status=\"default\"\n    assistantName=\"젤리\"\n  />\n);",
           "template": [
             "const NoSummary = () => (\n  <S03DetailScreen",
             {
@@ -182,8 +104,8 @@
             },
             {
               "kind": "attr",
-              "arg": "defaultTab",
-              "text": "\n    defaultTab=\"summary\"",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
               "space": "\n    "
             },
             {
@@ -192,46 +114,7 @@
               "except": [
                 "detail",
                 "status",
-                "defaultTab"
-              ],
-              "separator": "\n    ",
-              "text": "",
-              "space": "\n    "
-            },
-            "\n  />\n);"
-          ]
-        },
-        "screens-s-03-공시-상세-preview--no-numbers-non-earnings": {
-          "id": "screens-s-03-공시-상세-preview--no-numbers-non-earnings",
-          "name": "숫자 표 없음 (비실적)",
-          "snippet": "const NoNumbersNonEarnings = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.noSummary}\n    status=\"default\"\n    defaultTab=\"numbers\"\n  />\n);",
-          "template": [
-            "const NoNumbersNonEarnings = () => (\n  <S03DetailScreen",
-            {
-              "kind": "attr",
-              "arg": "detail",
-              "text": "\n    detail={disclosureDetailFixtures.noSummary}",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "status",
-              "text": "\n    status=\"default\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attr",
-              "arg": "defaultTab",
-              "text": "\n    defaultTab=\"numbers\"",
-              "space": "\n    "
-            },
-            {
-              "kind": "attrs",
-              "spread": true,
-              "except": [
-                "detail",
-                "status",
-                "defaultTab"
+                "assistantName"
               ],
               "separator": "\n    ",
               "text": "",
@@ -243,7 +126,7 @@
         "screens-s-03-공시-상세-preview--no-numbers-earnings": {
           "id": "screens-s-03-공시-상세-preview--no-numbers-earnings",
           "name": "숫자 표 없음 (실적)",
-          "snippet": "const NoNumbersEarnings = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.noNumbersEarnings}\n    status=\"default\"\n    defaultTab=\"numbers\"\n  />\n);",
+          "snippet": "const NoNumbersEarnings = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.noNumbersEarnings}\n    status=\"default\"\n    assistantName=\"젤리\"\n  />\n);",
           "template": [
             "const NoNumbersEarnings = () => (\n  <S03DetailScreen",
             {
@@ -260,8 +143,8 @@
             },
             {
               "kind": "attr",
-              "arg": "defaultTab",
-              "text": "\n    defaultTab=\"numbers\"",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
               "space": "\n    "
             },
             {
@@ -270,7 +153,7 @@
               "except": [
                 "detail",
                 "status",
-                "defaultTab"
+                "assistantName"
               ],
               "separator": "\n    ",
               "text": "",
@@ -282,7 +165,7 @@
         "screens-s-03-공시-상세-preview--loading": {
           "id": "screens-s-03-공시-상세-preview--loading",
           "name": "로딩 상태",
-          "snippet": "const Loading = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.default}\n    status=\"loading\"\n    defaultTab=\"summary\"\n  />\n);",
+          "snippet": "const Loading = () => (\n  <S03DetailScreen\n    detail={disclosureDetailFixtures.default}\n    status=\"loading\"\n    assistantName=\"젤리\"\n  />\n);",
           "template": [
             "const Loading = () => (\n  <S03DetailScreen",
             {
@@ -299,8 +182,8 @@
             },
             {
               "kind": "attr",
-              "arg": "defaultTab",
-              "text": "\n    defaultTab=\"summary\"",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
               "space": "\n    "
             },
             {
@@ -309,7 +192,7 @@
               "except": [
                 "detail",
                 "status",
-                "defaultTab"
+                "assistantName"
               ],
               "separator": "\n    ",
               "text": "",
@@ -321,7 +204,7 @@
         "screens-s-03-공시-상세-preview--not-found": {
           "id": "screens-s-03-공시-상세-preview--not-found",
           "name": "404 상태",
-          "snippet": "const NotFound = () => (\n  <S03DetailScreen detail={null} status=\"notFound\" defaultTab=\"summary\" />\n);",
+          "snippet": "const NotFound = () => (\n  <S03DetailScreen detail={null} status=\"notFound\" assistantName=\"젤리\" />\n);",
           "template": [
             "const NotFound = () => (\n  <S03DetailScreen",
             {
@@ -338,8 +221,8 @@
             },
             {
               "kind": "attr",
-              "arg": "defaultTab",
-              "text": " defaultTab=\"summary\"",
+              "arg": "assistantName",
+              "text": " assistantName=\"젤리\"",
               "space": " "
             },
             {
@@ -348,7 +231,7 @@
               "except": [
                 "detail",
                 "status",
-                "defaultTab"
+                "assistantName"
               ],
               "separator": " ",
               "text": "",
@@ -360,7 +243,7 @@
         "screens-s-03-공시-상세-preview--error": {
           "id": "screens-s-03-공시-상세-preview--error",
           "name": "오류 상태",
-          "snippet": "const Error = () => (\n  <S03DetailScreen detail={null} status=\"error\" defaultTab=\"summary\" />\n);",
+          "snippet": "const Error = () => (\n  <S03DetailScreen detail={null} status=\"error\" assistantName=\"젤리\" />\n);",
           "template": [
             "const Error = () => (\n  <S03DetailScreen",
             {
@@ -377,8 +260,8 @@
             },
             {
               "kind": "attr",
-              "arg": "defaultTab",
-              "text": " defaultTab=\"summary\"",
+              "arg": "assistantName",
+              "text": " assistantName=\"젤리\"",
               "space": " "
             },
             {
@@ -387,7 +270,7 @@
               "except": [
                 "detail",
                 "status",
-                "defaultTab"
+                "assistantName"
               ],
               "separator": " ",
               "text": "",

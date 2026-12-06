@@ -19,8 +19,38 @@
                 "name": "FinancialNumberRow"
               }
             },
-            "description": "scope === '당해실적' 행 중 최대 4개 항목을 가로 막대로 비교",
+            "description": "실적 숫자 행 목록 (당해실적 / 누계실적 토글 자동 지원)",
             "defaultValue": null,
+            "parent": {
+              "name": "YoyComparisonChartProps",
+              "fileName": "ui/components/YoyComparisonChart/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "YoyComparisonChartProps",
+                "fileName": "ui/components/YoyComparisonChart/index.tsx"
+              }
+            ]
+          },
+          "defaultScope": {
+            "name": "defaultScope",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"당해실적\" | \"누계실적\"",
+              "value": [
+                {
+                  "value": "\"당해실적\""
+                },
+                {
+                  "value": "\"누계실적\""
+                }
+              ]
+            },
+            "description": "초기 집계 범위 (기본: '당해실적')",
+            "defaultValue": {
+              "value": "'당해실적'"
+            },
             "parent": {
               "name": "YoyComparisonChartProps",
               "fileName": "ui/components/YoyComparisonChart/index.tsx"
@@ -56,7 +86,7 @@
       "argTypes": {
         "numbers": {
           "name": "numbers",
-          "description": "scope === '당해실적' 행 중 최대 4개 항목을 가로 막대로 비교",
+          "description": "실적 숫자 행 목록 (당해실적 / 누계실적 토글 자동 지원)",
           "type": {
             "required": true,
             "raw": "readonly FinancialNumberRow[]",
@@ -69,6 +99,27 @@
           "table": {
             "type": {
               "summary": "readonly FinancialNumberRow[]"
+            }
+          }
+        },
+        "defaultScope": {
+          "name": "defaultScope",
+          "description": "초기 집계 범위 (기본: '당해실적')",
+          "type": {
+            "required": false,
+            "raw": "\"당해실적\" | \"누계실적\"",
+            "name": "enum",
+            "value": [
+              "당해실적",
+              "누계실적"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"당해실적\" | \"누계실적\""
+            },
+            "defaultValue": {
+              "summary": "'당해실적'"
             }
           }
         },

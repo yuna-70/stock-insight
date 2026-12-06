@@ -11,44 +11,74 @@
         "$ref": "../services/core/story-docs/foundation-design-tokens.json#/components/foundation-design-tokens"
       }
     },
-    "screens-s-01-홈-preview": {
-      "id": "screens-s-01-홈-preview",
-      "name": "S01HomeScreen",
+    "ui-primitives-badge": {
+      "id": "ui-primitives-badge",
+      "name": "Badge",
       "docgen": {
-        "$ref": "../services/core/docgen/id-a4edd09e2fff90b3.json#/components/screens-s-01-홈-preview"
+        "$ref": "../services/core/docgen/ui-primitives-badge.json#/components/ui-primitives-badge"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/id-a4edd09e2fff90b3.json#/components/screens-s-01-홈-preview"
+        "$ref": "../services/core/story-docs/ui-primitives-badge.json#/components/ui-primitives-badge"
       }
     },
-    "screens-s-02-종목-공시-목록-preview": {
-      "id": "screens-s-02-종목-공시-목록-preview",
-      "name": "S02StockListScreen",
+    "ui-primitives-brandsymbol": {
+      "id": "ui-primitives-brandsymbol",
+      "name": "BrandSymbol",
       "docgen": {
-        "$ref": "../services/core/docgen/id-df57ffbe6e8cbf19.json#/components/screens-s-02-종목-공시-목록-preview"
+        "$ref": "../services/core/docgen/ui-primitives-brandsymbol.json#/components/ui-primitives-brandsymbol"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/id-df57ffbe6e8cbf19.json#/components/screens-s-02-종목-공시-목록-preview"
+        "$ref": "../services/core/story-docs/ui-primitives-brandsymbol.json#/components/ui-primitives-brandsymbol"
       }
     },
-    "screens-s-03-공시-상세-preview": {
-      "id": "screens-s-03-공시-상세-preview",
-      "name": "S03DetailScreen",
+    "ui-primitives-button": {
+      "id": "ui-primitives-button",
+      "name": "Button",
       "docgen": {
-        "$ref": "../services/core/docgen/id-1e7fdaf170a16840.json#/components/screens-s-03-공시-상세-preview"
+        "$ref": "../services/core/docgen/ui-primitives-button.json#/components/ui-primitives-button"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/id-1e7fdaf170a16840.json#/components/screens-s-03-공시-상세-preview"
+        "$ref": "../services/core/story-docs/ui-primitives-button.json#/components/ui-primitives-button"
       }
     },
-    "screens-s-04-ai-챗봇-preview": {
-      "id": "screens-s-04-ai-챗봇-preview",
-      "name": "S04ChatScreen",
+    "ui-primitives-collapsible": {
+      "id": "ui-primitives-collapsible",
+      "name": "Collapsible",
       "docgen": {
-        "$ref": "../services/core/docgen/id-d4e0ffea804516a3.json#/components/screens-s-04-ai-챗봇-preview"
+        "$ref": "../services/core/docgen/ui-primitives-collapsible.json#/components/ui-primitives-collapsible"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/id-d4e0ffea804516a3.json#/components/screens-s-04-ai-챗봇-preview"
+        "$ref": "../services/core/story-docs/ui-primitives-collapsible.json#/components/ui-primitives-collapsible"
+      }
+    },
+    "ui-primitives-drawer": {
+      "id": "ui-primitives-drawer",
+      "name": "Drawer",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-drawer.json#/components/ui-primitives-drawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-drawer.json#/components/ui-primitives-drawer"
+      }
+    },
+    "ui-primitives-skeleton": {
+      "id": "ui-primitives-skeleton",
+      "name": "Skeleton",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-skeleton.json#/components/ui-primitives-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-skeleton.json#/components/ui-primitives-skeleton"
+      }
+    },
+    "ui-primitives-tabs": {
+      "id": "ui-primitives-tabs",
+      "name": "Tabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-primitives-tabs.json#/components/ui-primitives-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-primitives-tabs.json#/components/ui-primitives-tabs"
       }
     },
     "ui-components-aisummarycard": {
@@ -291,74 +321,54 @@
         "$ref": "../services/core/story-docs/ui-components-yoycomparisonchart.json#/components/ui-components-yoycomparisonchart"
       }
     },
-    "ui-primitives-badge": {
-      "id": "ui-primitives-badge",
-      "name": "Badge",
+    "screens-s-01-홈-preview": {
+      "id": "screens-s-01-홈-preview",
+      "name": "S01HomeScreen",
       "docgen": {
-        "$ref": "../services/core/docgen/ui-primitives-badge.json#/components/ui-primitives-badge"
+        "$ref": "../services/core/docgen/id-a4edd09e2fff90b3.json#/components/screens-s-01-홈-preview"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/ui-primitives-badge.json#/components/ui-primitives-badge"
+        "$ref": "../services/core/story-docs/id-a4edd09e2fff90b3.json#/components/screens-s-01-홈-preview"
       }
     },
-    "ui-primitives-brandsymbol": {
-      "id": "ui-primitives-brandsymbol",
-      "name": "BrandSymbol",
+    "screens-s-02-종목-상세-preview": {
+      "id": "screens-s-02-종목-상세-preview",
+      "name": "S02StockDetailScreen",
       "docgen": {
-        "$ref": "../services/core/docgen/ui-primitives-brandsymbol.json#/components/ui-primitives-brandsymbol"
+        "$ref": "../services/core/docgen/id-dc89eb17c21d266a.json#/components/screens-s-02-종목-상세-preview"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/ui-primitives-brandsymbol.json#/components/ui-primitives-brandsymbol"
+        "$ref": "../services/core/story-docs/id-dc89eb17c21d266a.json#/components/screens-s-02-종목-상세-preview"
       }
     },
-    "ui-primitives-button": {
-      "id": "ui-primitives-button",
-      "name": "Button",
+    "screens-s-03-공시-상세-preview": {
+      "id": "screens-s-03-공시-상세-preview",
+      "name": "S03DetailScreen",
       "docgen": {
-        "$ref": "../services/core/docgen/ui-primitives-button.json#/components/ui-primitives-button"
+        "$ref": "../services/core/docgen/id-1e7fdaf170a16840.json#/components/screens-s-03-공시-상세-preview"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/ui-primitives-button.json#/components/ui-primitives-button"
+        "$ref": "../services/core/story-docs/id-1e7fdaf170a16840.json#/components/screens-s-03-공시-상세-preview"
       }
     },
-    "ui-primitives-collapsible": {
-      "id": "ui-primitives-collapsible",
-      "name": "Collapsible",
+    "screens-s-04-ai-챗봇-preview": {
+      "id": "screens-s-04-ai-챗봇-preview",
+      "name": "S04ChatScreen",
       "docgen": {
-        "$ref": "../services/core/docgen/ui-primitives-collapsible.json#/components/ui-primitives-collapsible"
+        "$ref": "../services/core/docgen/id-d4e0ffea804516a3.json#/components/screens-s-04-ai-챗봇-preview"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/ui-primitives-collapsible.json#/components/ui-primitives-collapsible"
+        "$ref": "../services/core/story-docs/id-d4e0ffea804516a3.json#/components/screens-s-04-ai-챗봇-preview"
       }
     },
-    "ui-primitives-drawer": {
-      "id": "ui-primitives-drawer",
-      "name": "Drawer",
+    "screens-s-05-소식-preview": {
+      "id": "screens-s-05-소식-preview",
+      "name": "S05NewsScreen",
       "docgen": {
-        "$ref": "../services/core/docgen/ui-primitives-drawer.json#/components/ui-primitives-drawer"
+        "$ref": "../services/core/docgen/id-2c77db37422376a0.json#/components/screens-s-05-소식-preview"
       },
       "stories": {
-        "$ref": "../services/core/story-docs/ui-primitives-drawer.json#/components/ui-primitives-drawer"
-      }
-    },
-    "ui-primitives-skeleton": {
-      "id": "ui-primitives-skeleton",
-      "name": "Skeleton",
-      "docgen": {
-        "$ref": "../services/core/docgen/ui-primitives-skeleton.json#/components/ui-primitives-skeleton"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/ui-primitives-skeleton.json#/components/ui-primitives-skeleton"
-      }
-    },
-    "ui-primitives-tabs": {
-      "id": "ui-primitives-tabs",
-      "name": "Tabs",
-      "docgen": {
-        "$ref": "../services/core/docgen/ui-primitives-tabs.json#/components/ui-primitives-tabs"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/ui-primitives-tabs.json#/components/ui-primitives-tabs"
+        "$ref": "../services/core/story-docs/id-2c77db37422376a0.json#/components/screens-s-05-소식-preview"
       }
     }
   },
