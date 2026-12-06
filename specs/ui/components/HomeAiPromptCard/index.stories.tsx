@@ -27,11 +27,28 @@ const meta: Meta<typeof HomeAiPromptCard> = {
 export default meta;
 type Story = StoryObj<typeof HomeAiPromptCard>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  name: '기본 상태',
+};
 
 export const WithNickname: Story = {
   name: '닉네임 설정',
   args: {
     assistantName: '공시봇',
+  },
+};
+
+export const Loading: Story = {
+  name: '로딩 상태',
+  args: {
+    status: 'loading',
+  },
+};
+
+export const Error: Story = {
+  name: '오류 상태',
+  args: {
+    status: 'error',
+    onRetry: () => undefined,
   },
 };

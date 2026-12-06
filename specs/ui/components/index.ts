@@ -36,7 +36,11 @@ export {
   type FinancialNumberRow,
 } from './EarningsKpiGrid';
 export { FinancialNumbersTable, type FinancialNumbersTableProps } from './FinancialNumbersTable';
-export { HomeAiPromptCard, type HomeAiPromptCardProps } from './HomeAiPromptCard';
+export {
+  HomeAiPromptCard,
+  type HomeAiPromptCardProps,
+  type HomeAiPromptStatus,
+} from './HomeAiPromptCard';
 export { HomeHeader, type HomeHeaderProps } from './HomeHeader';
 export {
   PeriodFilterBar,
@@ -49,7 +53,7 @@ export {
   getPeriodLabel,
   type DisclosurePeriodOption,
 } from './PeriodFilterBar/options';
-export { StateView, type StateViewProps } from './StateView';
+export { StateView, type StateViewProps, type StateViewTone } from './StateView';
 export { StockListHeader, type StockListHeaderProps } from './StockListHeader';
 export { StockSearchBar, type StockSearchBarProps, type StockSearchResult } from './StockSearchBar';
 export {
@@ -58,4 +62,10 @@ export {
   type SupportedStockItem,
 } from './SupportedStockChips';
 export { YoyComparisonChart, type YoyComparisonChartProps } from './YoyComparisonChart';
-export { formatChangePct, formatKoreanWonFromEok, formatTableNumber } from './formatAmount';
+export {
+  formatChangePct,
+  formatCompactKoreanWonFromEok,
+  formatHighlightMetric,
+  formatKoreanWonFromEok,
+  formatTableNumber,
+} from './formatAmount';

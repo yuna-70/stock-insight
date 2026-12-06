@@ -9,6 +9,7 @@ import {
   PageShell,
   StateView,
   type BottomNavTab,
+  type HomeAiPromptStatus,
 } from '../../ui';
 import type { HomeDisclosureItem } from './fixtures';
 
@@ -17,6 +18,8 @@ export type S01FeedStatus = 'default' | 'loading' | 'empty' | 'error';
 export interface S01HomeScreenProps {
   /** 피드 상태 */
   status?: S01FeedStatus;
+  /** AI 추천 질문 섹션 상태 (피드 상태와 독립 제어) */
+  promptStatus?: HomeAiPromptStatus;
   /** 최근 공시 목록 (홈에서는 최대 3건 노출) */
   disclosures: readonly HomeDisclosureItem[];
   /** AI 닉네임 (예: '공시봇' → '공시봇에게 바로 물어보세요') */
@@ -29,6 +32,7 @@ export interface S01HomeScreenProps {
   showBottomNav?: boolean;
   onSelectPrompt?: (prompt: string) => void;
   onOpenChat?: () => void;
+  onRetryPrompts?: () => void;
   onSelectDisclosure?: (rceptNo: string) => void;
   onViewMore?: () => void;
   onRetry?: () => void;
@@ -36,6 +40,7 @@ export interface S01HomeScreenProps {
 
 export function S01HomeScreen({
   status = 'default',
+  promptStatus = 'default',
   disclosures,
   assistantName,
   aiPrompts = [],
@@ -43,6 +48,7 @@ export function S01HomeScreen({
   showBottomNav = true,
   onSelectPrompt,
   onOpenChat,
+  onRetryPrompts,
   onSelectDisclosure,
   onViewMore,
   onRetry,
@@ -61,10 +67,12 @@ export function S01HomeScreen({
 
           {/* 1. AI 추천 질문 */}
           <HomeAiPromptCard
+            status={promptStatus}
             assistantName={assistantName}
             prompts={aiPrompts}
             onSelectPrompt={onSelectPrompt}
             onOpenChat={onOpenChat}
+            onRetry={onRetryPrompts}
           />
 
           {/* 2. 주요 소식 피드 */}
@@ -95,6 +103,7 @@ export function S01HomeScreen({
 
             {status === 'error' && (
               <StateView
+                tone="error"
                 icon={<AlertCircle className="h-5 w-5" />}
                 title="소식을 불러오지 못했어요"
                 description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."

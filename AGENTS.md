@@ -14,13 +14,14 @@
 ## 2. Living Spec (`specs/`) 작성 규칙
 
 - **화면 폴더명**: `specs/screens/S-XX-화면이름/` (한글 사용, 띄어쓰기는 `_`로 표기)
-  - 예: `S-01-홈`, `S-02-종목_공시_목록`, `S-03-공시_상세`
+  - 예: `S-01-홈`, `S-02-종목_상세`, `S-03-공시_상세`, `S-04-AI_챗봇`, `S-05-소식`
 - **화면 스펙(`spec.mdx`) 4블록 표준**:
   1. 화면 목적 & 비즈니스 규칙 (기획)
   2. 라이브 UI & 상태 시뮬레이터 (`<Canvas>` + `fixtures.ts`)
   3. UI 영역 ↔ API 데이터 매핑 표
   4. 엣지케이스 & QA 체크리스트
 - **API 계약 SSOT**: `specs/api/openapi.yaml` (BE 오너: `@yuna-70`). FE 타입은 `pnpm gen:api`로 생성합니다.
+- **디자인 공통 룰**: UI·화면 스펙 작성 및 개편 시 `specs/DESIGN.md`(Liquid Glass, Safe Area, 카드·리스트 계층, 독립 상태 등)를 반드시 먼저 읽고 따릅니다.
 
 ## 3. 브랜치 수명주기 (Spec First)
 

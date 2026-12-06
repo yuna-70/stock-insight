@@ -34,14 +34,14 @@ export function EarningsKpiGrid({ numbers, className }: EarningsKpiGridProps) {
         return (
           <div
             key={row.item}
-            className="space-y-1.5 rounded-lg border border-line bg-card p-3.5 shadow-card"
+            className="space-y-1.5 rounded-lg bg-card p-3.5 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
           >
             <p className="text-caption font-medium text-sub">{row.item}</p>
             <p className="text-title font-bold text-ink tabular-nums">
               {formatKoreanWonFromEok(row.current)}
             </p>
             <p className="flex items-center gap-1 text-micro font-semibold tabular-nums">
-              <span className="font-medium text-faint">1년 전 대비</span>
+              <span className="font-medium text-faint">작년 대비</span>
               <span
                 className={cn(
                   change.direction === 'up' && 'text-up',

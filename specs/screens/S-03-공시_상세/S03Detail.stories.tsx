@@ -19,7 +19,7 @@ const meta: Meta<typeof S03DetailScreen> = {
   args: {
     detail: disclosureDetailFixtures.default,
     status: 'default',
-    defaultTab: 'summary',
+    assistantName: '젤리',
   },
 };
 
@@ -27,27 +27,13 @@ export default meta;
 type Story = StoryObj<typeof S03DetailScreen>;
 
 export const Default: Story = {
-  name: '기본 상태',
+  name: '기본 상태 (실적)',
 };
 
-export const NumbersTab: Story = {
-  name: '숫자 표 탭',
+export const Dividend: Story = {
+  name: '주주환원 (배당 결정)',
   args: {
-    defaultTab: 'numbers',
-  },
-};
-
-export const CorrectionSuperseded: Story = {
-  name: '정정 과거 공시',
-  args: {
-    detail: disclosureDetailFixtures.superseded,
-  },
-};
-
-export const CorrectionFinal: Story = {
-  name: '정정 최종본',
-  args: {
-    detail: disclosureDetailFixtures.correctionFinal,
+    detail: disclosureDetailFixtures.dividend,
   },
 };
 
@@ -58,19 +44,10 @@ export const NoSummary: Story = {
   },
 };
 
-export const NoNumbersNonEarnings: Story = {
-  name: '숫자 표 없음 (비실적)',
-  args: {
-    detail: disclosureDetailFixtures.noSummary,
-    defaultTab: 'numbers',
-  },
-};
-
 export const NoNumbersEarnings: Story = {
   name: '숫자 표 없음 (실적)',
   args: {
     detail: disclosureDetailFixtures.noNumbersEarnings,
-    defaultTab: 'numbers',
   },
 };
 

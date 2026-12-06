@@ -21,6 +21,7 @@ const meta: Meta<typeof S01HomeScreen> = {
     assistantName: '젤리',
     aiPrompts: s01HomeFixtures.aiPrompts,
     status: 'default',
+    promptStatus: 'default',
     showBottomNav: true,
   },
 };
@@ -36,6 +37,7 @@ export const Loading: Story = {
   name: '로딩 상태',
   args: {
     status: 'loading',
+    promptStatus: 'loading',
   },
 };
 
@@ -51,6 +53,8 @@ export const Error: Story = {
   name: '오류 상태',
   args: {
     status: 'error',
+    promptStatus: 'error',
     disclosures: [],
+    onRetryPrompts: () => undefined,
   },
 };

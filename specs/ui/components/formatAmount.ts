@@ -27,6 +27,64 @@ export function formatKoreanWonFromEok(amountInEok: number | null | undefined): 
 }
 
 /**
+ * 억원 단위 숫자를 목록 수치 칩용 컴팩트 한글 금액으로 포맷한다.
+ * - 1조(10,000억원) 이상: 소수 첫째 자리까지 조 단위 (예: 791000 → "79.1조", 70300 → "7조")
+ * - 1조 미만: 억원 단위 (예: 9180 → "9,180억")
+ * - 소수점 .0은 제거한다.
+ */
+export function formatCompactKoreanWonFromEok(amountInEok: number | null | undefined): string {
+  if (amountInEok === null || amountInEok === undefined || Number.isNaN(amountInEok)) {
+    return '-';
+  }
+
+  const isNegative = amountInEok < 0;
+  const abs = Math.abs(amountInEok);
+  const prefix = isNegative ? '-' : '';
+
+  if (abs >= 10000) {
+    const jo = Number((abs / 10000).toFixed(1));
+    const joStr = Number.isInteger(jo)
+      ? jo.toLocaleString('ko-KR')
+      : jo.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return `${prefix}${joStr}조`;
+  }
+
+  const rounded = Number.isInteger(abs) ? abs : Number(abs.toFixed(1));
+  return `${prefix}${rounded.toLocaleString('ko-KR')}억`;
+}
+
+/**
+ * BE 원시 숫자(억원 단위 금액 + 작년 같은 분기 대비 증감률)를 목록 칩 표기로 조합한다.
+ * - 증감률 우선: 비교값이 있고 0이 아니면 "+17.4%" / "-3.2%"
+ * - 비교값이 없거나 0이면 컴팩트 금액 폴백: "7조" / "9,180억"
+ */
+export function formatHighlightMetric(
+  amountInEok: number | null | undefined,
+  changePct?: number | null,
+): {
+  value: string;
+  tone: 'up' | 'down' | 'neutral';
+} {
+  if (
+    changePct !== null &&
+    changePct !== undefined &&
+    !Number.isNaN(changePct) &&
+    changePct !== 0
+  ) {
+    const { text, direction } = formatChangePct(changePct);
+    return {
+      value: text,
+      tone: direction === 'up' ? 'up' : direction === 'down' ? 'down' : 'neutral',
+    };
+  }
+
+  return {
+    value: formatCompactKoreanWonFromEok(amountInEok),
+    tone: 'neutral',
+  };
+}
+
+/**
  * 표 전용 억원 단위 숫자 포맷 (천 단위 콤마, .0 제거, null → "-")
  */
 export function formatTableNumber(value: number | null | undefined): string {
@@ -38,7 +96,7 @@ export function formatTableNumber(value: number | null | undefined): string {
 }
 
 /**
- * 증감률(%) 포맷: ▲/▼ 기호 포함, .0 제거, null → "-"
+ * 증감률(%) 포맷: +/- 기호 포함, .0 제거, null → "-"
  */
 export function formatChangePct(pct: number | null | undefined): {
   text: string;
@@ -50,10 +108,10 @@ export function formatChangePct(pct: number | null | undefined): {
   const abs = Number(Math.abs(pct).toFixed(1));
   const numStr = Number.isInteger(abs) ? String(abs) : abs.toFixed(1);
   if (pct > 0) {
-    return { text: `▲ ${numStr}%`, direction: 'up' };
+    return { text: `+${numStr}%`, direction: 'up' };
   }
   if (pct < 0) {
-    return { text: `▼ ${numStr}%`, direction: 'down' };
+    return { text: `-${numStr}%`, direction: 'down' };
   }
   return { text: '0%', direction: 'flat' };
 }

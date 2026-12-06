@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Heart, Home, LayoutGrid, Newspaper, type LucideIcon } from 'lucide-react';
+import { Heart, Home, LayoutGrid, SquareMenu, type LucideIcon } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '../../cn';
 import { BrandSymbol } from '../../primitives/BrandSymbol';
@@ -44,18 +44,21 @@ function NewsFilledIcon({ className }: { className?: string }) {
       <defs>
         <mask id={maskId}>
           <rect width="24" height="24" fill="white" />
-          {/* Lucide Newspaper 내부 요소와 100% 동일한 좌표 */}
-          <rect x="10" y="6" width="8" height="4" rx="1" fill="black" />
-          <path d="M18 14h-8" stroke="black" strokeWidth="2.1" strokeLinecap="round" />
-          <path d="M15 18h-5" stroke="black" strokeWidth="2.1" strokeLinecap="round" />
+          {/* Lucide SquareMenu 내부 요소와 100% 동일한 좌표 */}
+          <path d="M7 8h10" stroke="black" strokeWidth="2.1" strokeLinecap="round" />
+          <path d="M7 12h10" stroke="black" strokeWidth="2.1" strokeLinecap="round" />
+          <path d="M7 16h10" stroke="black" strokeWidth="2.1" strokeLinecap="round" />
         </mask>
       </defs>
-      <path
-        d="M8 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2V4a2 2 0 0 1 2-2Z"
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="2.5"
         fill="currentColor"
         stroke="currentColor"
         strokeWidth="1.2"
-        strokeLinejoin="round"
         mask={`url(#${maskId})`}
       />
     </svg>
@@ -64,7 +67,7 @@ function NewsFilledIcon({ className }: { className?: string }) {
 
 const LEFT_TABS: readonly NavItemConfig[] = [
   { id: 'home', label: '홈', icon: Home },
-  { id: 'news', label: '뉴스', icon: Newspaper },
+  { id: 'news', label: '소식', icon: SquareMenu },
 ];
 
 const RIGHT_TABS: readonly NavItemConfig[] = [

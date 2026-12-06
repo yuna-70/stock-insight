@@ -25,9 +25,5 @@ export const Default: Story = {
     stockCode: '005930',
     avatarLabel: '삼성',
     avatarColor: '#1b3a8c',
-    typeLabel: '실적',
-    isCorrection: true,
-    reportName: '연결재무제표기준영업(잠정)실적(공정공시)',
-    dateLabel: '2026.10.29',
   },
 };
