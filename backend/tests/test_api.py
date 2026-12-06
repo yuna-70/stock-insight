@@ -36,8 +36,10 @@ FAKE_LIST = {
             "highlights": [
                                         {"label": "매출", "amount_eok": 860412, "change_pct": 8.8},
                             ],
+            "is_correction": False
         }
     ],
+    "has_more": False,
 }
 
 FAKE_DETAIL = {
@@ -45,6 +47,7 @@ FAKE_DETAIL = {
     "rcept_dt": "2026-10-29",
     "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
     "type": "earnings",
+    "is_correction": False,
     "corp_name": "삼성전자",
     # 숫자 한 줄을 꼭 넣는다 (빈 목록이면 NumberRow 검사를 한 번도 거치지 않음)
     "numbers": [
@@ -89,6 +92,7 @@ FAKE_RECENT = {
             "highlights": [
                 {"label": "매출", "amount_eok": 860412, "change_pct": None},
             ],
+            "is_correction": False
         }
     ],
     "has_more": False,

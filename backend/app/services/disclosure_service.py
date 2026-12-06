@@ -177,6 +177,11 @@ def get_highlights(cur, rcept_nos: list[str]) -> dict[str, list[dict]]:
     return build_highlights(cur.fetchall())
 
 
+def is_correction_title(report_nm: str) -> bool:
+    """제목에 [기재정정]이 있으면 True. 첨부 서류만 고친 [첨부정정]은 내용이 같아서 뺀다"""
+    return "[기재정정]" in report_nm
+
+
 def summary_fields(summary_row: dict | None) -> dict:
     """상세 응답에 넣을 요약 관련 칸들. 요약이 없으면 비어 있는 기본값.
 
@@ -254,6 +259,7 @@ def get_disclosures(
             "summary": summary_row["short_summary"] if summary_row else None,
             "dart_url": DART_VIEWER_URL + row["rcept_no"],
             "highlights": highlights.get(row["rcept_no"], []),   # 실적이 아니면 빈 목록
+            "is_correction": is_correction_title(row["report_nm"]),
         })
 
     return {
@@ -298,6 +304,7 @@ def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
             "summary": summary_row["short_summary"] if summary_row else None,
             "dart_url": DART_VIEWER_URL + row["rcept_no"],
             "highlights": highlights.get(row["rcept_no"], []),   # 실적이 아니면 빈 목록
+            "is_correction": is_correction_title(row["report_nm"]),
         })
 
     return {"week_count": week_count, "disclosures": disclosures, "has_more": has_more}
@@ -329,4 +336,5 @@ def get_disclosure(rcept_no: str) -> dict | None:
         **summary_fields(summary_row),           # summary, evidence, summary_info
         "dart_url": DART_VIEWER_URL + row["rcept_no"],
         "disclaimer": DISCLAIMER,
+        "is_correction": is_correction_title(row["report_nm"]),
     }
