@@ -10,6 +10,25 @@
         "exportName": "S04ChatScreen",
         "filePath": "screens/S-04-AI_챗봇/S04ChatScreen.tsx",
         "props": {
+          "assistantName": {
+            "name": "assistantName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "AI 닉네임 (예: '공시봇')",
+            "defaultValue": null,
+            "parent": {
+              "name": "S04ChatScreenProps",
+              "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S04ChatScreenProps",
+                "fileName": "screens/S-04-AI_챗봇/S04ChatScreen.tsx"
+              }
+            ]
+          },
           "messages": {
             "name": "messages",
             "required": true,
@@ -190,6 +209,19 @@
         }
       },
       "argTypes": {
+        "assistantName": {
+          "name": "assistantName",
+          "description": "AI 닉네임 (예: '공시봇')",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
         "messages": {
           "name": "messages",
           "description": "지금까지의 대화 (브라우저에 저장된 대화를 복원해 넣는다)",

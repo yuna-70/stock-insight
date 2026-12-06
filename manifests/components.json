@@ -211,6 +211,16 @@
         "$ref": "../services/core/story-docs/ui-components-financialnumberstable.json#/components/ui-components-financialnumberstable"
       }
     },
+    "ui-components-homeaipromptcard": {
+      "id": "ui-components-homeaipromptcard",
+      "name": "HomeAiPromptCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-homeaipromptcard.json#/components/ui-components-homeaipromptcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-homeaipromptcard.json#/components/ui-components-homeaipromptcard"
+      }
+    },
     "ui-components-homeheader": {
       "id": "ui-components-homeheader",
       "name": "HomeHeader",

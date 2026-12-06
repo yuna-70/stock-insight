@@ -16,10 +16,8 @@
             "type": {
               "name": "string"
             },
-            "description": "지금 하고 있는 일 (예: \"공시 자료 찾는 중이에요\")",
-            "defaultValue": {
-              "value": "'공시 자료 찾는 중이에요'"
-            },
+            "description": "첫 단계에 보여줄 진행 문구 (예: \"공시 자료 찾는 중이에요\")",
+            "defaultValue": null,
             "parent": {
               "name": "ChatThinkingProps",
               "fileName": "ui/components/ChatThinking/index.tsx"
@@ -55,7 +53,7 @@
       "argTypes": {
         "label": {
           "name": "label",
-          "description": "지금 하고 있는 일 (예: \"공시 자료 찾는 중이에요\")",
+          "description": "첫 단계에 보여줄 진행 문구 (예: \"공시 자료 찾는 중이에요\")",
           "type": {
             "required": false,
             "name": "string"
@@ -63,9 +61,6 @@
           "table": {
             "type": {
               "summary": "string"
-            },
-            "defaultValue": {
-              "summary": "'공시 자료 찾는 중이에요'"
             }
           }
         },

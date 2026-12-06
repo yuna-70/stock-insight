@@ -8,7 +8,7 @@
         "$ref": "../services/addon-docs/mdx/id-a13e10b8ab85355f.json#/components/screens-s-01-홈-spec--docs/docs/screens-s-01-홈-spec--docs"
       },
       "title": "Screens/S-01 홈/Spec",
-      "summary": "# S-01 홈 (`/`) ## 1. 화면 목적 & 비즈니스 규칙 (기획) - 서비스 진입점으로, 사용자가 **관심 종목을 빠르게 검색**하거나 **최근 90일 ..."
+      "summary": "# S-01 홈 (`/`) ## 1. 화면 목적 & 비즈니스 규칙 (기획) - 서비스 진입점으로, 초보 투자자가 **AI 추천 질문으로 바로 대화를 시작(`S-0..."
     },
     "screens-s-02-종목-공시-목록-spec--docs": {
       "id": "screens-s-02-종목-공시-목록-spec--docs",

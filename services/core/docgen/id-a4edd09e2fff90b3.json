@@ -10,25 +10,6 @@
         "exportName": "S01HomeScreen",
         "filePath": "screens/S-01-홈/S01HomeScreen.tsx",
         "props": {
-          "lastUpdatedLabel": {
-            "name": "lastUpdatedLabel",
-            "required": false,
-            "type": {
-              "name": "string | null | undefined"
-            },
-            "description": "헤더 우측 마지막 수집 시각 (null이면 숨김)",
-            "defaultValue": null,
-            "parent": {
-              "name": "S01HomeScreenProps",
-              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-            },
-            "declarations": [
-              {
-                "name": "S01HomeScreenProps",
-                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-              }
-            ]
-          },
           "status": {
             "name": "status",
             "required": false,
@@ -74,7 +55,7 @@
                 "name": "HomeDisclosureItem"
               }
             },
-            "description": "최근 공시 목록 (최대 5건)",
+            "description": "최근 공시 목록 (홈에서는 최대 3건 노출)",
             "defaultValue": null,
             "parent": {
               "name": "S01HomeScreenProps",
@@ -87,80 +68,37 @@
               }
             ]
           },
-          "weeklyCount": {
-            "name": "weeklyCount",
-            "required": false,
-            "type": {
-              "name": "number"
-            },
-            "description": "이번 주 올라온 공시 건수 (0이면 숨김)",
-            "defaultValue": {
-              "value": "0"
-            },
-            "parent": {
-              "name": "S01HomeScreenProps",
-              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-            },
-            "declarations": [
-              {
-                "name": "S01HomeScreenProps",
-                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-              }
-            ]
-          },
-          "supportedStocks": {
-            "name": "supportedStocks",
-            "required": true,
-            "type": {
-              "name": "readonly SupportedStockItem[]",
-              "element": {
-                "name": "SupportedStockItem"
-              }
-            },
-            "description": "지원 종목 목록 (stock_code 순)",
-            "defaultValue": null,
-            "parent": {
-              "name": "S01HomeScreenProps",
-              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-            },
-            "declarations": [
-              {
-                "name": "S01HomeScreenProps",
-                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-              }
-            ]
-          },
-          "searchCandidates": {
-            "name": "searchCandidates",
-            "required": true,
-            "type": {
-              "name": "readonly StockSearchResult[]",
-              "element": {
-                "name": "StockSearchResult"
-              }
-            },
-            "description": "전체 상장사 검색 후보",
-            "defaultValue": null,
-            "parent": {
-              "name": "S01HomeScreenProps",
-              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-            },
-            "declarations": [
-              {
-                "name": "S01HomeScreenProps",
-                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-              }
-            ]
-          },
-          "defaultSearchQuery": {
-            "name": "defaultSearchQuery",
+          "assistantName": {
+            "name": "assistantName",
             "required": false,
             "type": {
               "name": "string"
             },
-            "description": "검색창 초기어 (스토리북 시뮬레이션용)",
+            "description": "AI 닉네임 (예: '공시봇' → '공시봇에게 바로 물어보세요')",
+            "defaultValue": null,
+            "parent": {
+              "name": "S01HomeScreenProps",
+              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S01HomeScreenProps",
+                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+              }
+            ]
+          },
+          "aiPrompts": {
+            "name": "aiPrompts",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "AI 추천 질문 목록",
             "defaultValue": {
-              "value": "''"
+              "value": "[]"
             },
             "parent": {
               "name": "S01HomeScreenProps",
@@ -173,37 +111,14 @@
               }
             ]
           },
-          "forceSearchDropdown": {
-            "name": "forceSearchDropdown",
+          "hasMoreDisclosures": {
+            "name": "hasMoreDisclosures",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "검색 드롭다운 강제 열림 (스토리북 시뮬레이션용)",
-            "defaultValue": {
-              "value": "false"
-            },
-            "parent": {
-              "name": "S01HomeScreenProps",
-              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-            },
-            "declarations": [
-              {
-                "name": "S01HomeScreenProps",
-                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
-              }
-            ]
-          },
-          "defaultUnsupportedStock": {
-            "name": "defaultUnsupportedStock",
-            "required": false,
-            "type": {
-              "name": "StockSearchResult | null | undefined"
-            },
-            "description": "미지원 종목 인라인 안내 초기값 (스토리북 시뮬레이션용)",
-            "defaultValue": {
-              "value": "null"
-            },
+            "description": "3건 이후 더 많은 소식이 있는지 여부 (미지정 시 disclosures.length >= 3이면 true)",
+            "defaultValue": null,
             "parent": {
               "name": "S01HomeScreenProps",
               "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
@@ -236,6 +151,44 @@
               }
             ]
           },
+          "onSelectPrompt": {
+            "name": "onSelectPrompt",
+            "required": false,
+            "type": {
+              "name": "(prompt: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S01HomeScreenProps",
+              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S01HomeScreenProps",
+                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+              }
+            ]
+          },
+          "onOpenChat": {
+            "name": "onOpenChat",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S01HomeScreenProps",
+              "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S01HomeScreenProps",
+                "fileName": "screens/S-01-홈/S01HomeScreen.tsx"
+              }
+            ]
+          },
           "onSelectDisclosure": {
             "name": "onSelectDisclosure",
             "required": false,
@@ -255,11 +208,11 @@
               }
             ]
           },
-          "onSelectStock": {
-            "name": "onSelectStock",
+          "onViewMore": {
+            "name": "onViewMore",
             "required": false,
             "type": {
-              "name": "(stockCode: string) => void"
+              "name": "() => void"
             },
             "description": "",
             "defaultValue": null,
@@ -296,20 +249,6 @@
         }
       },
       "argTypes": {
-        "lastUpdatedLabel": {
-          "name": "lastUpdatedLabel",
-          "description": "헤더 우측 마지막 수집 시각 (null이면 숨김)",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "string | null | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "string | null | undefined"
-            }
-          }
-        },
         "status": {
           "name": "status",
           "description": "피드 상태",
@@ -335,7 +274,7 @@
         },
         "disclosures": {
           "name": "disclosures",
-          "description": "최근 공시 목록 (최대 5건)",
+          "description": "최근 공시 목록 (홈에서는 최대 3건 노출)",
           "type": {
             "required": true,
             "raw": "readonly HomeDisclosureItem[]",
@@ -351,61 +290,9 @@
             }
           }
         },
-        "weeklyCount": {
-          "name": "weeklyCount",
-          "description": "이번 주 올라온 공시 건수 (0이면 숨김)",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            },
-            "defaultValue": {
-              "summary": "0"
-            }
-          }
-        },
-        "supportedStocks": {
-          "name": "supportedStocks",
-          "description": "지원 종목 목록 (stock_code 순)",
-          "type": {
-            "required": true,
-            "raw": "readonly SupportedStockItem[]",
-            "name": "array",
-            "value": {
-              "name": "other",
-              "value": "SupportedStockItem"
-            }
-          },
-          "table": {
-            "type": {
-              "summary": "readonly SupportedStockItem[]"
-            }
-          }
-        },
-        "searchCandidates": {
-          "name": "searchCandidates",
-          "description": "전체 상장사 검색 후보",
-          "type": {
-            "required": true,
-            "raw": "readonly StockSearchResult[]",
-            "name": "array",
-            "value": {
-              "name": "other",
-              "value": "StockSearchResult"
-            }
-          },
-          "table": {
-            "type": {
-              "summary": "readonly StockSearchResult[]"
-            }
-          }
-        },
-        "defaultSearchQuery": {
-          "name": "defaultSearchQuery",
-          "description": "검색창 초기어 (스토리북 시뮬레이션용)",
+        "assistantName": {
+          "name": "assistantName",
+          "description": "AI 닉네임 (예: '공시봇' → '공시봇에게 바로 물어보세요')",
           "type": {
             "required": false,
             "name": "string"
@@ -413,15 +300,32 @@
           "table": {
             "type": {
               "summary": "string"
-            },
-            "defaultValue": {
-              "summary": "''"
             }
           }
         },
-        "forceSearchDropdown": {
-          "name": "forceSearchDropdown",
-          "description": "검색 드롭다운 강제 열림 (스토리북 시뮬레이션용)",
+        "aiPrompts": {
+          "name": "aiPrompts",
+          "description": "AI 추천 질문 목록",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "hasMoreDisclosures": {
+          "name": "hasMoreDisclosures",
+          "description": "3건 이후 더 많은 소식이 있는지 여부 (미지정 시 disclosures.length >= 3이면 true)",
           "type": {
             "required": false,
             "name": "boolean"
@@ -429,23 +333,6 @@
           "table": {
             "type": {
               "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            }
-          }
-        },
-        "defaultUnsupportedStock": {
-          "name": "defaultUnsupportedStock",
-          "description": "미지원 종목 인라인 안내 초기값 (스토리북 시뮬레이션용)",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "StockSearchResult | null | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "StockSearchResult | null | undefined"
             }
           }
         },
@@ -465,6 +352,34 @@
             }
           }
         },
+        "onSelectPrompt": {
+          "name": "onSelectPrompt",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(prompt: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(prompt: string) => void"
+            }
+          }
+        },
+        "onOpenChat": {
+          "name": "onOpenChat",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
         "onSelectDisclosure": {
           "name": "onSelectDisclosure",
           "description": "",
@@ -479,17 +394,17 @@
             }
           }
         },
-        "onSelectStock": {
-          "name": "onSelectStock",
+        "onViewMore": {
+          "name": "onViewMore",
           "description": "",
           "type": {
             "required": false,
             "name": "function",
-            "value": "(stockCode: string) => void"
+            "value": "() => void"
           },
           "table": {
             "type": {
-              "summary": "(stockCode: string) => void"
+              "summary": "() => void"
             }
           }
         },

@@ -4,11 +4,11 @@
       "id": "screens-s-04-ai-챗봇-preview",
       "name": "S04ChatScreen",
       "path": "./screens/S-04-AI_챗봇/S04Chat.stories.tsx",
-      "import": "import { S04ChatScreen } from './S04ChatScreen';\nimport { chatConversationFixtures, chatExamplesFixture } from './fixtures';",
+      "import": "import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';\nimport { S04ChatScreen } from './S04ChatScreen';\nimport { chatConversationFixtures, chatExamplesFixture } from './fixtures';",
       "stories": {
         "screens-s-04-ai-챗봇-preview--empty": {
           "id": "screens-s-04-ai-챗봇-preview--empty",
-          "name": "Empty",
+          "name": "처음 화면",
           "snippet": "const Empty = () => (\n  <S04ChatScreen\n    messages={chatConversationFixtures.empty}\n    examples={chatExamplesFixture}\n    status=\"default\"\n  />\n);",
           "template": [
             "const Empty = () => (\n  <S04ChatScreen",
@@ -47,7 +47,7 @@
         },
         "screens-s-04-ai-챗봇-preview--thinking": {
           "id": "screens-s-04-ai-챗봇-preview--thinking",
-          "name": "Thinking",
+          "name": "생각 중",
           "snippet": "const Thinking = () => (\n  <S04ChatScreen\n    messages={chatConversationFixtures.thinking}\n    examples={chatExamplesFixture}\n    status=\"thinking\"\n    thinkingLabel=\"실적 공시 찾는 중이에요\"\n  />\n);",
           "template": [
             "const Thinking = () => (\n  <S04ChatScreen",
@@ -93,7 +93,7 @@
         },
         "screens-s-04-ai-챗봇-preview--answered": {
           "id": "screens-s-04-ai-챗봇-preview--answered",
-          "name": "Answered",
+          "name": "답변 + 근거",
           "snippet": "const Answered = () => (\n  <S04ChatScreen\n    messages={chatConversationFixtures.answered}\n    examples={chatExamplesFixture}\n    status=\"default\"\n  />\n);",
           "template": [
             "const Answered = () => (\n  <S04ChatScreen",
@@ -132,7 +132,7 @@
         },
         "screens-s-04-ai-챗봇-preview--restored": {
           "id": "screens-s-04-ai-챗봇-preview--restored",
-          "name": "Restored",
+          "name": "복원된 대화",
           "snippet": "const Restored = () => (\n  <S04ChatScreen\n    messages={chatConversationFixtures.restored}\n    examples={chatExamplesFixture}\n    status=\"default\"\n  />\n);",
           "template": [
             "const Restored = () => (\n  <S04ChatScreen",
@@ -171,7 +171,7 @@
         },
         "screens-s-04-ai-챗봇-preview--clarify": {
           "id": "screens-s-04-ai-챗봇-preview--clarify",
-          "name": "Clarify",
+          "name": "되묻기",
           "snippet": "const Clarify = () => (\n  <S04ChatScreen\n    messages={chatConversationFixtures.clarify}\n    examples={chatExamplesFixture}\n    status=\"default\"\n  />\n);",
           "template": [
             "const Clarify = () => (\n  <S04ChatScreen",
@@ -210,7 +210,7 @@
         },
         "screens-s-04-ai-챗봇-preview--refused": {
           "id": "screens-s-04-ai-챗봇-preview--refused",
-          "name": "Refused",
+          "name": "판단 거절",
           "snippet": "const Refused = () => (\n  <S04ChatScreen\n    messages={chatConversationFixtures.refused}\n    examples={chatExamplesFixture}\n    status=\"default\"\n  />\n);",
           "template": [
             "const Refused = () => (\n  <S04ChatScreen",
@@ -249,7 +249,7 @@
         },
         "screens-s-04-ai-챗봇-preview--unknown-company": {
           "id": "screens-s-04-ai-챗봇-preview--unknown-company",
-          "name": "Unknown Company",
+          "name": "모르는 회사",
           "snippet": "const UnknownCompany = () => (\n  <S04ChatScreen\n    messages={chatConversationFixtures.unknownCompany}\n    examples={chatExamplesFixture}\n    status=\"default\"\n  />\n);",
           "template": [
             "const UnknownCompany = () => (\n  <S04ChatScreen",
@@ -288,7 +288,7 @@
         },
         "screens-s-04-ai-챗봇-preview--error": {
           "id": "screens-s-04-ai-챗봇-preview--error",
-          "name": "Error",
+          "name": "오류",
           "snippet": "const Error = () => (\n  <S04ChatScreen\n    messages={chatConversationFixtures.thinking}\n    examples={chatExamplesFixture}\n    status=\"error\"\n  />\n);",
           "template": [
             "const Error = () => (\n  <S04ChatScreen",
@@ -327,7 +327,7 @@
         },
         "screens-s-04-ai-챗봇-preview--rate-limited": {
           "id": "screens-s-04-ai-챗봇-preview--rate-limited",
-          "name": "Rate Limited",
+          "name": "사용 제한",
           "snippet": "const RateLimited = () => (\n  <S04ChatScreen\n    messages={chatConversationFixtures.answered}\n    examples={chatExamplesFixture}\n    status=\"rateLimited\"\n  />\n);",
           "template": [
             "const RateLimited = () => (\n  <S04ChatScreen",

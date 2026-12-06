@@ -10,16 +10,35 @@
         "exportName": "ChatHeader",
         "filePath": "ui/components/ChatHeader/index.tsx",
         "props": {
+          "assistantName": {
+            "name": "assistantName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "AI 닉네임 — title 미지정 시 `${assistantName}에게 물어보기`로 접근성 제목에 반영된다",
+            "defaultValue": {
+              "value": "'젤리'"
+            },
+            "parent": {
+              "name": "ChatHeaderProps",
+              "fileName": "ui/components/ChatHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatHeaderProps",
+                "fileName": "ui/components/ChatHeader/index.tsx"
+              }
+            ]
+          },
           "title": {
             "name": "title",
             "required": false,
             "type": {
               "name": "string"
             },
-            "description": "헤더 제목 (챗봇 이름 확정 전 임시 문구)",
-            "defaultValue": {
-              "value": "'AI에게 물어보기'"
-            },
+            "description": "헤더 제목 (접근성용 숨김 제목)",
+            "defaultValue": null,
             "parent": {
               "name": "ChatHeaderProps",
               "fileName": "ui/components/ChatHeader/index.tsx"
@@ -37,9 +56,40 @@
             "type": {
               "name": "string"
             },
-            "description": "제목 아래 보조 문구",
+            "description": "제목 아래 보조 문구 (하위 호환용)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChatHeaderProps",
+              "fileName": "ui/components/ChatHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatHeaderProps",
+                "fileName": "ui/components/ChatHeader/index.tsx"
+              }
+            ]
+          },
+          "mood": {
+            "name": "mood",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"thinking\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"thinking\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "펫 상태 — 원형 Liquid Glass 크기를 유지한 채 표정·포즈만 전환한다",
             "defaultValue": {
-              "value": "'공시 자료를 찾아 쉬운 말로 알려드려요'"
+              "value": "'idle'"
             },
             "parent": {
               "name": "ChatHeaderProps",
@@ -93,9 +143,9 @@
         }
       },
       "argTypes": {
-        "title": {
-          "name": "title",
-          "description": "헤더 제목 (챗봇 이름 확정 전 임시 문구)",
+        "assistantName": {
+          "name": "assistantName",
+          "description": "AI 닉네임 — title 미지정 시 `${assistantName}에게 물어보기`로 접근성 제목에 반영된다",
           "type": {
             "required": false,
             "name": "string"
@@ -105,13 +155,26 @@
               "summary": "string"
             },
             "defaultValue": {
-              "summary": "'AI에게 물어보기'"
+              "summary": "'젤리'"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "헤더 제목 (접근성용 숨김 제목)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
             }
           }
         },
         "subtitle": {
           "name": "subtitle",
-          "description": "제목 아래 보조 문구",
+          "description": "제목 아래 보조 문구 (하위 호환용)",
           "type": {
             "required": false,
             "name": "string"
@@ -119,9 +182,28 @@
           "table": {
             "type": {
               "summary": "string"
+            }
+          }
+        },
+        "mood": {
+          "name": "mood",
+          "description": "펫 상태 — 원형 Liquid Glass 크기를 유지한 채 표정·포즈만 전환한다",
+          "type": {
+            "required": false,
+            "raw": "\"idle\" | \"thinking\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "thinking",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"thinking\" | \"error\""
             },
             "defaultValue": {
-              "summary": "'공시 자료를 찾아 쉬운 말로 알려드려요'"
+              "summary": "'idle'"
             }
           }
         },

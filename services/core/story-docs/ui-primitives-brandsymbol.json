@@ -53,6 +53,14 @@
           "template": [
             "const SizesDark = () => (\n  <div\n    data-theme=\"dark\"\n    className=\"flex items-center gap-4 rounded-[18px] border border-line bg-card p-6\"\n  >\n    <BrandSymbol size=\"sm\" />\n    <BrandSymbol size=\"md\" />\n    <BrandSymbol size=\"lg\" />\n    <BrandSymbol size=\"xl\" />\n  </div>\n);"
           ]
+        },
+        "ui-primitives-brandsymbol--poses": {
+          "id": "ui-primitives-brandsymbol--poses",
+          "name": "표정·포즈 모음",
+          "snippet": "const Poses = () => (\n  <div className=\"flex items-center gap-5 rounded-[18px] border border-line bg-card p-6\">\n    {ALL_POSES.map(({ pose, label }) => (\n      <div key={pose} className=\"flex flex-col items-center gap-2\">\n        <BrandSymbol size=\"xl\" pose={pose} />\n        <span className=\"text-micro font-medium text-sub\">{label}</span>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Poses = () => (\n  <div className=\"flex items-center gap-5 rounded-[18px] border border-line bg-card p-6\">\n    {ALL_POSES.map(({ pose, label }) => (\n      <div key={pose} className=\"flex flex-col items-center gap-2\">\n        <BrandSymbol size=\"xl\" pose={pose} />\n        <span className=\"text-micro font-medium text-sub\">{label}</span>\n      </div>\n    ))}\n  </div>\n);"
+          ]
         }
       }
     }

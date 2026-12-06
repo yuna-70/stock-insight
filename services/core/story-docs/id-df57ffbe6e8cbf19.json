@@ -4,11 +4,11 @@
       "id": "screens-s-02-종목-공시-목록-preview",
       "name": "S02StockListScreen",
       "path": "./screens/S-02-종목_공시_목록/S02StockList.stories.tsx",
-      "import": "import { S02StockListScreen } from './S02StockListScreen';\nimport { s02StockListFixtures } from './fixtures';",
+      "import": "import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';\nimport { S02StockListScreen } from './S02StockListScreen';\nimport { s02StockListFixtures } from './fixtures';",
       "stories": {
         "screens-s-02-종목-공시-목록-preview--default": {
           "id": "screens-s-02-종목-공시-목록-preview--default",
-          "name": "Default",
+          "name": "기본 상태",
           "snippet": "const Default = () => (\n  <S02StockListScreen\n    corpName={s02StockListFixtures.stock.corpName}\n    stockCode={s02StockListFixtures.stock.stockCode}\n    avatarLabel={s02StockListFixtures.stock.avatarLabel}\n    avatarColor={s02StockListFixtures.stock.avatarColor}\n    disclosures={s02StockListFixtures.disclosures}\n    status=\"default\"\n    defaultType=\"all\"\n    defaultPeriod=\"3m\"\n    isEndOfList\n  />\n);",
           "template": [
             "const Default = () => (\n  <S02StockListScreen",
@@ -89,7 +89,7 @@
         },
         "screens-s-02-종목-공시-목록-preview--filtered-by-earnings": {
           "id": "screens-s-02-종목-공시-목록-preview--filtered-by-earnings",
-          "name": "Filtered By Earnings",
+          "name": "유형 필터 (실적)",
           "snippet": "const FilteredByEarnings = () => (\n  <S02StockListScreen\n    corpName={s02StockListFixtures.stock.corpName}\n    stockCode={s02StockListFixtures.stock.stockCode}\n    avatarLabel={s02StockListFixtures.stock.avatarLabel}\n    avatarColor={s02StockListFixtures.stock.avatarColor}\n    disclosures={s02StockListFixtures.disclosures}\n    status=\"default\"\n    defaultType=\"실적\"\n    defaultPeriod=\"3m\"\n    isEndOfList\n  />\n);",
           "template": [
             "const FilteredByEarnings = () => (\n  <S02StockListScreen",
@@ -170,7 +170,7 @@
         },
         "screens-s-02-종목-공시-목록-preview--period-sheet-open": {
           "id": "screens-s-02-종목-공시-목록-preview--period-sheet-open",
-          "name": "Period Sheet Open",
+          "name": "기간 선택 시트",
           "snippet": "const PeriodSheetOpen = () => (\n  <S02StockListScreen\n    corpName={s02StockListFixtures.stock.corpName}\n    stockCode={s02StockListFixtures.stock.stockCode}\n    avatarLabel={s02StockListFixtures.stock.avatarLabel}\n    avatarColor={s02StockListFixtures.stock.avatarColor}\n    disclosures={s02StockListFixtures.disclosures}\n    status=\"default\"\n    defaultType=\"all\"\n    defaultPeriod=\"3m\"\n    isEndOfList\n    showPeriodSheetPreview\n  />\n);",
           "template": [
             "const PeriodSheetOpen = () => (\n  <S02StockListScreen",
@@ -258,7 +258,7 @@
         },
         "screens-s-02-종목-공시-목록-preview--loading": {
           "id": "screens-s-02-종목-공시-목록-preview--loading",
-          "name": "Loading",
+          "name": "로딩 상태",
           "snippet": "const Loading = () => (\n  <S02StockListScreen\n    corpName={s02StockListFixtures.stock.corpName}\n    stockCode={s02StockListFixtures.stock.stockCode}\n    avatarLabel={s02StockListFixtures.stock.avatarLabel}\n    avatarColor={s02StockListFixtures.stock.avatarColor}\n    disclosures={s02StockListFixtures.disclosures}\n    status=\"loading\"\n    defaultType=\"all\"\n    defaultPeriod=\"3m\"\n    isEndOfList\n  />\n);",
           "template": [
             "const Loading = () => (\n  <S02StockListScreen",
@@ -339,7 +339,7 @@
         },
         "screens-s-02-종목-공시-목록-preview--empty-all": {
           "id": "screens-s-02-종목-공시-목록-preview--empty-all",
-          "name": "Empty All",
+          "name": "빈 상태 (전체 0건)",
           "snippet": "const EmptyAll = () => (\n  <S02StockListScreen\n    corpName={s02StockListFixtures.stock.corpName}\n    stockCode={s02StockListFixtures.stock.stockCode}\n    avatarLabel={s02StockListFixtures.stock.avatarLabel}\n    avatarColor={s02StockListFixtures.stock.avatarColor}\n    disclosures={[]}\n    status=\"empty\"\n    defaultType=\"all\"\n    defaultPeriod=\"3m\"\n    isEndOfList\n  />\n);",
           "template": [
             "const EmptyAll = () => (\n  <S02StockListScreen",
@@ -420,7 +420,7 @@
         },
         "screens-s-02-종목-공시-목록-preview--empty-filtered": {
           "id": "screens-s-02-종목-공시-목록-preview--empty-filtered",
-          "name": "Empty Filtered",
+          "name": "빈 상태 (필터 0건)",
           "snippet": "const EmptyFiltered = () => (\n  <S02StockListScreen\n    corpName={s02StockListFixtures.stock.corpName}\n    stockCode={s02StockListFixtures.stock.stockCode}\n    avatarLabel={s02StockListFixtures.stock.avatarLabel}\n    avatarColor={s02StockListFixtures.stock.avatarColor}\n    disclosures={[]}\n    status=\"empty\"\n    defaultType=\"주주환원\"\n    defaultPeriod=\"1m\"\n    isEndOfList\n  />\n);",
           "template": [
             "const EmptyFiltered = () => (\n  <S02StockListScreen",
@@ -501,7 +501,7 @@
         },
         "screens-s-02-종목-공시-목록-preview--not-found": {
           "id": "screens-s-02-종목-공시-목록-preview--not-found",
-          "name": "Not Found",
+          "name": "찾을 수 없음 (404)",
           "snippet": "const NotFound = () => (\n  <S02StockListScreen\n    corpName={s02StockListFixtures.stock.corpName}\n    stockCode={s02StockListFixtures.stock.stockCode}\n    avatarLabel={s02StockListFixtures.stock.avatarLabel}\n    avatarColor={s02StockListFixtures.stock.avatarColor}\n    disclosures={[]}\n    status=\"notFound\"\n    defaultType=\"all\"\n    defaultPeriod=\"3m\"\n    isEndOfList\n  />\n);",
           "template": [
             "const NotFound = () => (\n  <S02StockListScreen",
@@ -582,7 +582,7 @@
         },
         "screens-s-02-종목-공시-목록-preview--error": {
           "id": "screens-s-02-종목-공시-목록-preview--error",
-          "name": "Error",
+          "name": "오류 상태",
           "snippet": "const Error = () => (\n  <S02StockListScreen\n    corpName={s02StockListFixtures.stock.corpName}\n    stockCode={s02StockListFixtures.stock.stockCode}\n    avatarLabel={s02StockListFixtures.stock.avatarLabel}\n    avatarColor={s02StockListFixtures.stock.avatarColor}\n    disclosures={[]}\n    status=\"error\"\n    defaultType=\"all\"\n    defaultPeriod=\"3m\"\n    isEndOfList\n  />\n);",
           "template": [
             "const Error = () => (\n  <S02StockListScreen",

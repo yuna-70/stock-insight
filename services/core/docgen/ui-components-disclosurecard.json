@@ -56,7 +56,7 @@
             "type": {
               "name": "string"
             },
-            "description": "보고서명 ([기재정정] 접두사 제거된 제목)",
+            "description": "보고서명 ([기재정정] 접두사 제거된 원문 제목 — 요약이 있으면 하단 출처로 표시)",
             "defaultValue": null,
             "parent": {
               "name": "DisclosureCardProps",
@@ -75,8 +75,32 @@
             "type": {
               "name": "string | null | undefined"
             },
-            "description": "AI 한 줄 요약 (null이면 '요약을 준비 중이에요' 폴백 표시)",
+            "description": "AI 한 줄 요약 (있으면 카드 메인 헤드라인으로 표시, null이면 '요약을 준비 중이에요' 폴백)",
             "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "highlights": {
+            "name": "highlights",
+            "required": false,
+            "type": {
+              "name": "readonly DisclosureMetricHighlight[]",
+              "element": {
+                "name": "DisclosureMetricHighlight"
+              }
+            },
+            "description": "시선이 바로 꽂히는 핵심 수치 하이라이트 칩",
+            "defaultValue": {
+              "value": "[]"
+            },
             "parent": {
               "name": "DisclosureCardProps",
               "fileName": "ui/components/DisclosureCard/index.tsx"
@@ -96,6 +120,48 @@
             },
             "description": "표시 날짜 (예: '오늘', '어제', '10.29', '25.10.29')",
             "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "showBadges": {
+            "name": "showBadges",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "공시 유형·정정 배지 노출 여부 (기본: true, 홈 피드에서는 숨길 수 있음)",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "showOriginalTitle": {
+            "name": "showOriginalTitle",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "요약 하단 원문 공시 제목 노출 여부 (기본: true, 홈 피드에서는 숨길 수 있음)",
+            "defaultValue": {
+              "value": "true"
+            },
             "parent": {
               "name": "DisclosureCardProps",
               "fileName": "ui/components/DisclosureCard/index.tsx"
@@ -185,6 +251,36 @@
               }
             ]
           },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"card\" | \"row\"",
+              "value": [
+                {
+                  "value": "\"card\""
+                },
+                {
+                  "value": "\"row\""
+                }
+              ]
+            },
+            "description": "표시 형태: 단독 카드('card') 또는 그룹 카드 내부 행('row')",
+            "defaultValue": {
+              "value": "'card'"
+            },
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
           "onClick": {
             "name": "onClick",
             "required": false,
@@ -257,7 +353,7 @@
         },
         "title": {
           "name": "title",
-          "description": "보고서명 ([기재정정] 접두사 제거된 제목)",
+          "description": "보고서명 ([기재정정] 접두사 제거된 원문 제목 — 요약이 있으면 하단 출처로 표시)",
           "type": {
             "required": true,
             "name": "string"
@@ -270,7 +366,7 @@
         },
         "summaryLine": {
           "name": "summaryLine",
-          "description": "AI 한 줄 요약 (null이면 '요약을 준비 중이에요' 폴백 표시)",
+          "description": "AI 한 줄 요약 (있으면 카드 메인 헤드라인으로 표시, null이면 '요약을 준비 중이에요' 폴백)",
           "type": {
             "required": false,
             "name": "other",
@@ -279,6 +375,27 @@
           "table": {
             "type": {
               "summary": "string | null | undefined"
+            }
+          }
+        },
+        "highlights": {
+          "name": "highlights",
+          "description": "시선이 바로 꽂히는 핵심 수치 하이라이트 칩",
+          "type": {
+            "required": false,
+            "raw": "readonly DisclosureMetricHighlight[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DisclosureMetricHighlight"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly DisclosureMetricHighlight[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
             }
           }
         },
@@ -292,6 +409,38 @@
           "table": {
             "type": {
               "summary": "string"
+            }
+          }
+        },
+        "showBadges": {
+          "name": "showBadges",
+          "description": "공시 유형·정정 배지 노출 여부 (기본: true, 홈 피드에서는 숨길 수 있음)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showOriginalTitle": {
+          "name": "showOriginalTitle",
+          "description": "요약 하단 원문 공시 제목 노출 여부 (기본: true, 홈 피드에서는 숨길 수 있음)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
             }
           }
         },
@@ -347,6 +496,27 @@
           "table": {
             "type": {
               "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "표시 형태: 단독 카드('card') 또는 그룹 카드 내부 행('row')",
+          "type": {
+            "required": false,
+            "raw": "\"card\" | \"row\"",
+            "name": "enum",
+            "value": [
+              "card",
+              "row"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"card\" | \"row\""
+            },
+            "defaultValue": {
+              "summary": "'card'"
             }
           }
         },

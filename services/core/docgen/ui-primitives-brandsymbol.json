@@ -10,6 +10,45 @@
         "exportName": "BrandSymbol",
         "filePath": "ui/primitives/BrandSymbol/index.tsx",
         "props": {
+          "pose": {
+            "name": "pose",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"searching\" | \"reading\" | \"writing\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"searching\""
+                },
+                {
+                  "value": "\"reading\""
+                },
+                {
+                  "value": "\"writing\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "캐릭터 표정·포즈 (기본: idle)",
+            "defaultValue": {
+              "value": "'idle'"
+            },
+            "parent": {
+              "name": "BrandSymbolProps",
+              "fileName": "ui/primitives/BrandSymbol/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandSymbolProps",
+                "fileName": "ui/primitives/BrandSymbol/index.tsx"
+              }
+            ]
+          },
           "size": {
             "name": "size",
             "required": false,
@@ -24,6 +63,30 @@
         }
       },
       "argTypes": {
+        "pose": {
+          "name": "pose",
+          "description": "캐릭터 표정·포즈 (기본: idle)",
+          "type": {
+            "required": false,
+            "raw": "\"idle\" | \"searching\" | \"reading\" | \"writing\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "searching",
+              "reading",
+              "writing",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"searching\" | \"reading\" | \"writing\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'idle'"
+            }
+          }
+        },
         "size": {
           "name": "size",
           "description": "",
