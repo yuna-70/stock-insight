@@ -29,7 +29,6 @@ const meta: Meta<typeof S02StockDetailScreen> = {
     newsStatus: 'default',
     defaultTab: 'disclosures',
     defaultType: 'all',
-    defaultPeriod: '3m',
     isEndOfList: true,
   },
 };
@@ -63,13 +62,6 @@ export const FilteredByEarnings: Story = {
   },
 };
 
-export const PeriodSheetOpen: Story = {
-  name: '기간 선택 시트',
-  args: {
-    showPeriodSheetPreview: true,
-  },
-};
-
 export const Loading: Story = {
   name: '로딩 상태',
   args: {
@@ -84,7 +76,6 @@ export const EmptyAll: Story = {
     aiPrompt: null,
     disclosures: [],
     defaultType: 'all',
-    defaultPeriod: '3m',
   },
 };
 

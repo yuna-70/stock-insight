@@ -7,8 +7,6 @@ import {
   DisclosureCardSkeleton,
   DisclosureTypeFilter,
   PageShell,
-  PeriodFilterBar,
-  PeriodOptionList,
   Skeleton,
   StateView,
   StockListHeader,
@@ -16,8 +14,6 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-  getPeriodLabel,
-  type DisclosurePeriodOption,
   type DisclosureTypeOption,
 } from '../../ui';
 import type { StockDisclosureItem, StockNewsItem } from './fixtures';
@@ -45,11 +41,8 @@ export interface S02StockDetailScreenProps {
   disclosures: readonly StockDisclosureItem[];
   news?: readonly StockNewsItem[];
   defaultType?: DisclosureTypeOption;
-  defaultPeriod?: DisclosurePeriodOption;
   /** 목록 끝에 도달했는지 여부 (true면 '더 이상 공시가 없어요' 표시) */
   isEndOfList?: boolean;
-  /** 스토리북 문서용: 기간 선택 바텀시트 열린 상태 정적 프리뷰 */
-  showPeriodSheetPreview?: boolean;
   onBack?: () => void;
   onGoHome?: () => void;
   onAskAi?: (prompt: string) => void;
@@ -60,8 +53,8 @@ export interface S02StockDetailScreenProps {
   onSelectNews?: (newsId: string) => void;
 }
 
-function groupByDate(items: readonly StockDisclosureItem[]) {
-  const groups: { dateLabel: string; items: StockDisclosureItem[] }[] = [];
+function groupNewsByDate(items: readonly StockNewsItem[]) {
+  const groups: { dateLabel: string; items: StockNewsItem[] }[] = [];
   for (const item of items) {
     const existing = groups.find((g) => g.dateLabel === item.dateGroupLabel);
     if (existing) {
@@ -87,9 +80,7 @@ export function S02StockDetailScreen({
   disclosures,
   news = [],
   defaultType = 'all',
-  defaultPeriod = '3m',
   isEndOfList = true,
-  showPeriodSheetPreview = false,
   onBack,
   onGoHome,
   onAskAi,
@@ -101,7 +92,6 @@ export function S02StockDetailScreen({
 }: S02StockDetailScreenProps) {
   const [activeTab, setActiveTab] = useState<S02DetailTab>(defaultTab);
   const [selectedType, setSelectedType] = useState<DisclosureTypeOption>(defaultType);
-  const [selectedPeriod, setSelectedPeriod] = useState<DisclosurePeriodOption>(defaultPeriod);
   const [isWatchlisted, setIsWatchlisted] = useState(defaultWatchlisted);
 
   const filteredItems =
@@ -115,8 +105,7 @@ export function S02StockDetailScreen({
   const effectiveNewsStatus: Exclude<S02DetailStatus, 'notFound'> =
     newsStatus === 'default' && news.length === 0 ? 'empty' : newsStatus;
 
-  const grouped = groupByDate(filteredItems);
-  const periodLabel = getPeriodLabel(selectedPeriod);
+  const groupedNews = groupNewsByDate(news);
   const isNotFound = effectiveStatus === 'notFound';
   const trimmedAiName = assistantName.trim() || '젤리';
   const resolvedAiPrompt = aiPrompt?.trim() || (corpName ? `오늘 ${corpName} 어때?` : '');
@@ -188,13 +177,19 @@ export function S02StockDetailScreen({
               <Tabs
                 value={activeTab}
                 onValueChange={(value) => setActiveTab(value as S02DetailTab)}
-                className="space-y-4"
+                className="gap-3.5"
               >
-                <TabsList className="w-full">
-                  <TabsTrigger value="disclosures" className="flex-1">
+                <TabsList className="w-full justify-start gap-4 border-b-0 bg-transparent px-0 pt-1">
+                  <TabsTrigger
+                    value="disclosures"
+                    className="h-auto flex-none px-0 text-title font-bold text-faint/45 hover:text-sub data-[state=active]:text-ink data-[state=active]:after:hidden"
+                  >
                     공시
                   </TabsTrigger>
-                  <TabsTrigger value="news" className="flex-1">
+                  <TabsTrigger
+                    value="news"
+                    className="h-auto flex-none px-0 text-title font-bold text-faint/45 hover:text-sub data-[state=active]:text-ink data-[state=active]:after:hidden"
+                  >
                     뉴스
                   </TabsTrigger>
                 </TabsList>
@@ -203,21 +198,25 @@ export function S02StockDetailScreen({
                 <TabsContent value="disclosures" className="mt-0 space-y-4">
                   <DisclosureTypeFilter value={selectedType} onChange={setSelectedType} />
 
-                  <PeriodFilterBar
-                    totalCount={effectiveStatus === 'loading' ? undefined : filteredItems.length}
-                    period={selectedPeriod}
-                    onPeriodChange={setSelectedPeriod}
-                  />
-
                   {effectiveStatus === 'loading' && (
-                    <div
-                      className="space-y-2.5"
-                      aria-busy="true"
-                      aria-label="공시 목록 불러오는 중"
-                    >
-                      <DisclosureCardSkeleton showCompany={false} />
-                      <DisclosureCardSkeleton showCompany={false} />
-                      <DisclosureCardSkeleton showCompany={false} />
+                    <div className="-mx-4" aria-busy="true" aria-label="공시 목록 불러오는 중">
+                      <DisclosureCardSkeleton
+                        variant="row"
+                        showCompany={false}
+                        className="bg-transparent"
+                      />
+                      <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                      <DisclosureCardSkeleton
+                        variant="row"
+                        showCompany={false}
+                        className="bg-transparent"
+                      />
+                      <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                      <DisclosureCardSkeleton
+                        variant="row"
+                        showCompany={false}
+                        className="bg-transparent"
+                      />
                     </div>
                   )}
 
@@ -236,54 +235,42 @@ export function S02StockDetailScreen({
                       icon={<Inbox className="h-5 w-5" />}
                       title={
                         selectedType === 'all'
-                          ? `${periodLabel} 동안 올라온 공시가 없어요`
-                          : `${periodLabel} 동안 ‘${selectedType}’ 공시가 없어요`
+                          ? '아직 올라온 공시가 없어요'
+                          : `‘${selectedType}’ 공시가 없어요`
                       }
                       description={
-                        selectedPeriod !== '1y'
-                          ? '조회 기간을 1년으로 넓혀서 찾아볼 수 있어요.'
+                        selectedType === 'all'
+                          ? '새 공시가 올라오면 가장 먼저 정리해 드릴게요.'
                           : '다른 유형의 공시를 선택해 확인해 보세요.'
                       }
-                      actionLabel={selectedPeriod !== '1y' ? '최근 1년으로 보기' : '전체 공시 보기'}
-                      onAction={() => {
-                        if (selectedPeriod !== '1y') {
-                          setSelectedPeriod('1y');
-                        } else {
-                          setSelectedType('all');
-                        }
-                      }}
+                      actionLabel={selectedType !== 'all' ? '전체 공시 보기' : undefined}
+                      onAction={selectedType !== 'all' ? () => setSelectedType('all') : undefined}
                     />
                   )}
 
                   {effectiveStatus === 'default' && (
-                    <div className="space-y-5">
-                      {grouped.map((group) => (
-                        <section key={group.dateLabel} className="space-y-2">
-                          <h2 className="px-0.5 text-caption font-bold text-sub tabular-nums">
-                            {group.dateLabel}
-                          </h2>
-                          <div className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]">
-                            {group.items.map((item, index) => (
-                              <div key={item.rceptNo}>
-                                {index > 0 && (
-                                  <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
-                                )}
-                                <DisclosureCard
-                                  variant="row"
-                                  showCompany={false}
-                                  typeLabel={item.typeLabel}
-                                  isCorrection={item.isCorrection}
-                                  title={item.title}
-                                  summaryLine={item.summaryLine}
-                                  highlights={item.highlights}
-                                  dateLabel={item.dateLabel}
-                                  onClick={() => onSelectDisclosure?.(item.rceptNo)}
-                                />
-                              </div>
-                            ))}
+                    <div className="space-y-3">
+                      <div className="-mx-4">
+                        {filteredItems.map((item, index) => (
+                          <div key={item.rceptNo}>
+                            {index > 0 && (
+                              <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                            )}
+                            <DisclosureCard
+                              variant="row"
+                              showCompany={false}
+                              typeLabel={item.typeLabel}
+                              isCorrection={item.isCorrection}
+                              title={item.title}
+                              summaryLine={item.summaryLine}
+                              highlights={item.highlights}
+                              dateLabel={item.dateLabel}
+                              onClick={() => onSelectDisclosure?.(item.rceptNo)}
+                              className="bg-transparent"
+                            />
                           </div>
-                        </section>
-                      ))}
+                        ))}
+                      </div>
 
                       {isEndOfList && (
                         <p className="py-2 text-center text-caption text-faint">
@@ -294,24 +281,25 @@ export function S02StockDetailScreen({
                   )}
                 </TabsContent>
 
-                {/* 뉴스 탭 (v2 확장) */}
-                <TabsContent value="news" className="mt-0 space-y-3">
+                {/* 뉴스 탭 (v2 확장 — 날짜별 타임라인) */}
+                <TabsContent value="news" className="mt-0 space-y-4">
                   {effectiveNewsStatus === 'loading' && (
-                    <div
-                      aria-busy="true"
-                      aria-label="뉴스 불러오는 중"
-                      className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
-                    >
-                      {[0, 1, 2].map((index) => (
-                        <div key={index}>
-                          {index > 0 && <div aria-hidden="true" className="mx-4 h-px bg-line/60" />}
-                          <div aria-hidden="true" className="space-y-2 px-4 py-3.5">
-                            <Skeleton className="h-3.5 w-28" />
+                    <div aria-busy="true" aria-label="뉴스 불러오는 중" className="space-y-4 pt-1">
+                      <Skeleton className="h-3.5 w-12" />
+                      <div className="relative space-y-5 pl-6">
+                        <div
+                          aria-hidden="true"
+                          className="absolute top-2 bottom-2 left-[3.5px] w-px bg-line"
+                        />
+                        {[0, 1, 2].map((index) => (
+                          <div key={index} aria-hidden="true" className="relative space-y-2">
+                            <span className="absolute top-1.5 -left-6 h-2 w-2 rounded-full bg-track" />
+                            <Skeleton className="h-3 w-24" />
                             <Skeleton className="h-4 w-5/6" />
                             <Skeleton className="h-3.5 w-2/3" />
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   )}
 
@@ -334,38 +322,65 @@ export function S02StockDetailScreen({
                   )}
 
                   {effectiveNewsStatus === 'default' && (
-                    <div className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]">
-                      {news.map((article, index) => (
-                        <div key={article.id}>
-                          {index > 0 && <div aria-hidden="true" className="mx-4 h-px bg-line/60" />}
-                          <button
-                            type="button"
-                            onClick={() => onSelectNews?.(article.id)}
-                            className="group flex w-full cursor-pointer items-center justify-between gap-3 bg-card px-4 py-3.5 text-left transition-colors hover:bg-soft/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary active:bg-soft/70"
-                          >
-                            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                              <div className="flex items-center gap-1.5 text-micro font-medium text-faint">
-                                <span className="font-semibold text-sub">{article.source}</span>
-                                <span aria-hidden="true" className="text-faint/60">
-                                  ·
-                                </span>
-                                <span className="tabular-nums">{article.publishedLabel}</span>
-                              </div>
-                              <p className="line-clamp-2 text-body font-bold text-ink">
-                                {article.title}
-                              </p>
-                              {article.summaryLine && (
-                                <p className="line-clamp-2 text-caption text-sub">
-                                  {article.summaryLine}
-                                </p>
-                              )}
-                            </div>
-                            <ChevronRight
+                    <div className="space-y-6 pt-1">
+                      {groupedNews.map((group, groupIndex) => (
+                        <section key={group.dateLabel} className="space-y-3">
+                          <h2 className="text-caption font-bold text-sub tabular-nums">
+                            {group.dateLabel}
+                          </h2>
+                          <ol className="relative space-y-1 pl-6">
+                            <span
                               aria-hidden="true"
-                              className="h-4 w-4 shrink-0 text-faint transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-sub"
+                              className="absolute top-3 bottom-3 left-[3.5px] w-px bg-line"
                             />
-                          </button>
-                        </div>
+                            {group.items.map((article, itemIndex) => {
+                              const isLatest = groupIndex === 0 && itemIndex === 0;
+                              return (
+                                <li key={article.id} className="relative">
+                                  <span
+                                    aria-hidden="true"
+                                    className={
+                                      isLatest
+                                        ? 'absolute top-3.5 -left-6 h-2 w-2 rounded-full bg-ink ring-3 ring-bg'
+                                        : 'absolute top-3.5 -left-6 h-2 w-2 rounded-full bg-faint/50 ring-3 ring-bg'
+                                    }
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => onSelectNews?.(article.id)}
+                                    className="group -mx-2.5 flex w-[calc(100%+1.25rem)] cursor-pointer items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-soft/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:bg-soft/80"
+                                  >
+                                    <div className="flex min-w-0 flex-1 flex-col gap-1">
+                                      <div className="flex items-center gap-1.5 text-micro font-medium text-faint">
+                                        <span className="tabular-nums">
+                                          {article.publishedLabel}
+                                        </span>
+                                        <span aria-hidden="true" className="text-faint/60">
+                                          ·
+                                        </span>
+                                        <span className="font-semibold text-sub">
+                                          {article.source}
+                                        </span>
+                                      </div>
+                                      <p className="line-clamp-2 text-body font-bold text-ink">
+                                        {article.title}
+                                      </p>
+                                      {article.summaryLine && (
+                                        <p className="line-clamp-2 text-caption text-sub">
+                                          {article.summaryLine}
+                                        </p>
+                                      )}
+                                    </div>
+                                    <ChevronRight
+                                      aria-hidden="true"
+                                      className="h-4 w-4 shrink-0 text-faint transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-sub"
+                                    />
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        </section>
                       ))}
                     </div>
                   )}
@@ -378,25 +393,6 @@ export function S02StockDetailScreen({
           <DisclaimerFooter />
         </PageShell>
       </div>
-
-      {/* 스토리북 정적 프리뷰용 기간 바텀시트 오버레이 */}
-      {showPeriodSheetPreview && (
-        <div className="absolute inset-0 z-30 flex flex-col justify-end bg-black/45 backdrop-blur-[2px]">
-          <div className="flex flex-col rounded-t-xl border-t border-line bg-card pb-5 text-ink shadow-sheet">
-            <div
-              aria-hidden="true"
-              className="mx-auto mt-3 mb-2 h-1.5 w-10 shrink-0 rounded-full bg-track"
-            />
-            <div className="flex flex-col gap-1 px-5 pt-2 pb-3 text-left">
-              <p className="text-[17px] leading-snug font-bold text-ink">조회 기간</p>
-              <p className="text-[13px] leading-relaxed text-faint">
-                공시를 확인할 기간을 선택해 주세요.
-              </p>
-            </div>
-            <PeriodOptionList value={selectedPeriod} onSelect={setSelectedPeriod} />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
