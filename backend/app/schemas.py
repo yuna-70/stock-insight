@@ -23,6 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field
 # Literal: 이 값들 중 하나만 허용. /docs에도 고를 수 있는 값 목록으로 보인다
 DisclosureType = Literal["earnings", "plan", "shareholder_return", "other"]
 Scope = Literal["당해실적", "누계실적"]
+ToneType = Literal["up", "down", "neutral"]  # highlights의 색: 늘었음 / 줄었음 / 변화 없음·비교 불가
 
 # 공시 유형 바꾸는 표 (#43)
 # API의 type은 영어, DB의 type은 한글이라 서비스가 이 표로 바꾼다
@@ -93,11 +94,29 @@ class DisclosureDetail(DisclosureBase):
 
 
 # ── 공시 목록 ─────────────────────────────────────────
+class Highlight(BaseModel):
+    """홈, 종목 카드에 보여줄 핵심 숫자 한 칸 (실적 공시의 매출액·영업이익)
+
+    숫자는 DB의 당해실적에서 코드가 꺼낸다 (LLM 사용 안 함, 결정 1)
+    증감률은 전년동기대비. 0%이거나 값이 없으면 금액만 보여 주고 tone은 neutral
+    """
+
+    label: str = Field(description="항목 이름", examples=["매출액"])
+    value: str = Field(
+        description="금액과 전년동기대비 증감률. 증감률이 0%이거나 없으면 금액만",
+        examples=["86조 412억원 (+8.8%)"],
+    )
+    tone: ToneType = Field(description="증감률이 +면 up, -면 down, 0%이거나 없으면 neutral")
+
 
 class DisclosureItem(DisclosureBase):
     """목록 안의 공시 하나 (상세보다 칸이 적음)"""
 
     summary: str | None = Field(default=None, description="목록용 한 줄 요약. 아직 없으면 null")
+    highlights: list[Highlight] = Field(
+        default_factory=list,
+        description="핵심 숫자 (매출액, 영업이익). 실적 공시만 있고, 아니면 빈 목록",
+    )
 
 
 class DisclosureList(BaseModel):
@@ -125,6 +144,8 @@ class StockList(BaseModel):
 
 # ── 여러 종목의 최근 공시 (홈) ──────────────────────────
 
+
+
 class RecentDisclosureItem(DisclosureItem):
     """최근 공시 목록의 한 줄. 여러 종목이 섞여 나오니까 어느 회사인지 칸이 더 있다"""
 
@@ -137,4 +158,4 @@ class RecentDisclosureList(BaseModel):
 
     week_count: int = Field(description="최근 7일 공시 수")
     disclosures: list[RecentDisclosureItem] = Field(description="지원 종목 전체의 최근 공시. 최신순")
-
+    has_more: bool = Field(description="limit보다 공시가 더 있으면 true (홈의 '더보기' 버튼 표시용)")

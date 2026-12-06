@@ -33,6 +33,9 @@ FAKE_LIST = {
             "type": "earnings",
             "summary": "매출 1,952,532억원",
             "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
+            "highlights": [
+                                        {"label": "매출액", "value": "86조 412억원 (+8.8%)", "tone": "up"},
+                            ],
         }
     ],
 }
@@ -83,8 +86,12 @@ FAKE_RECENT = {
             "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
             "corp_name": "삼성전자",
             "stock_code": "005930",
+            "highlights": [
+                            {"label": "매출액", "value": "86조 412억원 (+8.8%)", "tone": "up"},
+                            ],
         }
     ],
+    "has_more": False,
 }
 
 

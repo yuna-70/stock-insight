@@ -211,13 +211,17 @@ def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
 
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
-            cur.execute(RECENT_SQL, (types, since, limit))
+            # limit+1개를 가져와서, 넘치면 '더 있다'로 판단 (전체 개수를 따로 세지 않아도 됨)
+            cur.execute(RECENT_SQL, (types, since, limit + 1))   # ① 1개 더
             rows = cur.fetchall()
+
+            has_more = len(rows) > limit   # ② limit보다 많이 왔으면 뒤에 더 있음
+            rows = rows[:limit]            #    응답에는 limit개만 (여분 1개는 버림)
 
             cur.execute(WEEK_COUNT_SQL, (types, week_since))
             week_count = cur.fetchone()["n"]
 
-            # 목록 공시들의 최신 요약을 한 번에 (get_disclosures와 같은 함수 재사용)
+            # 자른 뒤에 요약을 조회 → 버린 1개의 요약은 조회하지 않음
             summaries = get_latest_summaries(cur, [row["rcept_no"] for row in rows])
 
     # 응답 모양: 줄마다 짧은 요약과 DART 링크를 붙인다 (요약이 아직 없으면 None)
@@ -231,7 +235,7 @@ def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
             "dart_url": DART_VIEWER_URL + row["rcept_no"],
         })
 
-    return {"week_count": week_count, "disclosures": disclosures}
+    return {"week_count": week_count, "disclosures": disclosures, "has_more": has_more}
 
 # ── 상세 ──────────────────────────────────────────────
 def get_disclosure(rcept_no: str) -> dict | None:
