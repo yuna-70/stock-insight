@@ -16,7 +16,7 @@ import {
   TabsTrigger,
   type DisclosureTypeOption,
 } from '../../ui';
-import type { StockDisclosureItem, StockNewsItem } from './fixtures';
+import type { StockDisclosureItem, StockEarningsSnapshot, StockNewsItem } from './fixtures';
 
 export type S02DetailStatus = 'default' | 'loading' | 'empty' | 'notFound' | 'error';
 export type S02DetailTab = 'disclosures' | 'news';
@@ -32,9 +32,13 @@ export interface S02StockDetailScreenProps {
   newsStatus?: Exclude<S02DetailStatus, 'notFound'>;
   /** 초기 활성 탭 */
   defaultTab?: S02DetailTab;
+  /** 최근 분기 실적 스냅샷 (없으면 숨김) */
+  latestEarnings?: StockEarningsSnapshot | null;
+  /** 최근 공시·뉴스 2줄 흐름 요약 (없으면 숨김) */
+  aiSummary?: string | null;
   /** AI 닉네임 (기본: '젤리') */
   assistantName?: string;
-  /** 최신 소식 기반 AI 추천 질문 (없으면 `오늘 {종목명} 어때?` 폴백) */
+  /** 최신 소식 기반 AI 추천 질문 (없으면 `요즘 {종목명} 어때?` 폴백) */
   aiPrompt?: string | null;
   /** 관심 종목 초기 상태 */
   defaultWatchlisted?: boolean;
@@ -74,6 +78,8 @@ export function S02StockDetailScreen({
   status = 'default',
   newsStatus = 'default',
   defaultTab = 'disclosures',
+  latestEarnings,
+  aiSummary,
   assistantName = '젤리',
   aiPrompt,
   defaultWatchlisted = false,
@@ -108,7 +114,7 @@ export function S02StockDetailScreen({
   const groupedNews = groupNewsByDate(news);
   const isNotFound = effectiveStatus === 'notFound';
   const trimmedAiName = assistantName.trim() || '젤리';
-  const resolvedAiPrompt = aiPrompt?.trim() || (corpName ? `오늘 ${corpName} 어때?` : '');
+  const resolvedAiPrompt = aiPrompt?.trim() || (corpName ? `요즘 ${corpName} 어때?` : '');
 
   const handleToggleWatchlist = () => {
     const next = !isWatchlisted;
@@ -148,6 +154,105 @@ export function S02StockDetailScreen({
             </div>
           ) : (
             <>
+              {/* 1-b. 종목 브리핑 카드 (최근 실적 스냅샷 + 최근 흐름 2줄 요약) */}
+              {corpName &&
+                (latestEarnings || aiSummary) &&
+                (() => {
+                  const canOpenDisclosure = Boolean(latestEarnings?.rceptNo);
+                  const briefingContent = (
+                    <>
+                      {latestEarnings && (
+                        <div className="px-4 py-3.5">
+                          <div className="mb-3 flex items-center justify-between gap-2">
+                            <span className="text-micro font-semibold text-sub">
+                              {latestEarnings.periodLabel}
+                            </span>
+                            <span className="inline-flex items-center gap-0.5 text-micro font-medium text-faint tabular-nums">
+                              {latestEarnings.asOfLabel}
+                              {canOpenDisclosure && (
+                                <ChevronRight
+                                  aria-hidden="true"
+                                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                                />
+                              )}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-2 divide-x divide-line/60">
+                            <div className="pr-3">
+                              <p className="text-micro font-medium text-faint">매출</p>
+                              <p className="mt-0.5 text-title font-bold text-ink tabular-nums">
+                                {latestEarnings.revenue}
+                              </p>
+                              {latestEarnings.revenueYoy && (
+                                <p
+                                  className={`mt-0.5 text-micro font-semibold tabular-nums ${
+                                    latestEarnings.revenueTone === 'down'
+                                      ? 'text-down'
+                                      : latestEarnings.revenueTone === 'up'
+                                        ? 'text-up'
+                                        : 'text-sub'
+                                  }`}
+                                >
+                                  {latestEarnings.revenueYoy}
+                                </p>
+                              )}
+                            </div>
+                            <div className="pl-4">
+                              <p className="text-micro font-medium text-faint">영업이익</p>
+                              <p className="mt-0.5 text-title font-bold text-ink tabular-nums">
+                                {latestEarnings.operatingProfit}
+                              </p>
+                              {latestEarnings.operatingProfitYoy && (
+                                <p
+                                  className={`mt-0.5 text-micro font-semibold tabular-nums ${
+                                    latestEarnings.operatingProfitTone === 'down'
+                                      ? 'text-down'
+                                      : latestEarnings.operatingProfitTone === 'up'
+                                        ? 'text-up'
+                                        : 'text-sub'
+                                  }`}
+                                >
+                                  {latestEarnings.operatingProfitYoy}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {latestEarnings && aiSummary && (
+                        <div aria-hidden="true" className="mx-4 h-px bg-line/60" />
+                      )}
+
+                      {aiSummary && (
+                        <div className="px-4 py-3">
+                          <p className="text-caption leading-relaxed text-sub">{aiSummary}</p>
+                        </div>
+                      )}
+                    </>
+                  );
+
+                  return canOpenDisclosure ? (
+                    <button
+                      type="button"
+                      aria-label="종목 최근 요약"
+                      onClick={() =>
+                        latestEarnings?.rceptNo && onSelectDisclosure?.(latestEarnings.rceptNo)
+                      }
+                      className="group block w-full cursor-pointer overflow-hidden rounded-lg bg-card text-left shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)] transition-colors hover:bg-soft/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:bg-soft/70"
+                    >
+                      {briefingContent}
+                    </button>
+                  ) : (
+                    <section
+                      aria-label="종목 최근 요약"
+                      className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+                    >
+                      {briefingContent}
+                    </section>
+                  );
+                })()}
+
               {/* 2. AI 챗봇 진입 말풍선 배너 */}
               {corpName && (
                 <button

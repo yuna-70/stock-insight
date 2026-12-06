@@ -23,6 +23,8 @@ const meta: Meta<typeof S02StockDetailScreen> = {
     avatarColor: s02StockDetailFixtures.stock.avatarColor,
     disclosures: s02StockDetailFixtures.disclosures,
     news: s02StockDetailFixtures.news,
+    latestEarnings: s02StockDetailFixtures.latestEarnings,
+    aiSummary: s02StockDetailFixtures.aiSummary,
     assistantName: '젤리',
     aiPrompt: s02StockDetailFixtures.aiPrompt,
     status: 'default',
@@ -73,6 +75,8 @@ export const EmptyAll: Story = {
   name: '빈 상태 (전체 0건)',
   args: {
     status: 'empty',
+    latestEarnings: null,
+    aiSummary: null,
     aiPrompt: null,
     disclosures: [],
     defaultType: 'all',
