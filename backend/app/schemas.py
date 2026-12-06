@@ -24,14 +24,19 @@ from pydantic import BaseModel, ConfigDict, Field
 DisclosureType = Literal["earnings", "plan", "shareholder_return", "other"]
 Scope = Literal["당해실적", "누계실적"]
 
+# 공시 유형 바꾸는 표 (#43)
+# API의 type은 영어, DB의 type은 한글이라 서비스가 이 표로 바꾼다
+# - 요청: EN_TO_KO로 SQL에 넣기 전에 한글로 / 응답: KO_TO_EN으로 DB 값을 영어로
+# - 값은 DB와 한 글자도 달라선 안 된다 (다르면 SQL 결과 0건). tests/test_schemas.py가 검사
 DISCLOSURE_TYPE_EN_TO_KO = {
     "earnings": "실적",
     "plan": "회사계획",
     "shareholder_return": "주주환원",
     "other": "기타",
 }
-
+# 위 표를 뒤집어서 만든다 (값을 두 번 쓰지 않아 한쪽만 고치는 실수를 막음)
 DISCLOSURE_TYPE_KO_TO_EN = {ko: en for en, ko in DISCLOSURE_TYPE_EN_TO_KO.items()}
+
 
 # ── 공시 상세 안의 작은 조각들 ─────────────────────────
 

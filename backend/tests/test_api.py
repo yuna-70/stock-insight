@@ -135,7 +135,7 @@ def test_list_bad_type():
 
 
 def test_list_korean_type():
-    """정해진 4개가 아닌 type이면 422. 서비스까지 가지 않아서 바꿔치기 불필요"""
+    """예전 한글 값(실적)은 이제 422. type을 영어 코드로 바꿨기 때문 (#43)"""
     response = client.get("/stocks/005930/disclosures", params={"type": "실적"})
 
     assert response.status_code == 422
