@@ -73,7 +73,7 @@ export function HomeAiPromptCard({
             <div
               key={widthClass}
               aria-hidden="true"
-              className="flex min-h-11 items-center justify-between gap-2.5 rounded-lg bg-card px-3.5 py-2.5 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+              className="flex min-h-11 items-center justify-between gap-2.5 rounded-2xl rounded-br-xs bg-soft/65 px-4 py-2.5"
             >
               <Skeleton className={cn('h-4', widthClass)} />
               <Skeleton className="h-4 w-4 shrink-0 rounded-full" />
@@ -85,7 +85,7 @@ export function HomeAiPromptCard({
       {status === 'error' && (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 rounded-lg bg-card px-4 py-3.5 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
+          className="flex items-center justify-between gap-3 rounded-2xl rounded-br-xs bg-soft/65 px-4 py-3"
         >
           <div className="flex min-w-0 items-center gap-2 text-caption text-sub">
             <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-faint" />
@@ -95,7 +95,7 @@ export function HomeAiPromptCard({
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xs bg-soft px-2.5 py-1.5 text-micro font-semibold text-ink transition-colors hover:bg-line/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xs bg-card px-2.5 py-1.5 text-micro font-semibold text-ink shadow-xs transition-colors hover:bg-card/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]"
             >
               <RotateCw aria-hidden="true" className="h-3 w-3" />
               다시 시도
@@ -111,7 +111,7 @@ export function HomeAiPromptCard({
               <button
                 type="button"
                 onClick={() => onSelectPrompt?.(prompt)}
-                className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg bg-card px-3.5 py-2.5 text-left shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)] transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
+                className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2.5 rounded-2xl rounded-br-xs bg-soft/65 px-4 py-2.5 text-left transition-all duration-150 hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
               >
                 <span className="min-w-0 flex-1 text-caption font-medium text-ink">{prompt}</span>
                 <ArrowUpRight

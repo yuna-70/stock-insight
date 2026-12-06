@@ -159,15 +159,15 @@ export function S02StockDetailScreen({
             </div>
           ) : (
             <>
-              {/* 2. AI 챗봇 진입 배너 */}
+              {/* 2. AI 챗봇 진입 말풍선 배너 */}
               {corpName && (
                 <button
                   type="button"
                   onClick={() => onAskAi?.(resolvedAiPrompt)}
-                  className="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg bg-card px-3.5 py-2.5 text-left shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)] transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
+                  className="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-2.5 rounded-2xl rounded-br-xs bg-soft/65 px-3.5 py-2.5 text-left transition-all duration-150 hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <BrandSymbol size="sm" />
+                    <BrandSymbol size="sm" className="shrink-0" />
                     <div className="min-w-0">
                       <span className="block truncate text-micro font-medium text-faint">
                         {trimmedAiName}에게 물어보기

@@ -20,6 +20,7 @@
 - 본문 카드는 `bg-card` + 보더리스 소프트 그림자(`shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]`)를 기본으로 합니다.
 - 피드·목록 섹션은 개별 카드 나열 대신 **단일 흰색 카드 내부 ROW** + 인셋 구분선(`mx-4 h-px bg-line/60`)을 사용합니다.
 - 리스트 ROW의 종목명은 `font-semibold`, 핵심 요약 헤드라인은 `font-bold`, 우측 이동 아이콘(`ArrowUpRight` / `ChevronRight`)은 `h-4 w-4 text-faint`로 통일합니다.
+- AI 추천 질문 진입점(`HomeAiPromptCard`, `S-02` 종목 질문 배너)은 일반 정보 카드와 구분되도록 연한 회색 유저 말풍선(`rounded-2xl rounded-br-xs bg-soft/65`) + `ArrowUpRight` 패턴을 사용합니다.
 
 ## 4. 섹션별 독립 상태
 
