@@ -1,0 +1,1149 @@
+{
+  "components": {
+    "screens-s-02-종목-상세-preview": {
+      "id": "screens-s-02-종목-상세-preview",
+      "path": "./screens/S-02-종목_상세/S02StockDetail.stories.tsx",
+      "name": "S02StockDetailScreen",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "S02StockDetailScreen",
+        "exportName": "S02StockDetailScreen",
+        "filePath": "screens/S-02-종목_상세/S02StockDetailScreen.tsx",
+        "props": {
+          "corpName": {
+            "name": "corpName",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "stockCode": {
+            "name": "stockCode",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "avatarLabel": {
+            "name": "avatarLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "avatarColor": {
+            "name": "avatarColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"loading\" | \"empty\" | \"notFound\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"empty\""
+                },
+                {
+                  "value": "\"notFound\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "공시 탭 상태 (notFound는 종목 자체 404)",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "newsStatus": {
+            "name": "newsStatus",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"empty\" | \"error\" | \"loading\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"empty\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"loading\""
+                }
+              ]
+            },
+            "description": "뉴스 탭 상태 (v2 확장)",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "briefingStatus": {
+            "name": "briefingStatus",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"loading\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "종목 브리핑 카드 상태 (독립 API 제어)",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "scheduleStatus": {
+            "name": "scheduleStatus",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"loading\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "다음 실적 발표 예정 일정 상태 (독립 API 제어)",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "defaultTab": {
+            "name": "defaultTab",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"disclosures\" | \"news\"",
+              "value": [
+                {
+                  "value": "\"disclosures\""
+                },
+                {
+                  "value": "\"news\""
+                }
+              ]
+            },
+            "description": "초기 활성 탭",
+            "defaultValue": {
+              "value": "'disclosures'"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "latestEarnings": {
+            "name": "latestEarnings",
+            "required": false,
+            "type": {
+              "name": "StockEarningsSnapshot | null | undefined"
+            },
+            "description": "최근 분기 실적 스냅샷 (없으면 숨김)",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "aiSummary": {
+            "name": "aiSummary",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "최근 공시·뉴스 2줄 흐름 요약 (없으면 숨김)",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "nextEarnings": {
+            "name": "nextEarnings",
+            "required": false,
+            "type": {
+              "name": "StockNextEarningsSchedule | null | undefined"
+            },
+            "description": "다음 실적 발표 예정 일정 (없으면 숨김)",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "assistantName": {
+            "name": "assistantName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "AI 닉네임 (기본: '젤리')",
+            "defaultValue": {
+              "value": "'젤리'"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "aiPrompt": {
+            "name": "aiPrompt",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "최신 소식 기반 AI 추천 질문 (없으면 `요즘 {종목명} 어때?` 폴백)",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "defaultWatchlisted": {
+            "name": "defaultWatchlisted",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "관심 종목 초기 상태",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "disclosures": {
+            "name": "disclosures",
+            "required": true,
+            "type": {
+              "name": "readonly StockDisclosureItem[]",
+              "element": {
+                "name": "StockDisclosureItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "news": {
+            "name": "news",
+            "required": false,
+            "type": {
+              "name": "readonly StockNewsItem[]",
+              "element": {
+                "name": "StockNewsItem"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "defaultType": {
+            "name": "defaultType",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"all\" | \"실적\" | \"회사계획\" | \"주주환원\"",
+              "value": [
+                {
+                  "value": "\"all\""
+                },
+                {
+                  "value": "\"실적\""
+                },
+                {
+                  "value": "\"회사계획\""
+                },
+                {
+                  "value": "\"주주환원\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'all'"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "isEndOfList": {
+            "name": "isEndOfList",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "목록 끝에 도달했는지 여부 (true면 '더 이상 공시가 없어요' 표시)",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onBack": {
+            "name": "onBack",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onGoHome": {
+            "name": "onGoHome",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onAskAi": {
+            "name": "onAskAi",
+            "required": false,
+            "type": {
+              "name": "(prompt: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onToggleWatchlist": {
+            "name": "onToggleWatchlist",
+            "required": false,
+            "type": {
+              "name": "(next: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onRetryNews": {
+            "name": "onRetryNews",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onRetryBriefing": {
+            "name": "onRetryBriefing",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onRetrySchedule": {
+            "name": "onRetrySchedule",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onSelectDisclosure": {
+            "name": "onSelectDisclosure",
+            "required": false,
+            "type": {
+              "name": "(rceptNo: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          },
+          "onSelectNews": {
+            "name": "onSelectNews",
+            "required": false,
+            "type": {
+              "name": "(newsId: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S02StockDetailScreenProps",
+              "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S02StockDetailScreenProps",
+                "fileName": "screens/S-02-종목_상세/S02StockDetailScreen.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "corpName": {
+          "name": "corpName",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "stockCode": {
+          "name": "stockCode",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "avatarLabel": {
+          "name": "avatarLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "avatarColor": {
+          "name": "avatarColor",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "공시 탭 상태 (notFound는 종목 자체 404)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"loading\" | \"empty\" | \"notFound\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "loading",
+              "empty",
+              "notFound",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"loading\" | \"empty\" | \"notFound\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "newsStatus": {
+          "name": "newsStatus",
+          "description": "뉴스 탭 상태 (v2 확장)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"empty\" | \"error\" | \"loading\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "empty",
+              "error",
+              "loading"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"empty\" | \"error\" | \"loading\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "briefingStatus": {
+          "name": "briefingStatus",
+          "description": "종목 브리핑 카드 상태 (독립 API 제어)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"loading\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "loading",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"loading\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "scheduleStatus": {
+          "name": "scheduleStatus",
+          "description": "다음 실적 발표 예정 일정 상태 (독립 API 제어)",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"loading\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "loading",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"loading\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "defaultTab": {
+          "name": "defaultTab",
+          "description": "초기 활성 탭",
+          "type": {
+            "required": false,
+            "raw": "\"disclosures\" | \"news\"",
+            "name": "enum",
+            "value": [
+              "disclosures",
+              "news"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"disclosures\" | \"news\""
+            },
+            "defaultValue": {
+              "summary": "'disclosures'"
+            }
+          }
+        },
+        "latestEarnings": {
+          "name": "latestEarnings",
+          "description": "최근 분기 실적 스냅샷 (없으면 숨김)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StockEarningsSnapshot | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "StockEarningsSnapshot | null | undefined"
+            }
+          }
+        },
+        "aiSummary": {
+          "name": "aiSummary",
+          "description": "최근 공시·뉴스 2줄 흐름 요약 (없으면 숨김)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "nextEarnings": {
+          "name": "nextEarnings",
+          "description": "다음 실적 발표 예정 일정 (없으면 숨김)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StockNextEarningsSchedule | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "StockNextEarningsSchedule | null | undefined"
+            }
+          }
+        },
+        "assistantName": {
+          "name": "assistantName",
+          "description": "AI 닉네임 (기본: '젤리')",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'젤리'"
+            }
+          }
+        },
+        "aiPrompt": {
+          "name": "aiPrompt",
+          "description": "최신 소식 기반 AI 추천 질문 (없으면 `요즘 {종목명} 어때?` 폴백)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultWatchlisted": {
+          "name": "defaultWatchlisted",
+          "description": "관심 종목 초기 상태",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disclosures": {
+          "name": "disclosures",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly StockDisclosureItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "StockDisclosureItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly StockDisclosureItem[]"
+            }
+          }
+        },
+        "news": {
+          "name": "news",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly StockNewsItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "StockNewsItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly StockNewsItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "defaultType": {
+          "name": "defaultType",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"all\" | \"실적\" | \"회사계획\" | \"주주환원\"",
+            "name": "enum",
+            "value": [
+              "all",
+              "실적",
+              "회사계획",
+              "주주환원"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | \"실적\" | \"회사계획\" | \"주주환원\""
+            },
+            "defaultValue": {
+              "summary": "'all'"
+            }
+          }
+        },
+        "isEndOfList": {
+          "name": "isEndOfList",
+          "description": "목록 끝에 도달했는지 여부 (true면 '더 이상 공시가 없어요' 표시)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onBack": {
+          "name": "onBack",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onGoHome": {
+          "name": "onGoHome",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onAskAi": {
+          "name": "onAskAi",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(prompt: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(prompt: string) => void"
+            }
+          }
+        },
+        "onToggleWatchlist": {
+          "name": "onToggleWatchlist",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(next: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(next: boolean) => void"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onRetryNews": {
+          "name": "onRetryNews",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onRetryBriefing": {
+          "name": "onRetryBriefing",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onRetrySchedule": {
+          "name": "onRetrySchedule",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onSelectDisclosure": {
+          "name": "onSelectDisclosure",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(rceptNo: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(rceptNo: string) => void"
+            }
+          }
+        },
+        "onSelectNews": {
+          "name": "onSelectNews",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(newsId: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(newsId: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}
