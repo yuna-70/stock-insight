@@ -52,7 +52,7 @@ export function ChatInputBar({
         className,
       )}
     >
-      <div className="liquid-glass pointer-events-auto relative flex h-[52px] items-center gap-1.5 rounded-full pr-1.5 pl-4 focus-within:ring-2 focus-within:ring-primary/20">
+      <div className="liquid-glass pointer-events-auto relative flex h-[52px] items-center gap-1.5 rounded-full border-0! pr-1.5 pl-4 shadow-[inset_0_1px_0_var(--glass-highlight),var(--shadow-float)]!">
         <label className="sr-only" htmlFor="chat-question">
           질문 입력
         </label>
