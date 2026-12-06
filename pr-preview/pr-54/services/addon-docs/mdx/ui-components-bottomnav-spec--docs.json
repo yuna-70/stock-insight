@@ -1,0 +1,18 @@
+{
+  "components": {
+    "ui-components-bottomnav-spec--docs": {
+      "id": "ui-components-bottomnav-spec--docs",
+      "name": "ui-components-bottomnav-spec--docs",
+      "docs": {
+        "ui-components-bottomnav-spec--docs": {
+          "id": "ui-components-bottomnav-spec--docs",
+          "name": "Docs",
+          "path": "./ui/components/BottomNav/spec.mdx",
+          "title": "UI/Components/BottomNav/Spec",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport { SpecStoryCarousel } from '../../../.storybook/SpecStoryCarousel';\nimport * as BottomNavStories from './index.stories';\n\n<Meta title=\"UI/Components/BottomNav/Spec\" />\n\n# BottomNav — Liquid Glass 5탭 하단 내비바\n\n## 1. 변경 배경 & 구성 원칙 (기획·디자인)\n\n- 기존 4탭(`홈 · 뉴스 · 관심 · 더보기`)에서 중앙 브랜드 심볼 버튼을 추가한 **5탭(`홈 · 뉴스 · 심볼 · 관심 · 더보기`)** 구조로 개편한다.\n- 하단 고정 바를 화면 하단에서 띄운 **Liquid Glass 플로팅 캡슐** 스타일로 변경한다.\n  - 반투명 유리 질감(`backdrop-filter: blur(22px) saturate(180%)`) + 상단 스페큘러 하이라이트 + 부드러운 그림자.\n  - 활성 탭은 내부 반투명 필(`--glass-active-pill`)이 스프링 애니메이션으로 이동하며 강조된다(`prefers-reduced-motion` 시 즉시 전환).\n  - 중앙 **심볼**은 텍스트 라벨 없는 **원형 브랜드 플로팅 버튼(`56×56px`)**으로 배치한다. 클릭 시 동작은 추후 연결 예정이며 현재는 `onSymbolClick` 콜백만 제공한다.\n- 좌우 4개 탭 동작 규칙은 기존 내비게이션 정책을 유지한다:\n  - 다른 탭 클릭 → 해당 탭의 첫 화면으로 이동.\n  - 현재 탭 재클릭 → 스크롤 최상단으로 이동.\n\n## 2. 라이브 UI & 상태 시뮬레이터\n\n<SpecStoryCarousel\n  cases={[\n    {\n      label: '기본 인터랙티브',\n      description: '스크롤 투과 + 탭 전환 인터랙션',\n      of: BottomNavStories.Interactive,\n    },\n    {\n      label: '배지 포함 상태',\n      description: '새 소식 알림 점 / 관심 종목 개수 배지',\n      of: BottomNavStories.WithBadges,\n    },\n  ]}\n/>\n\n## 3. Props 계약 (`@stock-insight/specs/ui`)\n\n| Prop            | 타입                                               | 기본값                 | 설명                                        |\n| --------------- | -------------------------------------------------- | ---------------------- | ------------------------------------------- |\n| `activeTab`     | `'home' \\| 'news' \\| 'watchlist' \\| 'more'`        | _(필수)_               | 현재 활성 탭                                |\n| `onTabChange`   | `(tab: BottomNavTab) => void`                      | —                      | 좌우 4개 탭 클릭 콜백                       |\n| `onSymbolClick` | `() => void`                                       | —                      | 중앙 브랜드 심볼 버튼 클릭 콜백 (추후 연결) |\n| `symbolActive`  | `boolean`                                          | `false`                | 중앙 심볼 버튼 활성 링 표시 여부            |\n| `symbolLabel`   | `string`                                           | `'stock-insight 심볼'` | 중앙 심볼 버튼 `aria-label`                 |\n| `badges`        | `Partial<Record<BottomNavTab, number \\| boolean>>` | —                      | 탭별 알림 점(`true`) 또는 숫자 배지(`> 0`)  |\n| `position`      | `'fixed' \\| 'sticky' \\| 'static'`                  | `'static'`             | 프로덕션은 `'fixed'`, 프리뷰는 `'static'`   |\n\n## 4. 엣지케이스 & QA 체크리스트\n\n- [ ] `320px` 최소 뷰포트에서도 5개 항목이 겹치지 않고 터치 영역을 확보하는가?\n- [ ] iOS 안전 영역(`env(safe-area-inset-bottom)`)이 하단 여백에 반영되는가?\n- [ ] 라이트·다크 모드 모두에서 뒤쪽 카드 콘텐츠가 투과되면서도 아이콘·라벨 가독성이 유지되는가?\n- [ ] `prefers-reduced-motion: reduce` 환경에서 활성 필 이동이 즉시 전환되는가?\n- [ ] 키보드 포커스(`focus-visible`)와 `aria-current=\"page\"`가 올바르게 동작하는가?\n",
+          "summary": "# BottomNav — Liquid Glass 5탭 하단 내비바 ## 1. 변경 배경 & 구성 원칙 (기획·디자인) - 기존 4탭(`홈 · 뉴스 · 관심 · 더..."
+        }
+      }
+    }
+  }
+}
