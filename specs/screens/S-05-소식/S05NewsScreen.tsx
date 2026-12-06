@@ -34,12 +34,6 @@ const KIND_FILTER_OPTIONS: readonly { value: S05KindFilter; label: string }[] = 
   { value: 'news', label: '뉴스' },
 ];
 
-const HIGHLIGHT_TONE_CLASS = {
-  up: 'text-up',
-  down: 'text-down',
-  neutral: 'text-ink',
-} as const;
-
 export function S05NewsScreen({
   status = 'default',
   items,
@@ -202,14 +196,7 @@ export function S05NewsScreen({
                                   className="inline-flex items-center gap-1 rounded-xs bg-soft px-2 py-0.5 text-micro tabular-nums"
                                 >
                                   <span className="font-medium text-faint">{chip.label}</span>
-                                  <span
-                                    className={cn(
-                                      'font-bold',
-                                      HIGHLIGHT_TONE_CLASS[chip.tone ?? 'neutral'],
-                                    )}
-                                  >
-                                    {chip.value}
-                                  </span>
+                                  <span className="font-semibold text-ink">{chip.value}</span>
                                 </span>
                               ))}
                             </div>

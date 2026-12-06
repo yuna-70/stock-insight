@@ -48,6 +48,19 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    options: {
+      storySort: {
+        method: 'alphabetical',
+        order: [
+          'Foundation',
+          'UI',
+          ['Primitives', 'Components', '*'],
+          'Screens',
+          ['*', ['Spec', 'Preview', '*']],
+          '*',
+        ],
+      },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,
