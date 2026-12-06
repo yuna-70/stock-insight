@@ -76,6 +76,7 @@ class DisclosureBase(BaseModel):
     report_nm: str = Field(description="공시 제목")
     type: DisclosureType = Field(description="공시 유형")
     dart_url: str = Field(description="DART 원문 링크")
+    is_correction: bool = Field(description="제목에 [기재정정]이 있으면 true")
 
 
 # ── 공시 상세 ─────────────────────────────────────────
@@ -125,6 +126,7 @@ class DisclosureList(BaseModel):
     stock_code: str = Field(description="종목코드 6자리", examples=["005930"])
     corp_name: str = Field(description="회사명")
     disclosures: list[DisclosureItem] = Field(description="최신순 공시 목록. 0건이면 빈 목록")
+    has_more: bool = Field(description="limit보다 공시가 더 있으면 true (종목 상세 무한 스크롤에서 다음 페이지를 부를지 판단)")
 
 
 # ── 지원 종목 ─────────────────────────────────────────
