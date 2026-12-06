@@ -131,6 +131,7 @@ def group_numbers(rows: list[dict]) -> list[dict]:
 
     return list(grouped.values())
 
+
 def build_highlights(rows: list[dict]) -> dict[str, list[dict]]:
     """DB 숫자 줄들을 공시별 수치 칩 목록으로 묶는다. DB 없이 테스트할 수 있게 계산만 한다.
 
@@ -208,12 +209,10 @@ def get_disclosures(
     type: str | None = None,       # 쿼리 이름이 ?type= 이라 그대로 씀 (함수 안에서 내장 type()은 안 씀)
     start: date | None = None,
     end: date | None = None,
+    limit: int = 20,
+    offset: int = 0,
 ) -> dict | None:
     """종목코드로 공시 목록을 DB에서 꺼낸다. 회사가 없으면 None."""
-
-    # 기본값: 끝은 오늘, 시작은 끝에서 90일 전
-    end = end or date.today()
-    start = start or end - timedelta(days=DEFAULT_DAYS)
 
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
@@ -226,8 +225,16 @@ def get_disclosures(
 
             # 2. 공시 목록: type을 보냈는지에 따라 조건이 달라서 조립
             #    (조건 글자는 코드가 정한 것만, 사용자 값은 전부 params로 → 안전)
-            conditions = ["corp_code = %s", "rcept_dt BETWEEN %s AND %s"]
-            params = [corp["corp_code"], start, end]
+            conditions = ["corp_code = %s"]
+            params = [corp["corp_code"]]
+
+            if start is not None:
+                conditions.append("rcept_dt >= %s")
+                params.append(start)
+
+            if end is not None:
+                conditions.append("rcept_dt <= %s")
+                params.append(end)
 
             if type is None:
                 conditions.append("type = ANY(%s)")
@@ -240,10 +247,15 @@ def get_disclosures(
                 "SELECT rcept_no, rcept_dt, report_nm, type "
                 "FROM disclosures "
                 "WHERE " + " AND ".join(conditions) + " "
-                "ORDER BY rcept_dt DESC, rcept_no DESC;",   # 최신순 (같은 날이면 나중 접수가 위)
-                params,
+                "ORDER BY rcept_dt DESC, rcept_no DESC "   # 최신순 (같은 날이면 나중 접수가 위)
+                "LIMIT %s OFFSET %s;",
+                params + [limit + 1, offset],
             )
             rows = cur.fetchall()
+
+            # limit+1개를 가져와서 넘치면 '더 있다' (최근 공시와 같은 방식)
+            has_more = len(rows) > limit
+            rows = rows[:limit]
 
             # 3. 목록 공시들의 최신 요약을 한 번에
             summaries = get_latest_summaries(cur, [row["rcept_no"] for row in rows])
@@ -266,7 +278,9 @@ def get_disclosures(
         "stock_code": stock_code,
         "corp_name": corp["corp_name"],
         "disclosures": disclosures,  # 0건이어도 빈 리스트 → 200 (회사는 있으니까)
+        "has_more": has_more,
     }
+
 
 def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
     """지원 종목 전체의 최근 공시와 이번 주 건수. 홈 화면용"""
@@ -309,7 +323,9 @@ def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
 
     return {"week_count": week_count, "disclosures": disclosures, "has_more": has_more}
 
+
 # ── 상세 ──────────────────────────────────────────────
+
 def get_disclosure(rcept_no: str) -> dict | None:
     """접수번호로 공시 하나의 상세를 DB에서 꺼낸다. 없으면 None."""
 

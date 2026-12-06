@@ -162,6 +162,39 @@ def test_list_type_ok(monkeypatch):
     assert response.status_code == 200
 
 
+def test_list_limit_too_small():
+    """limit이 1보다 작으면 422 (서비스까지 안 가서 바꿔치기 불필요)"""
+    response = client.get("/stocks/005930/disclosures", params={"limit": 0})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["query", "limit"]  # limit 때문에 막혔는지
+
+
+def test_list_limit_too_large():
+    """limit이 20을 넘으면 422 (한 번에 너무 많이 꺼내지 않게)"""
+    response = client.get("/stocks/005930/disclosures", params={"limit": 21})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["query", "limit"]
+
+
+def test_list_offset_negative():
+    """offset이 음수면 422 (건너뛸 개수는 0부터)"""
+    response = client.get("/stocks/005930/disclosures", params={"offset": -1})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["query", "offset"]
+
+
+def test_list_limit_max_ok(monkeypatch):
+    """경계값(limit=20, offset=0)은 통과해서 200 (여기는 서비스까지 가니까 바꿔치기 필요)"""
+    monkeypatch.setattr(disclosures, "get_disclosures", lambda *args, **kwargs: FAKE_LIST)
+
+    response = client.get("/stocks/005930/disclosures", params={"limit": 20, "offset": 0})
+
+    assert response.status_code == 200
+
+
 # ── 상세 ────────────────────────────────────────────
 def test_detail_ok(monkeypatch):
     monkeypatch.setattr(disclosures, "get_disclosure", lambda *args, **kwargs: FAKE_DETAIL)
