@@ -1,0 +1,66 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SpecStoryCarousel } from '../../.storybook/SpecStoryCarousel';
+import * as S05Stories from './S05News.stories';
+
+<Meta title="Screens/S-05 소식/Spec" />
+
+# S-05 소식 (`/news`)
+
+## 1. 화면 목적 & 비즈니스 규칙 (기획)
+
+- `BottomNav`의 **`소식` 탭**이자 `S-01 홈`의 **`주요 소식 더보기`** 목적지 화면으로, 지원 종목 전체의 최신 공시 요약을 날짜별로 모아 본다.
+- **URL 규칙**: `/news?stock=005930&type=실적`
+  - `stock`: 생략 시 `전체`, 특정 종목코드 지정 시 해당 종목만 필터링한다.
+  - `type`: 생략 시 `전체`, 허용값 `실적 | 회사계획 | 주주환원`.
+- **필터 & 피드 규칙**:
+  - 상단에 지원 종목 가로 스크롤 칩(`전체` + 지원 종목 목록)과 공시 유형 필터(`전체 · 실적 · 회사계획 · 주주환원`)를 배치한다.
+  - 날짜 그룹(`오늘`, `어제`, `11.28`) 아래에 `S-01 홈`과 동일한 단일 카드 ROW 형태로 소식을 노출하며, 각 행 탭 시 `S-03 공시 상세`로 이동한다.
+  - 무한 스크롤(`limit=20`, `offset`)로 추가 로드하고, 마지막 페이지 도달 시 `"더 이상 소식이 없어요"`를 표시한다.
+- **로딩·빈 상태·오류**:
+  - 로딩 시 단일 카드 내부 스켈레톤 ROW 4개를 노출한다.
+  - 필터 적용 결과가 0건이면 `[전체 소식 보기]` CTA로 즉시 필터를 초기화할 수 있다.
+  - 하단에 고정 면책 문구와 `BottomNav`(`activeTab="news"`)를 배치한다.
+
+## 2. 라이브 UI & 상태 시뮬레이터 (디자인)
+
+<SpecStoryCarousel
+  cases={[
+    { label: '기본 상태', of: S05Stories.Default },
+    {
+      label: '종목 필터 (삼성전자)',
+      description: '특정 종목 칩이 선택된 상태',
+      of: S05Stories.FilteredByStock,
+    },
+    {
+      label: '로딩 상태',
+      description: '단일 카드 내 스켈레톤 ROW 4개 노출',
+      of: S05Stories.Loading,
+    },
+    {
+      label: '빈 상태',
+      description: '조건 일치 0건 또는 최근 90일 소식 없음',
+      of: S05Stories.Empty,
+    },
+    {
+      label: '오류 상태',
+      description: '재시도 버튼 노출',
+      of: S05Stories.Error,
+    },
+  ]}
+/>
+
+## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
+
+| UI 영역        | 상태    | API 엔드포인트 / 필드                                      | Fallback / 비고                                     |
+| -------------- | ------- | ---------------------------------------------------------- | --------------------------------------------------- |
+| 종목 필터 칩   | 확정    | `GET /stocks` (`stocks[]`)                                 | 실패 시 종목 칩 숨김, 전체 피드는 유지              |
+| 전체 소식 목록 | 확정    | `GET /disclosures/recent?limit=20&type=` (`disclosures[]`) | 종목 선택 시 `GET /stocks/{stock_code}/disclosures` |
+| 핵심 수치 칩   | BE 협의 | `item.highlights[]` (`label`, `value`, `tone`)             | 없으면 영역 숨김                                    |
+| AI 한 줄 요약  | 확정    | `item.summary`                                             | `null`이면 원문 제목 + `"요약을 준비 중이에요"`     |
+
+## 4. 엣지케이스 & QA 체크리스트
+
+- [ ] 홈(`S-01`)의 `주요 소식 더보기`와 `BottomNav`의 `소식` 탭 모두 `/news`로 이동하는가?
+- [ ] 종목 칩과 유형 필터를 동시에 적용했을 때 결과가 0건이면 `[전체 소식 보기]` 버튼으로 한 번에 초기화되는가?
+- [ ] `GET /stocks`가 실패해도 전체 소식 피드는 정상 노출되는가?
+- [ ] Light / Dark 모드 모두에서 선택된 필터 칩 대비와 `BottomNav` 가독성이 유지되는가?

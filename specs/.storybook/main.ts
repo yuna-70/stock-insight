@@ -11,6 +11,19 @@ const config: StorybookConfig = {
     '../ui/**/*.mdx',
     '../ui/**/*.stories.@(ts|tsx)',
   ],
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Foundation',
+        'UI',
+        ['Primitives', 'Components', '*'],
+        'Screens',
+        ['*', ['Spec', 'Preview', '*']],
+        '*',
+      ],
+    },
+  ],
   addons: [
     {
       name: '@storybook/addon-docs',

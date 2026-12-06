@@ -25,7 +25,7 @@ export function DartStickyCta({
     <div
       className={cn(
         positionClass,
-        'mx-auto w-full max-w-[480px] border-t border-line bg-bg/90 px-4 pt-3 pb-[max(14px,var(--safe-area-bottom))] backdrop-blur-md',
+        'pointer-events-none mx-auto w-full max-w-[480px] px-4 pt-2 pb-[max(14px,var(--safe-area-bottom))]',
         className,
       )}
     >
@@ -33,10 +33,10 @@ export function DartStickyCta({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-body font-semibold text-primary-fg transition-all duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]"
+        className="liquid-glass pointer-events-auto inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-0! px-5 text-body font-semibold text-ink shadow-[inset_0_1px_0_var(--glass-highlight),var(--shadow-float)]! transition-transform duration-150 hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]"
       >
         {label}
-        <ExternalLink className="h-4 w-4" />
+        <ExternalLink aria-hidden="true" className="h-4 w-4 text-sub" />
       </a>
     </div>
   );

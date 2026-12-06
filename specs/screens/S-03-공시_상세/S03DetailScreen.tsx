@@ -1,6 +1,7 @@
 import { AlertCircle, SearchX } from 'lucide-react';
 import {
   AiSummaryCard,
+  Badge,
   CorrectionBanner,
   DartStickyCta,
   DisclaimerFooter,
@@ -25,6 +26,7 @@ export interface S03DetailScreenProps {
   status?: S03DetailStatus;
   defaultTab?: 'summary' | 'numbers';
   onBack?: () => void;
+  onSelectStock?: (stockCode: string) => void;
   onGoHome?: () => void;
   onRetry?: () => void;
   onViewLatestCorrection?: () => void;
@@ -39,31 +41,36 @@ export function S03DetailScreen({
   status = 'default',
   defaultTab = 'summary',
   onBack,
+  onSelectStock,
   onGoHome,
   onRetry,
   onViewLatestCorrection,
 }: S03DetailScreenProps) {
   const isErrorOrNotFound = status === 'notFound' || status === 'error';
+  const showCta = status === 'default' && Boolean(detail);
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-bg text-ink">
-      <div className="no-scrollbar flex-1 overflow-y-auto">
-        <PageShell className="min-h-full space-y-5 pt-[calc(var(--safe-area-top)+16px)] pb-6">
-          {/* 1. 상세 헤더 */}
-          <DisclosureDetailHeader
-            corpName={status === 'default' && detail ? detail.corp_name : null}
-            stockCode={status === 'default' && detail ? detail.stock_code : null}
-            avatarLabel={detail?.avatar_label}
-            avatarColor={detail?.avatar_color}
-            typeLabel={status === 'default' && detail ? detail.type : undefined}
-            isCorrection={status === 'default' && Boolean(detail?.is_correction)}
-            reportName={status === 'default' && detail ? detail.report_nm : undefined}
-            dateLabel={
-              status === 'default' && detail ? formatDetailDate(detail.rcept_dt) : undefined
-            }
-            onBack={onBack}
-          />
+      {/* 1. 상단 플로팅 Liquid Glass 헤더 */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30">
+        <DisclosureDetailHeader
+          corpName={status === 'default' && detail ? detail.corp_name : null}
+          stockCode={status === 'default' && detail ? detail.stock_code : null}
+          avatarLabel={detail?.avatar_label}
+          avatarColor={detail?.avatar_color}
+          onBack={onBack}
+          onSelectStock={
+            status === 'default' && detail && onSelectStock
+              ? () => onSelectStock(detail.stock_code)
+              : undefined
+          }
+        />
+      </div>
 
+      <div className="no-scrollbar flex-1 overflow-y-auto">
+        <PageShell
+          className={`min-h-full space-y-5 pt-[calc(var(--safe-area-top)+68px)] ${showCta ? 'pb-24' : 'pb-6'}`}
+        >
           {/* 로딩 상태 */}
           {status === 'loading' && (
             <div className="space-y-4" aria-busy="true" aria-label="공시 상세 불러오는 중">
@@ -72,7 +79,7 @@ export function S03DetailScreen({
                 <Skeleton className="h-4 w-28" />
               </div>
               <Skeleton className="h-10 w-full rounded-md" />
-              <div className="space-y-3 rounded-lg border border-line bg-card p-4">
+              <div className="space-y-3 rounded-lg bg-card p-4 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]">
                 <Skeleton className="h-4 w-24" />
                 <Skeleton className="h-5 w-full" />
                 <Skeleton className="h-4 w-full" />
@@ -114,6 +121,17 @@ export function S03DetailScreen({
           {/* 정상 상세 본문 */}
           {status === 'default' && detail && (
             <>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge variant="type">{detail.type}</Badge>
+                  {detail.is_correction && <Badge variant="fix">정정</Badge>}
+                  <span className="text-micro font-medium text-faint tabular-nums">
+                    {formatDetailDate(detail.rcept_dt)}
+                  </span>
+                </div>
+                <h1 className="text-title font-bold text-ink">{detail.report_nm}</h1>
+              </div>
+
               {detail.correction_banner && (
                 <CorrectionBanner
                   variant={detail.correction_banner.variant}
@@ -164,9 +182,11 @@ export function S03DetailScreen({
         </PageShell>
       </div>
 
-      {/* 하단 고정 DART 원문 CTA */}
+      {/* 하단 플로팅 Liquid Glass DART 원문 CTA */}
       {status === 'default' && detail && (
-        <DartStickyCta href={detail.dart_url} position="static" className="shrink-0" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
+          <DartStickyCta href={detail.dart_url} position="static" />
+        </div>
       )}
     </div>
   );

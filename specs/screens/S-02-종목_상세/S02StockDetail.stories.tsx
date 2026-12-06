@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';
-import { s02StockListFixtures } from './fixtures';
-import { S02StockListScreen } from './S02StockListScreen';
+import { s02StockDetailFixtures } from './fixtures';
+import { S02StockDetailScreen } from './S02StockDetailScreen';
 
-const meta: Meta<typeof S02StockListScreen> = {
-  title: 'Screens/S-02 종목 공시 목록/Preview',
-  component: S02StockListScreen,
+const meta: Meta<typeof S02StockDetailScreen> = {
+  title: 'Screens/S-02 종목 상세/Preview',
+  component: S02StockDetailScreen,
   parameters: {
     layout: 'centered',
   },
@@ -17,12 +17,16 @@ const meta: Meta<typeof S02StockListScreen> = {
     ),
   ],
   args: {
-    corpName: s02StockListFixtures.stock.corpName,
-    stockCode: s02StockListFixtures.stock.stockCode,
-    avatarLabel: s02StockListFixtures.stock.avatarLabel,
-    avatarColor: s02StockListFixtures.stock.avatarColor,
-    disclosures: s02StockListFixtures.disclosures,
+    corpName: s02StockDetailFixtures.stock.corpName,
+    stockCode: s02StockDetailFixtures.stock.stockCode,
+    avatarLabel: s02StockDetailFixtures.stock.avatarLabel,
+    avatarColor: s02StockDetailFixtures.stock.avatarColor,
+    disclosures: s02StockDetailFixtures.disclosures,
+    news: s02StockDetailFixtures.news,
+    assistantName: '젤리',
     status: 'default',
+    newsStatus: 'default',
+    defaultTab: 'disclosures',
     defaultType: 'all',
     defaultPeriod: '3m',
     isEndOfList: true,
@@ -30,14 +34,29 @@ const meta: Meta<typeof S02StockListScreen> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof S02StockListScreen>;
+type Story = StoryObj<typeof S02StockDetailScreen>;
 
 export const Default: Story = {
-  name: '기본 상태',
+  name: '기본 상태 (공시 탭)',
+};
+
+export const NewsTab: Story = {
+  name: '뉴스 탭 (v2)',
+  args: {
+    defaultTab: 'news',
+  },
+};
+
+export const NewsEmpty: Story = {
+  name: '뉴스 탭 (빈 상태)',
+  args: {
+    defaultTab: 'news',
+    news: [],
+  },
 };
 
 export const FilteredByEarnings: Story = {
-  name: '유형 필터 (실적)',
+  name: '공시 유형 필터 (실적)',
   args: {
     defaultType: '실적',
   },
@@ -64,16 +83,6 @@ export const EmptyAll: Story = {
     disclosures: [],
     defaultType: 'all',
     defaultPeriod: '3m',
-  },
-};
-
-export const EmptyFiltered: Story = {
-  name: '빈 상태 (필터 0건)',
-  args: {
-    status: 'empty',
-    disclosures: [],
-    defaultType: '주주환원',
-    defaultPeriod: '1m',
   },
 };
 
