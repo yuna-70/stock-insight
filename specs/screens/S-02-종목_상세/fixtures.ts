@@ -116,6 +116,7 @@ export const stockNewsFixture: StockNewsItem[] = [
 
 export const s02StockDetailFixtures = {
   stock: samsungStockMeta,
+  aiPrompt: '오늘 삼성전자 어때?',
   disclosures: stockDisclosuresFixture,
   news: stockNewsFixture,
 };

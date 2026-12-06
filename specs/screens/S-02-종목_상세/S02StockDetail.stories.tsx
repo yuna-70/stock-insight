@@ -24,6 +24,7 @@ const meta: Meta<typeof S02StockDetailScreen> = {
     disclosures: s02StockDetailFixtures.disclosures,
     news: s02StockDetailFixtures.news,
     assistantName: '젤리',
+    aiPrompt: s02StockDetailFixtures.aiPrompt,
     status: 'default',
     newsStatus: 'default',
     defaultTab: 'disclosures',
@@ -80,6 +81,7 @@ export const EmptyAll: Story = {
   name: '빈 상태 (전체 0건)',
   args: {
     status: 'empty',
+    aiPrompt: null,
     disclosures: [],
     defaultType: 'all',
     defaultPeriod: '3m',

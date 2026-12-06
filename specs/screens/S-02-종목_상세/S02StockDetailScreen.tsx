@@ -38,6 +38,8 @@ export interface S02StockDetailScreenProps {
   defaultTab?: S02DetailTab;
   /** AI 닉네임 (기본: '젤리') */
   assistantName?: string;
+  /** 최신 소식 기반 AI 추천 질문 (없으면 `오늘 {종목명} 어때?` 폴백) */
+  aiPrompt?: string | null;
   /** 관심 종목 초기 상태 */
   defaultWatchlisted?: boolean;
   disclosures: readonly StockDisclosureItem[];
@@ -50,7 +52,7 @@ export interface S02StockDetailScreenProps {
   showPeriodSheetPreview?: boolean;
   onBack?: () => void;
   onGoHome?: () => void;
-  onAskAi?: (corpName: string) => void;
+  onAskAi?: (prompt: string) => void;
   onToggleWatchlist?: (next: boolean) => void;
   onRetry?: () => void;
   onRetryNews?: () => void;
@@ -80,6 +82,7 @@ export function S02StockDetailScreen({
   newsStatus = 'default',
   defaultTab = 'disclosures',
   assistantName = '젤리',
+  aiPrompt,
   defaultWatchlisted = false,
   disclosures,
   news = [],
@@ -116,6 +119,7 @@ export function S02StockDetailScreen({
   const periodLabel = getPeriodLabel(selectedPeriod);
   const isNotFound = effectiveStatus === 'notFound';
   const trimmedAiName = assistantName.trim() || '젤리';
+  const resolvedAiPrompt = aiPrompt?.trim() || (corpName ? `오늘 ${corpName} 어때?` : '');
 
   const handleToggleWatchlist = () => {
     const next = !isWatchlisted;
@@ -159,14 +163,19 @@ export function S02StockDetailScreen({
               {corpName && (
                 <button
                   type="button"
-                  onClick={() => onAskAi?.(corpName)}
-                  className="group flex min-h-12 w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg bg-card px-3.5 py-2.5 text-left shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)] transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
+                  onClick={() => onAskAi?.(resolvedAiPrompt)}
+                  className="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg bg-card px-3.5 py-2.5 text-left shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)] transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <BrandSymbol size="sm" />
-                    <span className="truncate text-caption font-semibold text-ink">
-                      {trimmedAiName}에게 {corpName} 물어보기
-                    </span>
+                    <div className="min-w-0">
+                      <span className="block truncate text-micro font-medium text-faint">
+                        {trimmedAiName}에게 물어보기
+                      </span>
+                      <span className="block truncate text-caption font-semibold text-ink">
+                        {resolvedAiPrompt}
+                      </span>
+                    </div>
                   </div>
                   <ArrowUpRight
                     aria-hidden="true"
