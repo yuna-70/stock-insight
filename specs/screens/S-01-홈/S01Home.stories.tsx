@@ -29,9 +29,12 @@ const meta: Meta<typeof S01HomeScreen> = {
 export default meta;
 type Story = StoryObj<typeof S01HomeScreen>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  name: '기본 상태',
+};
 
 export const SearchDropdown: Story = {
+  name: '검색 드롭다운',
   args: {
     defaultSearchQuery: '삼성',
     forceSearchDropdown: true,
@@ -39,6 +42,7 @@ export const SearchDropdown: Story = {
 };
 
 export const UnsupportedStock: Story = {
+  name: '미지원 종목 안내',
   args: {
     defaultSearchQuery: '카카오',
     defaultUnsupportedStock: {
@@ -50,6 +54,7 @@ export const UnsupportedStock: Story = {
 };
 
 export const NoSearchMatch: Story = {
+  name: '검색 결과 없음',
   args: {
     defaultSearchQuery: '테슬라',
     forceSearchDropdown: true,
@@ -57,6 +62,7 @@ export const NoSearchMatch: Story = {
 };
 
 export const Loading: Story = {
+  name: '로딩 상태',
   args: {
     status: 'loading',
     weeklyCount: 0,
@@ -64,6 +70,7 @@ export const Loading: Story = {
 };
 
 export const Empty: Story = {
+  name: '빈 상태',
   args: {
     status: 'empty',
     disclosures: [],
@@ -72,6 +79,7 @@ export const Empty: Story = {
 };
 
 export const Error: Story = {
+  name: '오류 상태',
   args: {
     status: 'error',
     disclosures: [],
@@ -80,6 +88,7 @@ export const Error: Story = {
 };
 
 export const WithoutTimestamp: Story = {
+  name: '수집 시각 없음',
   args: {
     lastUpdatedLabel: null,
   },

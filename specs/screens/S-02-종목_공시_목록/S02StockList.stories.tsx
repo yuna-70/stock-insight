@@ -31,27 +31,33 @@ const meta: Meta<typeof S02StockListScreen> = {
 export default meta;
 type Story = StoryObj<typeof S02StockListScreen>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  name: '기본 상태',
+};
 
 export const FilteredByEarnings: Story = {
+  name: '유형 필터 (실적)',
   args: {
     defaultType: '실적',
   },
 };
 
 export const PeriodSheetOpen: Story = {
+  name: '기간 선택 시트',
   args: {
     showPeriodSheetPreview: true,
   },
 };
 
 export const Loading: Story = {
+  name: '로딩 상태',
   args: {
     status: 'loading',
   },
 };
 
 export const EmptyAll: Story = {
+  name: '빈 상태 (전체 0건)',
   args: {
     status: 'empty',
     disclosures: [],
@@ -61,6 +67,7 @@ export const EmptyAll: Story = {
 };
 
 export const EmptyFiltered: Story = {
+  name: '빈 상태 (필터 0건)',
   args: {
     status: 'empty',
     disclosures: [],
@@ -70,6 +77,7 @@ export const EmptyFiltered: Story = {
 };
 
 export const NotFound: Story = {
+  name: '찾을 수 없음 (404)',
   args: {
     status: 'notFound',
     disclosures: [],
@@ -77,6 +85,7 @@ export const NotFound: Story = {
 };
 
 export const Error: Story = {
+  name: '오류 상태',
   args: {
     status: 'error',
     disclosures: [],
