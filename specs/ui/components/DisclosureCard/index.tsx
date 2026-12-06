@@ -97,7 +97,7 @@ export function DisclosureCard({
                   size="sm"
                   className="h-5 w-5 rounded-full text-[9px]"
                 />
-                <span className="truncate text-caption font-bold text-ink">{corpName}</span>
+                <span className="truncate text-caption font-semibold text-ink">{corpName}</span>
               </>
             )}
             {showBadges && <Badge variant="type">{typeLabel}</Badge>}

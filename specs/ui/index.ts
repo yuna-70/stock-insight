@@ -63,6 +63,7 @@ export {
   type FinancialNumberRow,
   type FinancialNumbersTableProps,
   type HomeAiPromptCardProps,
+  type HomeAiPromptStatus,
   type HomeHeaderProps,
   type PeriodFilterBarProps,
   type PeriodOptionListProps,
