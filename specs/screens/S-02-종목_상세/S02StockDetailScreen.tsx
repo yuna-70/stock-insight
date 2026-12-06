@@ -400,7 +400,7 @@ export function S02StockDetailScreen({
                   className="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-2.5 rounded-2xl rounded-br-xs bg-soft/65 px-3.5 py-2.5 text-left transition-all duration-150 hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <BrandSymbol size="sm" className="shrink-0" />
+                    <BrandSymbol size="sm" pose="searching" className="h-7 w-7 shrink-0" />
                     <div className="min-w-0">
                       <span className="block truncate text-micro font-medium text-faint">
                         {trimmedAiName}에게 물어보기

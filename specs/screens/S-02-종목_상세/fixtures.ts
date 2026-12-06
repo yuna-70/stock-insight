@@ -120,7 +120,7 @@ export const stockDisclosuresFixture: StockDisclosureItem[] = [
     isCorrection: false,
     title: '분기보고서 (2026.09)',
     summaryLine: '메모리 수익성 회복과 플래그십 스마트폰 호조로 영업이익률 11.6%를 기록했어요',
-    highlights: [{ label: '영업이익률', value: '11.6%', tone: 'up' }],
+    highlights: [{ label: '영업이익률', value: '11.6%', tone: 'neutral' }],
     dateLabel: '10.15',
   },
 ];

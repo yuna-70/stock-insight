@@ -18,10 +18,8 @@ const meta: Meta<typeof S05NewsScreen> = {
   ],
   args: {
     items: s05NewsFixtures.items,
-    stocks: s05NewsFixtures.stocks,
     status: 'default',
-    defaultStockCode: 'all',
-    defaultType: 'all',
+    defaultKind: 'all',
     isEndOfList: true,
     showBottomNav: true,
   },
@@ -31,14 +29,7 @@ export default meta;
 type Story = StoryObj<typeof S05NewsScreen>;
 
 export const Default: Story = {
-  name: '기본 상태',
-};
-
-export const FilteredByStock: Story = {
-  name: '종목 필터 (삼성전자)',
-  args: {
-    defaultStockCode: '005930',
-  },
+  name: '기본 상태 (통합 피드)',
 };
 
 export const Loading: Story = {

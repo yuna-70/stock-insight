@@ -60,7 +60,7 @@ export function HomeAiPromptCard({
         onClick={onOpenChat}
         className="group flex w-full cursor-pointer items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <BrandSymbol size="md" />
+        <BrandSymbol size="md" pose="searching" />
         <div className="min-w-0">
           <h2 className="truncate text-body font-bold text-ink">{resolvedTitle}</h2>
           {resolvedSubtitle && <p className="truncate text-micro text-faint">{resolvedSubtitle}</p>}

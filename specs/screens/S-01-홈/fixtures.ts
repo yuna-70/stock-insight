@@ -57,7 +57,7 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
     title: '영업(잠정)실적(공정공시)',
     summaryLine: 'HBM3E 판매 호조로 역대 최대 분기 영업이익을 냈어요',
     highlights: [
-      { label: '영업이익', value: '7조 300억', tone: 'up' },
+      { label: '영업이익', value: '7조 300억', tone: 'neutral' },
       { label: '기록', value: '역대 최대', tone: 'neutral' },
     ],
     dateLabel: '어제',
