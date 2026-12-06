@@ -90,9 +90,16 @@ export const recentDisclosuresFixture: HomeDisclosureItem[] = [
   },
 ];
 
+export const aiPromptsFixture: readonly string[] = [
+  '삼성전자 이번 3분기 실적 어땠어?',
+  'SK하이닉스 영업이익이 얼마나 늘었어?',
+  '배당 결정 공시는 뭘 봐야 해?',
+];
+
 export const s01HomeFixtures = {
   lastUpdatedLabel: '12.04 16:10 기준',
   weeklyCount: 2,
+  aiPrompts: aiPromptsFixture,
   supportedStocks: supportedStocksFixture,
   searchCandidates: searchCandidatesFixture,
   recentDisclosures: recentDisclosuresFixture,

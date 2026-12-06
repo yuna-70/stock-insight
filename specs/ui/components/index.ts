@@ -35,6 +35,7 @@ export {
   type FinancialNumberRow,
 } from './EarningsKpiGrid';
 export { FinancialNumbersTable, type FinancialNumbersTableProps } from './FinancialNumbersTable';
+export { HomeAiPromptCard, type HomeAiPromptCardProps } from './HomeAiPromptCard';
 export { HomeHeader, type HomeHeaderProps } from './HomeHeader';
 export {
   PeriodFilterBar,

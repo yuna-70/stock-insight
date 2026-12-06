@@ -20,8 +20,7 @@ const meta: Meta<typeof S01HomeScreen> = {
     lastUpdatedLabel: s01HomeFixtures.lastUpdatedLabel,
     weeklyCount: s01HomeFixtures.weeklyCount,
     disclosures: s01HomeFixtures.recentDisclosures,
-    supportedStocks: s01HomeFixtures.supportedStocks,
-    searchCandidates: s01HomeFixtures.searchCandidates,
+    aiPrompts: s01HomeFixtures.aiPrompts,
     status: 'default',
     showBottomNav: true,
   },
@@ -32,34 +31,6 @@ type Story = StoryObj<typeof S01HomeScreen>;
 
 export const Default: Story = {
   name: '기본 상태',
-};
-
-export const SearchDropdown: Story = {
-  name: '검색 드롭다운',
-  args: {
-    defaultSearchQuery: '삼성',
-    forceSearchDropdown: true,
-  },
-};
-
-export const UnsupportedStock: Story = {
-  name: '미지원 종목 안내',
-  args: {
-    defaultSearchQuery: '카카오',
-    defaultUnsupportedStock: {
-      stockCode: '035720',
-      corpName: '카카오',
-      isSupported: false,
-    },
-  },
-};
-
-export const NoSearchMatch: Story = {
-  name: '검색 결과 없음',
-  args: {
-    defaultSearchQuery: '테슬라',
-    forceSearchDropdown: true,
-  },
 };
 
 export const Loading: Story = {

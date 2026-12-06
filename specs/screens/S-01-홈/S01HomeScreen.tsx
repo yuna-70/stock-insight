@@ -5,20 +5,17 @@ import {
   DisclaimerFooter,
   DisclosureCard,
   DisclosureCardSkeleton,
+  HomeAiPromptCard,
   PageShell,
   StateView,
-  StockSearchBar,
-  SupportedStockChips,
   type BottomNavTab,
-  type StockSearchResult,
-  type SupportedStockItem,
 } from '../../ui';
 import type { HomeDisclosureItem } from './fixtures';
 
 export type S01FeedStatus = 'default' | 'loading' | 'empty' | 'error';
 
 export interface S01HomeScreenProps {
-  /** 헤더 우측 마지막 수집 시각 (null이면 숨김) */
+  /** 마지막 수집 시각 (null이면 '최근 90일' 표시) */
   lastUpdatedLabel?: string | null;
   /** 피드 상태 */
   status?: S01FeedStatus;
@@ -26,20 +23,13 @@ export interface S01HomeScreenProps {
   disclosures: readonly HomeDisclosureItem[];
   /** 이번 주 올라온 공시 건수 (0이면 숨김) */
   weeklyCount?: number;
-  /** 지원 종목 목록 (stock_code 순) */
-  supportedStocks: readonly SupportedStockItem[];
-  /** 전체 상장사 검색 후보 */
-  searchCandidates: readonly StockSearchResult[];
-  /** 검색창 초기어 (스토리북 시뮬레이션용) */
-  defaultSearchQuery?: string;
-  /** 검색 드롭다운 강제 열림 (스토리북 시뮬레이션용) */
-  forceSearchDropdown?: boolean;
-  /** 미지원 종목 인라인 안내 초기값 (스토리북 시뮬레이션용) */
-  defaultUnsupportedStock?: StockSearchResult | null;
+  /** AI 추천 질문 목록 */
+  aiPrompts?: readonly string[];
   /** 하단 Liquid Glass BottomNav 노출 여부 (v2+) */
   showBottomNav?: boolean;
+  onSelectPrompt?: (prompt: string) => void;
+  onOpenChat?: () => void;
   onSelectDisclosure?: (rceptNo: string) => void;
-  onSelectStock?: (stockCode: string) => void;
   onRetry?: () => void;
 }
 
@@ -48,14 +38,11 @@ export function S01HomeScreen({
   status = 'default',
   disclosures,
   weeklyCount = 0,
-  supportedStocks,
-  searchCandidates,
-  defaultSearchQuery = '',
-  forceSearchDropdown = false,
-  defaultUnsupportedStock = null,
+  aiPrompts = [],
   showBottomNav = true,
+  onSelectPrompt,
+  onOpenChat,
   onSelectDisclosure,
-  onSelectStock,
   onRetry,
 }: S01HomeScreenProps) {
   const [activeTab, setActiveTab] = useState<BottomNavTab>('home');
@@ -68,17 +55,12 @@ export function S01HomeScreen({
         >
           <h1 className="sr-only">홈</h1>
 
-          {/* 1. 종목 검색 */}
-          <section aria-label="종목 검색">
-            <StockSearchBar
-              candidates={searchCandidates}
-              supportedStocks={supportedStocks}
-              defaultValue={defaultSearchQuery}
-              forceDropdownOpen={forceSearchDropdown}
-              defaultUnsupportedStock={defaultUnsupportedStock}
-              onSelectSupported={(stock) => onSelectStock?.(stock.stockCode)}
-            />
-          </section>
+          {/* 1. AI 추천 질문 */}
+          <HomeAiPromptCard
+            prompts={aiPrompts}
+            onSelectPrompt={onSelectPrompt}
+            onOpenChat={onOpenChat}
+          />
 
           {/* 2. 최근 공시 피드 */}
           <section aria-label="최근 공시" className="space-y-3">
@@ -147,30 +129,19 @@ export function S01HomeScreen({
             )}
           </section>
 
-          {/* 4. 지원 종목 (에러 상태에서는 숨김) */}
-          {status !== 'error' && supportedStocks.length > 0 && (
-            <section aria-label="지원 종목" className="space-y-2.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-body font-bold text-ink">지원 종목</h2>
-                <span className="text-micro font-medium text-faint tabular-nums">
-                  {supportedStocks.length}개 종목
-                </span>
-              </div>
-              <SupportedStockChips
-                stocks={supportedStocks}
-                onSelectStock={(stock) => onSelectStock?.(stock.stockCode)}
-              />
-            </section>
-          )}
-
-          {/* 5. 면책 문구 */}
+          {/* 3. 면책 문구 */}
           <DisclaimerFooter />
         </PageShell>
       </div>
 
       {showBottomNav && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40">
-          <BottomNav activeTab={activeTab} onTabChange={setActiveTab} position="static" />
+          <BottomNav
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            onSymbolClick={onOpenChat}
+            position="static"
+          />
         </div>
       )}
     </div>
