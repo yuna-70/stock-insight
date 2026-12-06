@@ -1,0 +1,80 @@
+{
+  "components": {
+    "ui-components-chatinputbar": {
+      "id": "ui-components-chatinputbar",
+      "name": "ChatInputBar",
+      "path": "./ui/components/ChatInputBar/index.stories.tsx",
+      "import": "import { ChatInputBar } from './index';",
+      "stories": {
+        "ui-components-chatinputbar--default": {
+          "id": "ui-components-chatinputbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ChatInputBar />;",
+          "template": [
+            "const Default = () => <ChatInputBar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "ui-components-chatinputbar--typed": {
+          "id": "ui-components-chatinputbar--typed",
+          "name": "Typed",
+          "snippet": "const Typed = () => <ChatInputBar defaultValue=\"SK하이닉스 배당 얼마야?\" />;",
+          "template": [
+            "const Typed = () => <ChatInputBar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"SK하이닉스 배당 얼마야?\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "ui-components-chatinputbar--disabled": {
+          "id": "ui-components-chatinputbar--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <ChatInputBar disabled />;",
+          "template": [
+            "const Disabled = () => <ChatInputBar",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

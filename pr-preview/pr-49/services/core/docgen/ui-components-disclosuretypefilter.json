@@ -1,0 +1,138 @@
+{
+  "components": {
+    "ui-components-disclosuretypefilter": {
+      "id": "ui-components-disclosuretypefilter",
+      "path": "./ui/components/DisclosureTypeFilter/index.stories.tsx",
+      "name": "DisclosureTypeFilter",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DisclosureTypeFilter",
+        "exportName": "DisclosureTypeFilter",
+        "filePath": "ui/components/DisclosureTypeFilter/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"all\" | \"실적\" | \"회사계획\" | \"주주환원\"",
+              "value": [
+                {
+                  "value": "\"all\""
+                },
+                {
+                  "value": "\"실적\""
+                },
+                {
+                  "value": "\"회사계획\""
+                },
+                {
+                  "value": "\"주주환원\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureTypeFilterProps",
+              "fileName": "ui/components/DisclosureTypeFilter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureTypeFilterProps",
+                "fileName": "ui/components/DisclosureTypeFilter/index.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: DisclosureTypeOption) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureTypeFilterProps",
+              "fileName": "ui/components/DisclosureTypeFilter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureTypeFilterProps",
+                "fileName": "ui/components/DisclosureTypeFilter/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureTypeFilterProps",
+              "fileName": "ui/components/DisclosureTypeFilter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureTypeFilterProps",
+                "fileName": "ui/components/DisclosureTypeFilter/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"all\" | \"실적\" | \"회사계획\" | \"주주환원\"",
+            "name": "enum",
+            "value": [
+              "all",
+              "실적",
+              "회사계획",
+              "주주환원"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | \"실적\" | \"회사계획\" | \"주주환원\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: DisclosureTypeOption) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: DisclosureTypeOption) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
