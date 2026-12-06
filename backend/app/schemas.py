@@ -21,9 +21,17 @@ from pydantic import BaseModel, ConfigDict, Field
 
 # ── 정해진 값만 오는 칸 ────────────────────────────────
 # Literal: 이 값들 중 하나만 허용. /docs에도 고를 수 있는 값 목록으로 보인다
-DisclosureType = Literal["실적", "회사계획", "주주환원", "기타"]
+DisclosureType = Literal["earnings", "plan", "shareholder_return", "other"]
 Scope = Literal["당해실적", "누계실적"]
 
+DISCLOSURE_TYPE_EN_TO_KO = {
+    "earnings": "실적",
+    "plan": "회사계획",
+    "shareholder_return": "주주환원",
+    "other": "기타",
+}
+
+DISCLOSURE_TYPE_KO_TO_EN = {ko: en for en, ko in DISCLOSURE_TYPE_EN_TO_KO.items()}
 
 # ── 공시 상세 안의 작은 조각들 ─────────────────────────
 

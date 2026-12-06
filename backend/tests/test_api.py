@@ -30,7 +30,7 @@ FAKE_LIST = {
             "rcept_no": "20261029800087",
             "rcept_dt": "2026-10-29",
             "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
-            "type": "실적",
+            "type": "earnings",
             "summary": "매출 1,952,532억원",
             "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
         }
@@ -41,7 +41,7 @@ FAKE_DETAIL = {
     "rcept_no": "20261029800087",
     "rcept_dt": "2026-10-29",
     "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
-    "type": "실적",
+    "type": "earnings",
     "corp_name": "삼성전자",
     # 숫자 한 줄을 꼭 넣는다 (빈 목록이면 NumberRow 검사를 한 번도 거치지 않음)
     "numbers": [
@@ -78,7 +78,7 @@ FAKE_RECENT = {
             "rcept_no": "20261029800087",
             "rcept_dt": "2026-10-29",
             "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
-            "type": "실적",
+            "type": "earnings",
             "summary": "매출 1,952,532억원",
             "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
             "corp_name": "삼성전자",
@@ -134,11 +134,19 @@ def test_list_bad_type():
     assert response.json()["detail"][0]["loc"] == ["query", "type"]
 
 
+def test_list_korean_type():
+    """정해진 4개가 아닌 type이면 422. 서비스까지 가지 않아서 바꿔치기 불필요"""
+    response = client.get("/stocks/005930/disclosures", params={"type": "실적"})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["query", "type"]
+
+
 def test_list_type_ok(monkeypatch):
-    """정해진 값(실적)이면 지금처럼 200"""
+    """정해진 값(earnings)이면 지금처럼 200"""
     monkeypatch.setattr(disclosures, "get_disclosures", lambda *args, **kwargs: FAKE_LIST)
 
-    response = client.get("/stocks/005930/disclosures", params={"type": "실적"})
+    response = client.get("/stocks/005930/disclosures", params={"type": "earnings"})
 
     assert response.status_code == 200
 

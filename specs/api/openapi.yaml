@@ -23,10 +23,10 @@ paths:
         schema:
           anyOf:
           - enum:
-            - 실적
-            - 회사계획
-            - 주주환원
-            - 기타
+            - earnings
+            - plan
+            - shareholder_return
+            - other
             type: string
           - type: 'null'
           title: Type
@@ -84,10 +84,10 @@ paths:
         schema:
           anyOf:
           - enum:
-            - 실적
-            - 회사계획
-            - 주주환원
-            - 기타
+            - earnings
+            - plan
+            - shareholder_return
+            - other
             type: string
           - type: 'null'
           title: Type
@@ -310,10 +310,10 @@ components:
         type:
           type: string
           enum:
-          - 실적
-          - 회사계획
-          - 주주환원
-          - 기타
+          - earnings
+          - plan
+          - shareholder_return
+          - other
           title: Type
           description: 공시 유형
         dart_url:
@@ -383,10 +383,10 @@ components:
         type:
           type: string
           enum:
-          - 실적
-          - 회사계획
-          - 주주환원
-          - 기타
+          - earnings
+          - plan
+          - shareholder_return
+          - other
           title: Type
           description: 공시 유형
         dart_url:
@@ -517,10 +517,10 @@ components:
         type:
           type: string
           enum:
-          - 실적
-          - 회사계획
-          - 주주환원
-          - 기타
+          - earnings
+          - plan
+          - shareholder_return
+          - other
           title: Type
           description: 공시 유형
         dart_url:
