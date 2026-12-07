@@ -229,6 +229,14 @@ components:
           title: History
           description: 이어서 묻기용 이전 대화. 몇 개까지 보낼지는 BE 협의
           default: []
+        rcept_no:
+          anyOf:
+          - type: string
+            maxLength: 14
+            minLength: 14
+          - type: 'null'
+          title: Rcept No
+          description: '공시 상세(S-03) 질문 버튼에서만 보냄. 그 공시를 먼저 보고 답한다. 가운데 젤리 버튼에서는 보내지 않음(문맥 없이 질문 글자만으로 답함)'
       type: object
       required:
       - question
