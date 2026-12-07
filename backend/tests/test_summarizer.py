@@ -1,9 +1,10 @@
 """
 요약 입력·검증 함수 테스트 (LLM은 부르지 않음)
 
-- fmt: .00 없애기(v2), None은 '없음'
+- fmt: 소수점 끝의 0 없애기(v2 .00 → v3 782.50도), None은 '없음'
 - extract_numbers: 부호 떼기(v2, SK하이닉스 -58.7% 오탐 방지)
 - find_unknown_numbers: 지어낸 숫자, 부분 일치('1,952'), 본문에만 있는 숫자까지 잡기
+- DisclosureSummary: short_summary 끝의 마침표 지우기(v3)
 
 실행: pytest   (backend/ 폴더에서)
 """
@@ -18,6 +19,7 @@ from app.llm.summarizer import (
 )
 
 # build_message가 만드는 모양의 입력 (검증할 때 '정답지')
+# 이름표(당기·전기대비)는 v2 모양 그대로 둔다: 여기서는 숫자 검증만 보니까 이름표는 결과에 영향 없음
 MESSAGE = "매출액 / 당해실적: 당기 1,952,532억원, 전기대비 13.85%, 전기대비 -58.7%"
 
 
@@ -28,12 +30,18 @@ def make_summary(short_summary: str, summary: str, evidence: list[str]) -> Discl
 
 # ── fmt ─────────────────────────────────────────────
 def test_fmt_none():
+    """값이 없으면 '없음' (LLM이 0으로 착각하지 않게)"""
     assert fmt(None, "억원") == "없음"
 
 
 def test_fmt_drop_zero_decimal():
     """v2: 조원→억원 변환에서 생긴 .00 없애기"""
     assert fmt(Decimal("1952500.00"), "억원") == "1,952,500억원"
+
+
+def test_fmt_drop_trailing_zero():
+    """v3: DB에서 Decimal('782.50')로 와도 끝의 0을 지운다 (LLM이 782.50%를 그대로 베끼던 문제)"""
+    assert fmt(Decimal("782.50"), "%") == "782.5%"
 
 
 def test_fmt_keep_real_decimal():
@@ -43,6 +51,7 @@ def test_fmt_keep_real_decimal():
 
 # ── extract_numbers ─────────────────────────────────
 def test_extract_numbers():
+    """쉼표가 든 금액과 소수 %를 각각 하나의 숫자로 뽑는다"""
     assert extract_numbers("당기 1,952,532억원, 13.85%") == {"1,952,532", "13.85"}
 
 
@@ -90,3 +99,14 @@ def test_verify_decrease_word():
         ["58.7%"],
     )
     assert find_unknown_numbers(out, MESSAGE) == []
+
+
+# ── DisclosureSummary ───────────────────────────────
+def test_short_summary_strip_period():
+    """v3: LLM이 short_summary 끝에 마침표를 붙여도 지운다 (목록 한 줄은 마침표 없이 통일)"""
+    out = make_summary(
+        "작년 같은 분기보다 매출이 13.85% 늘었어요.",
+        "요약 본문이에요.",
+        ["13.85%"],
+    )
+    assert out.short_summary == "작년 같은 분기보다 매출이 13.85% 늘었어요"
