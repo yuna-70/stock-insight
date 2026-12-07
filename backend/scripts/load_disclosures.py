@@ -76,8 +76,9 @@ def fetch_disclosures(api_key: str, corp_code: str) -> list[tuple]:
         for item in data["list"]:
             report_nm = item["report_nm"].strip()  # 이름 뒤에 공백이 붙어 옴
             rcept_dt = datetime.strptime(item["rcept_dt"], "%Y%m%d").date()  # 글자 → 날짜
+            rm = item["rm"].strip()  # 비고: '정'이 있으면 정정신고가 나온 원본 (빈 공시는 "" 그대로)
             # 튜플 순서 = INSERT 컬럼 순서
-            rows.append((item["rcept_no"], corp_code, report_nm, rcept_dt, classify(report_nm)))
+            rows.append((item["rcept_no"], corp_code, report_nm, rcept_dt, classify(report_nm), rm))
 
         # 마지막 페이지면 끝, 아니면 다음 페이지
         if page_no >= data["total_page"]:
@@ -91,11 +92,12 @@ def fetch_disclosures(api_key: str, corp_code: str) -> list[tuple]:
 def save_disclosures(database_url: str, rows: list[tuple]) -> int:
     """공시 튜플들을 DB에 저장하고, 실제로 새로 들어간 개수를 돌려준다."""
     sql = (
-        "INSERT INTO disclosures (rcept_no, corp_code, report_nm, rcept_dt, type) "
-        "VALUES (%s, %s, %s, %s, %s) "
+        "INSERT INTO disclosures (rcept_no, corp_code, report_nm, rcept_dt, type, rm) "
+        "VALUES (%s, %s, %s, %s, %s, %s) "
         # 공시 내용은 고쳐지지 않으니 그대로 두고(정정은 새 공시로 올라옴),
         # type은 우리가 붙인 분류라 규칙이 바뀌면 최신 규칙으로 다시 붙인다
-        "ON CONFLICT (rcept_no) DO UPDATE SET type = EXCLUDED.type;"
+        # rm도 다시 받는다: 정정신고가 나중에 나오면 원본의 비고가 '유' → '유정'으로 바뀌어서
+        "ON CONFLICT (rcept_no) DO UPDATE SET type = EXCLUDED.type, rm = EXCLUDED.rm;"
     )
 
     with psycopg.connect(database_url) as conn:
@@ -135,7 +137,7 @@ def main():
     print(f"[샘플] {rows[0]}")
 
     inserted = save_disclosures(database_url, rows)
-    print(f"[저장] 새로 {inserted}개 저장, {len(rows) - inserted}개는 이미 있어서 건너뜀")
+    print(f"[저장] 새로 {inserted}개 저장, {len(rows) - inserted}개는 이미 있어서 type·rm만 갱신")
 
 
 # 이 파일을 직접 실행할 때만 main()을 돈다

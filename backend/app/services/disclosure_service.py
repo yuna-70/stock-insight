@@ -18,8 +18,7 @@ from app.schemas import DISCLOSURE_TYPE_EN_TO_KO, DISCLOSURE_TYPE_KO_TO_EN
 # type을 안 보내면 v1에서 다루는 종류만 (지분변동 등 '기타'는 기본 화면에서 뺌)
 V1_TYPES = ("실적", "회사계획", "주주환원")
 
-# 기간을 안 보내면 최근 3개월 (실적은 분기마다 나와서 최소 1건은 보이게)
-DEFAULT_DAYS = 90
+# DEFAULT_DAYS(최근 90일) 삭제: 목록이 무한 스크롤이라 기간 제한 없이 offset으로 넘긴다
 
 # DART 공시 뷰어 주소. rcept_no만 붙이면 원문 화면으로 바로 간다
 DART_VIEWER_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo="
@@ -40,6 +39,14 @@ HIGHLIGHT_LABELS = {
     "매출액": "매출",
     "영업이익": "영업이익",
 }
+
+# 정정신고가 나온 원본(rm에 '정')과 철회된 공시(rm에 '철')는 목록에서 뺀다
+# rm이 NULL(칸을 추가한 뒤 아직 다시 수집 안 함)이면 빈 글자로 보고 통과시킨다
+# %%: psycopg는 %s를 값 자리로 읽어서, LIKE의 진짜 % 글자는 두 번 쓴다
+HIDE_SUPERSEDED = (
+    "AND COALESCE(d.rm, '') NOT LIKE '%%정%%' "
+    "AND COALESCE(d.rm, '') NOT LIKE '%%철%%' "
+)
 
 
 # ── SQL ──────────────────────────────────────────────
@@ -70,23 +77,28 @@ LATEST_SUMMARY_SQL = (
     "ORDER BY rcept_no, created_at DESC;"
 )
 
-# 지원 종목 전체의 최근 공시 (홈 화면용)
+# 지원 종목 전체의 최근 공시 (홈·소식 화면용)
 # 회사명·종목코드는 corps에만 있어서 JOIN. 순서는 get_disclosures와 같은 규칙 (최신순, 같은 날이면 나중 접수가 위)
+# 정정된 원본·철회 공시는 빼고, 기간 제한 없이 offset으로 다음 페이지 (무한 스크롤)
 RECENT_SQL = (
     "SELECT d.rcept_no, d.rcept_dt, d.report_nm, d.type, c.corp_name, c.stock_code "
     "FROM disclosures d "
     "JOIN corps c ON d.corp_code = c.corp_code "
-    "WHERE d.type = ANY(%s) AND d.rcept_dt >= %s "
+    "WHERE d.type = ANY(%s) "
+    + HIDE_SUPERSEDED +
     "ORDER BY d.rcept_dt DESC, d.rcept_no DESC "
-    "LIMIT %s;"
+    "LIMIT %s OFFSET %s;"                                                             # OFFSET
 )
 
 # 이번 주 공시 수 (홈의 '이번 주 n건' 칩)
 # 목록은 limit개만 가져오니까 개수는 따로 센다. 회사 정보가 필요 없어서 JOIN 없이
+# 목록과 같은 기준으로 세야 해서 정정된 원본·철회 공시는 똑같이 뺀다 
 WEEK_COUNT_SQL = (
     "SELECT COUNT(*) AS n "
     "FROM disclosures d "
-    "WHERE d.type = ANY(%s) AND d.rcept_dt >= %s;"
+    "WHERE d.type = ANY(%s) AND d.rcept_dt >= %s "                                    # 7일 조건 그대로
+    + HIDE_SUPERSEDED +  
+    ";"
 )
 
 # 목록 공시들의 수치 칩 재료를 한 번에 (공시 20개를 20번 조회하지 않음 → N+1 방지)
@@ -282,20 +294,18 @@ def get_disclosures(
     }
 
 
-def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
-    """지원 종목 전체의 최근 공시와 이번 주 건수. 홈 화면용"""
+def get_recent_disclosures(limit: int = 5, type: str | None = None, offset: int = 0) -> dict: 
+    """지원 종목 전체의 최근 공시와 이번 주 건수. 홈·소식 화면용 (정정된 원본·철회 공시는 뺌)""" 
 
     # type이 하나여도 리스트로 감싸서, SQL을 = ANY(%s) 하나로 쓴다
     types = list(V1_TYPES) if type is None else [DISCLOSURE_TYPE_EN_TO_KO[type]]
 
-    today = date.today()
-    since = today - timedelta(days=DEFAULT_DAYS)   # 최근 90일
-    week_since = today - timedelta(days=7)         # 최근 7일
+    week_since = date.today() - timedelta(days=7)   # 최근 7일 ('이번 주 n건') since(90일) 삭제
 
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
             # limit+1개를 가져와서, 넘치면 '더 있다'로 판단 (전체 개수를 따로 세지 않아도 됨)
-            cur.execute(RECENT_SQL, (types, since, limit + 1))   # ① 1개 더
+            cur.execute(RECENT_SQL, (types, limit + 1, offset))   # ① 1개 더 since 빼고 offset
             rows = cur.fetchall()
 
             has_more = len(rows) > limit   # ② limit보다 많이 왔으면 뒤에 더 있음
@@ -325,7 +335,6 @@ def get_recent_disclosures(limit: int = 5, type: str | None = None) -> dict:
 
 
 # ── 상세 ──────────────────────────────────────────────
-
 def get_disclosure(rcept_no: str) -> dict | None:
     """접수번호로 공시 하나의 상세를 DB에서 꺼낸다. 없으면 None."""
 

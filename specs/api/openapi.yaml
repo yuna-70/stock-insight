@@ -83,7 +83,10 @@ paths:
       tags:
       - disclosures
       summary: Read Recent Disclosures
-      description: 지원 종목 전체의 최근 공시와 이번 주 건수 (홈 화면용)
+      description: '지원 종목 전체의 최근 공시와 이번 주 건수 (홈·소식 화면용)
+
+
+        정정신고가 나온 원본과 철회된 공시는 빼고, 기간 제한 없이 최신순으로 limit개씩'
       operationId: read_recent_disclosures_disclosures_recent_get
       parameters:
       - name: limit
@@ -108,6 +111,14 @@ paths:
             type: string
           - type: 'null'
           title: Type
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
       responses:
         '200':
           description: Successful Response
