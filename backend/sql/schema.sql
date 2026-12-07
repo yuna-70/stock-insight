@@ -23,14 +23,15 @@ CREATE TABLE corps (
 
 
 -- 공시 목록
--- list.json에서 주기적으로 받아 새 것만 추가
+-- list.json에서 주기적으로 받아 새 것은 추가, 이미 있으면 type·rm만 갱신
 -- rcept_no가 공시마다 하나뿐이라 PK = 중복 방지 기준
 CREATE TABLE disclosures (
     rcept_no VARCHAR(14) PRIMARY KEY,                           -- DART 접수번호 14자리
     corp_code VARCHAR(8) NOT NULL REFERENCES corps(corp_code),  -- 어느 회사의 공시인지 (없는 회사코드는 거절됨)
     report_nm VARCHAR(200) NOT NULL,                            -- 공시명. 뒤에 공백이 붙어 와서 strip 후 저장
     rcept_dt DATE NOT NULL,                                     -- 접수일. DATE라서 기간 검색(start~end)이 정확함
-    type VARCHAR(20)                                            -- 실적 / 회사계획 / 주주환원 / 기타. API의 type 필터용
+    type VARCHAR(20),                                           -- 실적 / 회사계획 / 주주환원 / 기타. API의 type 필터용
+    rm VARCHAR(20)                                              -- DART 비고. '정'이 있으면 이후 정정신고가 나온 원본 → 목록에서 숨김 (정정은 나중에 나와서 다시 수집할 때 갱신)
 );
 
 
