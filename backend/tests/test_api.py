@@ -67,6 +67,9 @@ FAKE_DETAIL = {
     "summary_info": None,
     "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800087",
     "disclaimer": "투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.",
+    "stock_code": "005930",
+    "headline": None,
+    "ai_prompt": "삼성전자 이번 실적, 쉽게 설명해 줘"
 }
 
 FAKE_STOCKS = {

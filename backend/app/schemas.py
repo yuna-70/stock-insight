@@ -91,6 +91,19 @@ class DisclosureDetail(DisclosureBase):
     evidence: list[str] = Field(default_factory=list, description="요약에 쓴 숫자를 원문 그대로 옮긴 근거")
     summary_info: SummaryInfo | None = Field(default=None, description="요약을 만든 모델 · 프롬프트 버전 · 시각")
     disclaimer: str = Field(description="투자 권유가 아니라는 안내 문구")
+    stock_code: str = Field(
+        description="종목코드 6자리 (헤더의 종목을 누르면 종목 상세로 이동할 때 사용)",
+        examples=["005930"],
+    )
+    headline: str | None = Field(
+        default=None,
+        description="요약 위에 보여 줄 결론 한 줄 (목록의 한 줄 요약과 같은 문장). 요약이 없으면 null",
+        examples=["작년 같은 분기보다 매출액이 126.88% 늘었어요"],
+    )
+    ai_prompt: str = Field(
+        description="젤리 추천 질문. 회사 이름이 들어 있어서 그대로 /ask의 question으로 보내면 됨 (공시 종류별 고정 문구)",
+        examples=["삼성전자 이번 실적, 쉽게 설명해 줘"],
+    )
 
 
 # ── 공시 목록 ─────────────────────────────────────────
