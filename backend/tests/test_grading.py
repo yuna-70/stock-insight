@@ -13,10 +13,12 @@ from app.llm.grading import (
     direction_correct,
     evidence_covers,
     grade,
+    has_basis,
+    has_direction,
     has_key_number,
     length_ok,
     no_advice,
-    has_direction,
+    no_amount_change,
     no_unverifiable,
     plain_terms,
     yoy_basis,
@@ -132,3 +134,17 @@ def test_jargon_word():
     """'당기'(원문 용어)를 그대로 씀 → 초보자가 모르는 말이라 걸려야 함"""
     out = with_changes(summary=GOOD.summary.replace("매출액은", "당기 매출액은"))
     assert plain_terms(out, MESSAGE) is False
+
+
+# ── 기준 12: 비교 대상 ──────────────────────────────
+def test_no_basis():
+    """short_summary에 '작년 같은 분기보다'가 빠짐 → 몇 %가 무엇보다 늘었는지 몰라서 걸려야 함"""
+    out = with_changes(short_summary=GOOD.short_summary.replace("작년 같은 분기보다 ", ""))
+    assert has_basis(out, MESSAGE) is False
+
+
+# ── 기준 13: 금액 오해 없음 ─────────────────────────
+def test_amount_change():
+    """v3 첫 평가에서 실제로 나온 요약: '1,952,532억원 늘었어요'는 195조가 늘었다로 읽혀서 걸려야 함"""
+    out = with_changes(short_summary="이번 분기 매출액 1,952,532억원 늘었어요")
+    assert no_amount_change(out, MESSAGE) is False

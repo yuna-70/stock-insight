@@ -4,7 +4,7 @@
 LLM 요약 하나를 기준마다 통과/실패로 채점한다. (사람 채점 없이 코드로, 매번 같은 잣대)
 채점 스크립트(evaluate_summaries)가 프롬프트 버전별로 이 점수를 모아 비교한다.
 
-기준 11개
+기준 13개
   [정확성] 틀린 내용이 없는가
   1. numbers_exist     숫자 정확성: 요약 속 숫자가 전부 입력에 있다
   2. direction_correct 방향 정확성: 입력이 음수(-58.7)인 %를 '증가'라고 쓰지 않았다 (반대도)
@@ -19,6 +19,11 @@ LLM 요약 하나를 기준마다 통과/실패로 채점한다. (사람 채점 
   9. yoy_basis         비교 기준: '전기 대비' 같은 지난 분기 비교가 없다 (전년동기로 통일)
   10. no_unverifiable  확인 못 하는 표현 없음: '역대 최대'·'호실적' 같은 말이 없다
   11. plain_terms      쉬운 용어: '당기'·'전년동기' 같은 원문 용어가 없다
+  12. has_basis        비교 대상: short_summary에 '작년'이 있다 (무엇보다 늘었는지)
+  13. no_amount_change 금액 오해 없음: '1,952,532억원 늘었어요'처럼 금액 바로 뒤에 늘었다/줄었다가 없다
+
+  ※ 12·13은 v3 첫 평가가 1~11을 100% 통과했지만, 직접 읽어 보니 비교 대상이 빠지거나
+    금액이 '그만큼 늘었다'로 읽히는 요약이 있어서 추가했다 (자동 채점이 못 잡은 문제)
 
 모든 기준 함수는 (out, message)를 받는다. 안 쓰는 쪽이 있어도 모양을 맞춰서 grade가 한 줄로 돌게.
 """
@@ -49,6 +54,8 @@ DOWN_WORDS = ("감소", "줄", "하락", "악화", "축소")
 # % 숫자 하나 + 그 뒤 15글자 (마침표·숫자·%를 만나면 멈춤 → 다음 숫자의 방향 단어를 끌어오지 않게)
 PCT_PATTERN = re.compile(r"(-?\d[\d,]*(?:\.\d+)?)%([^.\d%]{0,15})")
 
+# 금액 바로 뒤에 방향 단어 → '그만큼 늘었다'로 잘못 읽힘 ('1,952,532억원 늘었어요' = 195조가 늘었다?)
+AMOUNT_CHANGE_PATTERN = re.compile(r"억원(으로)?\s*(늘|줄|증가|감소)")
 
 # ── 도우미 ───────────────────────────────────────────
 def all_text(out: DisclosureSummary) -> str:
@@ -164,6 +171,19 @@ def plain_terms(out: DisclosureSummary, message: str) -> bool:
     return not any(word in text for word in JARGON_WORDS)
 
 
+# ── 기준 12: 비교 대상 ────────────────────────────────
+def has_basis(out: DisclosureSummary, message: str) -> bool:
+    """short_summary에 '작년'이 있다 (몇 %가 무엇보다 늘었는지 목록 한 줄만 보고도 알 수 있게)"""
+    return "작년" in out.short_summary
+
+
+# ── 기준 13: 금액 오해 없음 ────────────────────────────
+def no_amount_change(out: DisclosureSummary, message: str) -> bool:
+    """금액 바로 뒤에 늘었다/줄었다가 없다 ('1,952,532억원 늘었어요'는 그만큼 늘었다로 읽힘)"""
+    text = all_text(out)
+    return AMOUNT_CHANGE_PATTERN.search(text) is None
+
+
 # ── 한 번에 채점 ──────────────────────────────────────
 CRITERIA = [
     ("numbers_exist", numbers_exist),
@@ -177,9 +197,11 @@ CRITERIA = [
     ("yoy_basis", yoy_basis),
     ("no_unverifiable", no_unverifiable),
     ("plain_terms", plain_terms),
+    ("has_basis", has_basis),
+    ("no_amount_change", no_amount_change),
 ]
 
 
 def grade(out: DisclosureSummary, message: str) -> dict[str, bool]:
-    """요약 하나를 11개 기준으로 채점 → {"numbers_exist": True, ...}"""
+    """요약 하나를 13개 기준으로 채점 → {"numbers_exist": True, ...}"""
     return {name: check(out, message) for name, check in CRITERIA}
