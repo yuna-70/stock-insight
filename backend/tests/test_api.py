@@ -268,6 +268,32 @@ def test_recent_limit_too_big():
     assert response.json()["detail"][0]["loc"] == ["query", "limit"]
 
 
+def test_recent_offset_negative():
+    """offset이 음수면 422 (건너뛸 개수는 0부터, 서비스까지 안 가서 바꿔치기 불필요)"""
+    response = client.get("/disclosures/recent", params={"offset": -1})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["query", "offset"]  # offset 때문에 막혔는지
+
+
+def test_recent_offset_passed(monkeypatch):
+    """API가 받은 offset을 서비스에 그대로 넘긴다 (빠뜨리면 기본값 0이라 항상 첫 페이지만 나옴)"""
+    received = {}  # 가짜 서비스가 받은 값을 적어 두는 곳 (스파이)
+
+    def fake_recent(limit, type, offset=0):
+        """진짜 서비스 대신: 받은 offset을 기록하고 가짜 응답을 돌려준다"""
+        received["offset"] = offset
+        return FAKE_RECENT
+
+    monkeypatch.setattr(disclosures, "get_recent_disclosures", fake_recent)
+
+    # 기본값(0)과 다른 값을 보내야 '진짜로 전달됐는지' 알 수 있다 (0이면 빠뜨려도 우연히 통과)
+    response = client.get("/disclosures/recent", params={"offset": 6})
+
+    assert response.status_code == 200
+    assert received["offset"] == 6  # FastAPI가 "6"(글자)을 int로 바꿔서 넘김
+
+
 # ── CORS ────────────────────────────────────────────
 # 허락한 주소는 .env마다 다를 수 있어서 직접 쓰지 않고 main.py의 명단에서 꺼낸다
 ALLOWED_ORIGIN = CORS_ORIGINS[0]
