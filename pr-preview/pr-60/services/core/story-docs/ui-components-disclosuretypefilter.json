@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ui-components-disclosuretypefilter": {
+      "id": "ui-components-disclosuretypefilter",
+      "name": "DisclosureTypeFilter",
+      "path": "./ui/components/DisclosureTypeFilter/index.stories.tsx",
+      "import": "import { DisclosureTypeFilter } from './index';",
+      "stories": {
+        "ui-components-disclosuretypefilter--interactive": {
+          "id": "ui-components-disclosuretypefilter--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => <InteractiveFilter />;",
+          "template": [
+            "const Interactive = () => <InteractiveFilter />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
