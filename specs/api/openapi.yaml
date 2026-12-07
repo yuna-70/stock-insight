@@ -383,6 +383,27 @@ components:
           type: string
           title: Disclaimer
           description: 투자 권유가 아니라는 안내 문구
+        stock_code:
+          type: string
+          title: Stock Code
+          description: 종목코드 6자리 (헤더의 종목을 누르면 종목 상세로 이동할 때 사용)
+          examples:
+          - 005930
+        headline:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Headline
+          description: 요약 위에 보여 줄 결론 한 줄 (목록의 한 줄 요약과 같은 문장). 요약이 없으면 null
+          examples:
+          - 작년 같은 분기보다 매출액이 126.88% 늘었어요
+        ai_prompt:
+          type: string
+          title: Ai Prompt
+          description: 젤리 추천 질문. 회사 이름이 들어 있어서 그대로 /ask의 question으로 보내면 됨 (공시 종류별
+            고정 문구)
+          examples:
+          - 삼성전자 이번 실적, 쉽게 설명해 줘
       type: object
       required:
       - rcept_no
@@ -394,6 +415,8 @@ components:
       - corp_name
       - numbers
       - disclaimer
+      - stock_code
+      - ai_prompt
       title: DisclosureDetail
       description: GET /disclosures/{rcept_no} 응답
     DisclosureItem:
