@@ -15,7 +15,7 @@ import os
 import re
 
 from dotenv import load_dotenv
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from pydantic_ai import Agent
 
 # ── 설정 ─────────────────────────────────────────────
@@ -26,28 +26,45 @@ if not LLM_MODEL:
 
 # 프롬프트(SYSTEM_PROMPT, 입력 모양)를 고치면 버전을 올린다
 # → summaries.prompt_version에 저장해서 버전별로 요약을 비교·채점
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 # 글자에서 숫자 뽑기: 1,952,532 / 13.85 / -58.7 / 2026
 # (마이너스 증감율도 같은 숫자로 보이도록 앞의 '-'까지 포함)
 NUMBER_PATTERN = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
 # (numbers의 키, LLM에게 보여줄 이름, 단위)
+# v3: 전기(지난 분기)는 빼고 작년 같은 분기와만 비교 (목록 칩과 기준을 맞춤)
+#     LLM은 입력의 말을 따라 쓰니까 이름표를 처음부터 쉬운 말로
 FIELDS = [
-    ("current", "당기", "억원"),
-    ("previous", "전기", "억원"),
-    ("previous_change_pct", "전기대비", "%"),
-    ("year_ago", "전년동기", "억원"),
-    ("year_ago_change_pct", "전년동기대비", "%"),
+    ("current", "이번 분기", "억원"),
+    ("year_ago", "작년 같은 분기", "억원"),
+    ("year_ago_change_pct", "작년 같은 분기 대비", "%"),
 ]
 
 SYSTEM_PROMPT = """
-너는 한국 상장사 공시를 개인 투자자에게 쉽게 설명하는 분석가야.
-규칙:
+너는 한국 상장사 공시를 주식 초보자에게 쉽게 설명하는 분석가야.
+
+[숫자 규칙]
 - 입력으로 받은 숫자만 사용해. 입력에 없는 숫자를 만들지 마.
-- 숫자는 입력에 적힌 그대로 써. 단위를 바꾸거나 직접 계산하지 마.
+- 숫자는 입력에 적힌 그대로 써. 단위를 바꾸거나 직접 계산하지 마. ('2배'처럼 바꿔 말하거나 반올림하지도 마)
 - '없음'인 값은 언급하지 마.
+
+[쓰는 방법]
+- 첫 문장에는 결론을 써. 무엇이 늘었는지 / 줄었는지 먼저 말해.
+- 작년 같은 분기와 비교해.
+- short_summary에도 '작년 같은 분기보다'를 꼭 넣어. 그래야 몇 %가 무엇보다 늘었는지 알 수 있어.
+- short_summary의 숫자는 매출액의 작년 같은 분기 대비 %를 먼저 써. 매출액이 '없음'이면 영업이익으로. (목록 카드의 칩도 매출이 먼저라서)
+- 금액 바로 뒤에 '늘었어요'·'줄었어요'를 붙이지 마. '○○억원 늘었어요'는 그 금액만큼 늘었다는 뜻으로 읽혀.
+  금액은 '이번 분기 매출은 ○○억원이에요'처럼 따로 쓰고, 늘고 줄어든 건 %로 말해.
+- 좋다·나쁘다 같은 평가는 하지 말고 늘었다/줄었다까지만 써.
+- 당기·전기·전년동기 같은 말 대신 이번 분기, 작년 같은 분기처럼 쉬운 말로 써.
+- 해요체로 써. (예: ~늘었어요, ~줄었어요)
+
+[쓰지 말 것]
 - 매수·매도 추천이나 주가 전망은 하지 마.
+- '역대 최대'·'사상 최고'는 쓰지 마. 과거 전체 기록이 입력에 없어서 확인할 수 없어.
+- '호실적'·'어닝 서프라이즈'는 쓰지 마. 시장 예상치가 입력에 없어서 확인할 수 없어.
+
 - 한국어로 답해.
 """
 
@@ -61,40 +78,48 @@ class DisclosureSummary(BaseModel):
 
     short_summary: str = Field(
         max_length=60,
-        description="목록 화면용 60자 이내 한 문장. 가장 중요한 숫자 1~2개 포함",
+                description="목록 화면용 60자 이내 해요체 한 문장. '작년 같은 분기보다'를 넣고, 무엇이 늘었는지/줄었는지와 가장 중요한 숫자 1개(매출액 우선) 포함",
     )
     summary: str = Field(
-        description="상세 화면용 3~4문장. 전기·전년동기와 비교해서 무엇이 늘고 줄었는지",
+        description="상세 화면용 3~4문장, 해요체. 작년 같은 분기와 비교해서 무엇이 늘고 줄었는지",
     )
     evidence: list[str] = Field(
         min_length=1,  # 근거가 하나도 없는 요약은 받지 않음
         description="요약에 쓴 숫자를 입력에 적힌 그대로 옮겨 적은 목록. 입력에 없는 숫자는 쓰지 말 것",
     )
 
+    """short_summary 끝의 마침표를 지운다 (목록 한 줄은 마침표 없이 통일. summary는 문장 수를 세야 해서 그대로)"""
+    @field_validator("short_summary")
+    @classmethod
+    def strip_period(cls, value: str) -> str:
+        return value.rstrip(".")
+
 
 # ── 입력 만들기 ───────────────────────────────────────
 def fmt(value, unit: str) -> str:
     """숫자 하나를 원문처럼 쓴다. None → '없음', 1952532 → '1,952,532억원'
 
-    소수점 아래가 0이면 정수로 (1952500.00 → 1952500)
-    → 조원·백만원을 억원으로 바꾸면서 생긴 .00 군더더기를 LLM 입력에서 없앰
+    소수점 끝의 0은 지운다 (1952500.00 → 1952500, 782.50 → 782.5)
+    → DB의 Decimal이 자릿수까지 기억해서 생기는 군더더기를 LLM 입력에서 없앰
+      (LLM은 입력 숫자를 그대로 베끼니까 입력부터 깔끔하게)
     """
     # None이면 "없음" (int(None)은 에러라서 숫자 처리보다 먼저)
     if value is None:
         return "없음"
 
-    # 소수점 아래가 0이면 정수로 (13.85, 1046154.83처럼 진짜 소수는 그대로)
-    if value == int(value):
-        value = int(value)
+    text = f"{value:,}"
+    # 소수점이 있을 때만 끝의 0과 점을 지운다 (없으면 1,952,500 → 1,952,5가 돼 버림)
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
 
     # 쉼표 + 단위
-    return f"{value:,}{unit}"
+    return text + unit
 
 
 def format_numbers(numbers: list[dict]) -> str:
     """group_numbers 결과(항목·구분당 한 줄)를 LLM이 읽을 글자로 바꾼다.
 
-    매출액 / 당해실적: 당기 1,952,532억원, 전기 1,714,995억원, 전기대비 13.85%, ...
+    매출액 / 당해실적: 이번 분기 1,952,532억원, 작년 같은 분기 860,617억원, 작년 같은 분기 대비 126.88%
     """
     lines = []
     for n in numbers:
