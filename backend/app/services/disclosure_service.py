@@ -48,13 +48,24 @@ HIDE_SUPERSEDED = (
     "AND COALESCE(d.rm, '') NOT LIKE '%%철%%' "
 )
 
+# 젤리 추천 질문: 공시 종류 → 질문 ({corp}에 회사 이름이 들어감)
+# 질문만 봐도 어느 회사인지 알도록 회사 이름을 넣는다 (S-04는 화면 문맥을 넘기지 않음)
+AI_PROMPTS = {
+    "실적": "{corp} 이번 실적, 쉽게 설명해 줘",
+    "회사계획": "{corp} 이번 계획, 무슨 뜻이야?",
+}
+# 주주환원은 종류가 하나라서 공시 이름으로 한 번 더 나눈다
+DIVIDEND_PROMPT = "{corp} 이번 배당, 나도 받을 수 있어?"
+TREASURY_PROMPT = "{corp} 이번 자사주 결정, 주주한테 무슨 뜻이야?"
+DEFAULT_PROMPT = "{corp} 이번 공시, 쉽게 설명해 줘"      # 그 밖 (기타, 이름으로 못 나눈 주주환원)
+
 
 # ── SQL ──────────────────────────────────────────────
 # 값은 전부 %s로 따로 넘긴다 (글자에 직접 붙이지 않음 → SQL 인젝션 방지)
 CORP_SQL = "SELECT corp_code, corp_name FROM corps WHERE stock_code = %s;"
 
 DETAIL_SQL = (
-    "SELECT d.rcept_no, d.rcept_dt, d.report_nm, d.type, c.corp_name "
+    "SELECT d.rcept_no, d.rcept_dt, d.report_nm, d.type, c.corp_name, c.stock_code "
     "FROM disclosures d "
     "JOIN corps c ON d.corp_code = c.corp_code "   # 회사명은 corps에만 있어서 JOIN
     "WHERE d.rcept_no = %s;"
@@ -195,15 +206,36 @@ def is_correction_title(report_nm: str) -> bool:
     return "[기재정정]" in report_nm
 
 
+def build_ai_prompt(corp_name: str, type_ko: str, report_nm: str) -> str:
+    """공시 종류·이름에 맞는 젤리 추천 질문에 회사 이름을 넣어 돌려준다 (질문만 봐도 어느 회사인지 알게)"""
+    # 1. 주주환원이면 이름으로 한 번 더 나눈다
+    if type_ko == "주주환원":
+        if "배당" in report_nm:
+            template = DIVIDEND_PROMPT
+        elif "자기주식" in report_nm:
+            template = TREASURY_PROMPT
+        else:
+            template = DEFAULT_PROMPT
+    # 2. 나머지는 종류로 고른다 (없는 종류면 기본 질문)
+    else:
+        template = AI_PROMPTS.get(type_ko, DEFAULT_PROMPT)
+
+    # 3. 회사 이름 채우기
+    return template.format(corp=corp_name)
+
+
+
 def summary_fields(summary_row: dict | None) -> dict:
     """상세 응답에 넣을 요약 관련 칸들. 요약이 없으면 비어 있는 기본값.
 
     if summary_row를 칸마다 반복하지 않으려고 한 곳에 모음
+    headline도 요약에서 나오는 칸이라 여기서 같이 만든다 (목록의 한 줄 요약과 같은 문장)
     """
     if summary_row is None:
-        return {"summary": None, "evidence": [], "summary_info": None}
+        return {"headline": None, "summary": None, "evidence": [], "summary_info": None}
 
     return {
+        "headline": summary_row["short_summary"],   # 상세 맨 위 결론 한 줄 = 목록 한 줄 요약
         "summary": summary_row["summary"],
         "evidence": summary_row["evidence"],  # JSONB → psycopg가 파이썬 리스트로 바꿔줌
         # 이 요약을 언제·어떤 모델·어떤 프롬프트로 만들었는지 (추적·비교용)
@@ -362,4 +394,5 @@ def get_disclosure(rcept_no: str) -> dict | None:
         "dart_url": DART_VIEWER_URL + row["rcept_no"],
         "disclaimer": DISCLAIMER,
         "is_correction": is_correction_title(row["report_nm"]),
+        "ai_prompt": build_ai_prompt(row["corp_name"], row["type"], row["report_nm"]),
     }
