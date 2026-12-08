@@ -255,7 +255,6 @@ def get_disclosures(
     end: date | None = None,
     limit: int = 20,
     offset: int = 0,
-    hide_superseded: bool = False,  # True면 정정 전 원본·철회 공시를 뺀다 (/ask용)
 ) -> dict | None:
     """종목코드로 공시 목록을 DB에서 꺼낸다. 회사가 없으면 None."""
 
@@ -288,9 +287,8 @@ def get_disclosures(
                 conditions.append("type = %s")
                 params.append(DISCLOSURE_TYPE_EN_TO_KO[type])
 
-            if hide_superseded:
-                conditions.append("COALESCE(rm, '') NOT LIKE '%%정%%'")   # 나중에 정정된 원본 빼기
-                conditions.append("COALESCE(rm, '') NOT LIKE '%%철%%'")   # 철회된 공시 빼기
+            conditions.append("COALESCE(rm, '') NOT LIKE '%%정%%'")   # 나중에 정정된 원본 빼기
+            conditions.append("COALESCE(rm, '') NOT LIKE '%%철%%'")   # 철회된 공시 빼기
 
 
             cur.execute(
