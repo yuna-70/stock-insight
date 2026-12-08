@@ -76,3 +76,89 @@ def test_find_company_empty_name(monkeypatch):
 
     assert result["status"] == "not_found"
     assert called == []                     # 한 번도 안 불렸다
+
+
+# ── list_disclosures ─────────────────────────────────
+# 가짜로 바꾸는 건 DB에 가는 get_disclosures (list_disclosures는 진짜 그대로)
+# 가짜의 매개변수는 진짜를 부르는 모양 get_disclosures(stock_code, type=..., limit=...)에 맞춘다
+
+
+def test_list_disclosures_not_found(monkeypatch):
+    """없는 종목코드면 status는 not_found, disclosures는 빈 목록이다 (칸은 남아 있다)"""
+
+    def fake_get(stock_code, type=None, limit=5):
+        """진짜 DB 대신: 없는 종목이라 None을 돌려준다 (get_disclosures와 같은 약속)"""
+        return None
+
+    monkeypatch.setattr(ask_agent, "get_disclosures", fake_get)
+
+    result = ask_agent.list_disclosures("999999")
+
+    assert result["status"] == "not_found"
+    assert result["disclosures"] == []
+
+
+def test_list_disclosures_found(monkeypatch):
+    """공시가 있으면 status는 found, 공시마다 LIST_FIELDS 칸만 남는다 (화면용 칸은 빠진다)"""
+
+    def fake_get(stock_code, type=None, limit=5):
+        """진짜 DB 대신: 화면용 칸(dart_url, highlights)까지 든 공시 1개를 돌려준다"""
+        return {
+            "stock_code": "005930",
+            "corp_name": "삼성전자",
+            "disclosures": [
+                {
+                    "rcept_no": "20261208000123",
+                    "rcept_dt": "2026-12-08",
+                    "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
+                    "type": "earnings",
+                    "summary": "작년 같은 분기보다 매출이 17.4% 늘었어요",
+                    "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000123",
+                    "highlights": [],
+                    "is_correction": False,
+                },
+            ],
+            "has_more": False,
+        }
+
+    monkeypatch.setattr(ask_agent, "get_disclosures", fake_get)
+
+    result = ask_agent.list_disclosures("005930")
+
+    assert result["status"] == "found"
+    assert len(result["disclosures"]) == 1
+    # 칸 이름들이 LIST_FIELDS와 똑같은지 (순서 상관없이)
+    assert set(result["disclosures"][0].keys()) == set(ask_agent.LIST_FIELDS)
+
+
+def test_list_disclosures_passes_args(monkeypatch):
+    """LLM이 준 stock_code·type·limit을 get_disclosures에 그대로 넘긴다"""
+    received = {}   # spy: 가짜가 받은 값을 여기에 기록한다
+
+    def fake_get(stock_code, type=None, limit=5):
+        """진짜 DB 대신: 받은 값을 기록하고 빈 목록을 돌려준다"""
+        received["stock_code"] = stock_code
+        received["type"] = type
+        received["limit"] = limit
+        return {"disclosures": []}
+
+    monkeypatch.setattr(ask_agent, "get_disclosures", fake_get)
+
+    ask_agent.list_disclosures("005930", type="earnings", limit=3)
+
+    assert received == {"stock_code": "005930", "type": "earnings", "limit": 3}
+
+
+def test_list_disclosures_empty(monkeypatch):
+    """회사는 있는데 공시가 0개면 status는 found, disclosures는 빈 목록이다 (not_found와 구분)"""
+
+    def fake_get(stock_code, type=None, limit=5):
+        """진짜 DB 대신: 회사는 있지만 공시가 없는 응답을 돌려준다 (None이 아니라 빈 목록이 든 dict)"""
+        return {"disclosures": []}
+
+    monkeypatch.setattr(ask_agent, "get_disclosures", fake_get)
+
+    result = ask_agent.list_disclosures("005930")
+
+    assert result["status"] == "found"
+    assert result["disclosures"] == []
