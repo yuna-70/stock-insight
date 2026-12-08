@@ -10,10 +10,20 @@ LLM이 질문을 보고 도구를 골라 부르고, 도구는 DB에서 사실만
 from app.services.disclosure_service import get_disclosures
 from app.services.stock_service import search_stocks
 
+from app.services.disclosure_service import get_disclosure, get_disclosures
+from app.services.stock_service import search_stocks
+
 # list_disclosures가 LLM에게 넘길 칸 (목록에서 "고르는 데 필요한 것만")
 # dart_url·highlights·has_more는 화면용이라 뺀다. 자세한 숫자는 get_disclosure_detail의 일
 LIST_FIELDS = ("rcept_no", "rcept_dt", "report_nm", "type", "summary", "is_correction")
 
+# get_disclosure_detail이 LLM에게 넘길 칸 (상세에서 "답하는 데 필요한 것만")
+# 뺀 것: headline(summary 첫 문장과 중복), disclaimer·dart_url(코드가 응답에 붙임),
+#       summary_info(기록용), ai_prompt(화면 버튼용)
+DETAIL_FIELDS = (
+    "rcept_no", "rcept_dt", "report_nm", "type", "corp_name", "is_correction",   # 무슨 공시인지
+    "numbers", "summary", "evidence",                                           # 답의 재료
+)
 
 # ── 도구 1: 회사 찾기 ─────────────────────────────────
 def find_company(name: str) -> dict:
@@ -78,3 +88,31 @@ def list_disclosures(stock_code: str, type: str | None = None, limit: int = 5) -
         disclosures.append({key: row[key] for key in LIST_FIELDS})
 
     return {"status": "found", "disclosures": disclosures}
+
+
+# ── 도구 3: 공시 상세 ─────────────────────────────────
+def get_disclosure_detail(rcept_no: str) -> dict:
+    """공시 1건의 실적 숫자와 요약을 가져온다. 답변에 쓰는 숫자는 반드시 여기서 나온 것만 쓴다.
+    list_disclosures로 고른 공시의 rcept_no를 넣는다.
+
+    Args:
+        rcept_no: list_disclosures가 돌려준 공시번호(14자리). 예) "20261208000123"
+
+    Returns:
+        {"status": ..., "disclosure": {"rcept_no", "rcept_dt", "report_nm", "type", "corp_name",
+                                        "is_correction", "numbers", "summary", "evidence"}}
+        - found: 공시가 있음 → numbers·summary를 근거로 답한다. 실적이 아닌 공시는 numbers가 빈 목록
+        - not_found: 공시번호가 없음(disclosure는 None) → 공시번호를 지어내지 말고 list_disclosures에서 다시 고른다
+        - is_correction이 true면 "정정 공시 기준"이라고 밝힌다
+    """
+    # get_disclosure(s 없음)는 공시 1건, get_disclosures(s 있음)는 종목의 목록
+    result = get_disclosure(rcept_no)
+
+    # 없는 공시번호 → 1건짜리라 빈 목록이 아니라 None으로 비운다 (칸은 남긴다)
+    if result is None:
+        return {"status": "not_found", "disclosure": None}
+
+    # 1건이라 for문 없이 DETAIL_FIELDS 칸만 남긴다
+    disclosure = {key: result[key] for key in DETAIL_FIELDS}
+
+    return {"status": "found", "disclosure": disclosure}

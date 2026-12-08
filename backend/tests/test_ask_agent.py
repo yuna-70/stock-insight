@@ -162,3 +162,55 @@ def test_list_disclosures_empty(monkeypatch):
 
     assert result["status"] == "found"
     assert result["disclosures"] == []
+
+
+# ── get_disclosure_detail ────────────────────────────
+# 가짜로 바꾸는 건 DB에 가는 get_disclosure(s 없음, 공시 1건). get_disclosure_detail은 진짜 그대로
+# 가짜의 매개변수는 진짜를 부르는 모양 get_disclosure(rcept_no)에 맞춘다
+
+
+def test_get_disclosure_detail_not_found(monkeypatch):
+    """없는 공시번호면 status는 not_found, disclosure는 None이다 (1건이라 빈 목록이 아니라 None, 칸은 남는다)"""
+
+    def fake_detail(rcept_no):
+        """진짜 DB 대신: 없는 공시라 None을 돌려준다 (get_disclosure와 같은 약속)"""
+        return None
+
+    monkeypatch.setattr(ask_agent, "get_disclosure", fake_detail)
+
+    result = ask_agent.get_disclosure_detail("99999999999999")
+
+    assert result["status"] == "not_found"
+    assert result["disclosure"] is None
+                              # ④ 칸 이름 disclosure, 값 None
+
+def test_get_disclosure_detail_found(monkeypatch):
+    """공시가 있으면 status는 found, DETAIL_FIELDS 칸만 남는다 (화면용 칸은 빠진다)"""
+
+    def fake_detail(rcept_no):
+        """진짜 DB 대신: 화면용 칸(headline, disclaimer, ai_prompt 등)까지 든 공시 1건을 돌려준다"""
+        return {
+            "rcept_no": "20261208000123",
+            "rcept_dt": "2026-12-08",
+            "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)",
+            "type": "earnings",
+            "corp_name": "삼성전자",
+            "stock_code": "005930",
+            "numbers": [],
+            "headline": "작년 같은 분기보다 매출이 17.4% 늘었어요",
+            "summary": "작년 같은 분기보다 매출이 17.4% 늘었어요. ...",
+            "evidence": [],
+            "summary_info": None,
+            "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000123",
+            "disclaimer": "투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.",
+            "is_correction": False,
+            "ai_prompt": "삼성전자 이번 실적 어때?",
+        }
+
+    monkeypatch.setattr(ask_agent, "get_disclosure", fake_detail)
+
+    result = ask_agent.get_disclosure_detail("20261208000123")
+
+    assert result["status"] == "found"
+    # 칸 이름들이 DETAIL_FIELDS와 똑같은지 (순서 상관없이)
+    assert set(result["disclosure"].keys()) == set(ask_agent.DETAIL_FIELDS)
