@@ -38,7 +38,7 @@ DETAIL_FIELDS = (
 
 # numbers 한 줄에서 LLM에게 넘길 칸 (직전 분기 previous·previous_change_pct는 뺀다)
 # 요약 v3와 같은 기준: 비교는 '작년 같은 분기'만 (초보자가 비교 기준 두 개로 헷갈리지 않게)
-NUMBER_FIELDS = ("item", "scope", "unit", "current", "year_ago", "year_ago_change_pct")
+NUMBER_FIELDS = ("item", "scope", "current", "year_ago", "year_ago_change_pct")
 
 ASK_SYSTEM_PROMPT = (
     "너는 주식 초보가 공시를 쉽게 이해하도록 돕는 공시 도우미다. "
@@ -47,6 +47,37 @@ ASK_SYSTEM_PROMPT = (
     "역대·최대 실적·서프라이즈처럼 공시로 확인할 수 없는 말은 쓰지 않는다. "
     "'전년 동기'·'전년 같은 분기' 대신 '작년 같은 분기'처럼 쉬운 말을 쓴다."
 )
+
+
+# ── 도우미: 억원 숫자 → 읽기 쉬운 글자 ─────────────────
+def format_eok(value: float | None) -> str | None:
+    """억원 숫자를 초보자가 읽기 쉬운 글자로. 예) 1952500 → '195조 2,500억원'
+
+    LLM에게 보여 줄 때만 쓴다 (DB와 S-03 API는 원래 숫자 그대로).
+    억 아래는 반올림, 값이 없으면 None 그대로 (0으로 바꾸지 않는다).
+    """
+    # 1. 값이 없으면 None 그대로 돌려주기 (early return)
+    if value is None:
+        return None
+    # 2. 반올림해서 정수로 만들기
+    value = round(value)
+
+    # 3. 부호 떼어 두기 (음수면 "-", 아니면 "") → 계산은 양수로
+    sign = "-" if value < 0 else ""
+    amount = abs(value)
+
+    # 4. 조와 억으로 나누기 (1조 = 10,000억)
+    jo, eok = divmod(amount, 10000)
+
+    # 5. 조·억 조각 만들기 (0인 조각은 빼기)
+    parts = []
+    if jo:
+        parts.append(f"{jo:,}조")
+    if eok:
+        parts.append(f"{eok:,}억")
+
+    # 6. 조각들을 붙이고 앞에 부호, 뒤에 "원"
+    return sign + " ".join(parts) + "원"
 
 
 # ── LLM이 채울 응답 초안 ──────────────────────────────
@@ -178,6 +209,11 @@ def get_disclosure_detail(rcept_no: str) -> dict:
         {key: row.get(key) for key in NUMBER_FIELDS}
         for row in disclosure["numbers"]
     ]
+
+    # 금액은 읽기 쉬운 글자로 (1952500 → '195조 2,500억원'). LLM이 큰 숫자를 그대로 베끼지 않게
+    for row in disclosure["numbers"]:
+        row["current"] = format_eok(row["current"])
+        row["year_ago"] = format_eok(row["year_ago"])
 
     return {"status": "found", "disclosure": disclosure}
 

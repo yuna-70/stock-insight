@@ -222,3 +222,37 @@ def test_get_disclosure_detail_found(monkeypatch):
     row = result["disclosure"]["numbers"][0]
     assert set(row.keys()) == set(ask_agent.NUMBER_FIELDS)
     assert row["year_ago_change_pct"] == 25.0        # 남긴 칸의 값은 그대로
+    # 금액은 format_eok로 읽기 쉬운 글자가 된다 (증감률은 숫자 그대로)
+    assert row["current"] == "100억원"
+    assert row["year_ago"] == "80억원"
+
+
+# ── format_eok (억원 숫자 → 읽기 쉬운 글자) ──────────────
+# DB·LLM 없이 계산만 하는 함수라 가짜 없이 바로 부른다
+
+
+def test_format_eok_jo_and_eok():
+    """조와 억이 둘 다 있으면 '195조 2,500억원'"""
+    assert ask_agent.format_eok(1952500) == "195조 2,500억원"
+
+
+def test_format_eok_jo_only():
+    """억 부분이 0이면 억을 생략한다"""
+    assert ask_agent.format_eok(2000000) == "200조원"
+
+
+def test_format_eok_under_jo():
+    """1조 미만이면 조를 생략한다"""
+    assert ask_agent.format_eok(5000) == "5,000억원"
+
+def test_format_eok_none():
+    """값이 None 값이면 None을 반환한다"""
+    assert ask_agent.format_eok(None) == None
+
+def test_format_eok_negative():
+    """음수면 부호가 맨 앞에 나타난다"""
+    assert ask_agent.format_eok(-15000) == "-1조 5,000억원"
+
+def test_format_eok_round():
+    """소수가 있으면 반올림한다"""
+    assert ask_agent.format_eok(12345.67) == "1조 2,346억원"
