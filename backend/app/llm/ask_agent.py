@@ -115,6 +115,17 @@ class AskDraft(BaseModel):
     ))
 
 
+
+# ── 초안 고치기·검사하기 (가드레일) ────────────────────
+def fix_draft(draft: AskDraft) -> AskDraft:
+    """LLM 초안에서 고치는 방법이 하나뿐인 것은 코드가 바로 고친다 (다시 시키지 않는다)"""
+    # 지원하지 않는 회사면 추천 질문을 비운다 (누르면 또 답할 수 없는 버튼이라서)
+    if draft.status == "unknown_company":
+        draft.suggestions = []
+
+    return draft
+
+
 # ── 도구 1: 회사 찾기 ─────────────────────────────────
 def find_company(name: str) -> dict:
     """회사 이름(일부도 가능)으로 지원 종목을 찾는다.

@@ -245,14 +245,49 @@ def test_format_eok_under_jo():
     """1조 미만이면 조를 생략한다"""
     assert ask_agent.format_eok(5000) == "5,000억원"
 
+
 def test_format_eok_none():
     """값이 None 값이면 None을 반환한다"""
     assert ask_agent.format_eok(None) == None
+
 
 def test_format_eok_negative():
     """음수면 부호가 맨 앞에 나타난다"""
     assert ask_agent.format_eok(-15000) == "-1조 5,000억원"
 
+
 def test_format_eok_round():
     """소수가 있으면 반올림한다"""
     assert ask_agent.format_eok(12345.67) == "1조 2,346억원"
+
+
+# ── fix_draft (코드가 바로 고치는 규칙) ───────────────
+# LLM 없이 AskDraft를 직접 만들어 넣는다
+
+
+def test_fix_draft_unknown_company_clears_suggestions():
+    """지원하지 않는 회사면 추천 질문을 비운다 (누르면 또 답할 수 없는 버튼이라서)"""
+    draft = ask_agent.AskDraft(
+        status="unknown_company",
+        answer="카카오는 아직 지원하지 않는 회사예요.",
+        source_rcept_nos=[],
+        suggestions=["카카오 실적 보기"],
+    )
+
+    result = ask_agent.fix_draft(draft)
+
+    assert result.suggestions == []
+
+
+def test_fix_draft_answered_keeps_suggestions():
+    """답한 경우에는 추천 질문을 그대로 둔다 (모든 경우에 지워 버리는 실수를 잡는다)"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="작년 같은 분기보다 매출이 늘었어요.",
+        source_rcept_nos=["20261029800099"],
+        suggestions=["누적 실적은 어때?"],
+    )
+
+    result = ask_agent.fix_draft(draft)
+
+    assert result.suggestions == ["누적 실적은 어때?"]
