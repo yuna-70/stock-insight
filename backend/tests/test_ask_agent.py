@@ -196,7 +196,11 @@ def test_get_disclosure_detail_found(monkeypatch):
             "type": "earnings",
             "corp_name": "삼성전자",
             "stock_code": "005930",
-            "numbers": [],
+            "numbers": [
+                {"item": "매출액", "scope": "당해실적", "unit": "억원",
+                 "current": 100, "previous": 90, "previous_change_pct": 11.1,
+                 "year_ago": 80, "year_ago_change_pct": 25.0},
+            ],
             "headline": "작년 같은 분기보다 매출이 17.4% 늘었어요",
             "summary": "작년 같은 분기보다 매출이 17.4% 늘었어요. ...",
             "evidence": [],
@@ -214,3 +218,7 @@ def test_get_disclosure_detail_found(monkeypatch):
     assert result["status"] == "found"
     # 칸 이름들이 DETAIL_FIELDS와 똑같은지 (순서 상관없이)
     assert set(result["disclosure"].keys()) == set(ask_agent.DETAIL_FIELDS)
+    # numbers 줄에서 직전 분기 칸은 빠지고, NUMBER_FIELDS 칸만 남는다
+    row = result["disclosure"]["numbers"][0]
+    assert set(row.keys()) == set(ask_agent.NUMBER_FIELDS)
+    assert row["year_ago_change_pct"] == 25.0        # 남긴 칸의 값은 그대로

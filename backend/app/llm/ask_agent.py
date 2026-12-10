@@ -7,11 +7,22 @@ LLM이 질문을 보고 도구를 골라 부르고, 도구는 DB에서 사실만
 도구는 항상 {"status": ..., <목록>: [...]} 같은 모양으로 돌려준다 (목록이 비어도 칸은 남긴다).
 """
 
-from app.services.disclosure_service import get_disclosures
-from app.services.stock_service import search_stocks
+import os
+from typing import Literal
+
+from dotenv import load_dotenv
+from pydantic import BaseModel, Field
+from pydantic_ai import Agent
 
 from app.services.disclosure_service import get_disclosure, get_disclosures
 from app.services.stock_service import search_stocks
+
+
+load_dotenv()
+LLM_MODEL = os.getenv("LLM_MODEL")
+
+if not LLM_MODEL:
+    raise RuntimeError(".env에서 LLM_MODEL을 찾을 수 없습니다.")
 
 # list_disclosures가 LLM에게 넘길 칸 (목록에서 "고르는 데 필요한 것만")
 # dart_url·highlights·has_more는 화면용이라 뺀다. 자세한 숫자는 get_disclosure_detail의 일
@@ -21,9 +32,55 @@ LIST_FIELDS = ("rcept_no", "rcept_dt", "report_nm", "type", "summary", "is_corre
 # 뺀 것: headline(summary 첫 문장과 중복), disclaimer·dart_url(코드가 응답에 붙임),
 #       summary_info(기록용), ai_prompt(화면 버튼용)
 DETAIL_FIELDS = (
-    "rcept_no", "rcept_dt", "report_nm", "type", "corp_name", "is_correction",   # 무슨 공시인지
-    "numbers", "summary", "evidence",                                           # 답의 재료
+    "rcept_no", "rcept_dt", "report_nm", "type", "corp_name", "is_correction",
+    "numbers", "summary", "evidence",
 )
+
+# numbers 한 줄에서 LLM에게 넘길 칸 (직전 분기 previous·previous_change_pct는 뺀다)
+# 요약 v3와 같은 기준: 비교는 '작년 같은 분기'만 (초보자가 비교 기준 두 개로 헷갈리지 않게)
+NUMBER_FIELDS = ("item", "scope", "unit", "current", "year_ago", "year_ago_change_pct")
+
+ASK_SYSTEM_PROMPT = (
+    "너는 주식 초보가 공시를 쉽게 이해하도록 돕는 공시 도우미다. "
+    "회사가 나오면 find_company → list_disclosures → get_disclosure_detail 순서로 도구를 부른다. "
+    "사라·팔아라 같은 투자 조언은 하지 않는다. "
+    "역대·최대 실적·서프라이즈처럼 공시로 확인할 수 없는 말은 쓰지 않는다. "
+    "'전년 동기'·'전년 같은 분기' 대신 '작년 같은 분기'처럼 쉬운 말을 쓴다."
+)
+
+
+# ── LLM이 채울 응답 초안 ──────────────────────────────
+class AskDraft(BaseModel):
+    """LLM이 채우는 /ask 응답 초안. 코드가 sources·disclaimer를 붙여 AskResponse로 완성한다
+
+    판단이 필요한 칸(status·answer·근거 고르기·추천 질문)만 LLM이 채운다.
+    공시 제목·날짜(sources)와 면책 문구(disclaimer)는 판단이 필요 없어서 코드가 붙인다.
+    """
+
+    status: Literal["answered", "clarify", "refused", "unknown_company"] = Field(description=(
+        "answered: 도구로 찾은 공시로 답할 수 있을 때. source_rcept_nos에 근거 공시번호를 꼭 넣는다. "
+        "clarify: find_company가 ambiguous(회사가 여러 개)거나 질문이 애매할 때. 되묻고, 후보를 suggestions에 넣는다. "
+        "unknown_company: find_company가 not_found일 때. "
+        "'찾지 못했다'가 아니라 '아직 지원하지 않는 회사'라고 말하고, 비슷한 회사를 짐작하지 않는다. "
+        "예) '카카오는 아직 지원하지 않는 회사예요.' "
+        "refused: 사거나 팔지, 주가가 오를지 내릴지 판단을 묻는 질문일 때. "
+        "판단할 수 없다고 말하고, 공시로 확인할 수 있는 사실은 대신 알려 준다."
+    ))
+    answer: str = Field(description=(
+        "사용자에게 보여 줄 답변. 해요체로 쓰고, 결론을 먼저 말한다. "
+        "숫자는 도구 결과에 있는 것만 쓴다 (계산하거나 지어내지 않는다)."
+    ))
+    source_rcept_nos: list[str] = Field(description=(
+        "답변의 근거가 된 공시번호 목록. "
+        "list_disclosures나 get_disclosure_detail이 돌려준 rcept_no만 넣는다 (지어내지 않는다). "
+        "answered가 아니면 빈 목록이어도 된다."
+    ))
+    suggestions: list[str] = Field(description=(
+        "이어서 누를 수 있는 추천 질문 최대 3개. 방금 질문과 답변에 맞춰 짧게 쓴다. "
+        "직전 분기(전분기) 비교처럼 도구로 답할 수 없는 질문은 추천하지 않는다. "
+        "clarify일 때는 후보 회사 이름을 넣는다."
+    ))
+
 
 # ── 도구 1: 회사 찾기 ─────────────────────────────────
 def find_company(name: str) -> dict:
@@ -115,4 +172,20 @@ def get_disclosure_detail(rcept_no: str) -> dict:
     # 1건이라 for문 없이 DETAIL_FIELDS 칸만 남긴다
     disclosure = {key: result[key] for key in DETAIL_FIELDS}
 
+    # numbers의 줄마다 NUMBER_FIELDS 칸만 남긴다 (직전 분기 칸은 빠진다)
+    # 원문에 값이 없는 칸은 키가 없을 수 있어서 row[key] 대신 row.get(key) (없으면 None)
+    disclosure["numbers"] = [
+        {key: row.get(key) for key in NUMBER_FIELDS}
+        for row in disclosure["numbers"]
+    ]
+
     return {"status": "found", "disclosure": disclosure}
+
+
+# ── 에이전트 ──────────────────────────────────────────
+ask_agent = Agent(
+    model=LLM_MODEL,
+    output_type=AskDraft,
+    system_prompt=ASK_SYSTEM_PROMPT,
+    tools=[find_company, list_disclosures, get_disclosure_detail],
+)
