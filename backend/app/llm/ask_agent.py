@@ -7,12 +7,15 @@ LLM이 질문을 보고 도구를 골라 부르고, 도구는 DB에서 사실만
 도구는 항상 {"status": ..., <목록>: [...]} 같은 모양으로 돌려준다 (목록이 비어도 칸은 남긴다).
 """
 
+import json
 import os
+import re
 from typing import Literal
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
+from pydantic_ai.messages import ToolReturnPart
 
 from app.llm.summarizer import extract_numbers
 from app.services.disclosure_service import get_disclosure, get_disclosures
@@ -53,6 +56,9 @@ ASK_ADVICE_WORDS = (
     # 공시로 알 수 없는 값
     "목표주가",
 )
+
+# 공시번호(rcept_no)는 14자리 숫자. 도구 결과 글에서 이 모양만 뽑아 '도구가 준 번호'로 본다
+RCEPT_NO_PATTERN = re.compile(r"\d{14}")
 
 ASK_SYSTEM_PROMPT = (
     "너는 주식 초보가 공시를 쉽게 이해하도록 돕는 공시 도우미다. "
@@ -198,6 +204,24 @@ def check_numbers_from_tools(draft: AskDraft, tool_text: str) -> str | None:
         )
 
     return None
+
+
+def collect_tool_results(messages: list) -> tuple[set[str], str]:
+    """대화 기록에서 도구 결과만 모아 (공시번호 모음, 이어 붙인 글)을 돌려준다"""
+    # 1. 메시지마다, 조각마다 돌면서 도구 결과만 골라 글로 바꿔 모은다
+    texts = []
+    for message in messages:
+        for part in message.parts:
+            if isinstance(part, ToolReturnPart):
+                texts.append(json.dumps(part.content, ensure_ascii=False, default=str))
+
+    # 2. 모은 글을 줄바꿈으로 이어 붙인다
+    tool_text = "\n".join(texts)
+
+    # 3. 글에서 14자리 숫자를 뽑아 set으로
+    seen_rcept_nos = set(RCEPT_NO_PATTERN.findall(tool_text))
+
+    return seen_rcept_nos, tool_text
 
 
 # ── 도구 1: 회사 찾기 ─────────────────────────────────

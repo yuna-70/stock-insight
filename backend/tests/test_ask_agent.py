@@ -10,6 +10,7 @@ ask_agent 도구 테스트
 """
 
 from app.llm import ask_agent
+from pydantic_ai.messages import ModelRequest, ToolReturnPart
 
 
 # ── find_company ─────────────────────────────────────
@@ -420,3 +421,24 @@ def test_check_numbers_from_tools_ok_with_extra_tool_numbers():
     tool_text = '{"current": "195조 2,500억원", "year_ago_change_pct": 126.88, "op_current": "107조 4,400억원"}'
 
     assert ask_agent.check_numbers_from_tools(draft, tool_text) is None
+
+
+def test_collect_tool_results():
+    """대화 기록에서 도구 결과만 모아 공시번호 모음과 이어 붙인 글을 만든다"""
+    messages = [
+        ModelRequest(parts=[
+            ToolReturnPart(
+                tool_name="list_disclosures",
+                content={"status": "found", "disclosures": [{"rcept_no": "20261029800099"}]},
+                tool_call_id="call-1",
+            ),
+        ]),
+    ]
+
+    seen_rcept_nos, tool_text = ask_agent.collect_tool_results(messages)
+
+    assert seen_rcept_nos == {"20261029800099"}
+    assert "20261029800099" in tool_text
+    
+
+
