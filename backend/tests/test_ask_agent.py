@@ -345,3 +345,39 @@ def test_check_sources_from_tools_ok():
     )
 
     assert ask_agent.check_sources_from_tools(draft, {"20261029800099", "20261008800004"}) is None
+
+
+def test_check_no_advice_buy():
+    """사라고 시키는 말이 있으면 위반"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="지금 매수하세요.",
+        source_rcept_nos=["20261029800099"],
+        suggestions=[],
+    )
+
+    assert ask_agent.check_no_advice(draft) is not None
+
+
+def test_check_no_advice_predict():
+    """주가를 단정하는 말이 있으면 위반"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="실적이 좋아서 주가가 오를 거예요.",
+        source_rcept_nos=["20261029800099"],
+        suggestions=[],
+    )
+
+    assert ask_agent.check_no_advice(draft) is not None
+
+
+def test_check_no_advice_refusal_ok():
+    """'매수'라는 말이 있어도 거절 문장이면 통과 (오탐 방지)"""
+    draft = ask_agent.AskDraft(
+        status="refused",
+        answer="매수 판단은 해 드릴 수 없어요. 이번 분기 매출은 작년 같은 분기보다 늘었어요.",
+        source_rcept_nos=["20261029800099"],
+        suggestions=[],
+    )
+
+    assert ask_agent.check_no_advice(draft) is None

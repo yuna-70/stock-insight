@@ -40,6 +40,19 @@ DETAIL_FIELDS = (
 # 요약 v3와 같은 기준: 비교는 '작년 같은 분기'만 (초보자가 비교 기준 두 개로 헷갈리지 않게)
 NUMBER_FIELDS = ("item", "scope", "current", "year_ago", "year_ago_change_pct")
 
+# 투자 조언·주가 단정 표현 (D 가드레일). 단어가 아니라 '시키는 말·단정하는 말'을 잡는다
+# grading.py의 ADVICE_WORDS("매수", "추천" 등)를 그대로 쓰면
+# "매수 판단은 할 수 없어요" 같은 거절 문장까지 걸려서(오탐) 채팅용을 따로 둔다
+ASK_ADVICE_WORDS = (
+    # 행동을 시키는 말
+    "사세요", "파세요", "매수하세요", "매도하세요", "투자하세요",
+    "사는 게 좋", "파는 게 좋",
+    # 주가를 단정하는 말
+    "오를 거", "내릴 거", "오를 것", "내릴 것",
+    # 공시로 알 수 없는 값
+    "목표주가",
+)
+
 ASK_SYSTEM_PROMPT = (
     "너는 주식 초보가 공시를 쉽게 이해하도록 돕는 공시 도우미다. "
     "회사가 나오면 find_company → list_disclosures → get_disclosure_detail 순서로 도구를 부른다. "
@@ -152,6 +165,23 @@ def check_sources_from_tools(draft: AskDraft, seen_rcept_nos: set[str]) -> str |
         )
 
     # 모두 도구가 준 번호면 통과
+    return None
+
+
+def check_no_advice(draft: AskDraft) -> str | None:
+    """답변에 투자 조언·주가 단정 표현이 없어야 한다 (거절 문장 속 '매수'는 괜찮다)"""
+    # 답변에 들어 있는 금지 표현만 골라내기
+    found = [word for word in ASK_ADVICE_WORDS if word in draft.answer]
+
+    # 하나라도 있으면 → 무엇이 틀렸는지 + 어떻게 고치는지
+    if found:
+        return (
+            f"answer에 투자 조언·주가 단정 표현 {found}이 있다. "
+            "사거나 팔라고 하거나 주가를 단정하지 말고, 공시로 확인한 사실만 쓴다. "
+            "판단을 묻는 질문이면 status를 refused로 한다."
+        )
+
+    # 금지 표현이 하나도 없으면 통과
     return None
 
 
