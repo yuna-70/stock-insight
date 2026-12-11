@@ -126,6 +126,19 @@ def fix_draft(draft: AskDraft) -> AskDraft:
     return draft
 
 
+def check_sources_required(draft: AskDraft) -> str | None:
+    """answered면 근거 공시번호가 하나 이상 있어야 한다. 위반이면 LLM에게 줄 고칠 점, 통과면 None"""
+    # answered인데 근거가 비어 있으면 → 무엇이 틀렸는지 + 어떻게 고치는지 (LLM이 읽는다)
+    if draft.status == "answered" and not draft.source_rcept_nos:
+        return (
+            "answered인데 source_rcept_nos가 비어 있다. "
+            "답에 쓴 공시의 rcept_no를 넣거나, 근거가 되는 공시가 없으면 answered가 아닌 status로 바꾼다."
+        )
+
+    # 그 밖에는 통과
+    return None
+
+
 # ── 도구 1: 회사 찾기 ─────────────────────────────────
 def find_company(name: str) -> dict:
     """회사 이름(일부도 가능)으로 지원 종목을 찾는다.

@@ -291,3 +291,33 @@ def test_fix_draft_answered_keeps_suggestions():
     result = ask_agent.fix_draft(draft)
 
     assert result.suggestions == ["누적 실적은 어때?"]
+
+
+
+# ── check_ (다시 시키는 규칙: 위반이면 고칠 점 문장, 통과면 None) ──
+
+
+def test_check_sources_required_missing():
+    """answered인데 근거 공시번호가 없으면 위반 (고칠 점 문장이 나온다)"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="작년 같은 분기보다 매출이 늘었어요.",
+        source_rcept_nos=[],
+        suggestions=[],
+    )
+
+    assert ask_agent.check_sources_required(draft) is not None
+
+
+def test_check_sources_required_ok_when_not_answered():
+    """answered가 아니면 근거가 비어도 통과 (예: 지원하지 않는 회사)"""
+    # status는 unknown_company, source_rcept_nos는 비어 있게
+    # 기대: None
+    draft = ask_agent.AskDraft(
+        status="unknown_company",
+        answer="지원하지 않는 회사에요.",
+        source_rcept_nos=[],
+        suggestions=[],
+    )
+
+    assert ask_agent.check_sources_required(draft) is None
