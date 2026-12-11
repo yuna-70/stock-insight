@@ -321,3 +321,27 @@ def test_check_sources_required_ok_when_not_answered():
     )
 
     assert ask_agent.check_sources_required(draft) is None
+
+
+def test_check_sources_from_tools_made_up():
+    """도구 결과에 없던 공시번호를 근거로 쓰면 위반 (지어낸 번호)"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="작년 같은 분기보다 매출이 늘었어요.",
+        source_rcept_nos=["99999999999999"],
+        suggestions=[],
+    )
+
+    assert ask_agent.check_sources_from_tools(draft, {"20261029800099"}) is not None
+
+
+def test_check_sources_from_tools_ok():
+    """도구 결과에 있던 공시번호만 쓰면 통과"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="작년 같은 분기보다 매출이 늘었어요.",
+        source_rcept_nos=["20261029800099"],
+        suggestions=[],
+    )
+
+    assert ask_agent.check_sources_from_tools(draft, {"20261029800099", "20261008800004"}) is None

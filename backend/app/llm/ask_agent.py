@@ -139,6 +139,22 @@ def check_sources_required(draft: AskDraft) -> str | None:
     return None
 
 
+def check_sources_from_tools(draft: AskDraft, seen_rcept_nos: set[str]) -> str | None:
+    """source_rcept_nos는 이번 대화에서 도구가 돌려준 공시번호만 쓴다 (지어낸 번호 금지)"""
+    # LLM이 쓴 번호를 하나씩 꺼내, 도구가 준 번호 모음에 없는 것만 골라낸다 (순서 그대로)
+    made_up = [no for no in draft.source_rcept_nos if no not in seen_rcept_nos]
+
+    # 하나라도 있으면 → 무엇이 틀렸는지 + 어떻게 고치는지
+    if made_up:
+        return (
+            f"source_rcept_nos의 {made_up}는 도구 결과에 없던 공시번호다. "
+            "list_disclosures나 get_disclosure_detail이 돌려준 rcept_no만 쓴다."
+        )
+
+    # 모두 도구가 준 번호면 통과
+    return None
+
+
 # ── 도구 1: 회사 찾기 ─────────────────────────────────
 def find_company(name: str) -> dict:
     """회사 이름(일부도 가능)으로 지원 종목을 찾는다.
