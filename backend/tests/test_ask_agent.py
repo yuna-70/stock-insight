@@ -381,3 +381,42 @@ def test_check_no_advice_refusal_ok():
     )
 
     assert ask_agent.check_no_advice(draft) is None
+
+
+def test_check_numbers_from_tools_made_up():
+    """도구 결과에 없던 숫자를 답에 쓰면 위반 (지어낸 숫자)"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="매출이 200조원이에요.",
+        source_rcept_nos=["20261029800099"],
+        suggestions=[],
+    )
+    tool_text = '{"current": "195조 2,500억원"}'
+
+    assert ask_agent.check_numbers_from_tools(draft, tool_text) is not None
+
+
+def test_check_numbers_from_tools_ok():
+    """도구 결과에 있던 숫자만 쓰면 통과"""
+    draft = ask_agent.AskDraft(
+            status="answered",
+            answer="매출이 195조 2,500억원으로 126.88% 늘었어요.",
+            source_rcept_nos=["20261029800099"],
+            suggestions=[],
+        )
+    tool_text = '{"current": "195조 2,500억원", "year_ago_change_pct": 126.88}'
+    
+    assert ask_agent.check_numbers_from_tools(draft, tool_text) is None
+
+
+def test_check_numbers_from_tools_ok_with_extra_tool_numbers():
+    """도구 결과에 숫자가 더 많아도, 답의 숫자가 그 안에 있으면 통과 (도구 숫자를 다 쓸 필요 없음)"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="매출이 195조 2,500억원으로 126.88% 늘었어요.",
+        source_rcept_nos=["20261029800099"],
+        suggestions=[],
+    )
+    tool_text = '{"current": "195조 2,500억원", "year_ago_change_pct": 126.88, "op_current": "107조 4,400억원"}'
+
+    assert ask_agent.check_numbers_from_tools(draft, tool_text) is None

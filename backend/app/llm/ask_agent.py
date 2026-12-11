@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 
+from app.llm.summarizer import extract_numbers
 from app.services.disclosure_service import get_disclosure, get_disclosures
 from app.services.stock_service import search_stocks
 
@@ -182,6 +183,20 @@ def check_no_advice(draft: AskDraft) -> str | None:
         )
 
     # 금지 표현이 하나도 없으면 통과
+    return None
+
+
+def check_numbers_from_tools(draft: AskDraft, tool_text: str) -> str | None:
+    """answer의 숫자는 도구 결과에 있던 숫자만 쓴다 (계산하거나 지어낸 숫자 금지)"""
+    # 답에 나온 숫자 - 도구 결과에 나온 숫자 = 지어낸 숫자 (set 빼기, 정렬해서 읽기 좋게)
+    made_up = sorted(extract_numbers(draft.answer) - extract_numbers(tool_text))
+
+    if made_up:
+        return (
+            f"answer의 숫자 {made_up}는 도구 결과에 없다. "
+            "숫자는 도구 결과에 적힌 그대로만 쓰고, 계산하거나 바꾸지 않는다."
+        )
+
     return None
 
 
