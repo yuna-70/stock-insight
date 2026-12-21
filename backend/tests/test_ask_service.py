@@ -5,7 +5,11 @@ DB 없이 확인하려고 ask_service 안의 get_disclosure를 가짜로 바꿔 
 (가짜는 "만든 곳" disclosure_service가 아니라 "쓰는 곳" ask_service에 끼운다)
 """
 
+import asyncio
 from datetime import date
+from types import SimpleNamespace
+
+from pydantic_ai.exceptions import UnexpectedModelBehavior
 
 from app.llm.ask_agent import AskDraft
 from app.schemas import AskTurn
@@ -92,3 +96,45 @@ def test_build_prompt_keeps_recent_history():
 
     assert "질문0" not in prompt
     assert "질문9" in prompt
+
+
+# ── ask (전체 흐름) ──────────────────────────────────
+# 진짜 LLM 대신 가짜 에이전트를 ask_service 안의 ask_agent 자리에 끼운다
+# ask는 async라서 asyncio.run으로 실행한다
+
+
+class FakeAgent:
+    """진짜 ask_agent 대신: 정해 둔 초안을 돌려주거나, 정해 둔 오류를 던진다"""
+
+    def __init__(self, draft=None, error=None):
+        self.draft = draft
+        self.error = error
+
+    async def run(self, prompt):
+        if self.error is not None:
+            raise self.error
+        return SimpleNamespace(output=self.draft)
+
+
+def test_ask_returns_response(monkeypatch):
+    """에이전트가 초안을 주면 화면용 응답으로 완성해서 돌려준다"""
+    monkeypatch.setattr(ask_service, "get_disclosure", fake_get)
+    draft = AskDraft(status="answered", answer="매출이 195조 2,500억원이에요.",
+                     source_rcept_nos=["20261029800099"], suggestions=[])
+    monkeypatch.setattr(ask_service, "ask_agent", FakeAgent(draft=draft))
+
+    result = asyncio.run(ask_service.ask("삼성 실적 어때?", [], None))
+
+    assert result["status"] == "answered"
+    assert result["sources"][0]["corp_name"] == "삼성전자"
+
+
+def test_ask_safe_answer_on_failure(monkeypatch):
+    """가드레일을 끝까지 못 지켜 에이전트가 실패하면 안전한 답(clarify, 근거 없음)을 준다"""
+    monkeypatch.setattr(ask_service, "ask_agent", FakeAgent(error=UnexpectedModelBehavior("계속 위반")))
+
+    result = asyncio.run(ask_service.ask("삼성 실적 어때?", [], None))
+
+    assert result["status"] == "clarify"
+    assert result["sources"] == []
+    assert result["disclaimer"] == ask_service.DISCLAIMER

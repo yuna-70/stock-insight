@@ -6,12 +6,17 @@ API(api/ask.py)와 에이전트(llm/ask_agent.py) 사이에서 일한다.
 - LLM은 근거 공시번호만 고르고, 회사명·제목·날짜는 여기서 DB로 채운다 (판단은 LLM, 사실은 코드)
 """
 
-from app.llm.ask_agent import AskDraft
+from pydantic_ai.exceptions import UnexpectedModelBehavior
+
+from app.llm.ask_agent import AskDraft, ask_agent
 from app.schemas import AskTurn
 from app.services.disclosure_service import DISCLAIMER, get_disclosure
 
 # 이전 대화는 최근 6줄(3번 주고받기)만 보낸다 (토큰·시간 절약, 오래된 대화는 지금 질문에 덜 필요)
 MAX_HISTORY = 6
+
+# 가드레일을 끝까지 못 지켜 에이전트가 실패했을 때의 답 (되묻기: 근거가 없으니 answered가 아니다)
+SAFE_ANSWER = "지금은 이 질문에 정확히 답하기 어려워요. 질문을 조금 바꿔서 다시 물어봐 주세요."
 
 
 # ── 에이전트에게 줄 글 ─────────────────────────────────
@@ -72,3 +77,22 @@ def build_response(draft: AskDraft) -> dict:
         "suggestions": draft.suggestions,
         "disclaimer": DISCLAIMER,
     }
+
+
+# ── 전체 흐름 ─────────────────────────────────────────
+async def ask(question: str, history: list[AskTurn], rcept_no: str | None) -> dict:
+    """질문 → 에이전트 → 화면용 응답. 에이전트가 끝내 실패하면 안전한 답(clarify)"""
+    prompt = build_prompt(question, history, rcept_no)
+
+    try:
+        result = await ask_agent.run(prompt)
+    except UnexpectedModelBehavior:
+        return {
+            "status": "clarify",
+            "answer": SAFE_ANSWER,
+            "sources": [],
+            "suggestions": [],
+            "disclaimer": DISCLAIMER,
+        }
+
+    return build_response(result.output)
