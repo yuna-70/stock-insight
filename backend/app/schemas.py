@@ -172,3 +172,48 @@ class RecentDisclosureList(BaseModel):
     week_count: int = Field(description="최근 7일 공시 수")
     disclosures: list[RecentDisclosureItem] = Field(description="지원 종목 전체의 최근 공시. 최신순")
     has_more: bool = Field(description="limit보다 공시가 더 있으면 true (홈의 '더보기' 버튼 표시용)")
+
+
+# ── /ask (S-04 젤리 채팅) ─────────────────────────────
+# LLM이 채우는 초안(AskDraft)은 app/llm/ask_agent.py에 있고,
+# 여기는 화면과 약속한 요청·응답 모양 (openapi.yaml #61과 같아야 한다)
+
+# 정해진 값만 오는 칸
+AskStatus = Literal["answered", "clarify", "refused", "unknown_company"]
+
+
+class AskTurn(BaseModel):
+    """이전 대화 한 줄"""
+
+    role: Literal["user", "assistant"] = Field(description="user 또는 assistant")
+    content: str = Field(description="그 줄의 말")
+
+
+class AskSource(BaseModel):
+    """답변의 근거 공시 한 건"""
+
+    rcept_no: str = Field(description="근거 공시 접수번호")
+    corp_name: str = Field(description="회사 이름")
+    report_nm: str = Field(description="공시 제목")
+    rcept_dt: date = Field(description="공시 날짜")
+
+
+class AskRequest(BaseModel):
+    """Post /ask 요청"""
+
+    question: str = Field(min_length=1, max_length=300, description="사용자 질문 (1~300자)")
+    history: list[AskTurn] = Field(default=[], description="이어서 묻기용 이전 대화")
+    rcept_no: str | None = Field(
+        default=None, min_length=14, max_length=14,
+        description="공시 상세(s-03)질문 버튼에서만 보냄, 그 공시를 먼저 보고 답한다."
+    )
+
+
+class AskResponse(BaseModel):
+    """Post /ask 응답"""
+
+    status: AskStatus = Field(description="answered / clarify / refused / unknown_company")
+    answer: str = Field(description="쉬운 말 답변 (해요체)")
+    sources: list[AskSource] = Field(description="답에 쓴 근거 공시. answered가 아니면 빈 목록일 수 있음")
+    suggestions: list[str] = Field(description="이어서 누를 수 있는 추천 질문")
+    disclaimer: str = Field(description="투자 권유가 아니라는 안내 문구")
