@@ -1,7 +1,0 @@
-import{j as e}from"./jsx-runtime-D_zvdyIk.js";import{S as r}from"./index-BYr0eTAm.js";import"./cn-B7WOaLOm.js";function i({theme:l="light"}){return e.jsx("div",{"data-theme":l,className:"w-[360px] space-y-3 rounded-[20px] border border-line bg-bg p-4",children:[0,1,2].map(p=>e.jsxs("div",{className:"space-y-2.5 rounded-[14px] border border-line bg-card p-4",children:[e.jsxs("div",{className:"flex items-center gap-2",children:[e.jsx(r,{className:"h-5 w-11 rounded-[6px]"}),e.jsx(r,{className:"h-4 w-12"})]}),e.jsx(r,{className:"h-4 w-full"}),e.jsx(r,{className:"h-4 w-4/5"})]},p))})}const g={title:"UI/Primitives/Skeleton",component:r,parameters:{layout:"centered"}},s={name:"공시 카드 스켈레톤 (라이트)",render:()=>e.jsx(i,{theme:"light"})},a={name:"공시 카드 스켈레톤 (다크)",render:()=>e.jsx(i,{theme:"dark"})},j=["Light","Dark"];var t,o,n;s.parameters={...s.parameters,docs:{...(t=s.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: '공시 카드 스켈레톤 (라이트)',
-  render: () => <DisclosureSkeletonList theme="light" />,
-}`,...(n=(o=s.parameters)==null?void 0:o.docs)==null?void 0:n.source}}};var m,c,d;a.parameters={...a.parameters,docs:{...(m=a.parameters)==null?void 0:m.docs,source:{originalSource:`{
-  name: '공시 카드 스켈레톤 (다크)',
-  render: () => <DisclosureSkeletonList theme="dark" />,
-}`,...(d=(c=a.parameters)==null?void 0:c.docs)==null?void 0:d.source}}};export{a as Dark,s as Light,j as __namedExportsOrder,g as default};
