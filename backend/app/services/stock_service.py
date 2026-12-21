@@ -18,6 +18,17 @@ STOCKS_SQL = (
     "ORDER BY c.stock_code;"
 )
 
+# 회사 이름 일부로 찾기 (예: "삼성" → 삼성전자, 삼성물산 …)
+# ILIKE: 대소문자 구분 없이 찾기 ("sk" → SK하이닉스)
+# %s: psycopg가 값을 넣는 빈칸. 와일드카드 %는 SQL이 아니라 값 쪽에 붙인다
+SEARCH_STOCKS_SQL = (
+    "SELECT DISTINCT c.stock_code, c.corp_name "
+    "FROM disclosures d "
+    "JOIN corps c ON d.corp_code = c.corp_code "
+    "WHERE c.corp_name ILIKE %s "
+    "ORDER BY c.stock_code;"
+)
+
 
 def get_stocks() -> dict:
     """공시를 모으고 있는 종목 목록 (종목코드 순). 0개여도 빈 목록이라 None을 돌려주지 않는다"""
@@ -27,3 +38,14 @@ def get_stocks() -> dict:
             rows = cur.fetchall()
 
     return {"stocks": rows}
+
+
+def search_stocks(name: str) -> list[dict]:
+    """이름 일부가 들어간 지원 종목 목록 (종목코드 순).
+    0개면 빈 목록, 2개 이상이면 에이전트가 사용자에게 고르게 한다"""
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(SEARCH_STOCKS_SQL, (f"%{name}%",))
+            rows = cur.fetchall()
+
+    return rows
