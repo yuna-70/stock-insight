@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.ask import router as ask_router
 from app.api.disclosures import router as disclosures_router
 from app.api.stocks import router as stocks_router
 
@@ -29,14 +30,17 @@ app = FastAPI(title="stock-insight")
 # ── CORS ─────────────────────────────────────────
 # 화면(5173)과 API(8000)는 포트가 달라서 브라우저가 다른 출처로 본다
 # → 명단에 있는 주소에만 응답을 읽어도 된다고 헤더로 알려준다
-# 지금 API는 전부 조회라서 GET만 허락한다 (POST가 생기면 여기에 추가)
+# 조회(GET)와 질문 보내기(POST /ask)를 허락한다
+# JSON 본문을 보내려면 Content-Type 헤더도 허락해야 브라우저의 사전 요청(preflight)을 통과한다
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 # 기능별 API 묶음을 앱에 연결 (이 줄이 없으면 /docs에 그 API가 안 보임)
+app.include_router(ask_router)
 app.include_router(disclosures_router)
 app.include_router(stocks_router)
 

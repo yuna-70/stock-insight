@@ -322,14 +322,28 @@ def test_cors_blocked_origin():
     assert response.headers.get("access-control-allow-origin") is None
 
 
-def test_cors_post_not_allowed():
-    """GET만 허락했으니 POST를 물어보는 사전 요청은 400"""
+def test_cors_post_allowed():
+    """POST /ask가 생겨서 POST를 물어보는 사전 요청은 허락한다 (JSON이라 Content-Type도)"""
     # 브라우저는 POST를 보내기 전에 OPTIONS로 '이거 보내도 돼요?'를 먼저 묻는다
     response = client.options(
-        "/health",
+        "/ask",
         headers={
             "Origin": ALLOWED_ORIGIN,
             "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Content-Type",
+        },
+    )
+
+    assert response.status_code == 200
+
+
+def test_cors_delete_not_allowed():
+    """허락하지 않은 메서드(DELETE)를 물어보는 사전 요청은 여전히 400"""
+    response = client.options(
+        "/ask",
+        headers={
+            "Origin": ALLOWED_ORIGIN,
+            "Access-Control-Request-Method": "DELETE",
         },
     )
 
