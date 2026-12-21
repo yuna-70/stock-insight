@@ -1,0 +1,91 @@
+{
+  "components": {
+    "ui-components-earningskpigrid": {
+      "id": "ui-components-earningskpigrid",
+      "path": "./ui/components/EarningsKpiGrid/index.stories.tsx",
+      "name": "EarningsKpiGrid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EarningsKpiGrid",
+        "exportName": "EarningsKpiGrid",
+        "filePath": "ui/components/EarningsKpiGrid/index.tsx",
+        "props": {
+          "numbers": {
+            "name": "numbers",
+            "required": true,
+            "type": {
+              "name": "readonly FinancialNumberRow[]",
+              "element": {
+                "name": "FinancialNumberRow"
+              }
+            },
+            "description": "scope === '당해실적' 행 중 매출액·영업이익 등을 자동 추출해 2열 카드로 표시",
+            "defaultValue": null,
+            "parent": {
+              "name": "EarningsKpiGridProps",
+              "fileName": "ui/components/EarningsKpiGrid/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EarningsKpiGridProps",
+                "fileName": "ui/components/EarningsKpiGrid/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EarningsKpiGridProps",
+              "fileName": "ui/components/EarningsKpiGrid/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EarningsKpiGridProps",
+                "fileName": "ui/components/EarningsKpiGrid/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "numbers": {
+          "name": "numbers",
+          "description": "scope === '당해실적' 행 중 매출액·영업이익 등을 자동 추출해 2열 카드로 표시",
+          "type": {
+            "required": true,
+            "raw": "readonly FinancialNumberRow[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "FinancialNumberRow"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly FinancialNumberRow[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

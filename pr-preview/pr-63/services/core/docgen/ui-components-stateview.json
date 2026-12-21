@@ -1,0 +1,264 @@
+{
+  "components": {
+    "ui-components-stateview": {
+      "id": "ui-components-stateview",
+      "path": "./ui/components/StateView/index.stories.tsx",
+      "name": "StateView",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StateView",
+        "exportName": "StateView",
+        "filePath": "ui/components/StateView/index.tsx",
+        "props": {
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StateViewProps",
+              "fileName": "ui/components/StateView/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StateViewProps",
+                "fileName": "ui/components/StateView/index.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StateViewProps",
+              "fileName": "ui/components/StateView/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StateViewProps",
+                "fileName": "ui/components/StateView/index.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StateViewProps",
+              "fileName": "ui/components/StateView/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StateViewProps",
+                "fileName": "ui/components/StateView/index.tsx"
+              }
+            ]
+          },
+          "actionLabel": {
+            "name": "actionLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StateViewProps",
+              "fileName": "ui/components/StateView/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StateViewProps",
+                "fileName": "ui/components/StateView/index.tsx"
+              }
+            ]
+          },
+          "onAction": {
+            "name": "onAction",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StateViewProps",
+              "fileName": "ui/components/StateView/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StateViewProps",
+                "fileName": "ui/components/StateView/index.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "시각적 톤 ('neutral': 빈 상태·안내 / 'error': 오류 강조)",
+            "defaultValue": {
+              "value": "'neutral'"
+            },
+            "parent": {
+              "name": "StateViewProps",
+              "fileName": "ui/components/StateView/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StateViewProps",
+                "fileName": "ui/components/StateView/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StateViewProps",
+              "fileName": "ui/components/StateView/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StateViewProps",
+                "fileName": "ui/components/StateView/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actionLabel": {
+          "name": "actionLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "시각적 톤 ('neutral': 빈 상태·안내 / 'error': 오류 강조)",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'neutral'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

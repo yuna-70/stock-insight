@@ -1,0 +1,187 @@
+{
+  "components": {
+    "ui-components-stocksearchbar": {
+      "id": "ui-components-stocksearchbar",
+      "name": "StockSearchBar",
+      "path": "./ui/components/StockSearchBar/index.stories.tsx",
+      "import": "import { StockSearchBar } from './index';",
+      "stories": {
+        "ui-components-stocksearchbar--default": {
+          "id": "ui-components-stocksearchbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <StockSearchBar\n    candidates={[\n      {\n        stockCode: '005930',\n        corpName: '삼성전자',\n        isSupported: true,\n        avatarLabel: '삼성',\n        avatarColor: '#1b3a8c',\n      },\n      {\n        stockCode: '000660',\n        corpName: 'SK하이닉스',\n        isSupported: true,\n        avatarLabel: 'SK',\n        avatarColor: '#a61e34',\n      },\n      { stockCode: '006400', corpName: '삼성SDI', isSupported: false },\n      { stockCode: '207940', corpName: '삼성바이오로직스', isSupported: false },\n      { stockCode: '035420', corpName: 'NAVER', isSupported: false },\n      { stockCode: '035720', corpName: '카카오', isSupported: false },\n    ]}\n    supportedStocks={SAMPLE_CANDIDATES.filter((s) => s.isSupported)}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <StockSearchBar",
+            {
+              "kind": "attr",
+              "arg": "candidates",
+              "text": "\n    candidates={[\n      {\n        stockCode: '005930',\n        corpName: '삼성전자',\n        isSupported: true,\n        avatarLabel: '삼성',\n        avatarColor: '#1b3a8c',\n      },\n      {\n        stockCode: '000660',\n        corpName: 'SK하이닉스',\n        isSupported: true,\n        avatarLabel: 'SK',\n        avatarColor: '#a61e34',\n      },\n      { stockCode: '006400', corpName: '삼성SDI', isSupported: false },\n      { stockCode: '207940', corpName: '삼성바이오로직스', isSupported: false },\n      { stockCode: '035420', corpName: 'NAVER', isSupported: false },\n      { stockCode: '035720', corpName: '카카오', isSupported: false },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={SAMPLE_CANDIDATES.filter((s) => s.isSupported)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "candidates",
+                "supportedStocks"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `SAMPLE_CANDIDATES` could not be resolved statically."
+        },
+        "ui-components-stocksearchbar--with-dropdown-results": {
+          "id": "ui-components-stocksearchbar--with-dropdown-results",
+          "name": "With Dropdown Results",
+          "snippet": "const WithDropdownResults = () => (\n  <StockSearchBar\n    candidates={[\n      {\n        stockCode: '005930',\n        corpName: '삼성전자',\n        isSupported: true,\n        avatarLabel: '삼성',\n        avatarColor: '#1b3a8c',\n      },\n      {\n        stockCode: '000660',\n        corpName: 'SK하이닉스',\n        isSupported: true,\n        avatarLabel: 'SK',\n        avatarColor: '#a61e34',\n      },\n      { stockCode: '006400', corpName: '삼성SDI', isSupported: false },\n      { stockCode: '207940', corpName: '삼성바이오로직스', isSupported: false },\n      { stockCode: '035420', corpName: 'NAVER', isSupported: false },\n      { stockCode: '035720', corpName: '카카오', isSupported: false },\n    ]}\n    supportedStocks={SAMPLE_CANDIDATES.filter((s) => s.isSupported)}\n    defaultValue=\"삼성\"\n    forceDropdownOpen\n  />\n);",
+          "template": [
+            "const WithDropdownResults = () => (\n  <StockSearchBar",
+            {
+              "kind": "attr",
+              "arg": "candidates",
+              "text": "\n    candidates={[\n      {\n        stockCode: '005930',\n        corpName: '삼성전자',\n        isSupported: true,\n        avatarLabel: '삼성',\n        avatarColor: '#1b3a8c',\n      },\n      {\n        stockCode: '000660',\n        corpName: 'SK하이닉스',\n        isSupported: true,\n        avatarLabel: 'SK',\n        avatarColor: '#a61e34',\n      },\n      { stockCode: '006400', corpName: '삼성SDI', isSupported: false },\n      { stockCode: '207940', corpName: '삼성바이오로직스', isSupported: false },\n      { stockCode: '035420', corpName: 'NAVER', isSupported: false },\n      { stockCode: '035720', corpName: '카카오', isSupported: false },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={SAMPLE_CANDIDATES.filter((s) => s.isSupported)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"삼성\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "forceDropdownOpen",
+              "text": "\n    forceDropdownOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "candidates",
+                "supportedStocks",
+                "defaultValue",
+                "forceDropdownOpen"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `SAMPLE_CANDIDATES` could not be resolved statically."
+        },
+        "ui-components-stocksearchbar--unsupported-inline": {
+          "id": "ui-components-stocksearchbar--unsupported-inline",
+          "name": "Unsupported Inline",
+          "snippet": "const UnsupportedInline = () => (\n  <StockSearchBar\n    candidates={[\n      {\n        stockCode: '005930',\n        corpName: '삼성전자',\n        isSupported: true,\n        avatarLabel: '삼성',\n        avatarColor: '#1b3a8c',\n      },\n      {\n        stockCode: '000660',\n        corpName: 'SK하이닉스',\n        isSupported: true,\n        avatarLabel: 'SK',\n        avatarColor: '#a61e34',\n      },\n      { stockCode: '006400', corpName: '삼성SDI', isSupported: false },\n      { stockCode: '207940', corpName: '삼성바이오로직스', isSupported: false },\n      { stockCode: '035420', corpName: 'NAVER', isSupported: false },\n      { stockCode: '035720', corpName: '카카오', isSupported: false },\n    ]}\n    supportedStocks={SAMPLE_CANDIDATES.filter((s) => s.isSupported)}\n    defaultValue=\"카카오\"\n    defaultUnsupportedStock={{ stockCode: '035720', corpName: '카카오', isSupported: false }}\n  />\n);",
+          "template": [
+            "const UnsupportedInline = () => (\n  <StockSearchBar",
+            {
+              "kind": "attr",
+              "arg": "candidates",
+              "text": "\n    candidates={[\n      {\n        stockCode: '005930',\n        corpName: '삼성전자',\n        isSupported: true,\n        avatarLabel: '삼성',\n        avatarColor: '#1b3a8c',\n      },\n      {\n        stockCode: '000660',\n        corpName: 'SK하이닉스',\n        isSupported: true,\n        avatarLabel: 'SK',\n        avatarColor: '#a61e34',\n      },\n      { stockCode: '006400', corpName: '삼성SDI', isSupported: false },\n      { stockCode: '207940', corpName: '삼성바이오로직스', isSupported: false },\n      { stockCode: '035420', corpName: 'NAVER', isSupported: false },\n      { stockCode: '035720', corpName: '카카오', isSupported: false },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={SAMPLE_CANDIDATES.filter((s) => s.isSupported)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"카카오\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultUnsupportedStock",
+              "text": "\n    defaultUnsupportedStock={{ stockCode: '035720', corpName: '카카오', isSupported: false }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "candidates",
+                "supportedStocks",
+                "defaultValue",
+                "defaultUnsupportedStock"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `SAMPLE_CANDIDATES` could not be resolved statically."
+        },
+        "ui-components-stocksearchbar--no-match": {
+          "id": "ui-components-stocksearchbar--no-match",
+          "name": "No Match",
+          "snippet": "const NoMatch = () => (\n  <StockSearchBar\n    candidates={[\n      {\n        stockCode: '005930',\n        corpName: '삼성전자',\n        isSupported: true,\n        avatarLabel: '삼성',\n        avatarColor: '#1b3a8c',\n      },\n      {\n        stockCode: '000660',\n        corpName: 'SK하이닉스',\n        isSupported: true,\n        avatarLabel: 'SK',\n        avatarColor: '#a61e34',\n      },\n      { stockCode: '006400', corpName: '삼성SDI', isSupported: false },\n      { stockCode: '207940', corpName: '삼성바이오로직스', isSupported: false },\n      { stockCode: '035420', corpName: 'NAVER', isSupported: false },\n      { stockCode: '035720', corpName: '카카오', isSupported: false },\n    ]}\n    supportedStocks={SAMPLE_CANDIDATES.filter((s) => s.isSupported)}\n    defaultValue=\"테슬라\"\n    forceDropdownOpen\n  />\n);",
+          "template": [
+            "const NoMatch = () => (\n  <StockSearchBar",
+            {
+              "kind": "attr",
+              "arg": "candidates",
+              "text": "\n    candidates={[\n      {\n        stockCode: '005930',\n        corpName: '삼성전자',\n        isSupported: true,\n        avatarLabel: '삼성',\n        avatarColor: '#1b3a8c',\n      },\n      {\n        stockCode: '000660',\n        corpName: 'SK하이닉스',\n        isSupported: true,\n        avatarLabel: 'SK',\n        avatarColor: '#a61e34',\n      },\n      { stockCode: '006400', corpName: '삼성SDI', isSupported: false },\n      { stockCode: '207940', corpName: '삼성바이오로직스', isSupported: false },\n      { stockCode: '035420', corpName: 'NAVER', isSupported: false },\n      { stockCode: '035720', corpName: '카카오', isSupported: false },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "supportedStocks",
+              "text": "\n    supportedStocks={SAMPLE_CANDIDATES.filter((s) => s.isSupported)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"테슬라\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "forceDropdownOpen",
+              "text": "\n    forceDropdownOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "candidates",
+                "supportedStocks",
+                "defaultValue",
+                "forceDropdownOpen"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `SAMPLE_CANDIDATES` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
