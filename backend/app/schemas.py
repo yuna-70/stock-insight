@@ -199,21 +199,32 @@ class AskSource(BaseModel):
 
 
 class AskRequest(BaseModel):
-    """Post /ask 요청"""
+    """POST /ask 요청"""
 
-    question: str = Field(min_length=1, max_length=300, description="사용자 질문 (1~300자)")
-    history: list[AskTurn] = Field(default=[], description="이어서 묻기용 이전 대화")
+    # 글자 칸은 앞뒤 공백을 지운 뒤 검사한다 ("   "는 빈 질문이 되어 422)
+    model_config = ConfigDict(str_strip_whitespace=True)
+    
+    question: str = Field(min_length=1, max_length=300, description="사용자 질문 (앞뒤 공백 제거 후 1~300자)")
+    history: list[AskTurn] = Field(
+        default=[],
+        description="이어서 묻기용 이전 대화. 서버는 최근 6줄(3번 주고받기)만 쓴다",
+    )
     rcept_no: str | None = Field(
         default=None, pattern=r"^\d{14}$",
-        description="공시 상세(S-03) 질문 버튼에서만 보냄 (14자리 숫자). 그 공시를 먼저 보고 답한다",
+        description=(
+            "공시 상세(S-03) 질문 버튼에서만 보냄 (14자리 숫자). 그 공시를 먼저 보고 답한다. "
+            "가운데 젤리 버튼에서는 보내지 않음 (질문 글자만으로 답함)"
+        ),
     )
 
 
 class AskResponse(BaseModel):
-    """Post /ask 응답"""
+    """POST /ask 응답"""
 
-    status: AskStatus = Field(description="answered / clarify / refused / unknown_company")
-    answer: str = Field(description="쉬운 말 답변 (해요체)")
+    status: AskStatus = Field(
+        description="answered: 근거와 함께 답함 / clarify: 되물음 / refused: 사고팔기 판단 거절 / unknown_company: 지원하지 않는 회사",
+    )
+    answer: str = Field(description="쉬운 말 답변 (해요체, 줄바꿈 포함 가능)")
     sources: list[AskSource] = Field(description="답에 쓴 근거 공시. answered가 아니면 빈 목록일 수 있음")
-    suggestions: list[str] = Field(description="이어서 누를 수 있는 추천 질문")
+    suggestions: list[str] = Field(description="이어서 누를 수 있는 추천 질문 (최대 3개, 없으면 빈 목록)")
     disclaimer: str = Field(description="투자 권유가 아니라는 안내 문구")

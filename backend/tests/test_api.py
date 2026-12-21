@@ -336,6 +336,14 @@ def test_ask_empty_question():
     assert response.json()["detail"][0]["loc"] == ["body", "question"]
 
 
+def test_ask_blank_question():
+    """띄어쓰기만 있는 질문도 422 (앞뒤 공백을 지우면 빈 질문이라서)"""
+    response = client.post("/ask", json={"question": "   "})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["body", "question"]
+
+
 def test_ask_bad_rcept_no_short():
     """공시번호가 14자리가 아니면 422"""
     response = client.post("/ask", json={"question": "이번 배당 받을 수 있어?", "rcept_no": "123"})

@@ -3,6 +3,32 @@ info:
   title: stock-insight
   version: 0.1.0
 paths:
+  /ask:
+    post:
+      tags:
+      - ask
+      summary: Ask Question
+      description: 쉬운 말 질문을 받아 에이전트가 공시를 찾아 근거와 함께 답한다. 사고팔기 판단은 하지 않는다
+      operationId: ask_question_ask_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /stocks/{stock_code}/disclosures:
     get:
       tags:
@@ -184,34 +210,6 @@ paths:
           content:
             application/json:
               schema: {}
-  /ask:
-    post:
-      tags:
-      - ask
-      summary: Ask
-      description: '[제안 · S-04] 쉬운 말 질문을 받아 에이전트가 공시를 찾아 근거와 함께 답한다. 사고팔기 판단은 하지 않는다'
-      operationId: ask_ask_post
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AskRequest'
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AskResponse'
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
-        '429':
-          description: 질문 횟수 제한을 넘음 (기준은 BE 협의)
 components:
   schemas:
     AskRequest:
@@ -227,16 +225,16 @@ components:
             $ref: '#/components/schemas/AskTurn'
           type: array
           title: History
-          description: 이어서 묻기용 이전 대화. 몇 개까지 보낼지는 BE 협의
+          description: 이어서 묻기용 이전 대화. 서버는 최근 6줄(3번 주고받기)만 쓴다
           default: []
         rcept_no:
           anyOf:
           - type: string
-            maxLength: 14
-            minLength: 14
+            pattern: ^\d{14}$
           - type: 'null'
           title: Rcept No
-          description: '공시 상세(S-03) 질문 버튼에서만 보냄. 그 공시를 먼저 보고 답한다. 가운데 젤리 버튼에서는 보내지 않음(문맥 없이 질문 글자만으로 답함)'
+          description: 공시 상세(S-03) 질문 버튼에서만 보냄 (14자리 숫자). 그 공시를 먼저 보고 답한다. 가운데 젤리
+            버튼에서는 보내지 않음 (질문 글자만으로 답함)
       type: object
       required:
       - question
@@ -252,7 +250,8 @@ components:
           - refused
           - unknown_company
           title: Status
-          description: 'answered: 근거와 함께 답함 / clarify: 되물음 / refused: 사고팔기 판단 거절 / unknown_company: 자료가 없는 회사'
+          description: 'answered: 근거와 함께 답함 / clarify: 되물음 / refused: 사고팔기 판단 거절 /
+            unknown_company: 지원하지 않는 회사'
         answer:
           type: string
           title: Answer
@@ -262,13 +261,13 @@ components:
             $ref: '#/components/schemas/AskSource'
           type: array
           title: Sources
-          description: 답에 쓴 근거 공시. answered가 아니면 빈 배열일 수 있음
+          description: 답에 쓴 근거 공시. answered가 아니면 빈 목록일 수 있음
         suggestions:
           items:
             type: string
           type: array
           title: Suggestions
-          description: 이어서 누를 수 있는 추천 질문
+          description: 이어서 누를 수 있는 추천 질문 (최대 3개, 없으면 빈 목록)
         disclaimer:
           type: string
           title: Disclaimer
@@ -317,9 +316,11 @@ components:
           - user
           - assistant
           title: Role
+          description: user 또는 assistant
         content:
           type: string
           title: Content
+          description: 그 줄의 말
       type: object
       required:
       - role
