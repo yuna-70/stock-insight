@@ -8,6 +8,7 @@ DB 없이 확인하려고 ask_service 안의 get_disclosure를 가짜로 바꿔 
 from datetime import date
 
 from app.llm.ask_agent import AskDraft
+from app.schemas import AskTurn
 from app.services import ask_service
 
 
@@ -64,3 +65,30 @@ def test_build_response(monkeypatch):
     assert result["sources"][0]["corp_name"] == "삼성전자"
     assert result["suggestions"] == ["누적 실적은 어때?"]
     assert result["disclaimer"] == ask_service.DISCLAIMER
+
+
+# ── build_prompt ─────────────────────────────────────
+def test_build_prompt_question_only():
+    """질문만 오면 질문이 들어가고, 공시 안내 줄은 없다 (가운데 젤리 버튼)"""
+    prompt = ask_service.build_prompt("삼성 실적 어때?", [], None)
+
+    assert "삼성 실적 어때?" in prompt
+    assert "get_disclosure_detail" not in prompt
+
+
+def test_build_prompt_with_rcept_no():
+    """공시번호가 오면 그 공시를 먼저 보라는 안내가 들어간다 (S-03 질문 버튼)"""
+    prompt = ask_service.build_prompt("이번 배당 나도 받을 수 있어?", [], "20261029800099")
+
+    assert "20261029800099" in prompt
+
+
+def test_build_prompt_keeps_recent_history():
+    """이전 대화는 최근 MAX_HISTORY줄만 넣는다 (오래된 줄은 빠진다)"""
+    # 0번~9번, 10줄짜리 대화
+    history = [AskTurn(role="user", content=f"질문{i}") for i in range(10)]
+
+    prompt = ask_service.build_prompt("그럼 배당은?", history, None)
+
+    assert "질문0" not in prompt
+    assert "질문9" in prompt

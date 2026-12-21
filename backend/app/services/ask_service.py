@@ -7,7 +7,33 @@ API(api/ask.py)와 에이전트(llm/ask_agent.py) 사이에서 일한다.
 """
 
 from app.llm.ask_agent import AskDraft
+from app.schemas import AskTurn
 from app.services.disclosure_service import DISCLAIMER, get_disclosure
+
+# 이전 대화는 최근 6줄(3번 주고받기)만 보낸다 (토큰·시간 절약, 오래된 대화는 지금 질문에 덜 필요)
+MAX_HISTORY = 6
+
+
+# ── 에이전트에게 줄 글 ─────────────────────────────────
+def build_prompt(question: str, history: list[AskTurn], rcept_no: str | None) -> str:
+    """화면이 보낸 질문·이전 대화·공시번호를 에이전트에게 줄 글 하나로 엮는다
+
+    공시 내용을 직접 넣지 않고 '이 공시를 먼저 보라'고만 알린다
+    → LLM이 도구를 불러야 대화 기록에 남아서 가드레일(B·C)이 그대로 동작한다
+    """
+    parts = []
+
+    if history:
+        recent = history[-MAX_HISTORY:]
+        lines = [f"{turn.role}: {turn.content}" for turn in recent]
+        parts.append("이전 대화:\n" + "\n".join(lines))
+
+    if rcept_no is not None:
+        parts.append(f"(사용자는 공시 {rcept_no} 화면에서 물었다. 이 공시를 먼저 get_disclosure_detail로 본다)")
+
+    parts.append(f"질문: {question}")
+
+    return "\n\n".join(parts)
 
 
 # ── 근거 카드 ──────────────────────────────────────────
