@@ -8,10 +8,13 @@ ask_agent 도구 테스트
 테스트 대상(find_company)은 진짜 그대로 두고, 그 아래(DB)만 가짜로 바꾼다.
 가짜가 돌려주는 목록은 진짜 search_stocks와 같은 모양([{stock_code, corp_name}, ...])이어야 한다.
 """
+from types import SimpleNamespace
 
-from app.llm import ask_agent
+import pytest
+from pydantic_ai import ModelRetry
 from pydantic_ai.messages import ModelRequest, ToolReturnPart
 
+from app.llm import ask_agent
 
 # ── find_company ─────────────────────────────────────
 def test_find_company_found(monkeypatch):
@@ -440,5 +443,51 @@ def test_collect_tool_results():
     assert seen_rcept_nos == {"20261029800099"}
     assert "20261029800099" in tool_text
     
+
+# ── validate_draft (가드레일 연결: 화재경보기 시험 버튼) ────────
+# 진짜 LLM은 착하게 굴어서 일부러 틀리게 만들기 어렵다
+# → 틀린 초안을 직접 넣어 ModelRetry가 나는지 확인한다
+# ctx는 validate_draft가 쓰는 messages 칸만 흉내 낸다 (SimpleNamespace)
+
+
+def fake_ctx() -> SimpleNamespace:
+    """도구가 공시번호와 '195조 2,500억원'을 돌려준 대화 기록을 흉내 낸다"""
+    return SimpleNamespace(messages=[
+        ModelRequest(parts=[
+            ToolReturnPart(
+                tool_name="get_disclosure_detail",
+                content={"rcept_no": "20261029800099", "current": "195조 2,500억원"},
+                tool_call_id="call-1",
+            ),
+        ]),
+    ])
+
+
+def test_validate_draft_retries_on_made_up_number():
+    """도구에 없는 숫자를 쓴 초안이면 ModelRetry로 다시 쓰게 한다 (C 규칙)"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="매출이 200조원이에요.",               # 도구에 없는 200
+        source_rcept_nos=["20261029800099"],        # 번호는 진짜 (B는 통과시키려고)
+        suggestions=[],
+    )
+
+    with pytest.raises(ModelRetry):
+        ask_agent.validate_draft(fake_ctx(), draft)
+
+
+def test_validate_draft_passes_good_draft():
+    """규칙을 다 지킨 초안은 고치지 않고 그대로 돌려준다"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="매출이 195조 2,500억원이에요.",       # 도구에 있는 숫자만
+        source_rcept_nos=["20261029800099"],
+        suggestions=["누적 실적은 어때?"],
+    )
+
+    result = ask_agent.validate_draft(fake_ctx(), draft)
+
+    assert result.answer == "매출이 195조 2,500억원이에요."
+    assert result.suggestions == ["누적 실적은 어때?"]
 
 
