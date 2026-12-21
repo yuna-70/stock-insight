@@ -15,7 +15,8 @@ services 함수를 가짜로 바꿔치기해서, api 층이 하는 일만 확인
 
 from fastapi.testclient import TestClient
 
-from app.api import disclosures, stocks  # 바꿔치기할 '모듈'(api 파일)을 통째로 가져옴
+from app.api import ask as ask_api
+from app.api import disclosures, stocks
 from app.main import app, CORS_ORIGINS
 
 # 서버를 켜지 않고 요청을 보내는 도구 (requests.get과 같은 모양)
@@ -99,6 +100,18 @@ FAKE_RECENT = {
         }
     ],
     "has_more": False,
+}
+
+# /ask 서비스 대신 돌려줄 답 (AskResponse 모양)
+FAKE_ASK = {
+    "status": "answered",
+    "answer": "매출이 195조 2,500억원으로 작년 같은 분기보다 126.88% 늘었어요.",
+    "sources": [
+        {"rcept_no": "20261029800099", "corp_name": "삼성전자",
+         "report_nm": "[기재정정]연결재무제표기준영업(잠정)실적(공정공시)", "rcept_dt": "2026-10-29"},
+    ],
+    "suggestions": ["누적 실적은 어때?"],
+    "disclaimer": "투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.",
 }
 
 
@@ -295,6 +308,70 @@ def test_recent_offset_passed(monkeypatch):
 
     assert response.status_code == 200
     assert received["offset"] == 6  # FastAPI가 "6"(글자)을 int로 바꿔서 넘김
+
+
+# ── 질문하기 /ask (S-04) ─────────────────────────────
+# api/ask.py가 쓰는 이름(ask)을 가짜로. 진짜 ask가 async라 가짜도 async로 만든다
+# 요청 본문(JSON)은 client.post(..., json={...})로 보낸다
+
+
+def test_ask_ok(monkeypatch):
+    """서비스가 답을 주면 200 + 그대로 응답"""
+    async def fake_ask(question, history, rcept_no):
+        return FAKE_ASK
+
+    monkeypatch.setattr(ask_api, "ask", fake_ask)
+
+    response = client.post("/ask", json={"question": "삼성 이번 실적 어때?"})
+
+    assert response.status_code == 200
+    assert response.json()["sources"][0]["corp_name"] == "삼성전자"
+
+
+def test_ask_empty_question():
+    """빈 질문이면 422 (서비스까지 안 가서 바꿔치기 불필요)"""
+    response = client.post("/ask", json={"question": ""})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["body", "question"]
+
+
+def test_ask_bad_rcept_no_short():
+    """공시번호가 14자리가 아니면 422"""
+    response = client.post("/ask", json={"question": "이번 배당 받을 수 있어?", "rcept_no": "123"})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["body", "rcept_no"]
+
+
+def test_ask_bad_rcept_no_letters():
+    """글자 14개는 길이가 맞아도 숫자가 아니라 422 (/docs 예시값 stringstringst가 통과하던 버그)"""
+    response = client.post("/ask", json={"question": "이번 배당 받을 수 있어?", "rcept_no": "stringstringst"})
+
+    assert response.status_code == 422
+
+
+def test_ask_passes_request(monkeypatch):
+    """API가 받은 질문·이전 대화·공시번호를 서비스에 그대로 넘긴다"""
+    received = {}   # spy: 가짜 서비스가 받은 값을 기록한다
+
+    async def fake_ask(question, history, rcept_no):
+        received["question"] = question
+        received["history"] = history
+        received["rcept_no"] = rcept_no
+        return FAKE_ASK
+
+    monkeypatch.setattr(ask_api, "ask", fake_ask)
+
+    client.post("/ask", json={
+        "question": "이번 배당 받을 수 있어?",
+        "history": [{"role": "user", "content": "삼성 실적 어때?"}],
+        "rcept_no": "20261029800099",
+    })
+
+    assert received["question"] == "이번 배당 받을 수 있어?"
+    assert received["rcept_no"] == "20261029800099"
+    assert received["history"][0].content == "삼성 실적 어때?"   # AskTurn으로 바뀌어서 점(.)으로 꺼낸다
 
 
 # ── CORS ────────────────────────────────────────────
