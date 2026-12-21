@@ -204,8 +204,8 @@ class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=300, description="사용자 질문 (1~300자)")
     history: list[AskTurn] = Field(default=[], description="이어서 묻기용 이전 대화")
     rcept_no: str | None = Field(
-        default=None, min_length=14, max_length=14,
-        description="공시 상세(s-03)질문 버튼에서만 보냄, 그 공시를 먼저 보고 답한다."
+        default=None, pattern=r"^\d{14}$",
+        description="공시 상세(S-03) 질문 버튼에서만 보냄 (14자리 숫자). 그 공시를 먼저 보고 답한다",
     )
 
 
