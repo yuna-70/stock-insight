@@ -7,6 +7,7 @@ DB 없이 확인하려고 ask_service 안의 get_disclosure를 가짜로 바꿔 
 
 from datetime import date
 
+from app.llm.ask_agent import AskDraft
 from app.services import ask_service
 
 
@@ -43,3 +44,23 @@ def test_build_sources_skips_missing(monkeypatch):
     result = ask_service.build_sources(["20261029800099", "99999999999999"])
 
     assert len(result) == 1
+
+
+# ── build_response ───────────────────────────────────
+def test_build_response(monkeypatch):
+    """초안의 판단 칸은 그대로, 근거 번호는 근거 카드로, 면책 문구는 코드가 붙인다"""
+    monkeypatch.setattr(ask_service, "get_disclosure", fake_get)
+    draft = AskDraft(
+        status="answered",
+        answer="매출이 195조 2,500억원이에요.",
+        source_rcept_nos=["20261029800099"],
+        suggestions=["누적 실적은 어때?"],
+    )
+
+    result = ask_service.build_response(draft)
+
+    assert result["status"] == "answered"
+    assert result["answer"] == draft.answer
+    assert result["sources"][0]["corp_name"] == "삼성전자"
+    assert result["suggestions"] == ["누적 실적은 어때?"]
+    assert result["disclaimer"] == ask_service.DISCLAIMER

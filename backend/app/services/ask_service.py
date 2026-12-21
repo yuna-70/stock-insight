@@ -6,7 +6,8 @@ API(api/ask.py)와 에이전트(llm/ask_agent.py) 사이에서 일한다.
 - LLM은 근거 공시번호만 고르고, 회사명·제목·날짜는 여기서 DB로 채운다 (판단은 LLM, 사실은 코드)
 """
 
-from app.services.disclosure_service import get_disclosure
+from app.llm.ask_agent import AskDraft
+from app.services.disclosure_service import DISCLAIMER, get_disclosure
 
 
 # ── 근거 카드 ──────────────────────────────────────────
@@ -31,3 +32,17 @@ def build_sources(rcept_nos: list[str]) -> list[dict]:
 
     return sources
 
+
+# ── 화면용 응답 ────────────────────────────────────────
+def build_response(draft: AskDraft) -> dict:
+    """에이전트 초안을 화면용 응답(AskResponse 모양)으로 완성한다
+
+    판단 칸(status·answer·suggestions)은 그대로, 근거 번호는 근거 카드로 바꾸고, 면책 문구를 붙인다
+    """
+    return {
+        "status": draft.status,
+        "answer": draft.answer,
+        "sources": build_sources(draft.source_rcept_nos),
+        "suggestions": draft.suggestions,
+        "disclaimer": DISCLAIMER,
+    }
