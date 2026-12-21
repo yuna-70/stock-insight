@@ -14,7 +14,7 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent
+from pydantic_ai import Agent, ModelRetry, RunContext
 from pydantic_ai.messages import ToolReturnPart
 
 from app.llm.summarizer import extract_numbers
@@ -335,4 +335,31 @@ ask_agent = Agent(
     output_type=AskDraft,
     system_prompt=ASK_SYSTEM_PROMPT,
     tools=[find_company, list_disclosures, get_disclosure_detail],
+    retries=2,
 )
+
+
+# ── 가드레일 연결: LLM 답이 나올 때마다 검사 ─────────────
+@ask_agent.output_validator
+def validate_draft(ctx: RunContext, draft: AskDraft) -> AskDraft:
+    """초안을 고치고(E) 검사해서(A·B·C·D), 위반이 있으면 전부 모아 LLM에게 다시 쓰게 한다"""
+    # 1. 이번 대화의 도구 결과 모으기
+    seen_rcept_nos, tool_text = collect_tool_results(ctx.messages)
+
+    # 2. 코드가 바로 고칠 수 있는 것부터 고치기
+    draft = fix_draft(draft)
+
+    # 3. 다시 시켜야 하는 규칙 검사 (결과: 고칠 점 문장 또는 None)
+    problems = [
+        check_sources_required(draft),
+        check_sources_from_tools(draft, seen_rcept_nos),
+        check_numbers_from_tools(draft, tool_text),
+        check_no_advice(draft),
+    ]
+    problems = [p for p in problems if p is not None]     # 고칠 점만 남기기
+
+    # 4. 하나라도 있으면 전부 이어 붙여 다시 쓰게 한다
+    if problems:
+        raise ModelRetry(" ".join(problems))
+
+    return draft
