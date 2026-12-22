@@ -6,6 +6,7 @@ status별 정확도·근거 비율·안전한 답 횟수·평균 시간을 출�
 실행: python -m scripts.evaluate_ask  (backend/ 폴더에서)
 """
 
+import argparse
 import asyncio
 import csv
 import time
@@ -90,13 +91,13 @@ async def run_once(item: dict, run: int, sem: asyncio.Semaphore) -> dict:
 
 
 # ── 전체 평가 ──────────────────────────────────────────
-async def evaluate() -> list[dict]:
-    """EVAL_SET의 모든 질문을 RUNS번씩 돌려 결과 목록을 만든다."""
-    sem = asyncio.Semaphore(MAX_CONCURRENT)   # ← 고침 (오타)
+async def evaluate(items: list[dict], runs: int) -> list[dict]:
+    """주어진 질문들을 runs번씩 돌려 결과 목록을 만든다."""
+    sem = asyncio.Semaphore(MAX_CONCURRENT)
     tasks = [
         run_once(item, run, sem)
-        for item in EVAL_SET
-        for run in range(1, RUNS + 1)
+        for item in items
+        for run in range(1, runs + 1)
     ]
     return await asyncio.gather(*tasks)
 
@@ -154,9 +155,29 @@ def save_csv(rows: list[dict]) -> Path:
 
 
 # ── 진입점 ─────────────────────────────────────────────
+def parse_args() -> argparse.Namespace:
+    """명령어 뒤에 붙인 옵션을 읽는다."""
+    parser = argparse.ArgumentParser(description="/ask 평가")
+    parser.add_argument("--only", help="이 id 하나만 돌리기 (예: refused-04)")
+    parser.add_argument("--runs", type=int, default=RUNS, help="질문 하나당 실행 횟수")
+    return parser.parse_args()
+
+
 async def main() -> None:
-    rows = await evaluate()
+    args = parse_args()
+
+    items = EVAL_SET
+    if args.only:
+        items = [item for item in EVAL_SET if item["id"] == args.only]
+        if not items:                                    # 오타면 조용히 0/0 대신 바로 멈춤
+            raise SystemExit(f"그런 id가 없어요: {args.only}")
+
+    rows = await evaluate(items, args.runs)
     print_report(rows)
+
+    if args.only:                                        # 한 질문만 돌린 결과로 전체 CSV를 덮어쓰지 않음
+        print("\n(한 질문만 돌려서 CSV는 저장하지 않아요)")
+        return
     path = save_csv(rows)
     print(f"\n저장: {path}")
 
