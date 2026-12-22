@@ -1,0 +1,162 @@
+{
+  "components": {
+    "ui-components-correctionbanner": {
+      "id": "ui-components-correctionbanner",
+      "path": "./ui/components/CorrectionBanner/index.stories.tsx",
+      "name": "CorrectionBanner",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CorrectionBanner",
+        "exportName": "CorrectionBanner",
+        "filePath": "ui/components/CorrectionBanner/index.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"superseded\" | \"final\"",
+              "value": [
+                {
+                  "value": "\"superseded\""
+                },
+                {
+                  "value": "\"final\""
+                }
+              ]
+            },
+            "description": "superseded: 정정된 과거 공시(v1.5 노란 경고) / final: 정정 최종본 안내",
+            "defaultValue": null,
+            "parent": {
+              "name": "CorrectionBannerProps",
+              "fileName": "ui/components/CorrectionBanner/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CorrectionBannerProps",
+                "fileName": "ui/components/CorrectionBanner/index.tsx"
+              }
+            ]
+          },
+          "correctionDateLabel": {
+            "name": "correctionDateLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "정정일 (예: '11.02')",
+            "defaultValue": null,
+            "parent": {
+              "name": "CorrectionBannerProps",
+              "fileName": "ui/components/CorrectionBanner/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CorrectionBannerProps",
+                "fileName": "ui/components/CorrectionBanner/index.tsx"
+              }
+            ]
+          },
+          "onViewLatest": {
+            "name": "onViewLatest",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "최신 정정 공시로 이동 (superseded일 때 표시)",
+            "defaultValue": null,
+            "parent": {
+              "name": "CorrectionBannerProps",
+              "fileName": "ui/components/CorrectionBanner/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CorrectionBannerProps",
+                "fileName": "ui/components/CorrectionBanner/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CorrectionBannerProps",
+              "fileName": "ui/components/CorrectionBanner/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CorrectionBannerProps",
+                "fileName": "ui/components/CorrectionBanner/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "superseded: 정정된 과거 공시(v1.5 노란 경고) / final: 정정 최종본 안내",
+          "type": {
+            "required": true,
+            "raw": "\"superseded\" | \"final\"",
+            "name": "enum",
+            "value": [
+              "superseded",
+              "final"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"superseded\" | \"final\""
+            }
+          }
+        },
+        "correctionDateLabel": {
+          "name": "correctionDateLabel",
+          "description": "정정일 (예: '11.02')",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onViewLatest": {
+          "name": "onViewLatest",
+          "description": "최신 정정 공시로 이동 (superseded일 때 표시)",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

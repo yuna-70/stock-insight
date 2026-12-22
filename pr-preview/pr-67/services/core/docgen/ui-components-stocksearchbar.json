@@ -1,0 +1,380 @@
+{
+  "components": {
+    "ui-components-stocksearchbar": {
+      "id": "ui-components-stocksearchbar",
+      "path": "./ui/components/StockSearchBar/index.stories.tsx",
+      "name": "StockSearchBar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StockSearchBar",
+        "exportName": "StockSearchBar",
+        "filePath": "ui/components/StockSearchBar/index.tsx",
+        "props": {
+          "candidates": {
+            "name": "candidates",
+            "required": true,
+            "type": {
+              "name": "readonly StockSearchResult[]",
+              "element": {
+                "name": "StockSearchResult"
+              }
+            },
+            "description": "검색 가능한 전체 상장사 목록 (클라이언트 필터링 또는 서버 결과 주입)",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          },
+          "supportedStocks": {
+            "name": "supportedStocks",
+            "required": false,
+            "type": {
+              "name": "readonly SupportedStockItem[]",
+              "element": {
+                "name": "SupportedStockItem"
+              }
+            },
+            "description": "미지원 종목 안내 시 추천할 지원 종목 목록",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "제어 모드: 검색어",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "비제어 모드 초기 검색어",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          },
+          "forceDropdownOpen": {
+            "name": "forceDropdownOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "드롭다운 강제 열림 여부 (스토리북 상태 시뮬레이션용)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          },
+          "defaultUnsupportedStock": {
+            "name": "defaultUnsupportedStock",
+            "required": false,
+            "type": {
+              "name": "StockSearchResult | null | undefined"
+            },
+            "description": "초기 선택된 미지원 종목 (스토리북 인라인 상태 시뮬레이션용)",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'종목명이나 종목코드를 검색해 보세요'"
+            },
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          },
+          "onQueryChange": {
+            "name": "onQueryChange",
+            "required": false,
+            "type": {
+              "name": "(query: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          },
+          "onSelectSupported": {
+            "name": "onSelectSupported",
+            "required": false,
+            "type": {
+              "name": "(stock: StockSearchResult) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StockSearchBarProps",
+              "fileName": "ui/components/StockSearchBar/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StockSearchBarProps",
+                "fileName": "ui/components/StockSearchBar/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "candidates": {
+          "name": "candidates",
+          "description": "검색 가능한 전체 상장사 목록 (클라이언트 필터링 또는 서버 결과 주입)",
+          "type": {
+            "required": true,
+            "raw": "readonly StockSearchResult[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "StockSearchResult"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly StockSearchResult[]"
+            }
+          }
+        },
+        "supportedStocks": {
+          "name": "supportedStocks",
+          "description": "미지원 종목 안내 시 추천할 지원 종목 목록",
+          "type": {
+            "required": false,
+            "raw": "readonly SupportedStockItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SupportedStockItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SupportedStockItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "제어 모드: 검색어",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "비제어 모드 초기 검색어",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "forceDropdownOpen": {
+          "name": "forceDropdownOpen",
+          "description": "드롭다운 강제 열림 여부 (스토리북 상태 시뮬레이션용)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "defaultUnsupportedStock": {
+          "name": "defaultUnsupportedStock",
+          "description": "초기 선택된 미지원 종목 (스토리북 인라인 상태 시뮬레이션용)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StockSearchResult | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "StockSearchResult | null | undefined"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'종목명이나 종목코드를 검색해 보세요'"
+            }
+          }
+        },
+        "onQueryChange": {
+          "name": "onQueryChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(query: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(query: string) => void"
+            }
+          }
+        },
+        "onSelectSupported": {
+          "name": "onSelectSupported",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(stock: StockSearchResult) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(stock: StockSearchResult) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

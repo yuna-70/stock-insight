@@ -1,0 +1,21 @@
+{
+  "components": {
+    "ui-components-periodfilterbar": {
+      "id": "ui-components-periodfilterbar",
+      "name": "PeriodFilterBar",
+      "path": "./ui/components/PeriodFilterBar/index.stories.tsx",
+      "import": "import { PeriodFilterBar } from './index';",
+      "stories": {
+        "ui-components-periodfilterbar--interactive": {
+          "id": "ui-components-periodfilterbar--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => <InteractivePeriodBar />;",
+          "template": [
+            "const Interactive = () => <InteractivePeriodBar />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

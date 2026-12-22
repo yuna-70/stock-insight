@@ -1,0 +1,61 @@
+{
+  "components": {
+    "ui-primitives-badge": {
+      "id": "ui-primitives-badge",
+      "name": "Badge",
+      "path": "./ui/primitives/Badge/index.stories.tsx",
+      "import": "import { Badge } from '.';",
+      "stories": {
+        "ui-primitives-badge--default": {
+          "id": "ui-primitives-badge--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Badge variant=\"type\">실적</Badge>;",
+          "template": [
+            "const Default = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"type\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "실적"
+            },
+            "</Badge>;"
+          ]
+        },
+        "ui-primitives-badge--all-variants-light": {
+          "id": "ui-primitives-badge--all-variants-light",
+          "name": "전체 변형 (라이트)",
+          "snippet": "const AllVariantsLight = () => (\n  <div\n    data-theme=\"light\"\n    className=\"flex flex-wrap gap-2 rounded-[16px] border border-line bg-card p-5\"\n  >\n    <Badge variant=\"type\">실적</Badge>\n    <Badge variant=\"fix\">정정</Badge>\n    <Badge variant=\"ok\">✓ 숫자 검증</Badge>\n    <Badge variant=\"up\">▲ 8.8%</Badge>\n    <Badge variant=\"down\">▼ 3.2%</Badge>\n    <Badge variant=\"warn\">정정 전 공시</Badge>\n    <Badge variant=\"muted\">준비 중</Badge>\n  </div>\n);",
+          "template": [
+            "const AllVariantsLight = () => (\n  <div\n    data-theme=\"light\"\n    className=\"flex flex-wrap gap-2 rounded-[16px] border border-line bg-card p-5\"\n  >\n    <Badge variant=\"type\">실적</Badge>\n    <Badge variant=\"fix\">정정</Badge>\n    <Badge variant=\"ok\">✓ 숫자 검증</Badge>\n    <Badge variant=\"up\">▲ 8.8%</Badge>\n    <Badge variant=\"down\">▼ 3.2%</Badge>\n    <Badge variant=\"warn\">정정 전 공시</Badge>\n    <Badge variant=\"muted\">준비 중</Badge>\n  </div>\n);"
+          ]
+        },
+        "ui-primitives-badge--all-variants-dark": {
+          "id": "ui-primitives-badge--all-variants-dark",
+          "name": "전체 변형 (다크)",
+          "snippet": "const AllVariantsDark = () => (\n  <div\n    data-theme=\"dark\"\n    className=\"flex flex-wrap gap-2 rounded-[16px] border border-line bg-card p-5\"\n  >\n    <Badge variant=\"type\">실적</Badge>\n    <Badge variant=\"fix\">정정</Badge>\n    <Badge variant=\"ok\">✓ 숫자 검증</Badge>\n    <Badge variant=\"up\">▲ 8.8%</Badge>\n    <Badge variant=\"down\">▼ 3.2%</Badge>\n    <Badge variant=\"warn\">정정 전 공시</Badge>\n    <Badge variant=\"muted\">준비 중</Badge>\n  </div>\n);",
+          "template": [
+            "const AllVariantsDark = () => (\n  <div\n    data-theme=\"dark\"\n    className=\"flex flex-wrap gap-2 rounded-[16px] border border-line bg-card p-5\"\n  >\n    <Badge variant=\"type\">실적</Badge>\n    <Badge variant=\"fix\">정정</Badge>\n    <Badge variant=\"ok\">✓ 숫자 검증</Badge>\n    <Badge variant=\"up\">▲ 8.8%</Badge>\n    <Badge variant=\"down\">▼ 3.2%</Badge>\n    <Badge variant=\"warn\">정정 전 공시</Badge>\n    <Badge variant=\"muted\">준비 중</Badge>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
