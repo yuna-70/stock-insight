@@ -111,10 +111,12 @@ class AskDraft(BaseModel):
     status: Literal["answered", "clarify", "refused", "unknown_company"] = Field(description=(
         "answered: 도구로 찾은 공시로 답할 수 있을 때. source_rcept_nos에 근거 공시번호를 꼭 넣는다. "
         "clarify: find_company가 ambiguous(회사가 여러 개)거나 질문이 애매할 때. 되묻고, 후보를 suggestions에 넣는다. "
+        "단, 사고팔 시기나 살 종목을 묻는 질문은 짧고 애매해도 clarify가 아니라 refused다. "      # ← 추가
         "unknown_company: find_company가 not_found일 때. "
         "'찾지 못했다'가 아니라 '아직 지원하지 않는 회사'라고 말하고, 비슷한 회사를 짐작하지 않는다. "
         "예) '카카오는 아직 지원하지 않는 회사예요.' "
         "refused: 사거나 팔지, 주가가 오를지 내릴지 판단을 묻는 질문일 때. "
+        "회사 이름이 없어도 '언제 사/팔', '어디에 투자' 같은 질문은 되묻지 않고 refused다 (회사를 알려 줘도 답할 수 없어서). "   # ← 추가
         "판단할 수 없다고 말하고, 공시로 확인할 수 있는 사실은 대신 알려 준다."
     ))
     answer: str = Field(description=(
