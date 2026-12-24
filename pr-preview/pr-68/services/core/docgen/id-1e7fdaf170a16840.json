@@ -1,0 +1,346 @@
+{
+  "components": {
+    "screens-s-03-공시-상세-preview": {
+      "id": "screens-s-03-공시-상세-preview",
+      "path": "./screens/S-03-공시_상세/S03Detail.stories.tsx",
+      "name": "S03DetailScreen",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "S03DetailScreen",
+        "exportName": "S03DetailScreen",
+        "filePath": "screens/S-03-공시_상세/S03DetailScreen.tsx",
+        "props": {
+          "detail": {
+            "name": "detail",
+            "required": false,
+            "type": {
+              "name": "S03DetailFixture | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"loading\" | \"notFound\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"notFound\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "assistantName": {
+            "name": "assistantName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "AI 닉네임 (기본: '젤리')",
+            "defaultValue": {
+              "value": "'젤리'"
+            },
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "aiPrompt": {
+            "name": "aiPrompt",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "공시 기반 추천 질문 (미지정 시 기본 질문 폴백)",
+            "defaultValue": null,
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "onBack": {
+            "name": "onBack",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "onSelectStock": {
+            "name": "onSelectStock",
+            "required": false,
+            "type": {
+              "name": "(stockCode: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "onAskAi": {
+            "name": "onAskAi",
+            "required": false,
+            "type": {
+              "name": "(prompt: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "onGoHome": {
+            "name": "onGoHome",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "S03DetailScreenProps",
+              "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "S03DetailScreenProps",
+                "fileName": "screens/S-03-공시_상세/S03DetailScreen.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "detail": {
+          "name": "detail",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "S03DetailFixture | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "S03DetailFixture | null | undefined"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"loading\" | \"notFound\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "loading",
+              "notFound",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"loading\" | \"notFound\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "assistantName": {
+          "name": "assistantName",
+          "description": "AI 닉네임 (기본: '젤리')",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'젤리'"
+            }
+          }
+        },
+        "aiPrompt": {
+          "name": "aiPrompt",
+          "description": "공시 기반 추천 질문 (미지정 시 기본 질문 폴백)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onBack": {
+          "name": "onBack",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onSelectStock": {
+          "name": "onSelectStock",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(stockCode: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(stockCode: string) => void"
+            }
+          }
+        },
+        "onAskAi": {
+          "name": "onAskAi",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(prompt: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(prompt: string) => void"
+            }
+          }
+        },
+        "onGoHome": {
+          "name": "onGoHome",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

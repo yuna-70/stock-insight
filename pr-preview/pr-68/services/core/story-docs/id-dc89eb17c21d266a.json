@@ -1,0 +1,1179 @@
+{
+  "components": {
+    "screens-s-02-종목-상세-preview": {
+      "id": "screens-s-02-종목-상세-preview",
+      "name": "S02StockDetailScreen",
+      "path": "./screens/S-02-종목_상세/S02StockDetail.stories.tsx",
+      "import": "import { MobilePreviewFrame } from '../../.storybook/MobilePreviewFrame';\nimport { S02StockDetailScreen } from './S02StockDetailScreen';\nimport { s02StockDetailFixtures } from './fixtures';",
+      "stories": {
+        "screens-s-02-종목-상세-preview--default": {
+          "id": "screens-s-02-종목-상세-preview--default",
+          "name": "기본 상태 (공시 탭)",
+          "snippet": "const Default = () => (\n  <S02StockDetailScreen\n    corpName={s02StockDetailFixtures.stock.corpName}\n    stockCode={s02StockDetailFixtures.stock.stockCode}\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}\n    disclosures={s02StockDetailFixtures.disclosures}\n    news={s02StockDetailFixtures.news}\n    latestEarnings={s02StockDetailFixtures.latestEarnings}\n    aiSummary={s02StockDetailFixtures.aiSummary}\n    nextEarnings={s02StockDetailFixtures.nextEarnings}\n    assistantName=\"젤리\"\n    aiPrompt={s02StockDetailFixtures.aiPrompt}\n    status=\"default\"\n    newsStatus=\"default\"\n    briefingStatus=\"default\"\n    scheduleStatus=\"default\"\n    defaultTab=\"disclosures\"\n    defaultType=\"all\"\n    isEndOfList\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <S02StockDetailScreen",
+            {
+              "kind": "attr",
+              "arg": "corpName",
+              "text": "\n    corpName={s02StockDetailFixtures.stock.corpName}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stockCode",
+              "text": "\n    stockCode={s02StockDetailFixtures.stock.stockCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarLabel",
+              "text": "\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarColor",
+              "text": "\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s02StockDetailFixtures.disclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "news",
+              "text": "\n    news={s02StockDetailFixtures.news}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "latestEarnings",
+              "text": "\n    latestEarnings={s02StockDetailFixtures.latestEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiSummary",
+              "text": "\n    aiSummary={s02StockDetailFixtures.aiSummary}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextEarnings",
+              "text": "\n    nextEarnings={s02StockDetailFixtures.nextEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompt",
+              "text": "\n    aiPrompt={s02StockDetailFixtures.aiPrompt}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "newsStatus",
+              "text": "\n    newsStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "briefingStatus",
+              "text": "\n    briefingStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scheduleStatus",
+              "text": "\n    scheduleStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultTab",
+              "text": "\n    defaultTab=\"disclosures\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultType",
+              "text": "\n    defaultType=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isEndOfList",
+              "text": "\n    isEndOfList",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "corpName",
+                "stockCode",
+                "avatarLabel",
+                "avatarColor",
+                "disclosures",
+                "news",
+                "latestEarnings",
+                "aiSummary",
+                "nextEarnings",
+                "assistantName",
+                "aiPrompt",
+                "status",
+                "newsStatus",
+                "briefingStatus",
+                "scheduleStatus",
+                "defaultTab",
+                "defaultType",
+                "isEndOfList"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-02-종목-상세-preview--news-tab": {
+          "id": "screens-s-02-종목-상세-preview--news-tab",
+          "name": "뉴스 탭 (v2)",
+          "snippet": "const NewsTab = () => (\n  <S02StockDetailScreen\n    corpName={s02StockDetailFixtures.stock.corpName}\n    stockCode={s02StockDetailFixtures.stock.stockCode}\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}\n    disclosures={s02StockDetailFixtures.disclosures}\n    news={s02StockDetailFixtures.news}\n    latestEarnings={s02StockDetailFixtures.latestEarnings}\n    aiSummary={s02StockDetailFixtures.aiSummary}\n    nextEarnings={s02StockDetailFixtures.nextEarnings}\n    assistantName=\"젤리\"\n    aiPrompt={s02StockDetailFixtures.aiPrompt}\n    status=\"default\"\n    newsStatus=\"default\"\n    briefingStatus=\"default\"\n    scheduleStatus=\"default\"\n    defaultTab=\"news\"\n    defaultType=\"all\"\n    isEndOfList\n  />\n);",
+          "template": [
+            "const NewsTab = () => (\n  <S02StockDetailScreen",
+            {
+              "kind": "attr",
+              "arg": "corpName",
+              "text": "\n    corpName={s02StockDetailFixtures.stock.corpName}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stockCode",
+              "text": "\n    stockCode={s02StockDetailFixtures.stock.stockCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarLabel",
+              "text": "\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarColor",
+              "text": "\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s02StockDetailFixtures.disclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "news",
+              "text": "\n    news={s02StockDetailFixtures.news}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "latestEarnings",
+              "text": "\n    latestEarnings={s02StockDetailFixtures.latestEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiSummary",
+              "text": "\n    aiSummary={s02StockDetailFixtures.aiSummary}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextEarnings",
+              "text": "\n    nextEarnings={s02StockDetailFixtures.nextEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompt",
+              "text": "\n    aiPrompt={s02StockDetailFixtures.aiPrompt}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "newsStatus",
+              "text": "\n    newsStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "briefingStatus",
+              "text": "\n    briefingStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scheduleStatus",
+              "text": "\n    scheduleStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultTab",
+              "text": "\n    defaultTab=\"news\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultType",
+              "text": "\n    defaultType=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isEndOfList",
+              "text": "\n    isEndOfList",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "corpName",
+                "stockCode",
+                "avatarLabel",
+                "avatarColor",
+                "disclosures",
+                "news",
+                "latestEarnings",
+                "aiSummary",
+                "nextEarnings",
+                "assistantName",
+                "aiPrompt",
+                "status",
+                "newsStatus",
+                "briefingStatus",
+                "scheduleStatus",
+                "defaultTab",
+                "defaultType",
+                "isEndOfList"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-02-종목-상세-preview--news-empty": {
+          "id": "screens-s-02-종목-상세-preview--news-empty",
+          "name": "뉴스 탭 (빈 상태)",
+          "snippet": "const NewsEmpty = () => (\n  <S02StockDetailScreen\n    corpName={s02StockDetailFixtures.stock.corpName}\n    stockCode={s02StockDetailFixtures.stock.stockCode}\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}\n    disclosures={s02StockDetailFixtures.disclosures}\n    news={[]}\n    latestEarnings={s02StockDetailFixtures.latestEarnings}\n    aiSummary={s02StockDetailFixtures.aiSummary}\n    nextEarnings={s02StockDetailFixtures.nextEarnings}\n    assistantName=\"젤리\"\n    aiPrompt={s02StockDetailFixtures.aiPrompt}\n    status=\"default\"\n    newsStatus=\"default\"\n    briefingStatus=\"default\"\n    scheduleStatus=\"default\"\n    defaultTab=\"news\"\n    defaultType=\"all\"\n    isEndOfList\n  />\n);",
+          "template": [
+            "const NewsEmpty = () => (\n  <S02StockDetailScreen",
+            {
+              "kind": "attr",
+              "arg": "corpName",
+              "text": "\n    corpName={s02StockDetailFixtures.stock.corpName}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stockCode",
+              "text": "\n    stockCode={s02StockDetailFixtures.stock.stockCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarLabel",
+              "text": "\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarColor",
+              "text": "\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s02StockDetailFixtures.disclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "news",
+              "text": "\n    news={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "latestEarnings",
+              "text": "\n    latestEarnings={s02StockDetailFixtures.latestEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiSummary",
+              "text": "\n    aiSummary={s02StockDetailFixtures.aiSummary}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextEarnings",
+              "text": "\n    nextEarnings={s02StockDetailFixtures.nextEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompt",
+              "text": "\n    aiPrompt={s02StockDetailFixtures.aiPrompt}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "newsStatus",
+              "text": "\n    newsStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "briefingStatus",
+              "text": "\n    briefingStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scheduleStatus",
+              "text": "\n    scheduleStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultTab",
+              "text": "\n    defaultTab=\"news\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultType",
+              "text": "\n    defaultType=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isEndOfList",
+              "text": "\n    isEndOfList",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "corpName",
+                "stockCode",
+                "avatarLabel",
+                "avatarColor",
+                "disclosures",
+                "news",
+                "latestEarnings",
+                "aiSummary",
+                "nextEarnings",
+                "assistantName",
+                "aiPrompt",
+                "status",
+                "newsStatus",
+                "briefingStatus",
+                "scheduleStatus",
+                "defaultTab",
+                "defaultType",
+                "isEndOfList"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-02-종목-상세-preview--filtered-by-earnings": {
+          "id": "screens-s-02-종목-상세-preview--filtered-by-earnings",
+          "name": "공시 유형 필터 (실적)",
+          "snippet": "const FilteredByEarnings = () => (\n  <S02StockDetailScreen\n    corpName={s02StockDetailFixtures.stock.corpName}\n    stockCode={s02StockDetailFixtures.stock.stockCode}\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}\n    disclosures={s02StockDetailFixtures.disclosures}\n    news={s02StockDetailFixtures.news}\n    latestEarnings={s02StockDetailFixtures.latestEarnings}\n    aiSummary={s02StockDetailFixtures.aiSummary}\n    nextEarnings={s02StockDetailFixtures.nextEarnings}\n    assistantName=\"젤리\"\n    aiPrompt={s02StockDetailFixtures.aiPrompt}\n    status=\"default\"\n    newsStatus=\"default\"\n    briefingStatus=\"default\"\n    scheduleStatus=\"default\"\n    defaultTab=\"disclosures\"\n    defaultType=\"실적\"\n    isEndOfList\n  />\n);",
+          "template": [
+            "const FilteredByEarnings = () => (\n  <S02StockDetailScreen",
+            {
+              "kind": "attr",
+              "arg": "corpName",
+              "text": "\n    corpName={s02StockDetailFixtures.stock.corpName}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stockCode",
+              "text": "\n    stockCode={s02StockDetailFixtures.stock.stockCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarLabel",
+              "text": "\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarColor",
+              "text": "\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s02StockDetailFixtures.disclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "news",
+              "text": "\n    news={s02StockDetailFixtures.news}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "latestEarnings",
+              "text": "\n    latestEarnings={s02StockDetailFixtures.latestEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiSummary",
+              "text": "\n    aiSummary={s02StockDetailFixtures.aiSummary}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextEarnings",
+              "text": "\n    nextEarnings={s02StockDetailFixtures.nextEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompt",
+              "text": "\n    aiPrompt={s02StockDetailFixtures.aiPrompt}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "newsStatus",
+              "text": "\n    newsStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "briefingStatus",
+              "text": "\n    briefingStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scheduleStatus",
+              "text": "\n    scheduleStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultTab",
+              "text": "\n    defaultTab=\"disclosures\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultType",
+              "text": "\n    defaultType=\"실적\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isEndOfList",
+              "text": "\n    isEndOfList",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "corpName",
+                "stockCode",
+                "avatarLabel",
+                "avatarColor",
+                "disclosures",
+                "news",
+                "latestEarnings",
+                "aiSummary",
+                "nextEarnings",
+                "assistantName",
+                "aiPrompt",
+                "status",
+                "newsStatus",
+                "briefingStatus",
+                "scheduleStatus",
+                "defaultTab",
+                "defaultType",
+                "isEndOfList"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-02-종목-상세-preview--loading": {
+          "id": "screens-s-02-종목-상세-preview--loading",
+          "name": "로딩 상태",
+          "snippet": "const Loading = () => (\n  <S02StockDetailScreen\n    corpName={s02StockDetailFixtures.stock.corpName}\n    stockCode={s02StockDetailFixtures.stock.stockCode}\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}\n    disclosures={s02StockDetailFixtures.disclosures}\n    news={s02StockDetailFixtures.news}\n    latestEarnings={s02StockDetailFixtures.latestEarnings}\n    aiSummary={s02StockDetailFixtures.aiSummary}\n    nextEarnings={s02StockDetailFixtures.nextEarnings}\n    assistantName=\"젤리\"\n    aiPrompt={s02StockDetailFixtures.aiPrompt}\n    status=\"loading\"\n    newsStatus=\"default\"\n    briefingStatus=\"loading\"\n    scheduleStatus=\"loading\"\n    defaultTab=\"disclosures\"\n    defaultType=\"all\"\n    isEndOfList\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <S02StockDetailScreen",
+            {
+              "kind": "attr",
+              "arg": "corpName",
+              "text": "\n    corpName={s02StockDetailFixtures.stock.corpName}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stockCode",
+              "text": "\n    stockCode={s02StockDetailFixtures.stock.stockCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarLabel",
+              "text": "\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarColor",
+              "text": "\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={s02StockDetailFixtures.disclosures}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "news",
+              "text": "\n    news={s02StockDetailFixtures.news}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "latestEarnings",
+              "text": "\n    latestEarnings={s02StockDetailFixtures.latestEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiSummary",
+              "text": "\n    aiSummary={s02StockDetailFixtures.aiSummary}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextEarnings",
+              "text": "\n    nextEarnings={s02StockDetailFixtures.nextEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompt",
+              "text": "\n    aiPrompt={s02StockDetailFixtures.aiPrompt}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "newsStatus",
+              "text": "\n    newsStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "briefingStatus",
+              "text": "\n    briefingStatus=\"loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scheduleStatus",
+              "text": "\n    scheduleStatus=\"loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultTab",
+              "text": "\n    defaultTab=\"disclosures\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultType",
+              "text": "\n    defaultType=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isEndOfList",
+              "text": "\n    isEndOfList",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "corpName",
+                "stockCode",
+                "avatarLabel",
+                "avatarColor",
+                "disclosures",
+                "news",
+                "latestEarnings",
+                "aiSummary",
+                "nextEarnings",
+                "assistantName",
+                "aiPrompt",
+                "status",
+                "newsStatus",
+                "briefingStatus",
+                "scheduleStatus",
+                "defaultTab",
+                "defaultType",
+                "isEndOfList"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-02-종목-상세-preview--empty-all": {
+          "id": "screens-s-02-종목-상세-preview--empty-all",
+          "name": "빈 상태 (전체 0건)",
+          "snippet": "const EmptyAll = () => (\n  <S02StockDetailScreen\n    corpName={s02StockDetailFixtures.stock.corpName}\n    stockCode={s02StockDetailFixtures.stock.stockCode}\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}\n    disclosures={[]}\n    news={s02StockDetailFixtures.news}\n    latestEarnings={null}\n    aiSummary={null}\n    nextEarnings={null}\n    assistantName=\"젤리\"\n    aiPrompt={null}\n    status=\"empty\"\n    newsStatus=\"default\"\n    briefingStatus=\"default\"\n    scheduleStatus=\"default\"\n    defaultTab=\"disclosures\"\n    defaultType=\"all\"\n    isEndOfList\n  />\n);",
+          "template": [
+            "const EmptyAll = () => (\n  <S02StockDetailScreen",
+            {
+              "kind": "attr",
+              "arg": "corpName",
+              "text": "\n    corpName={s02StockDetailFixtures.stock.corpName}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stockCode",
+              "text": "\n    stockCode={s02StockDetailFixtures.stock.stockCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarLabel",
+              "text": "\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarColor",
+              "text": "\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "news",
+              "text": "\n    news={s02StockDetailFixtures.news}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "latestEarnings",
+              "text": "\n    latestEarnings={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiSummary",
+              "text": "\n    aiSummary={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextEarnings",
+              "text": "\n    nextEarnings={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompt",
+              "text": "\n    aiPrompt={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"empty\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "newsStatus",
+              "text": "\n    newsStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "briefingStatus",
+              "text": "\n    briefingStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scheduleStatus",
+              "text": "\n    scheduleStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultTab",
+              "text": "\n    defaultTab=\"disclosures\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultType",
+              "text": "\n    defaultType=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isEndOfList",
+              "text": "\n    isEndOfList",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "corpName",
+                "stockCode",
+                "avatarLabel",
+                "avatarColor",
+                "disclosures",
+                "news",
+                "latestEarnings",
+                "aiSummary",
+                "nextEarnings",
+                "assistantName",
+                "aiPrompt",
+                "status",
+                "newsStatus",
+                "briefingStatus",
+                "scheduleStatus",
+                "defaultTab",
+                "defaultType",
+                "isEndOfList"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-02-종목-상세-preview--not-found": {
+          "id": "screens-s-02-종목-상세-preview--not-found",
+          "name": "찾을 수 없음 (404)",
+          "snippet": "const NotFound = () => (\n  <S02StockDetailScreen\n    corpName={s02StockDetailFixtures.stock.corpName}\n    stockCode={s02StockDetailFixtures.stock.stockCode}\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}\n    disclosures={[]}\n    news={s02StockDetailFixtures.news}\n    latestEarnings={s02StockDetailFixtures.latestEarnings}\n    aiSummary={s02StockDetailFixtures.aiSummary}\n    nextEarnings={s02StockDetailFixtures.nextEarnings}\n    assistantName=\"젤리\"\n    aiPrompt={s02StockDetailFixtures.aiPrompt}\n    status=\"notFound\"\n    newsStatus=\"default\"\n    briefingStatus=\"default\"\n    scheduleStatus=\"default\"\n    defaultTab=\"disclosures\"\n    defaultType=\"all\"\n    isEndOfList\n  />\n);",
+          "template": [
+            "const NotFound = () => (\n  <S02StockDetailScreen",
+            {
+              "kind": "attr",
+              "arg": "corpName",
+              "text": "\n    corpName={s02StockDetailFixtures.stock.corpName}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stockCode",
+              "text": "\n    stockCode={s02StockDetailFixtures.stock.stockCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarLabel",
+              "text": "\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarColor",
+              "text": "\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "news",
+              "text": "\n    news={s02StockDetailFixtures.news}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "latestEarnings",
+              "text": "\n    latestEarnings={s02StockDetailFixtures.latestEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiSummary",
+              "text": "\n    aiSummary={s02StockDetailFixtures.aiSummary}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextEarnings",
+              "text": "\n    nextEarnings={s02StockDetailFixtures.nextEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompt",
+              "text": "\n    aiPrompt={s02StockDetailFixtures.aiPrompt}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"notFound\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "newsStatus",
+              "text": "\n    newsStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "briefingStatus",
+              "text": "\n    briefingStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scheduleStatus",
+              "text": "\n    scheduleStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultTab",
+              "text": "\n    defaultTab=\"disclosures\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultType",
+              "text": "\n    defaultType=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isEndOfList",
+              "text": "\n    isEndOfList",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "corpName",
+                "stockCode",
+                "avatarLabel",
+                "avatarColor",
+                "disclosures",
+                "news",
+                "latestEarnings",
+                "aiSummary",
+                "nextEarnings",
+                "assistantName",
+                "aiPrompt",
+                "status",
+                "newsStatus",
+                "briefingStatus",
+                "scheduleStatus",
+                "defaultTab",
+                "defaultType",
+                "isEndOfList"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "screens-s-02-종목-상세-preview--error": {
+          "id": "screens-s-02-종목-상세-preview--error",
+          "name": "오류 상태",
+          "snippet": "const Error = () => (\n  <S02StockDetailScreen\n    corpName={s02StockDetailFixtures.stock.corpName}\n    stockCode={s02StockDetailFixtures.stock.stockCode}\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}\n    disclosures={[]}\n    news={s02StockDetailFixtures.news}\n    latestEarnings={s02StockDetailFixtures.latestEarnings}\n    aiSummary={s02StockDetailFixtures.aiSummary}\n    nextEarnings={s02StockDetailFixtures.nextEarnings}\n    assistantName=\"젤리\"\n    aiPrompt={s02StockDetailFixtures.aiPrompt}\n    status=\"error\"\n    newsStatus=\"default\"\n    briefingStatus=\"error\"\n    scheduleStatus=\"error\"\n    defaultTab=\"disclosures\"\n    defaultType=\"all\"\n    isEndOfList\n    onRetryBriefing={() => undefined}\n    onRetrySchedule={() => undefined}\n  />\n);",
+          "template": [
+            "const Error = () => (\n  <S02StockDetailScreen",
+            {
+              "kind": "attr",
+              "arg": "corpName",
+              "text": "\n    corpName={s02StockDetailFixtures.stock.corpName}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stockCode",
+              "text": "\n    stockCode={s02StockDetailFixtures.stock.stockCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarLabel",
+              "text": "\n    avatarLabel={s02StockDetailFixtures.stock.avatarLabel}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatarColor",
+              "text": "\n    avatarColor={s02StockDetailFixtures.stock.avatarColor}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disclosures",
+              "text": "\n    disclosures={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "news",
+              "text": "\n    news={s02StockDetailFixtures.news}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "latestEarnings",
+              "text": "\n    latestEarnings={s02StockDetailFixtures.latestEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiSummary",
+              "text": "\n    aiSummary={s02StockDetailFixtures.aiSummary}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextEarnings",
+              "text": "\n    nextEarnings={s02StockDetailFixtures.nextEarnings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistantName",
+              "text": "\n    assistantName=\"젤리\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aiPrompt",
+              "text": "\n    aiPrompt={s02StockDetailFixtures.aiPrompt}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "newsStatus",
+              "text": "\n    newsStatus=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "briefingStatus",
+              "text": "\n    briefingStatus=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scheduleStatus",
+              "text": "\n    scheduleStatus=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultTab",
+              "text": "\n    defaultTab=\"disclosures\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultType",
+              "text": "\n    defaultType=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isEndOfList",
+              "text": "\n    isEndOfList",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetryBriefing",
+              "text": "\n    onRetryBriefing={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetrySchedule",
+              "text": "\n    onRetrySchedule={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "corpName",
+                "stockCode",
+                "avatarLabel",
+                "avatarColor",
+                "disclosures",
+                "news",
+                "latestEarnings",
+                "aiSummary",
+                "nextEarnings",
+                "assistantName",
+                "aiPrompt",
+                "status",
+                "newsStatus",
+                "briefingStatus",
+                "scheduleStatus",
+                "defaultTab",
+                "defaultType",
+                "isEndOfList",
+                "onRetryBriefing",
+                "onRetrySchedule"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

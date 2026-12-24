@@ -1,0 +1,88 @@
+{
+  "components": {
+    "ui-components-chatmessage": {
+      "id": "ui-components-chatmessage",
+      "name": "ChatMessage",
+      "path": "./ui/components/ChatMessage/index.stories.tsx",
+      "import": "import { ChatMessage } from './index';",
+      "stories": {
+        "ui-components-chatmessage--user-question": {
+          "id": "ui-components-chatmessage--user-question",
+          "name": "User Question",
+          "snippet": "const UserQuestion = () => (\n  <ChatMessage\n    message={{\n      id: 'u1',\n      role: 'user',\n      content: '삼성전자 요즘 돈 잘 벌어?',\n    }}\n  />\n);",
+          "template": [
+            "const UserQuestion = () => (\n  <ChatMessage",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n    message={{\n      id: 'u1',\n      role: 'user',\n      content: '삼성전자 요즘 돈 잘 벌어?',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "ui-components-chatmessage--answer-with-sources": {
+          "id": "ui-components-chatmessage--answer-with-sources",
+          "name": "Answer With Sources",
+          "snippet": "const AnswerWithSources = () => (\n  <ChatMessage\n    message={{\n      id: 'a1',\n      role: 'assistant',\n      kind: 'answered',\n      content:\n        '삼성전자는 10월 29일에 3분기 실적을 발표했어요.\\n장사해서 남긴 돈인 영업이익이 12조 1,580억원으로, 1년 전보다 32.4% 늘었어요.',\n      sources: [\n        {\n          rceptNo: '20261029800087',\n          corpName: '삼성전자',\n          reportName: '연결재무제표기준영업(잠정)실적(공정공시)',\n          dateLabel: '2026.10.29',\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const AnswerWithSources = () => (\n  <ChatMessage",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n    message={{\n      id: 'a1',\n      role: 'assistant',\n      kind: 'answered',\n      content:\n        '삼성전자는 10월 29일에 3분기 실적을 발표했어요.\\n장사해서 남긴 돈인 영업이익이 12조 1,580억원으로, 1년 전보다 32.4% 늘었어요.',\n      sources: [\n        {\n          rceptNo: '20261029800087',\n          corpName: '삼성전자',\n          reportName: '연결재무제표기준영업(잠정)실적(공정공시)',\n          dateLabel: '2026.10.29',\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "ui-components-chatmessage--clarify": {
+          "id": "ui-components-chatmessage--clarify",
+          "name": "Clarify",
+          "snippet": "const Clarify = () => (\n  <ChatMessage\n    message={{\n      id: 'a2',\n      role: 'assistant',\n      kind: 'clarify',\n      content: '어느 회사가 궁금하세요? 아래에서 골라도 되고, 회사 이름을 직접 적어도 돼요.',\n      suggestions: ['삼성전자', 'SK하이닉스'],\n    }}\n  />\n);",
+          "template": [
+            "const Clarify = () => (\n  <ChatMessage",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n    message={{\n      id: 'a2',\n      role: 'assistant',\n      kind: 'clarify',\n      content: '어느 회사가 궁금하세요? 아래에서 골라도 되고, 회사 이름을 직접 적어도 돼요.',\n      suggestions: ['삼성전자', 'SK하이닉스'],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,29 @@
+{
+  "components": {
+    "ui-components-stateview": {
+      "id": "ui-components-stateview",
+      "name": "StateView",
+      "path": "./ui/components/StateView/index.stories.tsx",
+      "import": "import { AlertCircle, Inbox } from 'lucide-react';\nimport { StateView } from './index';",
+      "stories": {
+        "ui-components-stateview--empty": {
+          "id": "ui-components-stateview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <div className=\"w-[360px]\">\n    <StateView\n      icon={<Inbox className=\"h-5 w-5\" />}\n      title=\"최근 90일 동안 올라온 공시가 없어요\"\n      description=\"새로운 공시가 올라오면 이곳에 바로 정리해 드릴게요.\"\n    />\n  </div>\n);",
+          "template": [
+            "const Empty = () => (\n  <div className=\"w-[360px]\">\n    <StateView\n      icon={<Inbox className=\"h-5 w-5\" />}\n      title=\"최근 90일 동안 올라온 공시가 없어요\"\n      description=\"새로운 공시가 올라오면 이곳에 바로 정리해 드릴게요.\"\n    />\n  </div>\n);"
+          ]
+        },
+        "ui-components-stateview--error": {
+          "id": "ui-components-stateview--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <div className=\"w-[360px]\">\n    <StateView\n      icon={<AlertCircle className=\"h-5 w-5\" />}\n      title=\"공시를 불러오지 못했어요\"\n      description=\"잠시 후 다시 시도해 주세요.\"\n      actionLabel=\"다시 시도\"\n    />\n  </div>\n);",
+          "template": [
+            "const Error = () => (\n  <div className=\"w-[360px]\">\n    <StateView\n      icon={<AlertCircle className=\"h-5 w-5\" />}\n      title=\"공시를 불러오지 못했어요\"\n      description=\"잠시 후 다시 시도해 주세요.\"\n      actionLabel=\"다시 시도\"\n    />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
