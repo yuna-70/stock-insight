@@ -1,0 +1,124 @@
+{
+  "components": {
+    "ui-components-supportedstockchips": {
+      "id": "ui-components-supportedstockchips",
+      "path": "./ui/components/SupportedStockChips/index.stories.tsx",
+      "name": "SupportedStockChips",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SupportedStockChips",
+        "exportName": "SupportedStockChips",
+        "filePath": "ui/components/SupportedStockChips/index.tsx",
+        "props": {
+          "stocks": {
+            "name": "stocks",
+            "required": true,
+            "type": {
+              "name": "readonly SupportedStockItem[]",
+              "element": {
+                "name": "SupportedStockItem"
+              }
+            },
+            "description": "지원 종목 목록 (stock_code 순 정렬 권장)",
+            "defaultValue": null,
+            "parent": {
+              "name": "SupportedStockChipsProps",
+              "fileName": "ui/components/SupportedStockChips/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SupportedStockChipsProps",
+                "fileName": "ui/components/SupportedStockChips/index.tsx"
+              }
+            ]
+          },
+          "onSelectStock": {
+            "name": "onSelectStock",
+            "required": false,
+            "type": {
+              "name": "(stock: SupportedStockItem) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SupportedStockChipsProps",
+              "fileName": "ui/components/SupportedStockChips/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SupportedStockChipsProps",
+                "fileName": "ui/components/SupportedStockChips/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SupportedStockChipsProps",
+              "fileName": "ui/components/SupportedStockChips/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SupportedStockChipsProps",
+                "fileName": "ui/components/SupportedStockChips/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "stocks": {
+          "name": "stocks",
+          "description": "지원 종목 목록 (stock_code 순 정렬 권장)",
+          "type": {
+            "required": true,
+            "raw": "readonly SupportedStockItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SupportedStockItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SupportedStockItem[]"
+            }
+          }
+        },
+        "onSelectStock": {
+          "name": "onSelectStock",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(stock: SupportedStockItem) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(stock: SupportedStockItem) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

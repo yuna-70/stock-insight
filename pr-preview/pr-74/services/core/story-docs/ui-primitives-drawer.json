@@ -1,0 +1,29 @@
+{
+  "components": {
+    "ui-primitives-drawer": {
+      "id": "ui-primitives-drawer",
+      "name": "Drawer",
+      "path": "./ui/primitives/Drawer/index.stories.tsx",
+      "import": "import { Button } from '../Button';\nimport { Calendar, Check, ChevronDown } from 'lucide-react';\nimport {\n  Drawer,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from '.';",
+      "stories": {
+        "ui-primitives-drawer--period-picker-light": {
+          "id": "ui-primitives-drawer--period-picker-light",
+          "name": "기간 선택 바텀시트 (라이트)",
+          "snippet": "const PeriodPickerLight = () => <PeriodBottomSheetDemo theme=\"light\" />;",
+          "template": [
+            "const PeriodPickerLight = () => <PeriodBottomSheetDemo theme=\"light\" />;"
+          ]
+        },
+        "ui-primitives-drawer--period-picker-dark": {
+          "id": "ui-primitives-drawer--period-picker-dark",
+          "name": "기간 선택 바텀시트 (다크)",
+          "snippet": "const PeriodPickerDark = () => <PeriodBottomSheetDemo theme=\"dark\" />;",
+          "template": [
+            "const PeriodPickerDark = () => <PeriodBottomSheetDemo theme=\"dark\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

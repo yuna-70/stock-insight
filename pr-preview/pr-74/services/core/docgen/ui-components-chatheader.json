@@ -1,0 +1,240 @@
+{
+  "components": {
+    "ui-components-chatheader": {
+      "id": "ui-components-chatheader",
+      "path": "./ui/components/ChatHeader/index.stories.tsx",
+      "name": "ChatHeader",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ChatHeader",
+        "exportName": "ChatHeader",
+        "filePath": "ui/components/ChatHeader/index.tsx",
+        "props": {
+          "assistantName": {
+            "name": "assistantName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "AI 닉네임 — title 미지정 시 `${assistantName}에게 물어보기`로 접근성 제목에 반영된다",
+            "defaultValue": {
+              "value": "'젤리'"
+            },
+            "parent": {
+              "name": "ChatHeaderProps",
+              "fileName": "ui/components/ChatHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatHeaderProps",
+                "fileName": "ui/components/ChatHeader/index.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "헤더 제목 (접근성용 숨김 제목)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChatHeaderProps",
+              "fileName": "ui/components/ChatHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatHeaderProps",
+                "fileName": "ui/components/ChatHeader/index.tsx"
+              }
+            ]
+          },
+          "subtitle": {
+            "name": "subtitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "제목 아래 보조 문구 (하위 호환용)",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChatHeaderProps",
+              "fileName": "ui/components/ChatHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatHeaderProps",
+                "fileName": "ui/components/ChatHeader/index.tsx"
+              }
+            ]
+          },
+          "mood": {
+            "name": "mood",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"thinking\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"thinking\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "펫 상태 — 원형 Liquid Glass 크기를 유지한 채 표정·포즈만 전환한다",
+            "defaultValue": {
+              "value": "'idle'"
+            },
+            "parent": {
+              "name": "ChatHeaderProps",
+              "fileName": "ui/components/ChatHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatHeaderProps",
+                "fileName": "ui/components/ChatHeader/index.tsx"
+              }
+            ]
+          },
+          "onBack": {
+            "name": "onBack",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "뒤로 가기 — 채팅을 열기 전 보던 화면으로 돌아간다",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChatHeaderProps",
+              "fileName": "ui/components/ChatHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatHeaderProps",
+                "fileName": "ui/components/ChatHeader/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChatHeaderProps",
+              "fileName": "ui/components/ChatHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChatHeaderProps",
+                "fileName": "ui/components/ChatHeader/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "assistantName": {
+          "name": "assistantName",
+          "description": "AI 닉네임 — title 미지정 시 `${assistantName}에게 물어보기`로 접근성 제목에 반영된다",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'젤리'"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "헤더 제목 (접근성용 숨김 제목)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "description": "제목 아래 보조 문구 (하위 호환용)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "mood": {
+          "name": "mood",
+          "description": "펫 상태 — 원형 Liquid Glass 크기를 유지한 채 표정·포즈만 전환한다",
+          "type": {
+            "required": false,
+            "raw": "\"idle\" | \"thinking\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "thinking",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"thinking\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'idle'"
+            }
+          }
+        },
+        "onBack": {
+          "name": "onBack",
+          "description": "뒤로 가기 — 채팅을 열기 전 보던 화면으로 돌아간다",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

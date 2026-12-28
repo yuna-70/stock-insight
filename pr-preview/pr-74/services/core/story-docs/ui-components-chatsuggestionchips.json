@@ -1,0 +1,70 @@
+{
+  "components": {
+    "ui-components-chatsuggestionchips": {
+      "id": "ui-components-chatsuggestionchips",
+      "name": "ChatSuggestionChips",
+      "path": "./ui/components/ChatSuggestionChips/index.stories.tsx",
+      "import": "import { ChatSuggestionChips } from './index';",
+      "stories": {
+        "ui-components-chatsuggestionchips--default": {
+          "id": "ui-components-chatsuggestionchips--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ChatSuggestionChips suggestions={['삼성전자 요즘 어때?', 'SK하이닉스 돈 잘 벌어?', '배당이 뭐야?']} />\n);",
+          "template": [
+            "const Default = () => (\n  <ChatSuggestionChips",
+            {
+              "kind": "attr",
+              "arg": "suggestions",
+              "text": " suggestions={['삼성전자 요즘 어때?', 'SK하이닉스 돈 잘 벌어?', '배당이 뭐야?']}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "suggestions"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "ui-components-chatsuggestionchips--disabled": {
+          "id": "ui-components-chatsuggestionchips--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <ChatSuggestionChips\n    suggestions={['삼성전자 요즘 어때?', 'SK하이닉스 돈 잘 벌어?', '배당이 뭐야?']}\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <ChatSuggestionChips",
+            {
+              "kind": "attr",
+              "arg": "suggestions",
+              "text": "\n    suggestions={['삼성전자 요즘 어때?', 'SK하이닉스 돈 잘 벌어?', '배당이 뭐야?']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "suggestions",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

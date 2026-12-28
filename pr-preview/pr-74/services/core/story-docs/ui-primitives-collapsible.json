@@ -1,0 +1,29 @@
+{
+  "components": {
+    "ui-primitives-collapsible": {
+      "id": "ui-primitives-collapsible",
+      "name": "Collapsible",
+      "path": "./ui/primitives/Collapsible/index.stories.tsx",
+      "import": "import { ChevronDown, ChevronUp } from 'lucide-react';\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from '.';",
+      "stories": {
+        "ui-primitives-collapsible--light": {
+          "id": "ui-primitives-collapsible--light",
+          "name": "원문 근거 펼치기 (라이트)",
+          "snippet": "const Light = () => <EvidenceCollapsibleDemo theme=\"light\" />;",
+          "template": [
+            "const Light = () => <EvidenceCollapsibleDemo theme=\"light\" />;"
+          ]
+        },
+        "ui-primitives-collapsible--dark": {
+          "id": "ui-primitives-collapsible--dark",
+          "name": "원문 근거 펼치기 (다크)",
+          "snippet": "const Dark = () => <EvidenceCollapsibleDemo theme=\"dark\" />;",
+          "template": [
+            "const Dark = () => <EvidenceCollapsibleDemo theme=\"dark\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

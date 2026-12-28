@@ -1,0 +1,42 @@
+{
+  "components": {
+    "ui-primitives-badge": {
+      "id": "ui-primitives-badge",
+      "path": "./ui/primitives/Badge/index.stories.tsx",
+      "name": "Badge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Badge",
+        "exportName": "Badge",
+        "filePath": "ui/primitives/Badge/index.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"type\" | \"fix\" | \"ok\" | \"up\" | \"down\" | \"warn\" | \"muted\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"type\" | \"fix\" | \"ok\" | \"up\" | \"down\" | \"warn\" | \"muted\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"type\" | \"fix\" | \"ok\" | \"up\" | \"down\" | \"warn\" | \"muted\" | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}
