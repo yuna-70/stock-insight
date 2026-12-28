@@ -287,10 +287,15 @@ def get_disclosures(
                 conditions.append("type = %s")
                 params.append(DISCLOSURE_TYPE_EN_TO_KO[type])
 
+            conditions.append("COALESCE(rm, '') NOT LIKE '%%정%%'")   # 나중에 정정된 원본 빼기
+            conditions.append("COALESCE(rm, '') NOT LIKE '%%철%%'")   # 철회된 공시 빼기
+
+
             cur.execute(
                 "SELECT rcept_no, rcept_dt, report_nm, type "
-                "FROM disclosures "
+                "FROM disclosures d "                          # 별명 d
                 "WHERE " + " AND ".join(conditions) + " "
+                + HIDE_SUPERSEDED +                             # 정정 원본·철회 빼기
                 "ORDER BY rcept_dt DESC, rcept_no DESC "   # 최신순 (같은 날이면 나중 접수가 위)
                 "LIMIT %s OFFSET %s;",
                 params + [limit + 1, offset],

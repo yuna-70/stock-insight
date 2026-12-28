@@ -1,4 +1,7 @@
-import type { DisclosureDetail } from '../../api';
+import type { DisclosureDetail, SummaryInfo } from '../../api';
+import type { FinancialNumberRow } from '../../ui';
+
+export type S03DisplayDisclosureType = '실적' | '회사계획' | '주주환원' | '기타';
 
 export interface S03KeyMetric {
   label: string;
@@ -11,12 +14,27 @@ export interface S03KeyFact {
   value: string;
 }
 
-export interface S03DetailFixture extends DisclosureDetail {
+export interface S03DetailFixture extends Omit<
+  DisclosureDetail,
+  | 'type'
+  | 'is_correction'
+  | 'ai_prompt'
+  | 'numbers'
+  | 'summary'
+  | 'evidence'
+  | 'summary_info'
+  | 'headline'
+> {
+  type: S03DisplayDisclosureType;
   stock_code: string;
   avatar_label: string;
   avatar_color: string;
   headline: string | null;
   is_correction?: boolean;
+  numbers: FinancialNumberRow[];
+  summary: string | null;
+  evidence: string[];
+  summary_info: SummaryInfo | null;
   /** 비실적 공시(주주환원·회사계획 등) 핵심 숫자 2열 KPI */
   key_metrics?: S03KeyMetric[];
   /** 비실적 공시 핵심 일정·조건 Key-Value 목록 */
