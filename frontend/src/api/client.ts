@@ -25,6 +25,15 @@ export function isNotFoundError(error: unknown): boolean {
   return error instanceof ApiError && error.status === 404;
 }
 
+export function isRateLimitError(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 429;
+}
+
+export interface ApiRequestOptions {
+  signal?: AbortSignal;
+  timeoutMs?: number;
+}
+
 export type QueryParamValue = string | number | undefined | null;
 
 function buildUrl(path: string, params?: Record<string, QueryParamValue>): string {
@@ -56,11 +65,13 @@ async function readErrorDetail(response: Response): Promise<string | undefined> 
   return undefined;
 }
 
-export async function apiGet<T>(
-  path: string,
-  params?: Record<string, QueryParamValue>,
-  signal?: AbortSignal,
+async function apiRequest<T>(
+  url: string,
+  init: RequestInit,
+  options?: ApiRequestOptions,
 ): Promise<T> {
+  const signal = options?.signal;
+  const timeoutMs = options?.timeoutMs ?? REQUEST_TIMEOUT_MS;
   const controller = new AbortController();
   let didTimeout = false;
 
@@ -79,14 +90,11 @@ export async function apiGet<T>(
   const timeoutId = window.setTimeout(() => {
     didTimeout = true;
     controller.abort();
-  }, REQUEST_TIMEOUT_MS);
+  }, timeoutMs);
 
   try {
-    const response = await fetch(buildUrl(path, params), {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-      },
+    const response = await fetch(url, {
+      ...init,
       signal: controller.signal,
     });
 
@@ -125,4 +133,40 @@ export async function apiGet<T>(
       signal.removeEventListener('abort', onExternalAbort);
     }
   }
+}
+
+export async function apiGet<T>(
+  path: string,
+  params?: Record<string, QueryParamValue>,
+  signal?: AbortSignal,
+): Promise<T> {
+  return apiRequest<T>(
+    buildUrl(path, params),
+    {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+      },
+    },
+    { signal },
+  );
+}
+
+export async function apiPost<TResponse, TBody = unknown>(
+  path: string,
+  body: TBody,
+  options?: ApiRequestOptions,
+): Promise<TResponse> {
+  return apiRequest<TResponse>(
+    buildUrl(path),
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(body),
+    },
+    options,
+  );
 }
