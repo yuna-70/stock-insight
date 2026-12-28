@@ -1,24 +1,26 @@
-import { AiSummaryCard, PageShell } from '@stock-insight/specs/ui';
-import { disclosureDetailFixtures } from '@stock-insight/specs/screens/S-03-공시_상세';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { TabLayout } from './layouts/TabLayout';
+import { ChatPage } from './pages/ChatPage';
+import { DisclosureDetailPage } from './pages/DisclosureDetailPage';
+import { HomePage } from './pages/HomePage';
+import { MorePage } from './pages/MorePage';
+import { NewsPage } from './pages/NewsPage';
+import { StockDetailPage } from './pages/StockDetailPage';
+import { WatchlistPage } from './pages/WatchlistPage';
 
 export function App() {
-  const sample = disclosureDetailFixtures.default;
-
   return (
-    <PageShell>
-      <header className="space-y-1">
-        <p className="text-xs font-semibold text-neutral-500">
-          stock-insight · @specs 단방향 연결 확인
-        </p>
-        <h1 className="text-xl font-bold tracking-tight text-neutral-900">
-          {sample.corp_name} ({sample.rcept_dt})
-        </h1>
-      </header>
-      <AiSummaryCard
-        summary={sample.summary}
-        evidence={sample.evidence}
-        isVerified={Boolean(sample.summary)}
-      />
-    </PageShell>
+    <Routes>
+      <Route element={<TabLayout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/news" element={<NewsPage />} />
+        <Route path="/watchlist" element={<WatchlistPage />} />
+        <Route path="/more" element={<MorePage />} />
+      </Route>
+      <Route path="/stocks/:stockCode" element={<StockDetailPage />} />
+      <Route path="/disclosures/:rceptNo" element={<DisclosureDetailPage />} />
+      <Route path="/chat" element={<ChatPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
