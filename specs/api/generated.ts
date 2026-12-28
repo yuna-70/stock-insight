@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask Question
+         * @description 쉬운 말 질문을 받아 에이전트가 공시를 찾아 근거와 함께 답한다. 사고팔기 판단은 하지 않는다
+         */
+        post: operations["ask_question_ask_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/stocks/{stock_code}/disclosures": {
         parameters: {
             query?: never;
@@ -106,26 +126,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/ask": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Ask
-         * @description [제안 · S-04] 쉬운 말 질문을 받아 에이전트가 공시를 찾아 근거와 함께 답한다. 사고팔기 판단은 하지 않는다
-         */
-        post: operations["ask_ask_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -142,10 +142,15 @@ export interface components {
             question: string;
             /**
              * History
-             * @description 이어서 묻기용 이전 대화. 몇 개까지 보낼지는 BE 협의
+             * @description 이어서 묻기용 이전 대화. 서버는 최근 6줄(3번 주고받기)만 쓴다
              * @default []
              */
             history: components["schemas"]["AskTurn"][];
+            /**
+             * Rcept No
+             * @description 공시 상세(S-03) 질문 버튼에서만 보냄 (14자리 숫자). 그 공시를 먼저 보고 답한다. 가운데 젤리 버튼에서는 보내지 않음 (질문 글자만으로 답함)
+             */
+            rcept_no?: string | null;
         };
         /**
          * AskResponse
@@ -154,7 +159,7 @@ export interface components {
         AskResponse: {
             /**
              * Status
-             * @description answered: 근거와 함께 답함 / clarify: 되물음 / refused: 사고팔기 판단 거절 / unknown_company: 자료가 없는 회사
+             * @description answered: 근거와 함께 답함 / clarify: 되물음 / refused: 사고팔기 판단 거절 / unknown_company: 지원하지 않는 회사
              * @enum {string}
              */
             status: "answered" | "clarify" | "refused" | "unknown_company";
@@ -165,12 +170,12 @@ export interface components {
             answer: string;
             /**
              * Sources
-             * @description 답에 쓴 근거 공시. answered가 아니면 빈 배열일 수 있음
+             * @description 답에 쓴 근거 공시. answered가 아니면 빈 목록일 수 있음
              */
             sources: components["schemas"]["AskSource"][];
             /**
              * Suggestions
-             * @description 이어서 누를 수 있는 추천 질문
+             * @description 이어서 누를 수 있는 추천 질문 (최대 3개, 없으면 빈 목록)
              */
             suggestions: string[];
             /**
@@ -213,10 +218,14 @@ export interface components {
         AskTurn: {
             /**
              * Role
+             * @description user 또는 assistant
              * @enum {string}
              */
             role: "user" | "assistant";
-            /** Content */
+            /**
+             * Content
+             * @description 그 줄의 말
+             */
             content: string;
         };
         /**
@@ -608,6 +617,39 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    ask_question_ask_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AskResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     read_disclosures_stocks__stock_code__disclosures_get: {
         parameters: {
             query?: {
@@ -746,46 +788,6 @@ export interface operations {
                 content: {
                     "application/json": unknown;
                 };
-            };
-        };
-    };
-    ask_ask_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AskRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AskResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description 질문 횟수 제한을 넘음 (기준은 BE 협의) */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
