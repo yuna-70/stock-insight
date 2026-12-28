@@ -1,1 +1,0 @@
-import{j as a}from"./jsx-runtime-D_zvdyIk.js";import{c as r}from"./cn-B7WOaLOm.js";function n({className:t,...e}){return a.jsx("div",{"data-slot":"skeleton","aria-hidden":"true",className:r("animate-pulse rounded-[8px] bg-track",t),...e})}export{n as S};
