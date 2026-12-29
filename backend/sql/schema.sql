@@ -64,3 +64,22 @@ CREATE TABLE summaries (
     created_at TIMESTAMP DEFAULT NOW(),                                 -- 만든 시각. 저장할 때 자동으로 채워짐
     UNIQUE (rcept_no, model, prompt_version)                            -- 같은 공시·모델·프롬프트 버전이면 한 줄만 (재실행 시 덮어씀)
 );
+
+
+-- 비실적 공시(배당 결정 등)의 핵심 수치와 일정·조건 (#66)
+-- 공시 종류가 늘어도 테이블은 그대로, 줄만 늘어난다 (disclosure_numbers와 같은 생각)
+CREATE TABLE disclosure_facts (
+    id SERIAL PRIMARY KEY,
+    rcept_no VARCHAR(14) NOT NULL REFERENCES disclosures(rcept_no),  -- 어떤 공시의 값인지
+    kind VARCHAR(10) NOT NULL CHECK (kind IN ('metric', 'fact')),     -- metric: KPI 카드 / fact: 일정·조건 목록
+    label VARCHAR(50) NOT NULL,                                       -- 1주당 배당금, 배당 기준일 ...
+    value_num NUMERIC,                                                -- 숫자일 때 (4601, 300030.24, 1.7)
+    value_text VARCHAR(100),                                          -- 글자일 때 ('2026-09-30', '분기 현금배당')
+    unit VARCHAR(20),                                                 -- 원, 억원, % (숫자일 때만)
+    sort_order INT NOT NULL,                                          -- 화면에 보일 순서
+    UNIQUE (rcept_no, label),                                         -- 같은 공시에 같은 항목이 두 번 들어가지 않게
+    CHECK (                                                           -- value_num과 value_text는 둘 중 하나만
+        (value_num IS NOT NULL AND value_text IS NULL)
+        OR (value_num IS NULL AND value_text IS NOT NULL)
+    )
+);
