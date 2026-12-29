@@ -1,0 +1,65 @@
+{
+  "components": {
+    "ui-components-keymetricgrid": {
+      "id": "ui-components-keymetricgrid",
+      "name": "KeyMetricGrid",
+      "path": "./ui/components/KeyMetricGrid/index.stories.tsx",
+      "import": "import { KeyMetricGrid } from './index';",
+      "stories": {
+        "ui-components-keymetricgrid--dividend": {
+          "id": "ui-components-keymetricgrid--dividend",
+          "name": "Dividend",
+          "snippet": "const Dividend = () => (\n  <KeyMetricGrid\n    metrics={[\n      { label: '1주당 배당금', value: 4601, unit: '원', sub_label: '보통주 기준' },\n      { label: '배당 총액', value: 300030.24457217, unit: '억원', sub_label: '분기 현금배당' },\n    ]}\n  />\n);",
+          "template": [
+            "const Dividend = () => (\n  <KeyMetricGrid",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    metrics={[\n      { label: '1주당 배당금', value: 4601, unit: '원', sub_label: '보통주 기준' },\n      { label: '배당 총액', value: 300030.24457217, unit: '억원', sub_label: '분기 현금배당' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "삼성전자 2026.10.29 현금ㆍ현물배당결정 (20261029800101)"
+        },
+        "ui-components-keymetricgrid--empty": {
+          "id": "ui-components-keymetricgrid--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <KeyMetricGrid metrics={[]} />;",
+          "template": [
+            "const Empty = () => <KeyMetricGrid",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "빈 목록이면 아무것도 그리지 않는다"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,284 @@
+{
+  "components": {
+    "ui-components-disclosuredetailheader": {
+      "id": "ui-components-disclosuredetailheader",
+      "path": "./ui/components/DisclosureDetailHeader/index.stories.tsx",
+      "name": "DisclosureDetailHeader",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DisclosureDetailHeader",
+        "exportName": "DisclosureDetailHeader",
+        "filePath": "ui/components/DisclosureDetailHeader/index.tsx",
+        "props": {
+          "corpName": {
+            "name": "corpName",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureDetailHeaderProps",
+              "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureDetailHeaderProps",
+                "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+              }
+            ]
+          },
+          "stockCode": {
+            "name": "stockCode",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureDetailHeaderProps",
+              "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureDetailHeaderProps",
+                "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+              }
+            ]
+          },
+          "avatarLabel": {
+            "name": "avatarLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "기업 아바타 이니셜",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureDetailHeaderProps",
+              "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureDetailHeaderProps",
+                "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+              }
+            ]
+          },
+          "avatarColor": {
+            "name": "avatarColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "종목 브랜드 컬러 HEX (지정 시 중앙 종목 필에 연한 틴트 유리 적용)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureDetailHeaderProps",
+              "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureDetailHeaderProps",
+                "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+              }
+            ]
+          },
+          "fallbackTitle": {
+            "name": "fallbackTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'공시 상세'"
+            },
+            "parent": {
+              "name": "DisclosureDetailHeaderProps",
+              "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureDetailHeaderProps",
+                "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+              }
+            ]
+          },
+          "onBack": {
+            "name": "onBack",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureDetailHeaderProps",
+              "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureDetailHeaderProps",
+                "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+              }
+            ]
+          },
+          "onSelectStock": {
+            "name": "onSelectStock",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "중앙 종목 필 클릭 시 종목 상세(S-02)로 이동",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureDetailHeaderProps",
+              "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureDetailHeaderProps",
+                "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureDetailHeaderProps",
+              "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureDetailHeaderProps",
+                "fileName": "ui/components/DisclosureDetailHeader/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "corpName": {
+          "name": "corpName",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "stockCode": {
+          "name": "stockCode",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "avatarLabel": {
+          "name": "avatarLabel",
+          "description": "기업 아바타 이니셜",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "avatarColor": {
+          "name": "avatarColor",
+          "description": "종목 브랜드 컬러 HEX (지정 시 중앙 종목 필에 연한 틴트 유리 적용)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fallbackTitle": {
+          "name": "fallbackTitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'공시 상세'"
+            }
+          }
+        },
+        "onBack": {
+          "name": "onBack",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onSelectStock": {
+          "name": "onSelectStock",
+          "description": "중앙 종목 필 클릭 시 종목 상세(S-02)로 이동",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

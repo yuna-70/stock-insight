@@ -1,0 +1,91 @@
+{
+  "components": {
+    "ui-components-keymetricgrid": {
+      "id": "ui-components-keymetricgrid",
+      "path": "./ui/components/KeyMetricGrid/index.stories.tsx",
+      "name": "KeyMetricGrid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "KeyMetricGrid",
+        "exportName": "KeyMetricGrid",
+        "filePath": "ui/components/KeyMetricGrid/index.tsx",
+        "props": {
+          "metrics": {
+            "name": "metrics",
+            "required": true,
+            "type": {
+              "name": "readonly KeyMetricItem[]",
+              "element": {
+                "name": "KeyMetricItem"
+              }
+            },
+            "description": "실적이 아닌 공시(배당 결정 등)의 핵심 숫자. 빈 배열이면 아무것도 그리지 않는다",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyMetricGridProps",
+              "fileName": "ui/components/KeyMetricGrid/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KeyMetricGridProps",
+                "fileName": "ui/components/KeyMetricGrid/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyMetricGridProps",
+              "fileName": "ui/components/KeyMetricGrid/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KeyMetricGridProps",
+                "fileName": "ui/components/KeyMetricGrid/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "metrics": {
+          "name": "metrics",
+          "description": "실적이 아닌 공시(배당 결정 등)의 핵심 숫자. 빈 배열이면 아무것도 그리지 않는다",
+          "type": {
+            "required": true,
+            "raw": "readonly KeyMetricItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "KeyMetricItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly KeyMetricItem[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

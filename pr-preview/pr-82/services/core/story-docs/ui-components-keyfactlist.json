@@ -1,0 +1,65 @@
+{
+  "components": {
+    "ui-components-keyfactlist": {
+      "id": "ui-components-keyfactlist",
+      "name": "KeyFactList",
+      "path": "./ui/components/KeyFactList/index.stories.tsx",
+      "import": "import { KeyFactList } from './index';",
+      "stories": {
+        "ui-components-keyfactlist--dividend": {
+          "id": "ui-components-keyfactlist--dividend",
+          "name": "Dividend",
+          "snippet": "const Dividend = () => (\n  <KeyFactList\n    facts={[\n      { label: '배당 기준일', value: '2026-09-30' },\n      { label: '시가배당률', value: '1.7%' },\n      { label: '배당 구분', value: '분기배당' },\n      { label: '배당 종류', value: '현금배당' },\n      { label: '지급 예정일', value: '2026-11-27' },\n    ]}\n  />\n);",
+          "template": [
+            "const Dividend = () => (\n  <KeyFactList",
+            {
+              "kind": "attr",
+              "arg": "facts",
+              "text": "\n    facts={[\n      { label: '배당 기준일', value: '2026-09-30' },\n      { label: '시가배당률', value: '1.7%' },\n      { label: '배당 구분', value: '분기배당' },\n      { label: '배당 종류', value: '현금배당' },\n      { label: '지급 예정일', value: '2026-11-27' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "facts"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "날짜(ISO)는 점으로, 날짜가 아닌 값은 그대로"
+        },
+        "ui-components-keyfactlist--empty": {
+          "id": "ui-components-keyfactlist--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <KeyFactList facts={[]} />;",
+          "template": [
+            "const Empty = () => <KeyFactList",
+            {
+              "kind": "attr",
+              "arg": "facts",
+              "text": " facts={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "facts"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "빈 목록이면 아무것도 그리지 않는다"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

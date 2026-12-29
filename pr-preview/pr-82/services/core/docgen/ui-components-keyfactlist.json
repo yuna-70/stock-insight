@@ -1,0 +1,91 @@
+{
+  "components": {
+    "ui-components-keyfactlist": {
+      "id": "ui-components-keyfactlist",
+      "path": "./ui/components/KeyFactList/index.stories.tsx",
+      "name": "KeyFactList",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "KeyFactList",
+        "exportName": "KeyFactList",
+        "filePath": "ui/components/KeyFactList/index.tsx",
+        "props": {
+          "facts": {
+            "name": "facts",
+            "required": true,
+            "type": {
+              "name": "readonly KeyFactItem[]",
+              "element": {
+                "name": "KeyFactItem"
+              }
+            },
+            "description": "실적이 아닌 공시의 일정·조건. 빈 배열이면 아무것도 그리지 않는다",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyFactListProps",
+              "fileName": "ui/components/KeyFactList/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KeyFactListProps",
+                "fileName": "ui/components/KeyFactList/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyFactListProps",
+              "fileName": "ui/components/KeyFactList/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KeyFactListProps",
+                "fileName": "ui/components/KeyFactList/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "facts": {
+          "name": "facts",
+          "description": "실적이 아닌 공시의 일정·조건. 빈 배열이면 아무것도 그리지 않는다",
+          "type": {
+            "required": true,
+            "raw": "readonly KeyFactItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "KeyFactItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly KeyFactItem[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
