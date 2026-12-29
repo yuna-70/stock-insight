@@ -4,17 +4,43 @@
 공시 원문 표에서 1주당 배당금·배당 총액·기준일 등을 꺼내 disclosure_facts에 저장한다.
 파싱(parse_dividend)은 인터넷·DB 없이 테스트할 수 있게 표만 받아서 계산한다.
 
-실행: python -m scripts.load_facts  (backend/ 폴더에서)
+load_numbers.py와 같은 두 단계:
+  1) 모으기: DART 요청 + 파싱 (느림, DB 안 씀)
+  2) 저장하기: 공시마다 지우고 다시 넣기 (빠름, 한 번에 commit)
+→ 원문에서 '-'로 바뀐 항목도 지우고 다시 넣어서 항상 원문과 같아진다
+
+실행 전: load_disclosures.py로 disclosures가 채워져 있어야 함 (FK)
+실행:    python -m scripts.load_facts  (backend/ 폴더에서)
 """
 
+import os
 from decimal import Decimal
 
-from scripts.explore_numbers import to_number  # 쉼표 제거, '-' → None (실적 때 만든 함수 재사용)
+import psycopg
+from dotenv import load_dotenv
+
+# 실적 때 만든 함수 재사용: 원문 표 받기, 숫자 칸 → Decimal ('-' → None)
+from scripts.explore_numbers import fetch_table_rows, to_number
 
 
 # ── 상수 ─────────────────────────────────────────────
 # 배당 총액(원) → 억원으로 바꿀 때 나누는 수 (1억 = 100,000,000원)
 WON_PER_EOK = Decimal("100000000")
+
+# 주주환원 중 배당 결정만 (자기주식 취득은 표 모양이 달라서 따로)
+# 패턴은 값(%s)으로 넘긴다: SQL 글자에 직접 쓰면 psycopg가 %를 값 자리로 읽어서 %%로 써야 함
+SELECT_SQL = (
+    "SELECT rcept_no FROM disclosures "
+    "WHERE type = '주주환원' AND report_nm LIKE %s "
+    "ORDER BY rcept_dt;"
+)
+DIVIDEND_PATTERN = "%배당결정%"  # load_disclosures.classify와 같은 단어
+
+DELETE_SQL = "DELETE FROM disclosure_facts WHERE rcept_no = %s;"
+INSERT_SQL = (
+    "INSERT INTO disclosure_facts (rcept_no, kind, label, value_num, value_text, unit, sort_order) "
+    "VALUES (%s, %s, %s, %s, %s, %s, %s);"
+)
 
 
 # ── 표에서 줄·칸 꺼내기 ───────────────────────────────
@@ -119,3 +145,80 @@ def parse_dividend(rows: list[list[str]]) -> list[dict]:
         add_fact(facts, "fact", "지급 예정일", value_text=pay_date)
 
     return facts
+
+
+# ── DB · DART ────────────────────────────────────────
+def get_dividend_rcept_nos(database_url: str) -> list[str]:
+    """DB에서 배당 결정 공시의 접수번호 목록을 꺼낸다."""
+    with psycopg.connect(database_url) as conn:
+        with conn.cursor() as cur:
+            cur.execute(SELECT_SQL, (DIVIDEND_PATTERN,))  # (값,) 쉼표가 있어야 튜플
+            return [row[0] for row in cur.fetchall()]  # ('2026...',) → '2026...'
+
+
+def collect_facts(api_key: str, rcept_nos: list[str]) -> dict[str, list[tuple]]:
+    """1단계: 공시마다 원문을 받아 파싱하고, {접수번호: [DB용 7칸 튜플, ...]}로 모은다.
+
+    DB는 쓰지 않는다. 원문이 이상한 공시는 건너뛰고 나머지는 계속.
+    """
+    collected = {}
+    for rcept_no in rcept_nos:
+        try:
+            rows = fetch_table_rows(api_key, rcept_no)
+        except ValueError as e:
+            print(f"[건너뜀] {rcept_no}: {e}")
+            continue
+
+        facts = parse_dividend(rows)
+
+        # dict → INSERT_SQL 칸 순서의 튜플 (rcept_no를 맨 앞에)
+        collected[rcept_no] = [
+            (rcept_no, f["kind"], f["label"], f["value_num"], f["value_text"], f["unit"], f["sort_order"])
+            for f in facts
+        ]
+        print(f"[파싱] {rcept_no}: {len(facts)}개")
+
+    return collected
+
+
+def save_facts(database_url: str, collected: dict[str, list[tuple]]) -> int:
+    """2단계: 공시마다 예전 항목을 지우고 새로 넣는다. disclosure_facts 전체 줄 수를 돌려준다.
+
+    모든 공시를 하나의 트랜잭션으로 처리 → 중간에 에러가 나면 전부 취소
+    """
+    with psycopg.connect(database_url) as conn:
+        with conn.cursor() as cur:
+            for rcept_no, params in collected.items():
+                cur.execute(DELETE_SQL, (rcept_no,))  # 지우기
+                cur.executemany(INSERT_SQL, params)  # 넣기
+
+            cur.execute("SELECT COUNT(*) FROM disclosure_facts;")
+            total = cur.fetchone()[0]
+
+        conn.commit()
+
+    return total
+
+
+def main():
+    load_dotenv()
+    api_key = os.getenv("DART_API_KEY")
+    database_url = os.getenv("DATABASE_URL")
+    if not api_key or not database_url:
+        raise SystemExit(".env에서 DART_API_KEY 또는 DATABASE_URL을 찾을 수 없습니다.")
+
+    rcept_nos = get_dividend_rcept_nos(database_url)
+    print(f"[대상] 배당 공시 {len(rcept_nos)}개")
+
+    collected = collect_facts(api_key, rcept_nos)  # 1단계: 모으기
+    if not collected:
+        raise SystemExit("저장할 항목이 없습니다.")
+
+    new_count = sum(len(p) for p in collected.values())
+    total = save_facts(database_url, collected)  # 2단계: 저장하기
+
+    print(f"[완료] 공시 {len(collected)}개, 항목 {new_count}개 저장 → DB 전체 {total}개")
+
+
+if __name__ == "__main__":
+    main()
