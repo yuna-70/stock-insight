@@ -1,0 +1,553 @@
+{
+  "components": {
+    "ui-components-disclosurecard": {
+      "id": "ui-components-disclosurecard",
+      "path": "./ui/components/DisclosureCard/index.stories.tsx",
+      "name": "DisclosureCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DisclosureCard",
+        "exportName": "DisclosureCard",
+        "filePath": "ui/components/DisclosureCard/index.tsx",
+        "props": {
+          "typeLabel": {
+            "name": "typeLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "공시 유형 라벨 (예: '실적', '회사계획', '주주환원')",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "isCorrection": {
+            "name": "isCorrection",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "정정 공시 여부 (최종본 표시 시 '정정' 배지 노출)",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "보고서명 ([기재정정] 접두사 제거된 원문 제목 — 요약이 있으면 하단 출처로 표시)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "summaryLine": {
+            "name": "summaryLine",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "AI 한 줄 요약 (있으면 카드 메인 헤드라인으로 표시, null이면 '요약을 준비 중이에요' 폴백)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "highlights": {
+            "name": "highlights",
+            "required": false,
+            "type": {
+              "name": "readonly DisclosureMetricHighlight[]",
+              "element": {
+                "name": "DisclosureMetricHighlight"
+              }
+            },
+            "description": "시선이 바로 꽂히는 핵심 수치 하이라이트 칩",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "dateLabel": {
+            "name": "dateLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "표시 날짜 (예: '오늘', '어제', '10.29', '25.10.29')",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "showBadges": {
+            "name": "showBadges",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "공시 유형·정정 배지 노출 여부 (기본: true, 홈 피드에서는 숨길 수 있음)",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "showOriginalTitle": {
+            "name": "showOriginalTitle",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "요약 하단 원문 공시 제목 노출 여부 (기본: true, 홈 피드에서는 숨길 수 있음)",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "showCompany": {
+            "name": "showCompany",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "홈 피드에서 기업 아바타·종목명 노출 여부",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "corpName": {
+            "name": "corpName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "종목명 (showCompany가 true일 때 표시)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "avatarLabel": {
+            "name": "avatarLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "기업 아바타 이니셜 (미지정 시 corpName 앞 2글자)",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "avatarColor": {
+            "name": "avatarColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "기업 아바타 배경 색상",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"card\" | \"row\"",
+              "value": [
+                {
+                  "value": "\"card\""
+                },
+                {
+                  "value": "\"row\""
+                }
+              ]
+            },
+            "description": "표시 형태: 단독 카드('card') 또는 그룹 카드 내부 행('row')",
+            "defaultValue": {
+              "value": "'card'"
+            },
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureCardProps",
+              "fileName": "ui/components/DisclosureCard/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureCardProps",
+                "fileName": "ui/components/DisclosureCard/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "typeLabel": {
+          "name": "typeLabel",
+          "description": "공시 유형 라벨 (예: '실적', '회사계획', '주주환원')",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isCorrection": {
+          "name": "isCorrection",
+          "description": "정정 공시 여부 (최종본 표시 시 '정정' 배지 노출)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "보고서명 ([기재정정] 접두사 제거된 원문 제목 — 요약이 있으면 하단 출처로 표시)",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "summaryLine": {
+          "name": "summaryLine",
+          "description": "AI 한 줄 요약 (있으면 카드 메인 헤드라인으로 표시, null이면 '요약을 준비 중이에요' 폴백)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "highlights": {
+          "name": "highlights",
+          "description": "시선이 바로 꽂히는 핵심 수치 하이라이트 칩",
+          "type": {
+            "required": false,
+            "raw": "readonly DisclosureMetricHighlight[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DisclosureMetricHighlight"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly DisclosureMetricHighlight[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "dateLabel": {
+          "name": "dateLabel",
+          "description": "표시 날짜 (예: '오늘', '어제', '10.29', '25.10.29')",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showBadges": {
+          "name": "showBadges",
+          "description": "공시 유형·정정 배지 노출 여부 (기본: true, 홈 피드에서는 숨길 수 있음)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showOriginalTitle": {
+          "name": "showOriginalTitle",
+          "description": "요약 하단 원문 공시 제목 노출 여부 (기본: true, 홈 피드에서는 숨길 수 있음)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showCompany": {
+          "name": "showCompany",
+          "description": "홈 피드에서 기업 아바타·종목명 노출 여부",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "corpName": {
+          "name": "corpName",
+          "description": "종목명 (showCompany가 true일 때 표시)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "avatarLabel": {
+          "name": "avatarLabel",
+          "description": "기업 아바타 이니셜 (미지정 시 corpName 앞 2글자)",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "avatarColor": {
+          "name": "avatarColor",
+          "description": "기업 아바타 배경 색상",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "표시 형태: 단독 카드('card') 또는 그룹 카드 내부 행('row')",
+          "type": {
+            "required": false,
+            "raw": "\"card\" | \"row\"",
+            "name": "enum",
+            "value": [
+              "card",
+              "row"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"card\" | \"row\""
+            },
+            "defaultValue": {
+              "summary": "'card'"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

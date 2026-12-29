@@ -1,0 +1,1042 @@
+{
+  "components": {
+    "ui-primitives-drawer": {
+      "id": "ui-primitives-drawer",
+      "path": "./ui/primitives/Drawer/index.stories.tsx",
+      "name": "Drawer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Drawer",
+        "exportName": "Drawer",
+        "filePath": "ui/primitives/Drawer/index.tsx",
+        "props": {
+          "activeSnapPoint": {
+            "name": "activeSnapPoint",
+            "required": false,
+            "type": {
+              "name": "string | number | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "setActiveSnapPoint": {
+            "name": "setActiveSnapPoint",
+            "required": false,
+            "type": {
+              "name": "(snapPoint: string | number | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "closeThreshold": {
+            "name": "closeThreshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number between 0 and 1 that determines when the drawer should be closed.\nExample: threshold of 0.5 would close the drawer if the user swiped for 50% of the height of the drawer or more.",
+            "defaultValue": {
+              "value": "0.25"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "noBodyStyles": {
+            "name": "noBodyStyles",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `true` the `body` doesn't get any styles assigned from Vaul",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "shouldScaleBackground": {
+            "name": "shouldScaleBackground",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "setBackgroundColorOnScale": {
+            "name": "setBackgroundColorOnScale",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `false` we don't change body's background color when the drawer is open.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "scrollLockTimeout": {
+            "name": "scrollLockTimeout",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Duration for which the drawer is not draggable after scrolling content inside of the drawer.",
+            "defaultValue": {
+              "value": "500ms"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "fixed": {
+            "name": "fixed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `true`, don't move the drawer upwards if there's space, but rather only change it's height so it's fully scrollable when the keyboard is open",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "handleOnly": {
+            "name": "handleOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `true` only allows the drawer to be dragged by the `<Drawer.Handle />` component.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "dismissible": {
+            "name": "dismissible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `false` dragging, clicking outside, pressing esc, etc. will not close the drawer.\nUse this in comination with the `open` prop, otherwise you won't be able to open/close the drawer.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "onDrag": {
+            "name": "onDrag",
+            "required": false,
+            "type": {
+              "name": "(event: PointerEvent<HTMLDivElement>, percentageDragged: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "onRelease": {
+            "name": "onRelease",
+            "required": false,
+            "type": {
+              "name": "(event: PointerEvent<HTMLDivElement>, open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "modal": {
+            "name": "modal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `false` it allows to interact with elements outside of the drawer without closing it.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "nested": {
+            "name": "nested",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Direction of the drawer. Can be `top` or `bottom`, `left`, `right`.",
+            "defaultValue": {
+              "value": "'bottom'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Opened by default, skips initial enter animation. Still reacts to `open` state changes",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "disablePreventScroll": {
+            "name": "disablePreventScroll",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When set to `true` prevents scrolling on the document body on mount, and restores it on unmount.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "repositionInputs": {
+            "name": "repositionInputs",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When `true` Vaul will reposition inputs rather than scroll then into view if the keyboard is in the way.\nSetting it to `false` will fall back to the default browser behavior.",
+            "defaultValue": {
+              "value": "true when {@link snapPoints } is defined"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "snapToSequentialPoint": {
+            "name": "snapToSequentialPoint",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disabled velocity based swiping for snap points.\nThis means that a snap point won't be skipped even if the velocity is high enough.\nUseful if each snap point in a drawer is equally important.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "container": {
+            "name": "container",
+            "required": false,
+            "type": {
+              "name": "HTMLElement | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "onAnimationEnd": {
+            "name": "onAnimationEnd",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Gets triggered after the open or close animation ends, it receives an `open` argument with the `open` state of the drawer by the time the function was triggered.\nUseful to revert any state changes for example.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "preventScrollRestoration": {
+            "name": "preventScrollRestoration",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "snapPoints": {
+            "name": "snapPoints",
+            "required": false,
+            "type": {
+              "name": "(string | number)[] | undefined",
+              "element": {
+                "name": "string | number"
+              }
+            },
+            "description": "Array of numbers from 0 to 100 that corresponds to % of the screen a given snap point should take up.\nShould go from least visible. Example `[0.2, 0.5, 0.8]`.\nYou can also use px values, which doesn't take screen height into account.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WithFadeFromProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "WithFadeFromProps",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          },
+          "fadeFromIndex": {
+            "name": "fadeFromIndex",
+            "required": false,
+            "type": {
+              "name": "number | undefined"
+            },
+            "description": "Index of a `snapPoint` from which the overlay fade should be applied. Defaults to the last snap point.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WithFadeFromProps",
+              "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "WithFadeFromProps",
+                "fileName": "../node_modules/.pnpm/vaul@1.1.2_@types+react-dom@19.3.0_@types+react@19.3.3__@types+react@19.3.3_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/vaul/dist/index.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "activeSnapPoint": {
+          "name": "activeSnapPoint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | null | undefined"
+            }
+          }
+        },
+        "setActiveSnapPoint": {
+          "name": "setActiveSnapPoint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(snapPoint: string | number | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(snapPoint: string | number | null) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "closeThreshold": {
+          "name": "closeThreshold",
+          "description": "Number between 0 and 1 that determines when the drawer should be closed.\nExample: threshold of 0.5 would close the drawer if the user swiped for 50% of the height of the drawer or more.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.25"
+            }
+          }
+        },
+        "noBodyStyles": {
+          "name": "noBodyStyles",
+          "description": "When `true` the `body` doesn't get any styles assigned from Vaul",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "shouldScaleBackground": {
+          "name": "shouldScaleBackground",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "setBackgroundColorOnScale": {
+          "name": "setBackgroundColorOnScale",
+          "description": "When `false` we don't change body's background color when the drawer is open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "scrollLockTimeout": {
+          "name": "scrollLockTimeout",
+          "description": "Duration for which the drawer is not draggable after scrolling content inside of the drawer.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "500ms"
+            }
+          }
+        },
+        "fixed": {
+          "name": "fixed",
+          "description": "When `true`, don't move the drawer upwards if there's space, but rather only change it's height so it's fully scrollable when the keyboard is open",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "handleOnly": {
+          "name": "handleOnly",
+          "description": "When `true` only allows the drawer to be dragged by the `<Drawer.Handle />` component.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "dismissible": {
+          "name": "dismissible",
+          "description": "When `false` dragging, clicking outside, pressing esc, etc. will not close the drawer.\nUse this in comination with the `open` prop, otherwise you won't be able to open/close the drawer.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onDrag": {
+          "name": "onDrag",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: PointerEvent<HTMLDivElement>, percentageDragged: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: PointerEvent<HTMLDivElement>, percentageDragged: number) => void"
+            }
+          }
+        },
+        "onRelease": {
+          "name": "onRelease",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: PointerEvent<HTMLDivElement>, open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: PointerEvent<HTMLDivElement>, open: boolean) => void"
+            }
+          }
+        },
+        "modal": {
+          "name": "modal",
+          "description": "When `false` it allows to interact with elements outside of the drawer without closing it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "nested": {
+          "name": "nested",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "Direction of the drawer. Can be `top` or `bottom`, `left`, `right`.",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "bottom",
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"bottom\" | \"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "'bottom'"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Opened by default, skips initial enter animation. Still reacts to `open` state changes",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disablePreventScroll": {
+          "name": "disablePreventScroll",
+          "description": "When set to `true` prevents scrolling on the document body on mount, and restores it on unmount.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "repositionInputs": {
+          "name": "repositionInputs",
+          "description": "When `true` Vaul will reposition inputs rather than scroll then into view if the keyboard is in the way.\nSetting it to `false` will fall back to the default browser behavior.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true when {@link snapPoints } is defined"
+            }
+          }
+        },
+        "snapToSequentialPoint": {
+          "name": "snapToSequentialPoint",
+          "description": "Disabled velocity based swiping for snap points.\nThis means that a snap point won't be skipped even if the velocity is high enough.\nUseful if each snap point in a drawer is equally important.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "container": {
+          "name": "container",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLElement | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLElement | null | undefined"
+            }
+          }
+        },
+        "onAnimationEnd": {
+          "name": "onAnimationEnd",
+          "description": "Gets triggered after the open or close animation ends, it receives an `open` argument with the `open` state of the drawer by the time the function was triggered.\nUseful to revert any state changes for example.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "preventScrollRestoration": {
+          "name": "preventScrollRestoration",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "snapPoints": {
+          "name": "snapPoints",
+          "description": "Array of numbers from 0 to 100 that corresponds to % of the screen a given snap point should take up.\nShould go from least visible. Example `[0.2, 0.5, 0.8]`.\nYou can also use px values, which doesn't take screen height into account.",
+          "type": {
+            "required": false,
+            "raw": "(string | number)[] | undefined",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "string | number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "(string | number)[] | undefined"
+            }
+          }
+        },
+        "fadeFromIndex": {
+          "name": "fadeFromIndex",
+          "description": "Index of a `snapPoint` from which the overlay fade should be applied. Defaults to the last snap point.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "components": {
+    "foundation-design-tokens": {
+      "id": "foundation-design-tokens",
+      "name": "DesignTokens",
+      "path": "./tokens/DesignTokens.stories.tsx",
+      "stories": {
+        "foundation-design-tokens--light-mode": {
+          "id": "foundation-design-tokens--light-mode",
+          "name": "라이트 모드",
+          "snippet": "const LightMode = () => <TokenBoard theme=\"light\" />;",
+          "template": [
+            "const LightMode = () => <TokenBoard theme=\"light\" />;"
+          ]
+        },
+        "foundation-design-tokens--dark-mode": {
+          "id": "foundation-design-tokens--dark-mode",
+          "name": "다크 모드",
+          "snippet": "const DarkMode = () => <TokenBoard theme=\"dark\" />;",
+          "template": [
+            "const DarkMode = () => <TokenBoard theme=\"dark\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
