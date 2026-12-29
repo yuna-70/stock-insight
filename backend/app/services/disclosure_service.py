@@ -40,6 +40,13 @@ HIGHLIGHT_LABELS = {
     "영업이익": "영업이익",
 }
 
+# 배당 결정 공시의 목록 칩: disclosure_facts 항목 이름 → 칩 이름 (적힌 순서 = 화면 칩 순서)
+# #67 약속(Highlight): 실적이 아닌 공시는 1주당 배당금·시가배당률 → value + unit
+DIVIDEND_HIGHLIGHT_LABELS = {
+    "1주당 배당금": "주당 배당",
+    "시가배당률": "시가배당률",
+}
+
 # 정정신고가 나온 원본(rm에 '정')과 철회된 공시(rm에 '철')는 목록에서 뺀다
 # rm이 NULL(칸을 추가한 뒤 아직 다시 수집 안 함)이면 빈 글자로 보고 통과시킨다
 # %%: psycopg는 %s를 값 자리로 읽어서, LIKE의 진짜 % 글자는 두 번 쓴다
@@ -132,6 +139,13 @@ HIGHLIGHT_SQL = (
     "FROM disclosure_numbers "
     "WHERE rcept_no = ANY(%s) AND item = ANY(%s) "
     "AND scope = %s AND period = ANY(%s);"
+)
+
+# 목록 공시들의 배당 칩 재료를 한 번에 (칩 항목만: DIVIDEND_HIGHLIGHT_LABELS)
+DIVIDEND_HIGHLIGHT_SQL = (
+    "SELECT rcept_no, label, value_num, unit "
+    "FROM disclosure_facts "
+    "WHERE rcept_no = ANY(%s) AND label = ANY(%s);"
 )
 
 
@@ -230,13 +244,47 @@ def build_highlights(rows: list[dict]) -> dict[str, list[dict]]:
     return result
 
 
+def build_dividend_highlights(rows: list[dict]) -> dict[str, list[dict]]:
+    """disclosure_facts 줄들을 공시별 배당 칩 목록으로 묶는다. DB 없이 테스트할 수 있게 계산만 한다.
+
+    [{rcept_no, label, value_num, unit}, ...] → {rcept_no: [{label, value, unit}, ...]}
+    - 칩 순서는 DIVIDEND_HIGHLIGHT_LABELS 순서 (주당 배당 → 시가배당률)
+    - 칩이 아닌 항목(배당 총액 등)은 무시, 칩이 하나도 없는 공시는 결과에서 뺀다
+    """
+    # 1. 공시별 → 항목별로 모은다: {rcept_no: {원래 label: 칩}}
+    chips_by_rcept = {}
+    for r in rows:
+        if r["label"] not in DIVIDEND_HIGHLIGHT_LABELS:
+            continue   # 칩이 아닌 항목
+        chips = chips_by_rcept.setdefault(r["rcept_no"], {})
+        chips[r["label"]] = {
+            "label": DIVIDEND_HIGHLIGHT_LABELS[r["label"]],
+            "value": r["value_num"],
+            "unit": r["unit"],
+        }
+
+    # 2. 공시마다 정한 순서로 꺼낸다
+    result = {}
+    for rcept_no, chips in chips_by_rcept.items():
+        result[rcept_no] = [chips[label] for label in DIVIDEND_HIGHLIGHT_LABELS if label in chips]
+    return result
+
+
 def get_highlights(cur, rcept_nos: list[str]) -> dict[str, list[dict]]:
-    """여러 공시의 수치 칩을 {접수번호: 칩 목록}으로. 칩이 없는 공시(실적이 아닌 공시)는 빠진다"""
+    """여러 공시의 수치 칩을 {접수번호: 칩 목록}으로. 실적은 매출·영업이익, 배당 결정은 주당 배당·시가배당률
+
+    칩이 없는 공시는 빠진다. 한 공시는 두 테이블 중 한 곳에만 있어서 그냥 합친다
+    """
     if not rcept_nos:
         return {}  # 공시가 0건이면 쿼리하지 않음
 
     cur.execute(HIGHLIGHT_SQL, (rcept_nos, list(HIGHLIGHT_LABELS), "당해실적", ["당기", "전년동기대비"]))
-    return build_highlights(cur.fetchall())
+    earnings = build_highlights(cur.fetchall())
+
+    cur.execute(DIVIDEND_HIGHLIGHT_SQL, (rcept_nos, list(DIVIDEND_HIGHLIGHT_LABELS)))
+    dividends = build_dividend_highlights(cur.fetchall())
+
+    return {**earnings, **dividends}
 
 
 def is_correction_title(report_nm: str) -> bool:
