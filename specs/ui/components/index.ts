@@ -65,7 +65,9 @@ export { YoyComparisonChart, type YoyComparisonChartProps } from './YoyCompariso
 export {
   formatChangePct,
   formatCompactKoreanWonFromEok,
+  formatFactValue,
   formatHighlightMetric,
   formatKoreanWonFromEok,
+  formatMetricValue,
   formatTableNumber,
 } from './formatAmount';
