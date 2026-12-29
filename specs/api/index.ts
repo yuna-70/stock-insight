@@ -1,103 +1,30 @@
 /**
- * Temporary API schema types matching current `app/schemas.py`.
- * Once BE adds `specs/api/openapi.yaml`, run `pnpm gen:api` to generate `./generated.ts`
- * and re-export types from `./generated.ts` here.
+ * OpenAPI SSOT (`./openapi.yaml`) 기반 생성 타입 (`./generated.ts`) re-export.
+ * 스펙 변경 시 `pnpm gen:api`로 `./generated.ts`를 다시 생성한다.
  */
+export type { components, operations, paths } from './generated';
 
-export type DisclosureType = '실적' | '회사계획' | '주주환원' | '기타';
-export type Scope = '당해실적' | '누계실적';
+import type { components } from './generated';
 
-export interface NumberRow {
-  item: string;
-  scope: Scope;
-  unit: string;
-  current: number | null;
-  previous: number | null;
-  previous_change_pct: number | null;
-  year_ago: number | null;
-  year_ago_change_pct: number | null;
-}
+export type DisclosureType = components['schemas']['DisclosureItem']['type'];
+export type Scope = components['schemas']['NumberRow']['scope'];
 
-export interface SummaryInfo {
-  model: string;
-  prompt_version: string;
-  created_at: string;
-}
+export type NumberRow = components['schemas']['NumberRow'];
+export type Highlight = components['schemas']['Highlight'];
+export type SummaryInfo = components['schemas']['SummaryInfo'];
 
-export interface DisclosureBase {
-  rcept_no: string;
-  rcept_dt: string;
-  report_nm: string;
-  type: DisclosureType;
-  dart_url: string;
-}
+export type DisclosureItem = components['schemas']['DisclosureItem'];
+export type DisclosureList = components['schemas']['DisclosureList'];
+export type RecentDisclosureItem = components['schemas']['RecentDisclosureItem'];
+export type RecentDisclosureList = components['schemas']['RecentDisclosureList'];
+export type DisclosureDetail = components['schemas']['DisclosureDetail'];
 
-export interface DisclosureDetail extends DisclosureBase {
-  corp_name: string;
-  numbers: NumberRow[];
-  summary: string | null;
-  evidence: string[];
-  summary_info: SummaryInfo | null;
-  disclaimer: string;
-}
+export type StockItem = components['schemas']['StockItem'];
+export type StockList = components['schemas']['StockList'];
 
-export interface DisclosureItem extends DisclosureBase {
-  summary: string | null;
-}
-
-export interface DisclosureList {
-  stock_code: string;
-  corp_name: string;
-  disclosures: DisclosureItem[];
-}
-
-export interface StockItem {
-  stock_code: string;
-  corp_name: string;
-}
-
-export interface StockList {
-  stocks: StockItem[];
-}
-
-export interface RecentDisclosureItem extends DisclosureItem {
-  corp_name: string;
-  stock_code: string;
-}
-
-export interface RecentDisclosureList {
-  week_count: number;
-  disclosures: RecentDisclosureItem[];
-}
-
-/**
- * S-04 AI 챗봇 — `POST /ask` (openapi.yaml과 같은 모양)
- * status 값은 영어 코드로 둔다 (#43 type 영어 코드 방향과 같음).
- */
-export type AskRole = 'user' | 'assistant';
-export type AskStatus = 'answered' | 'clarify' | 'refused' | 'unknown_company';
-
-export interface AskTurn {
-  role: AskRole;
-  content: string;
-}
-
-export interface AskRequest {
-  question: string;
-  history: AskTurn[];
-}
-
-export interface AskSource {
-  rcept_no: string;
-  corp_name: string;
-  report_nm: string;
-  rcept_dt: string;
-}
-
-export interface AskResponse {
-  status: AskStatus;
-  answer: string;
-  sources: AskSource[];
-  suggestions: string[];
-  disclaimer: string;
-}
+export type AskTurn = components['schemas']['AskTurn'];
+export type AskRole = AskTurn['role'];
+export type AskRequest = components['schemas']['AskRequest'];
+export type AskSource = components['schemas']['AskSource'];
+export type AskResponse = components['schemas']['AskResponse'];
+export type AskStatus = AskResponse['status'];

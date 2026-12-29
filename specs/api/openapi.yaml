@@ -3,6 +3,32 @@ info:
   title: stock-insight
   version: 0.1.0
 paths:
+  /ask:
+    post:
+      tags:
+      - ask
+      summary: Ask Question
+      description: 쉬운 말 질문을 받아 에이전트가 공시를 찾아 근거와 함께 답한다. 사고팔기 판단은 하지 않는다
+      operationId: ask_question_ask_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /stocks/{stock_code}/disclosures:
     get:
       tags:
@@ -184,34 +210,6 @@ paths:
           content:
             application/json:
               schema: {}
-  /ask:
-    post:
-      tags:
-      - ask
-      summary: Ask
-      description: '[제안 · S-04] 쉬운 말 질문을 받아 에이전트가 공시를 찾아 근거와 함께 답한다. 사고팔기 판단은 하지 않는다'
-      operationId: ask_ask_post
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AskRequest'
-      responses:
-        '200':
-          description: Successful Response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AskResponse'
-        '422':
-          description: Validation Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/HTTPValidationError'
-        '429':
-          description: 질문 횟수 제한을 넘음 (기준은 BE 협의)
 components:
   schemas:
     AskRequest:
@@ -227,8 +225,16 @@ components:
             $ref: '#/components/schemas/AskTurn'
           type: array
           title: History
-          description: 이어서 묻기용 이전 대화. 몇 개까지 보낼지는 BE 협의
+          description: 이어서 묻기용 이전 대화. 서버는 최근 6줄(3번 주고받기)만 쓴다
           default: []
+        rcept_no:
+          anyOf:
+          - type: string
+            pattern: ^\d{14}$
+          - type: 'null'
+          title: Rcept No
+          description: 공시 상세(S-03) 질문 버튼에서만 보냄 (14자리 숫자). 그 공시를 먼저 보고 답한다. 가운데 젤리
+            버튼에서는 보내지 않음 (질문 글자만으로 답함)
       type: object
       required:
       - question
@@ -244,7 +250,8 @@ components:
           - refused
           - unknown_company
           title: Status
-          description: 'answered: 근거와 함께 답함 / clarify: 되물음 / refused: 사고팔기 판단 거절 / unknown_company: 자료가 없는 회사'
+          description: 'answered: 근거와 함께 답함 / clarify: 되물음 / refused: 사고팔기 판단 거절 /
+            unknown_company: 지원하지 않는 회사'
         answer:
           type: string
           title: Answer
@@ -254,13 +261,13 @@ components:
             $ref: '#/components/schemas/AskSource'
           type: array
           title: Sources
-          description: 답에 쓴 근거 공시. answered가 아니면 빈 배열일 수 있음
+          description: 답에 쓴 근거 공시. answered가 아니면 빈 목록일 수 있음
         suggestions:
           items:
             type: string
           type: array
           title: Suggestions
-          description: 이어서 누를 수 있는 추천 질문
+          description: 이어서 누를 수 있는 추천 질문 (최대 3개, 없으면 빈 목록)
         disclaimer:
           type: string
           title: Disclaimer
@@ -309,9 +316,11 @@ components:
           - user
           - assistant
           title: Role
+          description: user 또는 assistant
         content:
           type: string
           title: Content
+          description: 그 줄의 말
       type: object
       required:
       - role
@@ -404,6 +413,18 @@ components:
             고정 문구)
           examples:
           - 삼성전자 이번 실적, 쉽게 설명해 줘
+        key_metrics:
+          items:
+            $ref: '#/components/schemas/KeyMetric'
+          type: array
+          title: Key Metrics
+          description: 실적이 아닌 공시(배당 결정 등)의 핵심 숫자. 실적 공시나 값이 없으면 빈 목록
+        key_facts:
+          items:
+            $ref: '#/components/schemas/KeyFact'
+          type: array
+          title: Key Facts
+          description: 실적이 아닌 공시의 일정·조건. 원문이 '-'인 항목은 넣지 않음. 없으면 빈 목록
       type: object
       required:
       - rcept_no
@@ -527,23 +548,97 @@ components:
           - type: number
           - type: 'null'
           title: Amount Eok
-          description: 이번 분기 금액(억원). 원문이 '-'면 null
+          description: '실적 칩: 이번 분기 금액(억원). 원문이 ''-''면 null'
         change_pct:
           anyOf:
           - type: number
           - type: 'null'
           title: Change Pct
-          description: 작년 같은 분기 대비 증감률(%). 음수면 감소, 비교할 값이 없으면 null
+          description: '실적 칩: 작년 같은 분기 대비 증감률(%). 음수면 감소, 비교할 값이 없으면 null'
+        value:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Value
+          description: '실적이 아닌 칩의 숫자 (예: 1주당 배당금 4601, 시가배당률 1.7). 실적 칩은 null'
+        unit:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Unit
+          description: value의 단위 (원, %). 실적 칩은 null
+          examples:
+          - 원
       type: object
       required:
       - label
       title: Highlight
-      description: '목록 카드(홈, 종목 상세, 소식)에 보여줄 핵심 숫자 한 칸 (실적 공시의 매출·영업이익)
+      description: '목록 카드(홈, 종목 상세, 소식)에 보여줄 핵심 숫자 한 칸
 
 
-        BE는 DB의 당해실적에서 숫자만 꺼낸다 (LLM 사용 안 함, 결정 1)
+        실적 공시: 매출·영업이익 → amount_eok + change_pct
 
-        칩 글자(+17.4%, 79.1조)와 색은 FE가 formatHighlightMetric으로 만든다 (specs/DESIGN.md 6장)'
+        실적이 아닌 공시(배당 결정 등): 1주당 배당금·시가배당률 → value + unit
+
+        BE는 DB 숫자만 꺼낸다 (LLM 사용 안 함, 결정 1)
+
+        칩 글자(+17.4%, 79.1조, 4,601원)와 색은 FE가 formatHighlightMetric으로 만든다 (specs/DESIGN.md
+        6장)'
+    KeyFact:
+      properties:
+        label:
+          type: string
+          title: Label
+          description: 항목 이름
+          examples:
+          - 배당 기준일
+        value:
+          type: string
+          title: Value
+          description: 값. 날짜는 ISO 모양(2026-09-30), 표시 모양은 FE가 정함
+          examples:
+          - '2026-09-30'
+      type: object
+      required:
+      - label
+      - value
+      title: KeyFact
+      description: 실적이 아닌 공시의 일정·조건 한 줄 (S-03 Key-Value 목록)
+    KeyMetric:
+      properties:
+        label:
+          type: string
+          title: Label
+          description: 항목 이름
+          examples:
+          - 1주당 배당금
+        value:
+          type: number
+          title: Value
+          description: 숫자. 금액 총액은 억원, 1주당 금액은 원
+          examples:
+          - 4601
+        unit:
+          type: string
+          title: Unit
+          description: value의 단위 (원, 억원, %)
+          examples:
+          - 원
+        sub_label:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Sub Label
+          description: 보조 설명. 없으면 null
+          examples:
+          - 보통주 기준
+      type: object
+      required:
+      - label
+      - value
+      - unit
+      title: KeyMetric
+      description: 실적이 아닌 공시의 핵심 숫자 한 칸 (S-03 2열 KPI 카드)
     NumberRow:
       properties:
         item:

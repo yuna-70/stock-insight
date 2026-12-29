@@ -81,6 +81,21 @@ class DisclosureBase(BaseModel):
 
 # ── 공시 상세 ─────────────────────────────────────────
 
+class KeyMetric(BaseModel):
+    """실적이 아닌 공시의 핵심 숫자 한 칸 (S-03 2열 KPI 카드)"""
+
+    label: str = Field(description="항목 이름", examples=["1주당 배당금"])
+    value: float = Field(description="숫자. 금액 총액은 억원, 1주당 금액은 원", examples=[4601])
+    unit: str = Field(description="value의 단위 (원, 억원, %)", examples=["원"])
+    sub_label: str | None = Field(default=None, description="보조 설명. 없으면 null", examples=["보통주 기준"])
+
+
+class KeyFact(BaseModel):
+    """실적이 아닌 공시의 일정·조건 한 줄 (S-03 Key-Value 목록)"""
+
+    label: str = Field(description="항목 이름", examples=["배당 기준일"])
+    value: str = Field(description="값. 날짜는 ISO 모양(2026-09-30), 표시 모양은 FE가 정함", examples=["2026-09-30"])
+
 class DisclosureDetail(DisclosureBase):
     """GET /disclosures/{rcept_no} 응답"""
 
@@ -104,23 +119,38 @@ class DisclosureDetail(DisclosureBase):
         description="젤리 추천 질문. 회사 이름이 들어 있어서 그대로 /ask의 question으로 보내면 됨 (공시 종류별 고정 문구)",
         examples=["삼성전자 이번 실적, 쉽게 설명해 줘"],
     )
+    key_metrics: list[KeyMetric] = Field(
+        default_factory=list,
+        description="실적이 아닌 공시(배당 결정 등)의 핵심 숫자. 실적 공시나 값이 없으면 빈 목록",
+    )
+    key_facts: list[KeyFact] = Field(
+        default_factory=list,
+        description="실적이 아닌 공시의 일정·조건. 원문이 '-'인 항목은 넣지 않음. 없으면 빈 목록",
+    )
 
 
 # ── 공시 목록 ─────────────────────────────────────────
 
 class Highlight(BaseModel):
-    """목록 카드(홈, 종목 상세, 소식)에 보여줄 핵심 숫자 한 칸 (실적 공시의 매출·영업이익)
+    """목록 카드(홈, 종목 상세, 소식)에 보여줄 핵심 숫자 한 칸
 
-    BE는 DB의 당해실적에서 숫자만 꺼낸다 (LLM 사용 안 함, 결정 1)
-    칩 글자(+17.4%, 79.1조)와 색은 FE가 formatHighlightMetric으로 만든다 (specs/DESIGN.md 6장)
+    실적 공시: 매출·영업이익 → amount_eok + change_pct
+    실적이 아닌 공시(배당 결정 등): 1주당 배당금·시가배당률 → value + unit
+    BE는 DB 숫자만 꺼낸다 (LLM 사용 안 함, 결정 1)
+    칩 글자(+17.4%, 79.1조, 4,601원)와 색은 FE가 formatHighlightMetric으로 만든다 (specs/DESIGN.md 6장)
     """
 
     label: str = Field(description="항목 이름", examples=["매출"])
-    amount_eok: float | None = Field(default=None, description="이번 분기 금액(억원). 원문이 '-'면 null")
+    amount_eok: float | None = Field(default=None, description="실적 칩: 이번 분기 금액(억원). 원문이 '-'면 null")
     change_pct: float | None = Field(
         default=None,
-        description="작년 같은 분기 대비 증감률(%). 음수면 감소, 비교할 값이 없으면 null",
+        description="실적 칩: 작년 같은 분기 대비 증감률(%). 음수면 감소, 비교할 값이 없으면 null",
     )
+    value: float | None = Field(
+        default=None,
+        description="실적이 아닌 칩의 숫자 (예: 1주당 배당금 4601, 시가배당률 1.7). 실적 칩은 null",
+    )
+    unit: str | None = Field(default=None, description="value의 단위 (원, %). 실적 칩은 null", examples=["원"])
 
 
 class DisclosureItem(DisclosureBase):
@@ -172,3 +202,59 @@ class RecentDisclosureList(BaseModel):
     week_count: int = Field(description="최근 7일 공시 수")
     disclosures: list[RecentDisclosureItem] = Field(description="지원 종목 전체의 최근 공시. 최신순")
     has_more: bool = Field(description="limit보다 공시가 더 있으면 true (홈의 '더보기' 버튼 표시용)")
+
+
+# ── /ask (S-04 젤리 채팅) ─────────────────────────────
+# LLM이 채우는 초안(AskDraft)은 app/llm/ask_agent.py에 있고,
+# 여기는 화면과 약속한 요청·응답 모양 (openapi.yaml #61과 같아야 한다)
+
+# 정해진 값만 오는 칸
+AskStatus = Literal["answered", "clarify", "refused", "unknown_company"]
+
+
+class AskTurn(BaseModel):
+    """이전 대화 한 줄"""
+
+    role: Literal["user", "assistant"] = Field(description="user 또는 assistant")
+    content: str = Field(description="그 줄의 말")
+
+
+class AskSource(BaseModel):
+    """답변의 근거 공시 한 건"""
+
+    rcept_no: str = Field(description="근거 공시 접수번호")
+    corp_name: str = Field(description="회사 이름")
+    report_nm: str = Field(description="공시 제목")
+    rcept_dt: date = Field(description="공시 날짜")
+
+
+class AskRequest(BaseModel):
+    """POST /ask 요청"""
+
+    # 글자 칸은 앞뒤 공백을 지운 뒤 검사한다 ("   "는 빈 질문이 되어 422)
+    model_config = ConfigDict(str_strip_whitespace=True)
+    
+    question: str = Field(min_length=1, max_length=300, description="사용자 질문 (앞뒤 공백 제거 후 1~300자)")
+    history: list[AskTurn] = Field(
+        default=[],
+        description="이어서 묻기용 이전 대화. 서버는 최근 6줄(3번 주고받기)만 쓴다",
+    )
+    rcept_no: str | None = Field(
+        default=None, pattern=r"^\d{14}$",
+        description=(
+            "공시 상세(S-03) 질문 버튼에서만 보냄 (14자리 숫자). 그 공시를 먼저 보고 답한다. "
+            "가운데 젤리 버튼에서는 보내지 않음 (질문 글자만으로 답함)"
+        ),
+    )
+
+
+class AskResponse(BaseModel):
+    """POST /ask 응답"""
+
+    status: AskStatus = Field(
+        description="answered: 근거와 함께 답함 / clarify: 되물음 / refused: 사고팔기 판단 거절 / unknown_company: 지원하지 않는 회사",
+    )
+    answer: str = Field(description="쉬운 말 답변 (해요체, 줄바꿈 포함 가능)")
+    sources: list[AskSource] = Field(description="답에 쓴 근거 공시. answered가 아니면 빈 목록일 수 있음")
+    suggestions: list[str] = Field(description="이어서 누를 수 있는 추천 질문 (최대 3개, 없으면 빈 목록)")
+    disclaimer: str = Field(description="투자 권유가 아니라는 안내 문구")
