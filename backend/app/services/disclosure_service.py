@@ -54,10 +54,15 @@ AI_PROMPTS = {
     "실적": "{corp} 이번 실적, 쉽게 설명해 줘",
     "회사계획": "{corp} 이번 계획, 무슨 뜻이야?",
 }
+
 # 주주환원은 종류가 하나라서 공시 이름으로 한 번 더 나눈다
 DIVIDEND_PROMPT = "{corp} 이번 배당, 나도 받을 수 있어?"
 TREASURY_PROMPT = "{corp} 이번 자사주 결정, 주주한테 무슨 뜻이야?"
 DEFAULT_PROMPT = "{corp} 이번 공시, 쉽게 설명해 줘"      # 그 밖 (기타, 이름으로 못 나눈 주주환원)
+
+# 핵심 숫자(metric) 카드의 작은 설명. 없는 항목은 None
+# 1주당 배당금은 보통주 줄에서 꺼내므로 '보통주 기준' (배당 총액의 구분·종류는 key_facts에 따로 있음)
+METRIC_SUB_LABELS = {"1주당 배당금": "보통주 기준"}
 
 
 # ── SQL ──────────────────────────────────────────────
@@ -76,6 +81,14 @@ NUMBERS_SQL = (
     "FROM disclosure_numbers "
     "WHERE rcept_no = %s "
     "ORDER BY id;"                                  # 저장 순서 = 원문 표 순서
+)
+
+# 실적이 아닌 공시의 핵심 숫자·일정 (load_facts가 저장, 추가 순서 = 화면 순서)
+FACTS_SQL = (
+    "SELECT kind, label, value_num, value_text, unit "
+    "FROM disclosure_facts "
+    "WHERE rcept_no = %s "
+    "ORDER BY sort_order;"
 )
 
 # 여러 공시의 '최신' 요약을 한 번에 (공시마다 created_at이 가장 늦은 한 줄)
@@ -133,6 +146,31 @@ def get_latest_summaries(cur, rcept_nos: list[str]) -> dict[str, dict]:
 
     cur.execute(LATEST_SUMMARY_SQL, (rcept_nos,))  # 리스트 통째로 %s 한 칸에 → ANY(...)
     return {row["rcept_no"]: row for row in cur.fetchall()}
+
+
+def split_facts(rows: list[dict]) -> tuple[list[dict], list[dict]]:
+    """disclosure_facts 줄들(sort_order 순) → (key_metrics, key_facts)
+
+    - metric: 숫자 그대로 + 단위 따로 (표기는 FE formatMetricValue)
+    - fact: 글자. 숫자로 저장된 항목(시가배당률)은 숫자 + 단위를 붙인다 (1.7 + % → '1.7%')
+    """
+    metrics = []
+    facts = []
+    for row in rows:
+        if row["kind"] == "metric":
+            metrics.append({
+                "label": row["label"],
+                "value": row["value_num"],
+                "unit": row["unit"],
+                "sub_label": METRIC_SUB_LABELS.get(row["label"]),   # 없으면 None
+            })
+        else:
+            if row["value_text"] is not None:
+                value = row["value_text"]
+            else:
+                value = f"{row['value_num']}{row['unit']}"
+            facts.append({"label": row["label"], "value": value})
+    return metrics, facts
 
 
 def group_numbers(rows: list[dict]) -> list[dict]:
@@ -224,7 +262,6 @@ def build_ai_prompt(corp_name: str, type_ko: str, report_nm: str) -> str:
     return template.format(corp=corp_name)
 
 
-
 def summary_fields(summary_row: dict | None) -> dict:
     """상세 응답에 넣을 요약 관련 칸들. 요약이 없으면 비어 있는 기본값.
 
@@ -286,10 +323,6 @@ def get_disclosures(
             else:
                 conditions.append("type = %s")
                 params.append(DISCLOSURE_TYPE_EN_TO_KO[type])
-
-            conditions.append("COALESCE(rm, '') NOT LIKE '%%정%%'")   # 나중에 정정된 원본 빼기
-            conditions.append("COALESCE(rm, '') NOT LIKE '%%철%%'")   # 철회된 공시 빼기
-
 
             cur.execute(
                 "SELECT rcept_no, rcept_dt, report_nm, type "
@@ -391,10 +424,16 @@ def get_disclosure(rcept_no: str) -> dict | None:
             # 3. 최신 요약 (목록과 같은 함수를 1개짜리 리스트로 재사용)
             summary_row = get_latest_summaries(cur, [rcept_no]).get(rcept_no)
 
+            # 4. 핵심 숫자·일정 (실적 공시나 아직 안 모은 공시는 빈 리스트)
+            cur.execute(FACTS_SQL, (rcept_no,))
+            key_metrics, key_facts = split_facts(cur.fetchall())
+
     return {
         **row,                                   # rcept_no, rcept_dt, report_nm, type, corp_name
         "type": DISCLOSURE_TYPE_KO_TO_EN[row["type"]],                    # DB 한글 → API 영어
         "numbers": group_numbers(number_rows),   # 원문 표처럼 10줄 (돈은 억원)
+        "key_metrics": key_metrics,              # 배당 결정 등: KPI 카드 숫자 (표기는 FE)
+        "key_facts": key_facts,                  # 배당 결정 등: 일정·조건
         **summary_fields(summary_row),           # summary, evidence, summary_info
         "dart_url": DART_VIEWER_URL + row["rcept_no"],
         "disclaimer": DISCLAIMER,
