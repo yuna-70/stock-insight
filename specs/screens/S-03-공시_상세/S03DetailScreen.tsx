@@ -6,6 +6,8 @@ import {
   DisclaimerFooter,
   DisclosureDetailHeader,
   EarningsKpiGrid,
+  KeyFactList,
+  KeyMetricGrid,
   PageShell,
   Skeleton,
   StateView,
@@ -224,48 +226,11 @@ export function S03DetailScreen({
 
               <EarningsKpiGrid numbers={detail.numbers} />
 
-              {detail.numbers.length === 0 &&
-                detail.key_metrics &&
-                detail.key_metrics.length > 0 && (
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {detail.key_metrics.map((metric) => (
-                      <div
-                        key={metric.label}
-                        className="space-y-1.5 rounded-lg bg-card p-3.5 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
-                      >
-                        <p className="text-caption font-medium text-sub">{metric.label}</p>
-                        <p className="text-title font-bold text-ink tabular-nums">{metric.value}</p>
-                        {metric.subLabel && (
-                          <p className="text-micro font-medium text-faint">{metric.subLabel}</p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
+              {detail.numbers.length === 0 && <KeyMetricGrid metrics={detail.key_metrics ?? []} />}
 
               <YoyComparisonChart numbers={detail.numbers} />
 
-              {detail.key_facts && detail.key_facts.length > 0 && (
-                <section
-                  aria-label="핵심 일정 및 조건"
-                  className="overflow-hidden rounded-lg bg-card shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
-                >
-                  <div className="px-4 pt-3.5 pb-2">
-                    <h2 className="text-body font-bold text-ink">핵심 일정 · 조건</h2>
-                  </div>
-                  <dl className="divide-y divide-line/60 px-4 pb-1">
-                    {detail.key_facts.map((fact) => (
-                      <div
-                        key={fact.label}
-                        className="flex items-center justify-between gap-3 py-2.5 text-caption"
-                      >
-                        <dt className="font-medium text-sub">{fact.label}</dt>
-                        <dd className="font-semibold text-ink tabular-nums">{fact.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              )}
+              <KeyFactList facts={detail.key_facts ?? []} />
 
               {detail.numbers.length === 0 && detail.type === '실적' && (
                 <StateView
