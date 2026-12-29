@@ -18,6 +18,8 @@ export type DisclosureList = components['schemas']['DisclosureList'];
 export type RecentDisclosureItem = components['schemas']['RecentDisclosureItem'];
 export type RecentDisclosureList = components['schemas']['RecentDisclosureList'];
 export type DisclosureDetail = components['schemas']['DisclosureDetail'];
+export type KeyMetric = components['schemas']['KeyMetric'];
+export type KeyFact = components['schemas']['KeyFact'];
 
 export type StockItem = components['schemas']['StockItem'];
 export type StockList = components['schemas']['StockList'];
