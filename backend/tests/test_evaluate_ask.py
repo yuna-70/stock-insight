@@ -1,0 +1,38 @@
+"""
+evaluate_ask.py의 리포트 테스트 (LLM·DB 없이)
+
+print_report가 금지 표현을 찾은 줄을 화면에 찍는지 확인한다.
+(#77에서 금지 표현 줄을 print 뒤에 붙여서, 찾아 놓고도 안 보이던 버그가 있었다)
+"""
+from scripts.evaluate_ask import print_report
+
+
+# ── 도우미: run_once가 돌려주는 한 줄 모양 ─────────────
+def make_row(**changes) -> dict:
+    """정상 통과한 한 줄을 만들고, 바꿀 칸만 덮어쓴다"""
+    row = {
+        "id": "answered-07", "run": 1, "error": "",
+        "expected": "answered", "status": "answered", "status_ok": True,
+        "has_sources": True, "safe_answer": False, "seconds": 1.0,
+        "banned_found": [],
+    }
+    return {**row, **changes}
+
+
+# ── print_report ──────────────────────────────────────
+def test_print_report_shows_banned(capsys):
+    """금지 표현이 나온 줄은 [틀린 줄]에 찍힌다 (status가 맞아도)"""
+    print_report([make_row(banned_found=["보내 주"])])
+
+    out = capsys.readouterr().out
+    assert "answered-07 #1: 금지 표현 ['보내 주']" in out
+    assert "없음 ✅" not in out
+
+
+def test_print_report_no_problem(capsys):
+    """status가 맞고 금지 표현도 없으면 '없음 ✅'"""
+    print_report([make_row()])
+
+    out = capsys.readouterr().out
+    assert "없음 ✅" in out
+    assert "금지 표현" not in out
