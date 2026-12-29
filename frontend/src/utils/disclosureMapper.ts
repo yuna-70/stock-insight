@@ -1,7 +1,8 @@
-import type { DisclosureType, Highlight, NumberRow } from '@stock-insight/specs/api';
+import type { AskSource, DisclosureType, Highlight, NumberRow } from '@stock-insight/specs/api';
 import {
   formatHighlightMetric,
   formatMetricValue,
+  type ChatSourceItem,
   type DisclosureMetricHighlight,
   type DisclosureTypeOption,
   type FinancialNumberRow,
@@ -135,5 +136,16 @@ export function mapNumberRows(rows?: readonly NumberRow[]): FinancialNumberRow[]
     previous_change_pct: row.previous_change_pct ?? null,
     year_ago: row.year_ago ?? null,
     year_ago_change_pct: row.year_ago_change_pct ?? null,
+  }));
+}
+
+export function mapAskSources(sources?: readonly AskSource[]): ChatSourceItem[] {
+  if (!sources || sources.length === 0) return [];
+
+  return sources.map((source) => ({
+    rceptNo: source.rcept_no,
+    corpName: source.corp_name,
+    reportName: source.report_nm,
+    dateLabel: formatDetailDate(source.rcept_dt),
   }));
 }
