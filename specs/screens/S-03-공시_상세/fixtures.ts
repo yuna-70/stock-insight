@@ -122,7 +122,7 @@ export const disclosureDetailFixtures: Record<
     },
     disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
   },
-    dividend: {
+  dividend: {
     rcept_no: '20261029800101',
     rcept_dt: '2026-10-29',
     report_nm: '현금ㆍ현물배당결정',

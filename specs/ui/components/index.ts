@@ -36,6 +36,8 @@ export {
   type FinancialNumberRow,
 } from './EarningsKpiGrid';
 export { FinancialNumbersTable, type FinancialNumbersTableProps } from './FinancialNumbersTable';
+export { KeyFactList, type KeyFactItem, type KeyFactListProps } from './KeyFactList';
+export { KeyMetricGrid, type KeyMetricGridProps, type KeyMetricItem } from './KeyMetricGrid';
 export {
   HomeAiPromptCard,
   type HomeAiPromptCardProps,
