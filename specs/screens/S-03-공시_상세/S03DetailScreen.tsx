@@ -10,6 +10,8 @@ import {
   Skeleton,
   StateView,
   YoyComparisonChart,
+  formatFactValue,
+  formatMetricValue,
 } from '../../ui';
 import type { S03DetailFixture } from './fixtures';
 
@@ -234,9 +236,11 @@ export function S03DetailScreen({
                         className="space-y-1.5 rounded-lg bg-card p-3.5 shadow-[0_2px_12px_rgb(17_18_21/7%),0_1px_3px_rgb(17_18_21/4%)]"
                       >
                         <p className="text-caption font-medium text-sub">{metric.label}</p>
-                        <p className="text-title font-bold text-ink tabular-nums">{metric.value}</p>
-                        {metric.subLabel && (
-                          <p className="text-micro font-medium text-faint">{metric.subLabel}</p>
+                        <p className="text-title font-bold text-ink tabular-nums">
+                          {formatMetricValue(metric.value, metric.unit)}
+                        </p>
+                        {metric.sub_label && (
+                          <p className="text-micro font-medium text-faint">{metric.sub_label}</p>
                         )}
                       </div>
                     ))}
@@ -260,7 +264,7 @@ export function S03DetailScreen({
                         className="flex items-center justify-between gap-3 py-2.5 text-caption"
                       >
                         <dt className="font-medium text-sub">{fact.label}</dt>
-                        <dd className="font-semibold text-ink tabular-nums">{fact.value}</dd>
+                        <dd className="font-semibold text-ink tabular-nums">{formatFactValue(fact.value)}</dd>
                       </div>
                     ))}
                   </dl>

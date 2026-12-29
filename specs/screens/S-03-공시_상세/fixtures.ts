@@ -1,18 +1,7 @@
-import type { DisclosureDetail, SummaryInfo } from '../../api';
+import type { DisclosureDetail, KeyFact, KeyMetric, SummaryInfo } from '../../api';
 import type { FinancialNumberRow } from '../../ui';
 
 export type S03DisplayDisclosureType = '실적' | '회사계획' | '주주환원' | '기타';
-
-export interface S03KeyMetric {
-  label: string;
-  value: string;
-  subLabel?: string;
-}
-
-export interface S03KeyFact {
-  label: string;
-  value: string;
-}
 
 export interface S03DetailFixture extends Omit<
   DisclosureDetail,
@@ -36,9 +25,9 @@ export interface S03DetailFixture extends Omit<
   evidence: string[];
   summary_info: SummaryInfo | null;
   /** 비실적 공시(주주환원·회사계획 등) 핵심 숫자 2열 KPI */
-  key_metrics?: S03KeyMetric[];
+  key_metrics?: KeyMetric[];
   /** 비실적 공시 핵심 일정·조건 Key-Value 목록 */
-  key_facts?: S03KeyFact[];
+  key_facts?: KeyFact[];
   /** 공시별 추천 질문 */
   ai_prompt?: string;
 }
@@ -133,36 +122,37 @@ export const disclosureDetailFixtures: Record<
     },
     disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
   },
-  dividend: {
-    rcept_no: '20261128000194',
-    rcept_dt: '2026-11-28',
-    report_nm: '현금ㆍ현물배당 결정',
+    dividend: {
+    rcept_no: '20261029800101',
+    rcept_dt: '2026-10-29',
+    report_nm: '현금ㆍ현물배당결정',
     type: '주주환원',
     corp_name: '삼성전자',
     stock_code: '005930',
     avatar_label: '삼성',
     avatar_color: '#1b3a8c',
-    dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261128000194',
-    headline: '보통주 1주당 361원, 총 2조 4,521억원 분기배당 결정',
+    dart_url: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800101',
+    headline: '보통주 1주당 4,601원, 총 30조 30억원 분기배당 결정',
     numbers: [],
     key_metrics: [
-      { label: '1주당 배당금', value: '361원', subLabel: '보통주 기준' },
-      { label: '배당 총액', value: '2조 4,521억원', subLabel: '분기 현금배당' },
+      { label: '1주당 배당금', value: 4601, unit: '원', sub_label: '보통주 기준' },
+      { label: '배당 총액', value: 300030.24457217, unit: '억원', sub_label: '분기 현금배당' },
     ],
     key_facts: [
-      { label: '배당 기준일', value: '2026.09.30' },
-      { label: '시가배당률', value: '0.6%' },
-      { label: '지급 예정일', value: '2026.12.18' },
-      { label: '배당 종류', value: '분기 현금배당' },
+      { label: '배당 기준일', value: '2026-09-30' },
+      { label: '시가배당률', value: '1.7%' },
+      { label: '배당 구분', value: '분기배당' },
+      { label: '배당 종류', value: '현금배당' },
+      { label: '지급 예정일', value: '2026-11-27' },
     ],
-    ai_prompt: '이번 배당 나도 받을 수 있어?',
+    ai_prompt: '삼성전자 이번 배당, 나도 받을 수 있어?',
     summary:
-      '삼성전자가 3분기 분기배당으로 보통주 1주당 361원을 현금 지급하기로 결정했어요. 기존 주주환원 정책에 맞춘 연간 9.8조원 규모의 정기 배당 기조가 그대로 유지되고 있어요.',
+      '삼성전자가 3분기 분기배당으로 보통주 1주당 4,601원을 현금으로 주기로 했어요. 9월 30일 기준 주주가 받고, 11월 27일에 지급될 예정이에요.',
     evidence: [],
     summary_info: {
       model: 'claude-sonnet',
       prompt_version: 'v2',
-      created_at: '2026-11-28T16:12:00+09:00',
+      created_at: '2026-10-29T18:20:00+09:00',
     },
     disclaimer: '투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.',
   },
