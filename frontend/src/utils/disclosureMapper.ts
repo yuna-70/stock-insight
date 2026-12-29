@@ -1,6 +1,7 @@
 import type { DisclosureType, Highlight, NumberRow } from '@stock-insight/specs/api';
 import {
   formatHighlightMetric,
+  formatMetricValue,
   type DisclosureMetricHighlight,
   type DisclosureTypeOption,
   type FinancialNumberRow,
@@ -105,6 +106,14 @@ export function mapHighlights(highlights?: readonly Highlight[]): DisclosureMetr
   if (!highlights || highlights.length === 0) return [];
 
   return highlights.map((item) => {
+    if (item.value !== null && item.value !== undefined && item.unit) {
+      return {
+        label: item.label,
+        value: formatMetricValue(item.value, item.unit),
+        tone: 'neutral',
+      };
+    }
+
     const formatted = formatHighlightMetric(item.amount_eok, item.change_pct);
     return {
       label: item.label,
