@@ -2,6 +2,7 @@
 
 from decimal import Decimal
 
+from scripts import load_facts
 from scripts.load_facts import cell_number, cell_text, parse_dividend
 
 # explore_facts.py로 본 삼성전자 배당 결정 공시 (20261029800101) 앞부분
@@ -62,4 +63,23 @@ def test_cell_number_one_cell_row():
     assert cell_number(row) is None
 
 
+def test_collect_facts_skips_bad_disclosure(monkeypatch):
+    """공시 1건의 표가 이상해도(숫자 칸에 '미정') 그 공시만 건너뛰고 나머지는 모은다"""
+    # 1주당 배당금이 '미정'인 표 (skips_dash 테스트와 같은 방식)
+    bad_rows = [
+        r if r[0] != "3. 1주당 배당금(원)" else ["3. 1주당 배당금(원)", "보통주식", "미정"]
+        for r in SAMSUNG_ROWS
+    ]
 
+    def fake_fetch(api_key, rcept_no):
+        """진짜 DART 대신: 공시번호에 따라 이상한 표 / 정상 표를 돌려준다"""
+        if rcept_no == "BAD":
+            return bad_rows
+        return SAMSUNG_ROWS
+
+    monkeypatch.setattr(load_facts, "fetch_table_rows", fake_fetch)
+
+    result = load_facts.collect_facts("fake-key", ["BAD", "20261029800101"])
+
+    assert "BAD" not in result                 # 이상한 공시는 결과에 없어야
+    assert "20261029800101" in result          # 정상 공시는 결과에 있어야
