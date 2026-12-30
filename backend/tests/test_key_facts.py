@@ -49,3 +49,13 @@ def test_number_fact_becomes_text_with_unit():
 
 def test_empty_rows():
     assert split_facts([]) == ([], [])
+
+
+def test_split_facts_number_without_unit():
+    """숫자 fact에 단위가 없으면 'None'을 붙이지 않고 숫자만 보여 준다"""
+    rows = [
+        {"kind": "fact", "label": "시가배당률", "value_num": "1.7",
+         "value_text": None, "unit": None},
+    ]
+    metrics, facts = split_facts(rows)
+    assert facts == [{"label": "시가배당률", "value": "1.7"}]
