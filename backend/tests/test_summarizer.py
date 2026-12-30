@@ -52,9 +52,9 @@ def test_fmt_none():
     assert fmt(None, "억원") == "없음"
 
 
-def test_fmt_drop_zero_decimal():
-    """v2: 조원→억원 변환에서 생긴 .00 없애기"""
-    assert fmt(Decimal("1952500.00"), "억원") == "1,952,500억원"
+def test_fmt_eok_to_jo_eok():
+    """v4: 억원은 FE 카드와 같은 조·억 글자로 (.00도 사라진다)"""
+    assert fmt(Decimal("1952500.00"), "억원") == "195조 2,500억원"
 
 
 def test_fmt_drop_trailing_zero():
