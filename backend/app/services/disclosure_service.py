@@ -182,7 +182,7 @@ def split_facts(rows: list[dict]) -> tuple[list[dict], list[dict]]:
             if row["value_text"] is not None:
                 value = row["value_text"]
             else:
-                value = f"{row['value_num']}{row['unit'] or ""}"
+                value = f"{row['value_num']}{row['unit'] or ''}"
             facts.append({"label": row["label"], "value": value})
     return metrics, facts
 
