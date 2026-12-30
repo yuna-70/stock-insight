@@ -250,12 +250,15 @@ def build_dividend_highlights(rows: list[dict]) -> dict[str, list[dict]]:
     [{rcept_no, label, value_num, unit}, ...] → {rcept_no: [{label, value, unit}, ...]}
     - 칩 순서는 DIVIDEND_HIGHLIGHT_LABELS 순서 (주당 배당 → 시가배당률)
     - 칩이 아닌 항목(배당 총액 등)은 무시, 칩이 하나도 없는 공시는 결과에서 뺀다
+    - 값(value_num)이나 단위(unit)가 없는 칩도 뺀다
     """
     # 1. 공시별 → 항목별로 모은다: {rcept_no: {원래 label: 칩}}
     chips_by_rcept = {}
     for r in rows:
         if r["label"] not in DIVIDEND_HIGHLIGHT_LABELS:
             continue   # 칩이 아닌 항목
+        if r["value_num"] is None or not r["unit"]:
+            continue   # 값이나 단위가 없으면 칩을 만들지 않는다 (FE에 '주당 배당 -' 칩 방지)
         chips = chips_by_rcept.setdefault(r["rcept_no"], {})
         chips[r["label"]] = {
             "label": DIVIDEND_HIGHLIGHT_LABELS[r["label"]],

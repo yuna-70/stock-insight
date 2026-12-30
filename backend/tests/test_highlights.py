@@ -163,3 +163,31 @@ def test_dividend_without_chip_facts_is_skipped():
     rows = [fact(DIVIDEND_SAMSUNG, "배당 총액", 300030)]
 
     assert build_dividend_highlights(rows) == {}
+
+
+def test_dividend_skips_chip_without_value():
+    """값이 없는 칩은 빼고 나머지 칩만 (주당 배당 - 같은 칩이 나오지 않게)"""
+    rows = [
+        fact(DIVIDEND_SAMSUNG, "1주당 배당금", None),
+        fact(DIVIDEND_SAMSUNG, "시가배당률", 1.7),
+    ]
+
+    result = build_dividend_highlights(rows)
+
+    assert result == {
+        DIVIDEND_SAMSUNG: [
+            {"label": "시가배당률", "value": 1.7, "unit": "%"},
+        ]
+    }
+
+
+def test_dividend_drops_disclosure_without_any_value():
+    """칩이 될 값이 하나도 없으면 그 공시는 결과에서 뺀다"""
+    rows = [
+        fact(DIVIDEND_SAMSUNG, "1주당 배당금", None),
+        fact(DIVIDEND_SAMSUNG, "시가배당률", None),
+    ]
+
+    result = build_dividend_highlights(rows)
+
+    assert result == {}
