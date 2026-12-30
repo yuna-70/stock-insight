@@ -27,7 +27,8 @@ if not LLM_MODEL:
 
 # 프롬프트(SYSTEM_PROMPT, 입력 모양)를 고치면 버전을 올린다
 # → summaries.prompt_version에 저장해서 버전별로 요약을 비교·채점
-PROMPT_VERSION = "v3"
+# v4: 억원 금액을 FE 카드와 같은 조·억 글자로 입력 (#73)
+PROMPT_VERSION = "v4"
 
 # 글자에서 숫자 뽑기: 1,952,532 / 13.85 / -58.7 / 2026
 # (마이너스 증감율도 같은 숫자로 보이도록 앞의 '-'까지 포함)
@@ -153,7 +154,7 @@ def fmt(value, unit: str) -> str:
 def format_numbers(numbers: list[dict]) -> str:
     """group_numbers 결과(항목·구분당 한 줄)를 LLM이 읽을 글자로 바꾼다.
 
-    매출액 / 당해실적: 이번 분기 1,952,532억원, 작년 같은 분기 860,617억원, 작년 같은 분기 대비 126.88%
+    매출액 / 당해실적: 이번 분기 195조 2,532억원, 작년 같은 분기 86조 617억원, 작년 같은 분기 대비 126.88%
     """
     lines = []
     for n in numbers:
@@ -169,7 +170,7 @@ def build_message(corp_name: str, report_nm: str, rcept_dt: str, numbers: list[d
         f"공시: {report_nm}\n"
         f"접수일: {rcept_dt}\n"
         f"\n"
-        f"[실적 숫자] (돈은 억원)\n"
+        f"[실적 숫자] (돈은 조·억원)\n"
         f"{format_numbers(numbers)}"
     )
 
