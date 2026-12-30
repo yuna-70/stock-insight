@@ -16,6 +16,7 @@ disclosures에서 type='실적'인 공시를 꺼내, 원문 표를 파싱해서 
 """
 
 import os
+from decimal import InvalidOperation
 
 import psycopg
 from dotenv import load_dotenv
@@ -42,14 +43,14 @@ def get_earnings_rcept_nos(database_url: str) -> list[str]:
 def collect_numbers(api_key: str, rcept_nos: list[str]) -> dict[str, list[tuple]]:
     """1단계: 공시마다 원문을 받아 파싱하고, {접수번호: [DB용 6칸 튜플, ...]}로 모은다.
 
-    DB는 쓰지 않는다. 표 모양·단위가 이상한 공시는 건너뛰고 나머지는 계속.
+    DB는 쓰지 않는다. 표 모양·단위가 이상하거나 숫자 칸에 글자가 있는 공시는 건너뛰고 나머지는 계속.
     """
     collected = {}
     for rcept_no in rcept_nos:
         try:
             rows = fetch_table_rows(api_key, rcept_no)
             results = parse_earnings(rows)  # (item, scope, period, value, unit)
-        except ValueError as e:
+        except (ValueError, InvalidOperation) as e:
             print(f"[건너뜀] {rcept_no}: {e}")
             continue
 

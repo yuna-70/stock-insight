@@ -11,6 +11,7 @@ from decimal import Decimal
 
 import pytest
 
+from scripts import load_numbers
 from scripts.explore_numbers import find_money_unit, parse_earnings, to_number
 
 # ── 테스트용 표 (원문에서 복사한 그대로) ────────────────
@@ -74,3 +75,26 @@ def test_parse_unit_conversion():
     current = next(r for r in results if r[2] == "당기")       # 기간이 '당기'인 첫 줄
     assert current[3] == Decimal("1952500")
     assert current[4] == "억원"
+
+
+# ── collect_numbers ─────────────────────────────────
+def test_collect_numbers_skips_bad_disclosure(monkeypatch):
+    """숫자 칸에 글자('미정')가 있는 공시만 건너뛰고 나머지는 모은다 (#86)"""
+    # 매출액 당해실적 칸 '1,952,532'만 '미정'으로 바꾼 표
+    bad_rows = [
+        ["미정" if cell == "1,952,532" else cell for cell in row]
+        for row in SAMPLE_ROWS
+    ]
+
+    def fake_fetch(api_key, rcept_no):
+        """진짜 DART 대신: 공시번호에 따라 이상한 표 / 정상 표를 돌려준다"""
+        if rcept_no == "BAD":
+            return bad_rows
+        return SAMPLE_ROWS
+
+    monkeypatch.setattr(load_numbers, "fetch_table_rows", fake_fetch)
+
+    result = load_numbers.collect_numbers("fake-key", ["BAD", "20261029800099"])
+
+    assert "BAD" not in result                 # 이상한 공시는 결과에 없어야
+    assert "20261029800099" in result          # 정상 공시는 결과에 있어야
