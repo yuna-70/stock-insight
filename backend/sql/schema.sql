@@ -81,5 +81,7 @@ CREATE TABLE disclosure_facts (
     CHECK (                                                           -- value_num과 value_text는 둘 중 하나만
         (value_num IS NOT NULL AND value_text IS NULL)
         OR (value_num IS NULL AND value_text IS NOT NULL)
-    )
+    ),
+    CHECK (value_num IS NULL OR unit IS NOT NULL),                    -- 숫자에는 단위가 꼭 있어야
+    CHECK (kind <> 'metric' OR value_num IS NOT NULL)                 -- KPI 카드(metric)는 꼭 숫자
 );
