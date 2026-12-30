@@ -148,3 +148,10 @@ def test_amount_change():
     """v3 첫 평가에서 실제로 나온 요약: '1,952,532억원 늘었어요'는 195조가 늘었다로 읽혀서 걸려야 함"""
     out = with_changes(short_summary="이번 분기 매출액 1,952,532억원 늘었어요")
     assert no_amount_change(out, MESSAGE) is False
+
+
+def test_amount_change_jo_won():
+    """v4: 억이 0인 금액('1조원')도 금액 오해로 잡아야 함 ('억원'만 보면 놓침)"""
+    # v4부터 입력에 '1조원'처럼 억이 0인 금액이 나올 수 있다 (format_jo_eok)
+    out = with_changes(short_summary="이번 분기 매출액 1조원 늘었어요")
+    assert no_amount_change(out, MESSAGE) is False

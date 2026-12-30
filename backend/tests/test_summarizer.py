@@ -5,6 +5,7 @@
 - extract_numbers: 부호 떼기(v2, SK하이닉스 -58.7% 오탐 방지)
 - find_unknown_numbers: 지어낸 숫자, 부분 일치('1,952'), 본문에만 있는 숫자까지 잡기
 - DisclosureSummary: short_summary 끝의 마침표 지우기(v3)
+- format_jo_eok: 억원 → FE 카드와 같은 조·억 글자(v4, #73)
 
 실행: pytest   (backend/ 폴더에서)
 """
@@ -15,6 +16,7 @@ from app.llm.summarizer import (
     DisclosureSummary,
     extract_numbers,
     find_unknown_numbers,
+    format_jo_eok,
     fmt,
 )
 
@@ -28,15 +30,31 @@ def make_summary(short_summary: str, summary: str, evidence: list[str]) -> Discl
     return DisclosureSummary(short_summary=short_summary, summary=summary, evidence=evidence)
 
 
+# ── 입력 만들기 ───────────────────────────────────────
+def test_format_jo_eok():
+    """억원 숫자를 FE 카드(formatKoreanWonFromEok)와 같은 글자로"""
+    assert format_jo_eok(1952500) == "195조 2,500억원"
+    assert format_jo_eok(10000) == "1조원"
+    assert format_jo_eok(1046154.83) == "104조 6,154.8억원"
+    assert format_jo_eok(9180) == "9,180억원"
+    assert format_jo_eok(Decimal("1952500.00")) == "195조 2,500억원"
+
+
+def test_format_jo_eok_rounding_matches_fe():
+    """소수 둘째 자리가 5일 때도 FE toFixed(1)과 같은 결과 (node로 확인한 값)"""
+    assert format_jo_eok(123.45) == "123.5억원"            # 지금 round()는 123.4
+    assert format_jo_eok(1046154.85) == "104조 6,154.8억원"  # str()을 거쳐 반올림하면 6,154.9
+
+
 # ── fmt ─────────────────────────────────────────────
 def test_fmt_none():
     """값이 없으면 '없음' (LLM이 0으로 착각하지 않게)"""
     assert fmt(None, "억원") == "없음"
 
 
-def test_fmt_drop_zero_decimal():
-    """v2: 조원→억원 변환에서 생긴 .00 없애기"""
-    assert fmt(Decimal("1952500.00"), "억원") == "1,952,500억원"
+def test_fmt_eok_to_jo_eok():
+    """v4: 억원은 FE 카드와 같은 조·억 글자로 (.00도 사라진다)"""
+    assert fmt(Decimal("1952500.00"), "억원") == "195조 2,500억원"
 
 
 def test_fmt_drop_trailing_zero():

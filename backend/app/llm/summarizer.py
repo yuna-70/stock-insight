@@ -13,6 +13,7 @@ LLM이 돌려준 숫자가 입력에 진짜 있는지 다시 코드로 검사한
 import asyncio
 import os
 import re
+from decimal import ROUND_HALF_UP, Decimal
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field, field_validator
@@ -26,7 +27,8 @@ if not LLM_MODEL:
 
 # 프롬프트(SYSTEM_PROMPT, 입력 모양)를 고치면 버전을 올린다
 # → summaries.prompt_version에 저장해서 버전별로 요약을 비교·채점
-PROMPT_VERSION = "v3"
+# v4: 억원 금액을 FE 카드와 같은 조·억 글자로 입력 (#73)
+PROMPT_VERSION = "v4"
 
 # 글자에서 숫자 뽑기: 1,952,532 / 13.85 / -58.7 / 2026
 # (마이너스 증감율도 같은 숫자로 보이도록 앞의 '-'까지 포함)
@@ -96,30 +98,63 @@ class DisclosureSummary(BaseModel):
 
 
 # ── 입력 만들기 ───────────────────────────────────────
-def fmt(value, unit: str) -> str:
-    """숫자 하나를 원문처럼 쓴다. None → '없음', 1952532 → '1,952,532억원'
-
-    소수점 끝의 0은 지운다 (1952500.00 → 1952500, 782.50 → 782.5)
-    → DB의 Decimal이 자릿수까지 기억해서 생기는 군더더기를 LLM 입력에서 없앰
-      (LLM은 입력 숫자를 그대로 베끼니까 입력부터 깔끔하게)
+def format_jo_eok(value) -> str:
+    """억원 숫자를 FE 카드(formatKoreanWonFromEok)와 같은 글자로.
+    예) 1952500 → '195조 2,500억원', 10000 → '1조원', 1046154.83 → '104조 6,154.8억원', 9180 → '9,180억원'
     """
-    # None이면 "없음" (int(None)은 에러라서 숫자 처리보다 먼저)
+    # 1. 부호 떼어 두기 (음수면 "-", 아니면 "") → 계산은 양수로
+    sign = "-" if value < 0 else ""
+    amount = abs(value)
+
+    # 2. 소수 첫째 자리까지, FE toFixed(1)과 같게
+    #    float의 실제 값 그대로 반올림 (str()을 거치면 1046154.85가 .9로 달라짐)
+    amount = Decimal(float(amount)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+    # 3. 1조(10,000억) 미만이면 억원만
+    if amount < 10000:
+        return f"{sign}{_num(amount)}억원"
+
+    # 4. 조와 억으로 나누기
+    jo, eok = divmod(amount, 10000)
+
+    # 5. 억이 0이면 '○조원'
+    if eok == 0:
+        return f"{sign}{_num(jo)}조원"
+    return f"{sign}{_num(jo)}조 {_num(eok)}억원"
+
+
+def _num(value) -> str:
+    """숫자 → 쉼표 넣은 글자, 끝의 .0 지우기. 2500.0 → '2,500', 6154.8 → '6,154.8'"""
+    text = f"{value:,}"
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return text
+
+
+def fmt(value, unit: str) -> str:
+    """숫자 하나를 LLM이 읽을 글자로. None → '없음'
+    억원 → FE 카드와 같은 조·억 글자 (1952500 → '195조 2,500억원', v4)
+    % 등 → 쉼표 + 소수점 끝의 0 지우기 (782.50 → '782.5%')
+    """
+    # None이면 "없음" (숫자 처리보다 먼저)
     if value is None:
         return "없음"
 
+    # 억원은 FE 카드와 같은 조·억 글자로 (v4, #73)
+    if unit == "억원":
+        return format_jo_eok(value)
+
+    # 그 밖의 단위(%)는 쉼표 + 끝의 0 지우기
     text = f"{value:,}"
-    # 소수점이 있을 때만 끝의 0과 점을 지운다 (없으면 1,952,500 → 1,952,5가 돼 버림)
     if "." in text:
         text = text.rstrip("0").rstrip(".")
-
-    # 쉼표 + 단위
     return text + unit
 
 
 def format_numbers(numbers: list[dict]) -> str:
     """group_numbers 결과(항목·구분당 한 줄)를 LLM이 읽을 글자로 바꾼다.
 
-    매출액 / 당해실적: 이번 분기 1,952,532억원, 작년 같은 분기 860,617억원, 작년 같은 분기 대비 126.88%
+    매출액 / 당해실적: 이번 분기 195조 2,532억원, 작년 같은 분기 86조 617억원, 작년 같은 분기 대비 126.88%
     """
     lines = []
     for n in numbers:
@@ -135,7 +170,7 @@ def build_message(corp_name: str, report_nm: str, rcept_dt: str, numbers: list[d
         f"공시: {report_nm}\n"
         f"접수일: {rcept_dt}\n"
         f"\n"
-        f"[실적 숫자] (돈은 억원)\n"
+        f"[실적 숫자] (돈은 조·억원)\n"
         f"{format_numbers(numbers)}"
     )
 

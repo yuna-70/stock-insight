@@ -55,7 +55,8 @@ DOWN_WORDS = ("감소", "줄", "하락", "악화", "축소")
 PCT_PATTERN = re.compile(r"(-?\d[\d,]*(?:\.\d+)?)%([^.\d%]{0,15})")
 
 # 금액 바로 뒤에 방향 단어 → '그만큼 늘었다'로 잘못 읽힘 ('1,952,532억원 늘었어요' = 195조가 늘었다?)
-AMOUNT_CHANGE_PATTERN = re.compile(r"억원(으로)?\s*(늘|줄|증가|감소)")
+# v4: '1조원 늘었어요'처럼 억이 0인 금액도 잡는다 (#73, format_jo_eok가 '1조원'을 만들 수 있음)
+AMOUNT_CHANGE_PATTERN = re.compile(r"(억원|조원)(으로)?\s*(늘|줄|증가|감소)")
 
 # ── 도우미 ───────────────────────────────────────────
 def all_text(out: DisclosureSummary) -> str:
@@ -179,7 +180,7 @@ def has_basis(out: DisclosureSummary, message: str) -> bool:
 
 # ── 기준 13: 금액 오해 없음 ────────────────────────────
 def no_amount_change(out: DisclosureSummary, message: str) -> bool:
-    """금액 바로 뒤에 늘었다/줄었다가 없다 ('1,952,532억원 늘었어요'는 그만큼 늘었다로 읽힘)"""
+    """금액 바로 뒤에 늘었다/줄었다가 없다 ('1,952,532억원·1조원 늘었어요'는 그만큼 늘었다로 읽힘)"""
     text = all_text(out)
     return AMOUNT_CHANGE_PATTERN.search(text) is None
 
