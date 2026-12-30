@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 
-from scripts.load_facts import parse_dividend
+from scripts.load_facts import cell_number, cell_text, parse_dividend
 
 # explore_facts.py로 본 삼성전자 배당 결정 공시 (20261029800101) 앞부분
 SAMSUNG_ROWS = [
@@ -50,7 +50,16 @@ def test_parse_dividend_skips_dash():
     assert "지급 예정일" not in labels
 
 
+def test_cell_text_one_cell_row():
+    """1칸짜리 행(항목 이름만 있음)은 값이 없는 것으로 본다"""
+    row = ["6. 배당기준일"]          # 1칸짜리 행
+    assert cell_text(row) is None
 
+
+def test_cell_number_one_cell_row():
+    """1칸짜리 행은 숫자로 바꾸지 않고 None"""
+    row = ["3. 1주당 배당금(원)"]
+    assert cell_number(row) is None
 
 
 

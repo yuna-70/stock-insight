@@ -60,15 +60,15 @@ def find_row(rows: list[list[str]], key: str) -> list[str] | None:
 
 
 def cell_number(row: list[str] | None) -> Decimal | None:
-    """줄의 마지막 칸 숫자. 줄이 없거나 원문이 '-'·빈칸이면 None"""
-    if row is None:
+    """줄의 마지막 칸 숫자. 줄이 없거나 값 칸이 없거나 원문이 '-'·빈칸이면 None"""
+    if row is None or len(row) < 2:
         return None
     return to_number(row[-1])
 
 
 def cell_text(row: list[str] | None) -> str | None:
-    """줄의 마지막 칸 글자. 줄이 없거나 원문이 '-'·빈칸이면 None"""
-    if row is None:
+    """줄의 마지막 칸 글자. 줄이 없거나 값 칸이 없거나 원문이 '-'·빈칸이면 None"""
+    if row is None or len(row) < 2:
         return None
     text = row[-1].strip()
     if text in ("-", ""):
