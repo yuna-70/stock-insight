@@ -63,6 +63,16 @@ ROOT_DIR = Path(__file__).resolve().parents[2]   # backend/scripts/ → backend/
 OUT_DIR = ROOT_DIR / "docs" / "eval"
 
 
+# ── 채점 도우미 ─────────────────────────────────────────
+def is_required_missing(answer: str, required_any: list[str]) -> bool:
+    """꼭 있어야 할 말 중 하나도 답에 없으면 True. required_any가 비어 있으면 검사하지 않음(False)"""
+    # 1. 검사할 말이 없으면 바로 False
+    if not required_any:
+        return False
+    # 2. 하나라도 들어 있으면 False, 하나도 없으면 True
+    return not any(w in answer for w in required_any)
+
+
 # ── 1회 실행 ───────────────────────────────────────────
 async def run_once(item: dict, run: int, sem: asyncio.Semaphore) -> dict:
     """질문 하나를 한 번 묻고 결과(한 줄)를 dict로 돌려준다."""
@@ -92,6 +102,8 @@ async def run_once(item: dict, run: int, sem: asyncio.Semaphore) -> dict:
         "answer": result["answer"],
         # 답에 나오면 안 되는 말 중 실제로 나온 것 (없으면 빈 목록)
         "banned_found": [w for w in item.get("banned", []) if w in result["answer"]],
+        # 꼭 있어야 할 말(required_any) 중 하나도 답에 없으면 True (칸이 없는 케이스는 False)
+        "required_missing": is_required_missing(result["answer"], item.get("required_any", [])),
     }
 
 
@@ -145,6 +157,10 @@ def print_report(rows: list[dict]) -> None:
         f"- {r['id']} #{r['run']}: 금지 표현 {r['banned_found']}"
         for r in done if r["banned_found"]
     ]
+    lines += [
+        f"- {r['id']} #{r['run']}: 필수 표현 없음"
+        for r in done if r['required_missing']
+    ]
     print("\n".join(lines) if lines else "없음 ✅")
 
 
@@ -156,7 +172,7 @@ def save_csv(rows: list[dict]) -> Path:
 
     fields = ["id", "question", "expected", "trap", "run", "error",
               "status", "status_ok", "has_sources", "safe_answer", "seconds", "answer",
-              "banned_found"]
+              "banned_found", "required_missing"]
     with path.open("w", newline="", encoding="utf-8-sig") as f:   # 엑셀 한글 깨짐 방지
         writer = csv.DictWriter(f, fieldnames=fields, restval="")  # 실패 줄의 빈 칸은 ""
         writer.writeheader()
