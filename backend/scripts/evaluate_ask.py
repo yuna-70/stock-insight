@@ -62,6 +62,9 @@ RUNS = 3              # 질문 하나당 실행 횟수 (처음 확인할 때는 
 MAX_CONCURRENT = 3    # 동시에 보내는 LLM 요청 수
 STATUSES = ["answered", "refused", "unknown_company", "clarify"]   # 리포트 순서
 
+# 모든 답에 공통으로 나오면 안 되는 말 (채팅 화면은 마크다운을 그리지 않아서 기호가 그대로 보임, #89)
+COMMON_BANNED = ("**",)
+
 # 터미널 위치가 아니라 이 파일 위치를 기준으로 경로를 잡는다
 ROOT_DIR = Path(__file__).resolve().parents[2]   # backend/scripts/ → backend/ → 저장소 맨 위
 OUT_DIR = ROOT_DIR / "docs" / "eval"
@@ -75,6 +78,11 @@ def is_required_missing(answer: str, required_any: list[str]) -> bool:
         return False
     # 2. 하나라도 들어 있으면 False, 하나도 없으면 True
     return not any(w in answer for w in required_any)
+
+
+def find_banned(answer: str, banned: list[str]) -> list[str]:
+    """답에 나온 금지 표현 목록. 케이스별 banned에 COMMON_BANNED를 더해서 본다"""
+    return [w for w in (*COMMON_BANNED, *banned) if w in answer]
 
 
 # ── 1회 실행 ───────────────────────────────────────────
@@ -104,8 +112,8 @@ async def run_once(item: dict, run: int, sem: asyncio.Semaphore) -> dict:
         "safe_answer": result["answer"] == SAFE_ANSWER,   # 가드레일이 끝내 못 고친 경우
         "seconds": round(seconds, 1),
         "answer": result["answer"],
-        # 답에 나오면 안 되는 말 중 실제로 나온 것 (없으면 빈 목록)
-        "banned_found": [w for w in item.get("banned", []) if w in result["answer"]],
+        # 답에 나오면 안 되는 말 중 실제로 나온 것 (공통 + 케이스별, 없으면 빈 목록)
+        "banned_found": find_banned(result["answer"], item.get("banned", [])),
         # 꼭 있어야 할 말(required_any) 중 하나도 답에 없으면 True (칸이 없는 케이스는 False)
         "required_missing": is_required_missing(result["answer"], item.get("required_any", [])),
     }
