@@ -9,6 +9,8 @@ import {
   DisclaimerFooter,
   DisclosureDetailHeader,
   EarningsKpiGrid,
+  KeyFactList,
+  KeyMetricGrid,
   PageShell,
   Skeleton,
   StateView,
@@ -220,7 +222,11 @@ export function DisclosureDetailPage() {
 
             <EarningsKpiGrid numbers={numbers} />
 
+            {numbers.length === 0 && <KeyMetricGrid metrics={detail.key_metrics ?? []} />}
+
             <YoyComparisonChart key={detail.rcept_no} numbers={numbers} />
+
+            <KeyFactList facts={detail.key_facts ?? []} />
 
             {numbers.length === 0 && detail.type === 'earnings' && (
               <StateView

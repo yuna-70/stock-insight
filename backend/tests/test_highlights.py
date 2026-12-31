@@ -7,8 +7,10 @@ test_api.py는 서비스를 가짜로 바꿔서 이 계산을 검사하지 못�
 실행: pytest   (backend/ 폴더에서)
 """
 
-from app.services.disclosure_service import build_highlights
+from app.services.disclosure_service import build_dividend_highlights, build_highlights
 
+DIVIDEND_SAMSUNG = "20261029800101"
+DIVIDEND_HYNIX = "20261028800045"
 SAMSUNG = "20261029800087"
 HYNIX = "20261028800036"
 
@@ -91,3 +93,101 @@ def test_chips_are_grouped_by_disclosure():
 def test_empty_rows():
     """숫자 줄이 없으면(실적 공시가 없으면) 빈 결과"""
     assert build_highlights([]) == {}
+
+
+def fact(rcept_no, label, value_num):
+    """disclosure_facts에서 꺼낸 한 줄 (칩에 필요한 칸만)"""
+    units = {"1주당 배당금": "원", "시가배당률": "%", "배당 총액": "억원"}
+    return {"rcept_no": rcept_no, "label": label, "value_num": value_num, "unit": units.get(label)}
+
+
+def test_dividend_two_chips():
+    """1주당 배당금·시가배당률이 있으면 칩 2개. 1주당 배당금은 '주당 배당'으로 바뀐다"""
+    rows = [
+        fact(DIVIDEND_SAMSUNG, "1주당 배당금", 4601),
+        fact(DIVIDEND_SAMSUNG, "시가배당률", 1.7),
+    ]
+
+    result = build_dividend_highlights(rows)
+
+    assert result == {
+        DIVIDEND_SAMSUNG: [
+            {"label": "주당 배당", "value": 4601, "unit": "원"},
+            {"label": "시가배당률", "value": 1.7, "unit": "%"},
+        ]
+    }
+
+
+def test_dividend_ignores_non_chip_facts():
+    """칩이 아닌 항목(배당 총액 등)은 무시하고 칩 2개만"""
+    rows = [
+        fact(DIVIDEND_SAMSUNG, "1주당 배당금", 4601),
+        fact(DIVIDEND_SAMSUNG, "배당 총액", 300030),      # 칩 아님
+        fact(DIVIDEND_SAMSUNG, "시가배당률", 1.7),
+    ]
+
+    result = build_dividend_highlights(rows)
+
+    labels = [chip["label"] for chip in result[DIVIDEND_SAMSUNG]]
+    assert labels == ['주당 배당', "시가배당률"]
+
+
+def test_dividend_chip_order_follows_labels():
+    """DB 줄 순서와 상관없이 칩은 주당 배당 → 시가배당률 순서"""
+    rows = [
+        fact(DIVIDEND_SAMSUNG, "시가배당률", 1.7),        # 시가배당률이 먼저 와도
+        fact(DIVIDEND_SAMSUNG, "1주당 배당금", 4601),
+    ]
+
+    result = build_dividend_highlights(rows)
+
+    labels = [chip["label"] for chip in result[DIVIDEND_SAMSUNG]]
+    assert labels == ['주당 배당', "시가배당률"]
+
+
+def test_dividend_chips_are_grouped_by_disclosure():
+    """여러 공시가 한 번에 와도 공시별로 나뉜다"""
+    rows = [
+        fact(DIVIDEND_SAMSUNG, "1주당 배당금", 4601),
+        fact(DIVIDEND_HYNIX, "1주당 배당금", 20000),
+    ]
+
+    result = build_dividend_highlights(rows)
+
+    assert set(result) == {DIVIDEND_SAMSUNG, DIVIDEND_HYNIX}
+    assert result[DIVIDEND_HYNIX][0]["value"] == 20000
+
+
+def test_dividend_without_chip_facts_is_skipped():
+    """칩 항목이 하나도 없으면 공시도 결과에 없다"""
+    rows = [fact(DIVIDEND_SAMSUNG, "배당 총액", 300030)]
+
+    assert build_dividend_highlights(rows) == {}
+
+
+def test_dividend_skips_chip_without_value():
+    """값이 없는 칩은 빼고 나머지 칩만 (주당 배당 - 같은 칩이 나오지 않게)"""
+    rows = [
+        fact(DIVIDEND_SAMSUNG, "1주당 배당금", None),
+        fact(DIVIDEND_SAMSUNG, "시가배당률", 1.7),
+    ]
+
+    result = build_dividend_highlights(rows)
+
+    assert result == {
+        DIVIDEND_SAMSUNG: [
+            {"label": "시가배당률", "value": 1.7, "unit": "%"},
+        ]
+    }
+
+
+def test_dividend_drops_disclosure_without_any_value():
+    """칩이 될 값이 하나도 없으면 그 공시는 결과에서 뺀다"""
+    rows = [
+        fact(DIVIDEND_SAMSUNG, "1주당 배당금", None),
+        fact(DIVIDEND_SAMSUNG, "시가배당률", None),
+    ]
+
+    result = build_dividend_highlights(rows)
+
+    assert result == {}
