@@ -330,6 +330,20 @@ def test_fix_draft_answered_keeps_suggestions():
     assert result.suggestions == ["누적 실적은 어때?"]
 
 
+def test_fix_draft_removes_markdown_bold():
+    """답과 추천 질문의 ** 굵은 글씨 표시를 지운다 (채팅 화면은 마크다운을 그리지 않음, #89)"""
+    draft = ask_agent.AskDraft(
+        status="answered",
+        answer="배당 기준일은 **2026년 11월 30일**이에요.",
+        source_rcept_nos=["20261028800045"],
+        suggestions=["**배당금**은 언제 지급돼?"],
+    )
+
+    result = ask_agent.fix_draft(draft)
+
+    assert result.answer == "배당 기준일은 2026년 11월 30일이에요."
+    assert result.suggestions == ["배당금은 언제 지급돼?"]
+
 
 # ── check_ (다시 시키는 규칙: 위반이면 고칠 점 문장, 통과면 None) ──
 

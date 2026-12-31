@@ -149,6 +149,10 @@ def fix_draft(draft: AskDraft) -> AskDraft:
     if draft.status == "unknown_company":
         draft.suggestions = []
 
+    # 마크다운 굵은 글씨(**)를 지운다. 채팅 화면은 마크다운을 그리지 않아 별표가 그대로 보인다 (#89)
+    draft.answer = draft.answer.replace("**", "")
+    draft.suggestions = [s.replace("**", "") for s in draft.suggestions]
+
     return draft
 
 
