@@ -311,6 +311,16 @@ export interface components {
              * @example 삼성전자 이번 실적, 쉽게 설명해 줘
              */
             ai_prompt: string;
+            /**
+             * Key Metrics
+             * @description 실적이 아닌 공시(배당 결정 등)의 핵심 숫자. 실적 공시나 값이 없으면 빈 목록
+             */
+            key_metrics?: components["schemas"]["KeyMetric"][];
+            /**
+             * Key Facts
+             * @description 실적이 아닌 공시의 일정·조건. 원문이 '-'인 항목은 넣지 않음. 없으면 빈 목록
+             */
+            key_facts?: components["schemas"]["KeyFact"][];
         };
         /**
          * DisclosureItem
@@ -395,10 +405,12 @@ export interface components {
         };
         /**
          * Highlight
-         * @description 목록 카드(홈, 종목 상세, 소식)에 보여줄 핵심 숫자 한 칸 (실적 공시의 매출·영업이익)
+         * @description 목록 카드(홈, 종목 상세, 소식)에 보여줄 핵심 숫자 한 칸
          *
-         *     BE는 DB의 당해실적에서 숫자만 꺼낸다 (LLM 사용 안 함, 결정 1)
-         *     칩 글자(+17.4%, 79.1조)와 색은 FE가 formatHighlightMetric으로 만든다 (specs/DESIGN.md 6장)
+         *     실적 공시: 매출·영업이익 → amount_eok + change_pct
+         *     실적이 아닌 공시(배당 결정 등): 1주당 배당금·시가배당률 → value + unit
+         *     BE는 DB 숫자만 꺼낸다 (LLM 사용 안 함, 결정 1)
+         *     칩 글자(+17.4%, 79.1조, 4,601원)와 색은 FE가 formatHighlightMetric으로 만든다 (specs/DESIGN.md 6장)
          */
         Highlight: {
             /**
@@ -409,14 +421,73 @@ export interface components {
             label: string;
             /**
              * Amount Eok
-             * @description 이번 분기 금액(억원). 원문이 '-'면 null
+             * @description 실적 칩: 이번 분기 금액(억원). 원문이 '-'면 null
              */
             amount_eok?: number | null;
             /**
              * Change Pct
-             * @description 작년 같은 분기 대비 증감률(%). 음수면 감소, 비교할 값이 없으면 null
+             * @description 실적 칩: 작년 같은 분기 대비 증감률(%). 음수면 감소, 비교할 값이 없으면 null
              */
             change_pct?: number | null;
+            /**
+             * Value
+             * @description 실적이 아닌 칩의 숫자 (예: 1주당 배당금 4601, 시가배당률 1.7). 실적 칩은 null
+             */
+            value?: number | null;
+            /**
+             * Unit
+             * @description value의 단위 (원, %). 실적 칩은 null
+             * @example 원
+             */
+            unit?: string | null;
+        };
+        /**
+         * KeyFact
+         * @description 실적이 아닌 공시의 일정·조건 한 줄 (S-03 Key-Value 목록)
+         */
+        KeyFact: {
+            /**
+             * Label
+             * @description 항목 이름
+             * @example 배당 기준일
+             */
+            label: string;
+            /**
+             * Value
+             * @description 값. 날짜는 ISO 모양(2026-09-30), 표시 모양은 FE가 정함
+             * @example 2026-09-30
+             */
+            value: string;
+        };
+        /**
+         * KeyMetric
+         * @description 실적이 아닌 공시의 핵심 숫자 한 칸 (S-03 2열 KPI 카드)
+         */
+        KeyMetric: {
+            /**
+             * Label
+             * @description 항목 이름
+             * @example 1주당 배당금
+             */
+            label: string;
+            /**
+             * Value
+             * @description 숫자. 금액 총액은 억원, 1주당 금액은 원
+             * @example 4601
+             */
+            value: number;
+            /**
+             * Unit
+             * @description value의 단위 (원, 억원, %)
+             * @example 원
+             */
+            unit: string;
+            /**
+             * Sub Label
+             * @description 보조 설명. 없으면 null
+             * @example 보통주 기준
+             */
+            sub_label?: string | null;
         };
         /**
          * NumberRow

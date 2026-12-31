@@ -115,3 +115,30 @@ export function formatChangePct(pct: number | null | undefined): {
   }
   return { text: '0%', direction: 'flat' };
 }
+
+/**
+ * KeyMetric(BE 원시 숫자 + 단위)을 S-03 KPI 카드 표기로 포맷한다.
+ * - 억원: 억 아래를 반올림한 뒤 formatKoreanWonFromEok로 조·억 분리 (예: 300030.24 → "30조 30억원")
+ *   배당 총액은 원 단위 원문을 억원으로 바꾼 값이라 소수가 생겨서, 억 아래를 반올림한다
+ * - 그 밖의 단위: 천 단위 쉼표 + 단위 (예: 4601, "원" → "4,601원" / 1.7, "%" → "1.7%")
+ */
+export function formatMetricValue(value: number, unit: string): string {
+  if (unit === '억원') {
+    return formatKoreanWonFromEok(Math.round(value));
+  }
+  return value.toLocaleString('ko-KR') + unit;
+}
+
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/; // 2026-09-30 모양 (시작~끝이 딱 날짜일 때만)
+
+/**
+ * KeyFact 값을 S-03 일정·조건 목록 표기로 포맷한다.
+ * - ISO 날짜면 점으로 바꾼다 (예: "2026-09-30" → "2026.09.30", 화면 위쪽 날짜와 같은 모양)
+ * - 날짜가 아니면 그대로 둔다 (예: "분기배당", "1.7%")
+ */
+export function formatFactValue(value: string): string {
+  if (ISO_DATE_RE.test(value)) {
+    return value.replaceAll('-', '.');
+  }
+  return value;
+}
