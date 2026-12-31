@@ -261,6 +261,26 @@
         "$ref": "../services/core/story-docs/ui-components-homeheader.json#/components/ui-components-homeheader"
       }
     },
+    "ui-components-keyfactlist": {
+      "id": "ui-components-keyfactlist",
+      "name": "KeyFactList",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-keyfactlist.json#/components/ui-components-keyfactlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-keyfactlist.json#/components/ui-components-keyfactlist"
+      }
+    },
+    "ui-components-keymetricgrid": {
+      "id": "ui-components-keymetricgrid",
+      "name": "KeyMetricGrid",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-components-keymetricgrid.json#/components/ui-components-keymetricgrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-components-keymetricgrid.json#/components/ui-components-keymetricgrid"
+      }
+    },
     "ui-components-periodfilterbar": {
       "id": "ui-components-periodfilterbar",
       "name": "PeriodFilterBar",

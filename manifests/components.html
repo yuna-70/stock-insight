@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/37 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">37/37 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/37 without API description</a><span class="filter-pill ok" aria-disabled="true">106 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/106 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">6 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/39 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">39/39 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/39 without API description</a><span class="filter-pill ok" aria-disabled="true">110 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">4/110 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">6 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -4024,6 +4024,225 @@ lastUpdatedLabel?: string | null | undefined</code></pre>
   </div>
 </article>
 <article
+  id="ui-components-keyfactlist"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="KeyFactList">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> KeyFactList</h2>
+      <div class="badges">
+        <label for="c-24-ui-components-keyfactlist-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-24-ui-components-keyfactlist-info" class="badge info as-toggle">1 info</label>
+        <label for="c-24-ui-components-keyfactlist-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/KeyFactList/index.stories.tsx">ui-components-keyfactlist · ./ui/components/KeyFactList/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-24-ui-components-keyfactlist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-ui-components-keyfactlist-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-24-ui-components-keyfactlist-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/KeyFactList/index.tsx::KeyFactList</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 실적이 아닌 공시의 일정·조건. 빈 배열이면 아무것도 그리지 않는다
+ */
+facts: readonly KeyFactItem[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { KeyFactList } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dividend</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">날짜(ISO)는 점으로, 날짜가 아닌 값은 그대로</div>
+              <pre><code>const Dividend = () =&gt; (
+  &lt;KeyFactList
+    facts={[
+      { label: &#39;배당 기준일&#39;, value: &#39;2026-09-30&#39; },
+      { label: &#39;시가배당률&#39;, value: &#39;1.7%&#39; },
+      { label: &#39;배당 구분&#39;, value: &#39;분기배당&#39; },
+      { label: &#39;배당 종류&#39;, value: &#39;현금배당&#39; },
+      { label: &#39;지급 예정일&#39;, value: &#39;2026-11-27&#39; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">빈 목록이면 아무것도 그리지 않는다</div>
+              <pre><code>const Empty = () =&gt; &lt;KeyFactList facts={[]} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ui-components-keymetricgrid"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="KeyMetricGrid">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> KeyMetricGrid</h2>
+      <div class="badges">
+        <label for="c-25-ui-components-keymetricgrid-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-25-ui-components-keymetricgrid-info" class="badge info as-toggle">1 info</label>
+        <label for="c-25-ui-components-keymetricgrid-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./ui/components/KeyMetricGrid/index.stories.tsx">ui-components-keymetricgrid · ./ui/components/KeyMetricGrid/index.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-25-ui-components-keymetricgrid-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-25-ui-components-keymetricgrid-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-25-ui-components-keymetricgrid-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: ui/components/KeyMetricGrid/index.tsx::KeyMetricGrid</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>className?: string
+
+/**
+ * 실적이 아닌 공시(배당 결정 등)의 핵심 숫자. 빈 배열이면 아무것도 그리지 않는다
+ */
+metrics: readonly KeyMetricItem[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { KeyMetricGrid } from './index';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dividend</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">삼성전자 2026.10.29 현금ㆍ현물배당결정 (20261029800101)</div>
+              <pre><code>const Dividend = () =&gt; (
+  &lt;KeyMetricGrid
+    metrics={[
+      { label: &#39;1주당 배당금&#39;, value: 4601, unit: &#39;원&#39;, sub_label: &#39;보통주 기준&#39; },
+      { label: &#39;배당 총액&#39;, value: 300030.24457217, unit: &#39;억원&#39;, sub_label: &#39;분기 현금배당&#39; },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">빈 목록이면 아무것도 그리지 않는다</div>
+              <pre><code>const Empty = () =&gt; &lt;KeyMetricGrid metrics={[]} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="ui-components-periodfilterbar"
   class="card 
   no-error
@@ -4038,9 +4257,9 @@ lastUpdatedLabel?: string | null | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PeriodFilterBar</h2>
       <div class="badges">
-        <label for="c-24-ui-components-periodfilterbar-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-24-ui-components-periodfilterbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-24-ui-components-periodfilterbar-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-26-ui-components-periodfilterbar-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-26-ui-components-periodfilterbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-26-ui-components-periodfilterbar-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4053,11 +4272,11 @@ lastUpdatedLabel?: string | null | undefined</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-24-ui-components-periodfilterbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-24-ui-components-periodfilterbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-26-ui-components-periodfilterbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-26-ui-components-periodfilterbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-24-ui-components-periodfilterbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-26-ui-components-periodfilterbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4133,9 +4352,9 @@ totalCount?: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S01HomeScreen</h2>
       <div class="badges">
-        <label for="c-25-screens-s-01-preview-props" class="badge ok as-toggle">13 prop types</label>
-        <label for="c-25-screens-s-01-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-25-screens-s-01-preview-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-27-screens-s-01-preview-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-27-screens-s-01-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-27-screens-s-01-preview-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -4148,11 +4367,11 @@ totalCount?: number</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-25-screens-s-01-preview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-25-screens-s-01-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-27-screens-s-01-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-27-screens-s-01-preview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-25-screens-s-01-preview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-27-screens-s-01-preview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4333,9 +4552,9 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S02StockDetailScreen</h2>
       <div class="badges">
-        <label for="c-26-screens-s-02-preview-props" class="badge ok as-toggle">29 prop types</label>
-        <label for="c-26-screens-s-02-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-26-screens-s-02-preview-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-28-screens-s-02-preview-props" class="badge ok as-toggle">29 prop types</label>
+        <label for="c-28-screens-s-02-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-28-screens-s-02-preview-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -4348,11 +4567,11 @@ import { s01HomeFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-26-screens-s-02-preview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-26-screens-s-02-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-28-screens-s-02-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-28-screens-s-02-preview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-26-screens-s-02-preview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-28-screens-s-02-preview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4753,9 +4972,9 @@ import { s02StockDetailFixtures } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S03DetailScreen</h2>
       <div class="badges">
-        <label for="c-27-screens-s-03-preview-props" class="badge ok as-toggle">9 prop types</label>
-        <label for="c-27-screens-s-03-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-27-screens-s-03-preview-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-29-screens-s-03-preview-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-29-screens-s-03-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-29-screens-s-03-preview-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -4768,11 +4987,11 @@ import { s02StockDetailFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-27-screens-s-03-preview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-27-screens-s-03-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-29-screens-s-03-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-29-screens-s-03-preview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-27-screens-s-03-preview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-29-screens-s-03-preview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4957,9 +5176,9 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S04ChatScreen</h2>
       <div class="badges">
-        <label for="c-28-screens-s-04-ai-preview-props" class="badge ok as-toggle">9 prop types</label>
-        <label for="c-28-screens-s-04-ai-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-28-screens-s-04-ai-preview-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-30-screens-s-04-ai-preview-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-30-screens-s-04-ai-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-30-screens-s-04-ai-preview-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -4972,11 +5191,11 @@ import { disclosureDetailFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-28-screens-s-04-ai-preview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-28-screens-s-04-ai-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-30-screens-s-04-ai-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-30-screens-s-04-ai-preview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-28-screens-s-04-ai-preview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-30-screens-s-04-ai-preview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5208,9 +5427,9 @@ import { chatConversationFixtures, chatExamplesFixture } from './fixtures';</cod
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> S05NewsScreen</h2>
       <div class="badges">
-        <label for="c-29-screens-s-05-preview-props" class="badge ok as-toggle">9 prop types</label>
-        <label for="c-29-screens-s-05-preview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-29-screens-s-05-preview-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-31-screens-s-05-preview-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-31-screens-s-05-preview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-31-screens-s-05-preview-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -5223,11 +5442,11 @@ import { chatConversationFixtures, chatExamplesFixture } from './fixtures';</cod
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-29-screens-s-05-preview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-29-screens-s-05-preview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-31-screens-s-05-preview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-31-screens-s-05-preview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-29-screens-s-05-preview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-31-screens-s-05-preview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5375,8 +5594,8 @@ import { s05NewsFixtures } from './fixtures';</code></pre>
       <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-30-ui-primitives-skeleton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-30-ui-primitives-skeleton-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-32-ui-primitives-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-32-ui-primitives-skeleton-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5389,8 +5608,8 @@ import { s05NewsFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-30-ui-primitives-skeleton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-30-ui-primitives-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-32-ui-primitives-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-32-ui-primitives-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -5459,9 +5678,9 @@ import { s05NewsFixtures } from './fixtures';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StateView</h2>
       <div class="badges">
-        <label for="c-31-ui-components-stateview-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-31-ui-components-stateview-info" class="badge info as-toggle">1 info</label>
-        <label for="c-31-ui-components-stateview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-33-ui-components-stateview-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-33-ui-components-stateview-info" class="badge info as-toggle">1 info</label>
+        <label for="c-33-ui-components-stateview-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5474,11 +5693,11 @@ import { s05NewsFixtures } from './fixtures';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-31-ui-components-stateview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-31-ui-components-stateview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-33-ui-components-stateview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-33-ui-components-stateview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-31-ui-components-stateview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-33-ui-components-stateview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5588,9 +5807,9 @@ import { StateView } from './index';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StockListHeader</h2>
       <div class="badges">
-        <label for="c-32-ui-components-stocklistheader-props" class="badge ok as-toggle">10 prop types</label>
-        <label for="c-32-ui-components-stocklistheader-info" class="badge info as-toggle">1 info</label>
-        <label for="c-32-ui-components-stocklistheader-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-34-ui-components-stocklistheader-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-34-ui-components-stocklistheader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-34-ui-components-stocklistheader-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5603,11 +5822,11 @@ import { StateView } from './index';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-32-ui-components-stocklistheader-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-32-ui-components-stocklistheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-ui-components-stocklistheader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-34-ui-components-stocklistheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-32-ui-components-stocklistheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-34-ui-components-stocklistheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5732,9 +5951,9 @@ subtitleSuffix?: string | null | undefined = null</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StockSearchBar</h2>
       <div class="badges">
-        <label for="c-33-ui-components-stocksearchbar-props" class="badge ok as-toggle">10 prop types</label>
-        <label for="c-33-ui-components-stocksearchbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-33-ui-components-stocksearchbar-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        <label for="c-35-ui-components-stocksearchbar-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-35-ui-components-stocksearchbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-35-ui-components-stocksearchbar-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
@@ -5747,11 +5966,11 @@ subtitleSuffix?: string | null | undefined = null</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-33-ui-components-stocksearchbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-33-ui-components-stocksearchbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-ui-components-stocksearchbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-35-ui-components-stocksearchbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-33-ui-components-stocksearchbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-35-ui-components-stocksearchbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5986,9 +6205,9 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SupportedStockChips</h2>
       <div class="badges">
-        <label for="c-34-ui-components-supportedstockchips-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-34-ui-components-supportedstockchips-info" class="badge info as-toggle">1 info</label>
-        <label for="c-34-ui-components-supportedstockchips-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-36-ui-components-supportedstockchips-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-36-ui-components-supportedstockchips-info" class="badge info as-toggle">1 info</label>
+        <label for="c-36-ui-components-supportedstockchips-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6001,11 +6220,11 @@ value?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-34-ui-components-supportedstockchips-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-34-ui-components-supportedstockchips-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-36-ui-components-supportedstockchips-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-36-ui-components-supportedstockchips-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-34-ui-components-supportedstockchips-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-36-ui-components-supportedstockchips-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6086,9 +6305,9 @@ stocks: readonly SupportedStockItem[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-35-ui-primitives-tabs-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-35-ui-primitives-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-35-ui-primitives-tabs-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-37-ui-primitives-tabs-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-37-ui-primitives-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-37-ui-primitives-tabs-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -6101,11 +6320,11 @@ stocks: readonly SupportedStockItem[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-35-ui-primitives-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-35-ui-primitives-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-37-ui-primitives-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-37-ui-primitives-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-35-ui-primitives-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-37-ui-primitives-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6213,9 +6432,9 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> YoyComparisonChart</h2>
       <div class="badges">
-        <label for="c-36-ui-components-yoycomparisonchart-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-36-ui-components-yoycomparisonchart-info" class="badge info as-toggle">1 info</label>
-        <label for="c-36-ui-components-yoycomparisonchart-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-38-ui-components-yoycomparisonchart-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-38-ui-components-yoycomparisonchart-info" class="badge info as-toggle">1 info</label>
+        <label for="c-38-ui-components-yoycomparisonchart-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -6228,11 +6447,11 @@ value?: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-36-ui-components-yoycomparisonchart-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-36-ui-components-yoycomparisonchart-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-38-ui-components-yoycomparisonchart-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-38-ui-components-yoycomparisonchart-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-36-ui-components-yoycomparisonchart-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-38-ui-components-yoycomparisonchart-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -6945,7 +7164,9 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
 - 공시 1건의 **젤리 AI 요약**, **핵심 KPI 2열 카드**, **통합 실적 비교 카드(`이번 분기 / 올해 누적`)**를 단일 스크롤로 확인하고, 필요 시 **젤리에게 이어서 질문(`S-04`)**하거나 **DART 원문**으로 이동한다.
 - **URL 규칙**: `/disclosures/{rcept_no}`
   - 요약 · KPI · 작년 대비 통합 비교 카드를 한 화면에서 세로로 이어 보여준다.
-  - 비실적 공시 등 `numbers[]`가 빈 배열인 경우 KPI·비교 카드를 숨기고 요약과 젤리 질문 말풍선만 깔끔하게 노출한다(실적 공시인데 숫자가 비어있으면 전용 안내 표시).
+  - 실적 공시는 `numbers[]`로 KPI 2열 카드와 올해 vs 작년 비교 카드를 보여준다(실적 공시인데 숫자가 비어있으면 전용 안내 표시).
+  - 비실적 공시(배당 결정 등)는 `numbers[]`가 빈 배열이고, `key_metrics[]`가 있으면 핵심 숫자 2열 KPI 카드를, `key_facts[]`가 있으면 핵심 일정 · 조건 카드를 보여준다.
+  - `numbers[]` · `key_metrics[]` · `key_facts[]`가 모두 비어 있으면 숫자 카드 없이 요약과 젤리 질문 말풍선만 노출한다.
 - **정정 공시 표기**: 정정 공시(`is_correction: true`)는 공시 유형 배지 옆에 `정정` 배지를 함께 표기한다. (과거 원공시 → 최신 정정 공시 연결 배너는 v1.5 백로그)
 - **AI 요약 &amp; 숫자 표기 규칙**:
   - 서버 숫자 검증을 통과한 요약(`summary !== null`)만 노출하며, `null`이면 회색 `&quot;요약을 준비 중이에요&quot;`를 표시한다. 클라이언트에서 숫자를 임의 변형하지 않는다.
@@ -6986,15 +7207,17 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
 
 ## 3. UI 영역 ↔ API 데이터 매핑 (FE·BE 공용 계약)
 
-| UI 영역         | 상태    | API 필드 (`GET /disclosures/{rcept_no}`)       | Fallback / 비고                                   |
-| --------------- | ------- | ---------------------------------------------- | ------------------------------------------------- |
-| 기업명·종목코드 | BE 협의 | `corp_name`, `stock_code` _(신규 BE 과제 ⑥)_   | 헤더 `44px` 아바타 + `&quot;{corp_name} {stock_code}&quot;` |
-| 공시 제목·날짜  | 확정    | `report_nm`, `rcept_dt`, `is_correction`       | `YYYY.MM.DD`, 정정 공시는 `정정` 배지 표시        |
-| 1줄 헤드라인    | BE 협의 | `headline` / `summary_line` _(신규 BE 과제 ⑤)_ | 없으면 생략하고 `summary` 본문만 노출             |
-| AI 요약 본문    | 확정    | `summary`                                      | `null`이면 `&quot;요약을 준비 중이에요&quot;`               |
-| KPI·YoY·숫자 표 | 확정    | `numbers[]` (`scope`: `당해실적` / `누계실적`) | `null` 셀은 `&quot;-&quot;`, `누계실적` 없으면 토글 숨김    |
-| 젤리 질문 진입  | 확정    | 공시 컨텍스트로 `S-04` 이동                    | 기본 문구 `&quot;이 공시 핵심만 더 쉽게 알려줘&quot;`       |
-| DART 원문 링크  | 확정    | `dart_url` (v2: `evidence[]` 하이라이트 뷰어)  | 본문 하단 인라인 버튼, 새 탭 오픈                 |
+| UI 영역          | 상태    | API 필드 (`GET /disclosures/{rcept_no}`)                        | Fallback / 비고                                                                                                           |
+| ---------------- | ------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 기업명·종목코드  | BE 협의 | `corp_name`, `stock_code` _(신규 BE 과제 ⑥)_                    | 헤더 `44px` 아바타 + `&quot;{corp_name} {stock_code}&quot;`                                                                         |
+| 공시 제목·날짜   | 확정    | `report_nm`, `rcept_dt`, `is_correction`                        | `YYYY.MM.DD`, 정정 공시는 `정정` 배지 표시                                                                                |
+| 1줄 헤드라인     | BE 협의 | `headline` / `summary_line` _(신규 BE 과제 ⑤)_                  | 없으면 생략하고 `summary` 본문만 노출                                                                                     |
+| AI 요약 본문     | 확정    | `summary`                                                       | `null`이면 `&quot;요약을 준비 중이에요&quot;`                                                                                       |
+| KPI·YoY·숫자 표  | 확정    | `numbers[]` (`scope`: `당해실적` / `누계실적`)                  | `null` 셀은 `&quot;-&quot;`, `누계실적` 없으면 토글 숨김                                                                            |
+| 비실적 핵심 숫자 | 확정    | `key_metrics[]` (`label`, `value`, `unit`, `sub_label`) _(#67)_ | 빈 목록이면 카드 숨김. `formatMetricValue`: 억원은 억 아래 반올림 후 조·억(`30조 30억원`), 그 밖은 쉼표 + 단위(`4,601원`) |
+| 비실적 일정·조건 | 확정    | `key_facts[]` (`label`, `value`) _(#67)_                        | 빈 목록이면 카드 숨김. 날짜는 ISO로 받아 `formatFactValue`로 `YYYY.MM.DD`, 원문이 `&#39;-&#39;`인 항목은 BE가 빼고 보냄           |
+| 젤리 질문 진입   | 확정    | 공시 컨텍스트로 `S-04` 이동                                     | 기본 문구 `&quot;이 공시 핵심만 더 쉽게 알려줘&quot;`                                                                               |
+| DART 원문 링크   | 확정    | `dart_url` (v2: `evidence[]` 하이라이트 뷰어)                   | 본문 하단 인라인 버튼, 새 탭 오픈                                                                                         |
 
 ## 4. 엣지케이스 &amp; QA 체크리스트
 
@@ -7004,6 +7227,9 @@ import * as S03Stories from &#39;./S03Detail.stories&#39;;
 - [ ] 상승(`+`)·하락(`-`) 기호가 색상과 함께 표시되고 `null` 값이 `&quot;-&quot;`로 처리되는가?
 - [ ] DART 원문 버튼이 `target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;`로 새 탭 오픈되는가?
 - [ ] 404 / 네트워크 오류 시 적절한 폴백 UI와 `[홈으로]` / `[다시 시도]` CTA가 노출되는가?
+- [ ] 비실적 공시에서 `key_metrics[]`가 있으면 2열 KPI 카드가, 비어 있으면 카드 없이 깨지지 않고 표시되는가?
+- [ ] `key_metrics` 금액이 억원은 조·억(`30조 30억원`, 억 아래 반올림), 원·%는 쉼표 + 단위(`4,601원`, `1.7%`)로 표시되는가?
+- [ ] `key_facts` 날짜가 `YYYY.MM.DD`로, 날짜가 아닌 값(`분기배당`, `1.7%`)은 그대로 표시되는가?
 </code></pre>
           </div>
         </div>
