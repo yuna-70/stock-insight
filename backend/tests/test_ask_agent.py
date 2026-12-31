@@ -8,6 +8,7 @@ ask_agent 도구 테스트
 테스트 대상(find_company)은 진짜 그대로 두고, 그 아래(DB)만 가짜로 바꾼다.
 가짜가 돌려주는 목록은 진짜 search_stocks와 같은 모양([{stock_code, corp_name}, ...])이어야 한다.
 """
+from decimal import Decimal
 from types import SimpleNamespace
 
 import pytest
@@ -213,6 +214,8 @@ def test_get_disclosure_detail_found(monkeypatch):
             "disclaimer": "투자 권유가 아니며, 판단의 근거는 원문 공시를 확인하세요.",
             "is_correction": False,
             "ai_prompt": "삼성전자 이번 실적 어때?",
+            "key_metrics": [], 
+            "key_facts": [],
         }
 
     monkeypatch.setattr(ask_agent, "get_disclosure", fake_detail)
@@ -229,6 +232,36 @@ def test_get_disclosure_detail_found(monkeypatch):
     # 금액은 format_eok로 읽기 쉬운 글자가 된다 (증감률은 숫자 그대로)
     assert row["current"] == "100억원"
     assert row["year_ago"] == "80억원"
+
+
+def test_get_disclosure_detail_dividend(monkeypatch):
+    """배당 공시: key_metrics·key_facts가 LLM에게 넘어가고, 금액은 카드와 같은 글자로 (#81)"""
+
+    def fake_detail(rcept_no):
+        """진짜 DB 대신: SK하이닉스 배당 결정 공시 1건 (실적 숫자·요약 없음)"""
+        return {
+            "rcept_no": "20261028800045", "rcept_dt": "2026-10-28",
+            "report_nm": "현금ㆍ현물배당결정", "type": "shareholder_return",
+            "corp_name": "SK하이닉스", "is_correction": False,
+            "numbers": [], "summary": None, "evidence": [],
+            "key_metrics": [
+                {"label": "1주당 배당금", "value": Decimal("20000"), "unit": "원", "sub_label": "보통주 기준"},
+                {"label": "배당 총액", "value": Decimal("141034.6648"), "unit": "억원", "sub_label": None},
+            ],
+            "key_facts": [
+                {"label": "배당 기준일", "value": "2026-11-30"},
+                {"label": "시가배당률", "value": "1.56%"},
+            ],
+        }
+
+    monkeypatch.setattr(ask_agent, "get_disclosure", fake_detail)
+
+    result = ask_agent.get_disclosure_detail("20261028800045")
+    metrics = result["disclosure"]["key_metrics"]
+
+    assert metrics[0]["value"] == "20,000원"          # 1주당 배당금
+    assert metrics[1]["value"] == "14조 1,034.7억원"          # 배당 총액 (카드와 같은 표기)
+    assert result["disclosure"]["key_facts"][0]["value"] == "2026-11-30"   # fact는 이미 글자라 그대로
 
 
 # ── format_eok (억원 숫자 → 읽기 쉬운 글자) ──────────────

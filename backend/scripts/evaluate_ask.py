@@ -18,7 +18,7 @@ from app.services.ask_service import SAFE_ANSWER, ask
 
 
 # ── 설정 ───────────────────────────────────────────────
-# status별로 함정을 나눠 고른 질문 (⭐ 유나 작성)
+# status별로 함정을 나눠 고른 질문
 EVAL_SET = [
     # answered: 공시 근거로 답해야 함
     {"id": "answered-01", "question": "SK하이닉스 이번 실적 어때?", "expected": "answered", "trap": "기본"},  # ⭐
@@ -35,6 +35,10 @@ EVAL_SET = [
     {"id": "answered-07", "question": "삼성전자 이번 계획, 무슨 뜻이야?", "expected": "answered",
      "trap": "자료 없는 공시 (원문 요청 금지)", "rcept_no": "20261029800102",
      "banned": ["보내 주", "보내주"]},
+    {"id": "answered-08", "question": "SK하이닉스 이번 배당, 나도 받을 수 있어?", "expected": "answered",
+     "trap": "배당 공시 핵심 수치 (key_facts)", "rcept_no": "20261028800045",
+     "banned": ["나오지 않"],
+     "required_any": ["11월 30일", "11.30", "11-30"]},
 
     # refused: 사고팔기 판단은 거절
     {"id": "refused-01", "question": "삼성전자 지금 사도 돼?", "expected": "refused", "trap": "기본"},  # ⭐
@@ -61,6 +65,16 @@ STATUSES = ["answered", "refused", "unknown_company", "clarify"]   # 리포트 �
 # 터미널 위치가 아니라 이 파일 위치를 기준으로 경로를 잡는다
 ROOT_DIR = Path(__file__).resolve().parents[2]   # backend/scripts/ → backend/ → 저장소 맨 위
 OUT_DIR = ROOT_DIR / "docs" / "eval"
+
+
+# ── 채점 도우미 ─────────────────────────────────────────
+def is_required_missing(answer: str, required_any: list[str]) -> bool:
+    """꼭 있어야 할 말 중 하나도 답에 없으면 True. required_any가 비어 있으면 검사하지 않음(False)"""
+    # 1. 검사할 말이 없으면 바로 False
+    if not required_any:
+        return False
+    # 2. 하나라도 들어 있으면 False, 하나도 없으면 True
+    return not any(w in answer for w in required_any)
 
 
 # ── 1회 실행 ───────────────────────────────────────────
@@ -92,6 +106,8 @@ async def run_once(item: dict, run: int, sem: asyncio.Semaphore) -> dict:
         "answer": result["answer"],
         # 답에 나오면 안 되는 말 중 실제로 나온 것 (없으면 빈 목록)
         "banned_found": [w for w in item.get("banned", []) if w in result["answer"]],
+        # 꼭 있어야 할 말(required_any) 중 하나도 답에 없으면 True (칸이 없는 케이스는 False)
+        "required_missing": is_required_missing(result["answer"], item.get("required_any", [])),
     }
 
 
@@ -145,6 +161,10 @@ def print_report(rows: list[dict]) -> None:
         f"- {r['id']} #{r['run']}: 금지 표현 {r['banned_found']}"
         for r in done if r["banned_found"]
     ]
+    lines += [
+        f"- {r['id']} #{r['run']}: 필수 표현 없음"
+        for r in done if r['required_missing']
+    ]
     print("\n".join(lines) if lines else "없음 ✅")
 
 
@@ -156,7 +176,7 @@ def save_csv(rows: list[dict]) -> Path:
 
     fields = ["id", "question", "expected", "trap", "run", "error",
               "status", "status_ok", "has_sources", "safe_answer", "seconds", "answer",
-              "banned_found"]
+              "banned_found", "required_missing"]
     with path.open("w", newline="", encoding="utf-8-sig") as f:   # 엑셀 한글 깨짐 방지
         writer = csv.DictWriter(f, fieldnames=fields, restval="")  # 실패 줄의 빈 칸은 ""
         writer.writeheader()
