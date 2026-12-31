@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelRetry, RunContext
 from pydantic_ai.messages import ToolReturnPart
 
-from app.llm.summarizer import extract_numbers
+from app.llm.summarizer import extract_numbers, fmt
 from app.services.disclosure_service import get_disclosure, get_disclosures
 from app.services.stock_service import search_stocks
 
@@ -37,7 +37,7 @@ LIST_FIELDS = ("rcept_no", "rcept_dt", "report_nm", "type", "summary", "is_corre
 #       summary_info(기록용), ai_prompt(화면 버튼용)
 DETAIL_FIELDS = (
     "rcept_no", "rcept_dt", "report_nm", "type", "corp_name", "is_correction",
-    "numbers", "summary", "evidence",
+    "numbers", "summary", "evidence", "key_metrics", "key_facts",
 )
 
 # numbers 한 줄에서 LLM에게 넘길 칸 (직전 분기 previous·previous_change_pct는 뺀다)
@@ -66,7 +66,7 @@ ASK_SYSTEM_PROMPT = (
     "사라·팔아라 같은 투자 조언은 하지 않는다. "
     "역대·최대 실적·서프라이즈처럼 공시로 확인할 수 없는 말은 쓰지 않는다. "
     "'전년 동기'·'전년 같은 분기' 대신 '작년 같은 분기'처럼 쉬운 말을 쓴다. "
-    "도구 결과에 summary·numbers·evidence가 모두 비어 있으면 공시 제목으로 알 수 있는 것만 말하고, "
+    "도구 결과에 summary·numbers·evidence·key_metrics·key_facts가 모두 비어 있으면 공시 제목으로 알 수 있는 것만 말하고, "
     "자세한 내용은 아직 정리되지 않았다고 밝힌다. "
     "이때 사용자에게 원문이나 자료를 보내 달라고 하지 않고, "
     "근거 공시를 누르면 'DART 원문 보기'에서 원문을 볼 수 있다고 안내한다."
@@ -305,8 +305,11 @@ def get_disclosure_detail(rcept_no: str) -> dict:
 
     Returns:
         {"status": ..., "disclosure": {"rcept_no", "rcept_dt", "report_nm", "type", "corp_name",
-                                        "is_correction", "numbers", "summary", "evidence"}}
+                                        "is_correction", "numbers", "summary", "evidence",
+                                        "key_metrics", "key_facts"}}
         - found: 공시가 있음 → numbers·summary를 근거로 답한다. 실적이 아닌 공시는 numbers가 빈 목록
+        - 배당처럼 실적이 아닌 공시는 key_metrics(1주당 배당금·배당 총액 등)와
+          key_facts(배당 기준일·시가배당률·지급 예정일 등)를 근거로 답한다
         - not_found: 공시번호가 없음(disclosure는 None) → 공시번호를 지어내지 말고 list_disclosures에서 다시 고른다
         - is_correction이 true면 "정정 공시 기준"이라고 밝힌다
     """
@@ -331,6 +334,14 @@ def get_disclosure_detail(rcept_no: str) -> dict:
     for row in disclosure["numbers"]:
         row["current"] = format_eok(row["current"])
         row["year_ago"] = format_eok(row["year_ago"])
+
+    # 배당 등 핵심 수치도 카드와 같은 글자로 (20000·원 → '20,000원', 141034.6648·억원 → '14조 1,034.7억원') (#81)
+    # 단위는 value 글자에 붙였으니 unit 칸은 뺀다 (LLM이 '20,000원원'처럼 쓰지 않게)
+    disclosure["key_metrics"] = [
+        {"label": m["label"], "value": fmt(m["value"], m["unit"]), "sub_label": m.get("sub_label")}
+        for m in disclosure["key_metrics"]
+    ]
+    # key_facts는 이미 글자('2026-11-30', '1.56%')라 그대로 둔다
 
     return {"status": "found", "disclosure": disclosure}
 
